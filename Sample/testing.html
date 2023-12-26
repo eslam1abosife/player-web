@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FBX to JSON Converter</title>
+</head>
+<body>
+    <button id="loadFbxButton">Load FBX and Convert to JSON</button>
+    <div id="scene-container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/110/three.min.js"></script>
+    
+<script type="importmap">
+  {
+    "imports": {
+       "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/"
+    }
+  }
+</script>
+ 
+  <script type="module">
+	import * as THREE from 'three';
+
+			import Stats from 'three/addons/libs/stats.module.js';
+
+			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+
+						const textureLoader = new THREE.TextureLoader();
+// Create an FBXLoader instance
+const loader = new FBXLoader();
+
+// Load the FBX file
+    loader.load('./anim.fbx', (fbx) => {
+        // Access the FBX data (fbx) here
+        // Convert the FBX data to JSON
+        const animationData = fbx.toJSON();
+        console.log(animationData);
+		
+// Convert the animation data to a JSON string
+const animationJSON = JSON.stringify(animationData, null, 2); // Prettify JSON with 2-space indentation
+
+// Create a Blob containing the JSON data
+const blob = new Blob([animationJSON], { type: "application/json" });
+
+// Create a URL for the Blob
+const blobUrl = URL.createObjectURL(blob);
+
+// Create a download link
+const a = document.createElement("a");
+a.href = blobUrl;
+a.download = "animation.json"; // Set the desired file name
+a.textContent = "Download Animation JSON";
+console.log(blobUrl);
+// Append the link to the document
+document.body.appendChild(a);
+
+        // You can work with the JSON data as needed
+    });
+
+// Set up camera and render loop
+
+	
+	</script>
+</body>
+</html>
