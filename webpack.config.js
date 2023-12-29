@@ -10,6 +10,7 @@ export default {
   output: {
     path: path.resolve("./dist"),
     filename: "[name].bundle.js",
+    //publicPath: "/assets/",
     clean: true,
   },
   devtool: "source-map",

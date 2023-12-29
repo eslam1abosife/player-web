@@ -36,6 +36,8 @@
         "@riotjs/hot-reload": "^9.0.1",
         "@riotjs/lazy": "^9.0.0",
         "@riotjs/route": "^9.1.2",
-        "riot": "^9.1.1"
+        "jquery": "^3.7.1",
+        "riot": "^9.1.1",
+        "three": "^0.160.0"
     }
 }
