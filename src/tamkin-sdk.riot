@@ -20,6 +20,7 @@
       onMounted() {
        var $this = this;
 
+
 						const textureLoader = new THREE.TextureLoader();
 
       var scene, camera, renderer,character;			
@@ -172,19 +173,33 @@ function loadCharacter(url) {
 
 
       // Then load the FBX files for each animation
-	  const animationJSONPath = 'animation1.json';
+	  const animationJSONPath = 'http://149.102.142.237:5005/v1/api/Ai/GetAnimation';
 
 // Load the JSON file
-fetch(animationJSONPath)
+fetch(animationJSONPath,{
+method: 'POST',
+  headers: {
+    'Content-Type': 'application/json' ,
+    'Accept' :'*/*'
+  },
+  body:JSON.stringify({
+    "text":"xxxxxx xxxxxx xxxxxx xxxxxx "
+})
+}
+
+)
     .then(response => response.json())
     .then(animationData => {
-	console.log(animationData)
+        console.log(animationData.data)
+      var x= JSON.parse(animationData.data[0])
+   
+ 
         // Process the loaded animation data
-        handleLoadedAnimations(animationData.animations,mixer);
+        handleLoadedAnimations(x.animations,mixer);
     })
-    .catch(error => {
+   /* .catch(error => {
         console.error('Error loading animation JSON:', error);
-    });
+    });*/
                /* fbxFiles.forEach(function (file, index) {
                     loader.load(file, function (object1) {
                         var action = mixer.clipAction(object1.animations[0]);
