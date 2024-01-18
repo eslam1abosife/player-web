@@ -65,6 +65,30 @@ export default {
         test: /\.css$/i,
         use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
+      {
+        test: /\.fbx$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+              outputPath: 'files3D/'
+            }
+          }
+        ]
+      },
+      {
+        test: /\.png$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+              outputPath: 'files3D/'
+            }
+          }
+        ]
+      }
     ],
   },
   plugins: [
@@ -72,6 +96,7 @@ export default {
     new HtmlWebpackPlugin({
       template: "index.html",
     }),
-    new webpack.HotModuleReplacementPlugin(),
+    new webpack.HotModuleReplacementPlugin()
+   
   ],
 };

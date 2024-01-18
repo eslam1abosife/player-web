@@ -1,85 +1,87 @@
 <my-component>
-
    <div id="tamkinPlayerApp">
         <div>
             <div class="player-icon-container">
                 <div class="tp-hero-talk">
-                    <img :src="loadFile(player_settings.icon_image)">
+                    <img src={loadFile(state.player_settings.icon_image)}>
                 </div>
                 <div class="tp-hero-talk-text">
                     <!-- accessible in asl -->
-                    { (player_settings?.icon_text) }
+                    { (state.player_settings?.icon_text) }
                 </div>
             </div>
             <div class="tp-talk-card" id="player-card">
 
-                <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close" id="icon-close-main">
+                <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-main">
 
                 <div class="talk-content">
 
                     <div id="loader" class="when-empty-card">
-                        <lottie-player :src="loadFile('/assets/tamkin_website/img/handload.json')" background="transparent" speed="1"
+                        <lottie-player src={loadFile('/assets/tamkin_website/img/handload.json')} background="transparent" speed="1"
                             direction="1" mode="normal" loop autoplay></lottie-player>
                         <div class="text-develop-container">
-                            <a target="_blank" :href="player_settings.developed_by_url" class="text-develop">{
-                                (player_settings?.developed_by_text) } <i class="fa fa-edit"></i></a>
+                            <a target="_blank" href={state.player_settings.developed_by_url} class="text-develop">{
+                                (state.player_settings?.developed_by_text) } <i class="fa fa-edit"></i></a>
                         </div>
                     </div>
                     <div id="loader-hand">
-                        <lottie-player :src="loadFile('/assets/tamkin_website/img/twohand.json')" background="transparent" speed="1"
+                        <lottie-player src={loadFile('/assets/tamkin_website/img/twohand.json')} background="transparent" speed="1"
                             direction="1" mode="normal" loop autoplay></lottie-player>
                     </div>
                     <div class="man-container">
-                        <img :src="loadFile('/assets/tamkin_website/img/MAN10.png')" class="img-man">
+                       <tamkin-sdk title="aaa"></tamkin-sdk>
+
+                        <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
+
                     </div>
                     <div class="btns-action" id="links-container">
                         <div id="loader-get-translation" class="">
-                            <lottie-player :src="loadFile('/assets/tamkin_website/img/loading.json')" background="transparent"
+                            <lottie-player src={loadFile('/assets/tamkin_website/img/loading.json')} background="transparent"
                                 speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
                         </div>
 
                         <span class="menu-link just-a-placeholder"></span>
 
                         <span class="menu-link btn-play">
-                            <img :src="loadFile(player_settings.play_grey_icon)">
+                            <img src={loadFile(state.player_settings.play_grey_icon)}>
                         </span>
                         <span class="menu-link btn-rate-translate">
-                            <img id="icon-rate-before" :src="loadFile(player_settings.rate_grey_icon)">
-                            <img id="icon-rate-after" :src="loadFile(player_settings.rate_icon)">
+                            <img id="icon-rate-before" src={loadFile(state.player_settings?.rate_grey_icon)}>
+                            <img id="icon-rate-after" src={loadFile(state.player_settings.rate_icon)}>
                         </span>
                         <span class="menu-link btn-change-speed">
                             <span>0.5</span>
                         </span>
                         <span class="menu-link btn-tutorial">
-                            <img :src="loadFile(player_settings.learn_icon)" class="tamkin-logo">
+                            <img src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo">
                         </span>
                         <span class="menu-link btn-settings">
-                            <img id="open-settings" :src="loadFile(player_settings.settings_icon)">
+                            <img id="open-settings" src={loadFile(state.player_settings.settings_icon)}>
                         </span>
                     </div>
                     <div class="btns-config" id="config-btns-id" style="display: none;">
                         <span class="menu-link just-a-placeholder"></span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.contrast_day_icon)">
+                            <img src={loadFile(state.player_settings.contrast_day_icon)}>
                         </span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.view_icon)">
+                            <img src={loadFile(state.player_settings.view_icon)}>
                         </span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.position_icon)">
+                            <img src={loadFile(state.player_settings.position_icon)}>
                         </span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.keyboard_icon)">
+                            <img src={loadFile(state.player_settings.keyboard_icon)}>
                         </span>
                     </div>
 
                     <div class="btns-info" id="info-btns-id" style="display: none;">
                         <span class="menu-link just-a-placeholder"></span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.tutorial_icon)">
+                            <img src={loadFile(state.player_settings.tutorial_icon)}>
                         </span>
                         <span class="menu-link">
-                            <img :src="loadFile(player_settings.about_icon)">
+                            <img src={loadFile(state.player_settings.about_icon)}>
                         </span>
                     </div>
 
@@ -88,31 +90,31 @@
                     </div>
                     <div class="tutorial-card animated" id="tutorial-card-id" style="display: none;">
                         <div class="translate-item" id="tutorial">
-                            <div class="icon"><img :src="loadFile(player_settings.tutorial_icon)"></div>
-                            { (player_settings?.tutorial_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings.tutorial_icon)}></div>
+                            { (state.player_settings?.tutorial_text) }
                         </div>
                         <div class="translate-item" id="about">
-                            <div class="icon"><img :src="loadFile(player_settings.about_icon)"></div>
-                            { (player_settings?.about_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings.about_icon)}></div>
+                            { (state.player_settings?.about_text) }
                         </div>
                     </div>
                     <div class="settings-card animated" id="settings-card-id" style="display: none;">
                         <div class="settings-item" id="set-contrast">
-                            <div class="icon"><img :src="loadFile(player_settings.contrast_night_icon)"></div>
-                            { (player_settings?.contrast_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings.contrast_night_icon)}></div>
+                            { (state.player_settings?.contrast_text) }
                         </div>
                         <div class="settings-item" id="set-background">
-                            <div class="icon"><img :src="loadFile(player_settings.view_icon)"></div>
-                            { (player_settings?.view_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings.view_icon)}></div>
+                            { (state.player_settings?.view_text) }
                         </div>
                         <div class="settings-item" id="set-position">
-                            <div class="icon"><img :src="loadFile(player_settings?.position_icon)"></div>
-                            { (player_settings?.position_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings?.position_icon)}></div>
+                            { (state.player_settings?.position_text) }
                         </div>
                         <div class="settings-item" id="set-keyboard">
                             <input type="text" style="display: none;" id="tamkinInitialKb">
-                            <div class="icon"><img :src="loadFile(player_settings?.keyboard_icon)"></div>
-                            { (player_settings?.keyboard_text) }
+                            <div class="icon"><img src={loadFile(state.player_settings?.keyboard_icon)}></div>
+                            { (state.player_settings?.keyboard_text) }
                         </div>
 
                     </div>
@@ -121,70 +123,70 @@
 
                 </div>
                 <div class="about-card animated" id="about-content" style="display: none;">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close" id="icon-close-about">
+                    <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-about">
                     <div class="icon">
-                        <img :src="loadFile(player_settings.about_top_icon)" class="tamkin-logo">
+                        <img src={loadFile(state.player_settings.about_top_icon)} class="tamkin-logo">
                     </div>
-                    <h3 class="text-main">{ (player_settings?.about_title) }</h3>
-                    <p>{ (player_settings?.about_description) }</p>
+                    <h3 class="text-main">{ (state.player_settings?.about_title) }</h3>
+                    <p>{ (state.player_settings?.about_description) }</p>
                     <div class="btns-about-bottom asl-link">
                         <button class="btn btn-bg btn-asl">
-                            <img :src="loadFile(player_settings?.button_asl_icon)">
-                            { (player_settings?.button_asl_text) }
+                            <img src={loadFile(state.player_settings?.button_asl_icon)}>
+                            { (state.player_settings?.button_asl_text) }
                         </button>
                         <a target="_blank" :href="player_settings.developed_by_url"
                             class="btn btn-border btn-tamkin">
-                            <img :src="loadFile(player_settings.button_tamkin_icon)">
-                            { (player_settings?.button_tamkin_text) }
+                            <img src={loadFile(state.player_settings.button_tamkin_icon)}>
+                            { (state.player_settings?.button_tamkin_text) }
                         </a>
                     </div>
                 </div>
                 <div class="about-card animated" id="tutorial-content" style="display: none;">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close" id="icon-close-tutorial">
+                    <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-tutorial">
                     <div class="icon">
-                        <img :src="loadFile(player_settings?.tutorial_top_icon)" class="tamkin-logo">
+                        <img src={loadFile(state.player_settings?.tutorial_top_icon)} class="tamkin-logo">
                     </div>
-                    <h3>{ (player_settings?.tutorial_title) }</h3>
-                    <p style="margin-bottom: 40px;">{ (player_settings?.tutorial_description) }</p>
+                    <h3>{ (state.player_settings?.tutorial_title) }</h3>
+                    <p style="margin-bottom: 40px;">{ (state.player_settings?.tutorial_description) }</p>
                     <div class="btns-about-bottom menu-trans">
                         <button class="btn btn-bg" id="btn-tutorial-menu">
-                            <img :src="loadFile(player_settings?.button_menu_icon)"> { (player_settings?.button_menu_text) }
+                            <img src={loadFile(state.player_settings?.button_menu_icon)}> { (state.player_settings?.button_menu_text) }
                         </button>
                         <button class="btn btn-bg" id="btn-tutorial-translation">
-                            <img :src="loadFile(player_settings?.button_translation_icon)"> {
-                            (player_settings?.button_translation_text) }
+                            <img src={loadFile(state.player_settings?.button_translation_icon)}> {
+                            (state.player_settings?.button_translation_text) }
                         </button>
 
                     </div>
                 </div>
                 <div class="about-card animated" id="rate-translate-content" style="display: none;">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close" id="icon-close-rate">
+                    <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-rate">
                     <div class="icon">
-                        <img :src="loadFile(player_settings?.rating_top_icon)" class="tamkin-logo">
+                        <img src={loadFile(state.player_settings?.rating_top_icon)} class="tamkin-logo">
                     </div>
-                    <h3>{ (player_settings?.rating_title) }</h3>
-                    <p>{ (player_settings?.rating_description) }</p>
+                    <h3>{ (state.player_settings?.rating_title) }</h3>
+                    <p>{ (state.player_settings?.rating_description) }</p>
                     <div class="rate-translate">
                         <div class="check-rate">
                             <div class="item">
                                 <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off">
                                 <label class="btn" for="option1">
-                                    <img class="rate-un" :src="loadFile(player_settings?.poor_grey_icon)">
-                                    <img class="rate-hover" :src="loadFile(player_settings?.poor_icon)">
-                                    <p>{ (player_settings?.poor_text) }</p>
+                                    <img class="rate-un" src={loadFile(state.player_settings?.poor_grey_icon)}>
+                                    <img class="rate-hover" src={loadFile(state.player_settings?.poor_icon)}>
+                                    <p>{ (state.player_settings?.poor_text) }</p>
                                 </label>
                             </div>
                             <div class="item">
                                 <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
                                 <label class="btn" for="option2">
-                                    <img class="rate-un" :src="loadFile(player_settings?.good_grey_icon)">
-                                    <img class="rate-hover" :src="loadFile(player_settings?.good_icon)">
-                                    <p>{ (player_settings?.good_text) }</p>
+                                    <img class="rate-un" src={loadFile(state.player_settings?.good_grey_icon)}>
+                                    <img class="rate-hover" src={loadFile(state.player_settings?.good_icon)}>
+                                    <p>{ (state.player_settings?.good_text) }</p>
                                 </label>
                             </div>
 
                         </div>
-                        <button class="btn btn-bg" id="confirm-rate">{ (player_settings?.rating_button_text)
+                        <button class="btn btn-bg" id="confirm-rate">{ (state.player_settings?.rating_button_text)
                             }</button>
                     </div>
 
@@ -192,123 +194,14 @@
 
                 <div class="" id="finish-card">
                     <div id="loader-finish-rate" class="">
-                        <lottie-player :src="loadFile('/assets/tamkin_website/img/hearts.json')" background="transparent" speed="1"
+                        <lottie-player src={loadFile('/assets/tamkin_website/img/hearts.json')} background="transparent" speed="1"
                             direction="1" mode="normal" loop autoplay></lottie-player>
                     </div>
                     <div class="about-card" id="finish-rate">
-                        <p>{ (player_settings?.rating_thanks_text) }</p>
+                        <p>{ (state.player_settings?.rating_thanks_text) }</p>
                     </div>
                 </div>
-                <div class="side-menu-card" id="translation-tutorial-container">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-                    <div id="translation-tutorial-subcontainer">
-
-                        <div v-for="trans_tut_card in player_settings.translation_tutorial" :key="trans_tut_card.name" class="item-menu-translation">
-                            <div class="side-menu-content">
-                                <h3>{ (trans_tut_card?.title) }</h3>
-                                <p>{ (trans_tut_card?.description) }</p>
-                            </div>
-                        </div>
-
-                        <div class="btns-action">
-                            <button class="prevBtn"><i class="fa fa-arrow-left"></i>{ ("Prev") }</button>
-                            <button class="nextBtn">{ ("Next") }<i class="fa fa-arrow-right"></i></button>
-                            <button style="display: none;" class="doneBtn">{ ("Done") }<i
-                                    class="fa fa-check"></i></button>
-                        </div>
-
-                    </div>
-
-
-
-                </div>
-                <div class="side-menu-card" id="tutorial-menu">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-
-                    <h3>{ (player_settings?.menu_tutorial_description) }</h3>
-
-                    <div class="btns-about-bottom info-config">
-                        <button class="btn" id="tutorial-info-btn">
-                            <!-- <img :src="loadFile(player_settings?.button_info_icon)" class="tamkin-logo-bg">{ (player_settings.button_info_text) } -->
-                            <img :src="loadFile(player_settings?.button_info_icon)">{ (player_settings?.button_info_text) }
-                        </button>
-                        <button class="btn" id="tutorial-config-btn">
-                            <img :src="loadFile(player_settings?.button_config_icon)"> {
-                            (player_settings?.button_config_text) }
-                        </button>
-
-                    </div>
-
-
-
-                </div>
-
-                <div class="side-menu-card" id="tutorial-config">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-                    <div v-for="config_tut_card in player_settings?.translation_tutorial" :key="config_tut_card.name" class="item-menu-config">
-                        <div class="side-menu-content">
-                            <h3>{ (config_tut_card?.title) }</h3>
-                            <p>{ (config_tut_card?.description) }</p>
-                        </div>
-                    </div>
-                    <div class="btns-action">
-                        <button class="prevBtn"><i class="fa fa-arrow-left"></i>{ ("Prev") }</button>
-                        <button class="nextBtn">{ ("Next") }<i class="fa fa-arrow-right"></i></button>
-                        <button style="display: none;" class="doneBtn">{ ("Done") }<i
-                                class="fa fa-check"></i></button>
-                    </div>
-
-
-
-                </div>
-
-                <div class="side-menu-card" id="tutorial-info">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-                    <div v-for="info_tut_card in player_settings?.translation_tutorial" :key="info_tut_card.name" class="item-menu-info">
-                        <div class="side-menu-content">
-                            <h3>{ (info_tut_card?.title) }</h3>
-                            <p>{ (info_tut_card?.description) }</p>
-                        </div>
-                    </div>
-
-                    <div class="btns-action">
-                        <button class="prevBtn"><i class="fa fa-arrow-left"></i>{ ("Prev") }</button>
-                        <button class="nextBtn">{ ("Next") }<i class="fa fa-arrow-right"></i></button>
-                        <button style="display: none;" class="doneBtn">{ ("Done") }<i
-                                class="fa fa-check"></i></button>
-                    </div>
-
-
-
-                </div>
-
-
-                <div class="side-menu-card" id="warning-menu">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-                    <div class="side-menu-content">
-                        <h3 class="mb-3">{ (player_settings?.warning_title) }</h3>
-                        <p>{ (player_settings?.warning_description) }</p>
-                    </div>
-                    <div class="warning-actions">
-                        <div class="btns-action">
-                            <button class="text-main" id="yes">{ (player_settings?.warning_inform_yes) }</button>
-                            <button id="no">{ (player_settings?.warning_inform_no) }</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="side-menu-card" id="asl-translate-menu">
-                    <img :src="loadFile('/assets/tamkin_website/img/close.png')" class="icon-close-side">
-                    <div class="side-menu-content">
-                        <h3 class="mb-3">{ (player_settings?.asl_title) }</h3>
-                        <p>{ (player_settings?.asl_description) }</p>
-                    </div>
-                    <div class="asl-actions">
-                        <div class="btns-action">
-                            <button class="text-main repeat"><i class="fa fa-repeat"></i></button>
-                        </div>
-                    </div>
-                </div>
+                       <side-menu title="bbb" message="{ state.player_settings }"></side-menu>
             </div>
         </div>
     </div>
@@ -316,14 +209,46 @@
     
    <script >
     import $ from 'jquery';
-import * as Vue from 'vue';
-import events from 'events';
+    import TaminSDK from './tamkin-sdk.riot';
+    import SideMenu from './Side-Menu.riot'
 
     export default { 
-      
-    
-  
+       components: {
+        'tamkin-sdk': TaminSDK,
+        'Side-Menu':SideMenu
+      },
+     state : {
+      player_settings: {}
+     },
+      loadFile(path) {
+                    return 'https://tamkin.app' + path;
+      },
+
       onMounted() {
+         let player_settings ;
+          function initiatePlayer() {
+    console.log("ok");
+    wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
+    if(!window.attachedPlayerListeners)
+        attachPlayerListeners();
+    backupJQHandlers();
+
+    var loadingTime = 6000;
+    $(".tp-hero-talk").delay(300).fadeOut();
+    $('#player-card').addClass('player-active');
+    $("#loader").show().delay(loadingTime / 2).fadeOut();
+    $("#loader-hand").show().delay(loadingTime).fadeOut();
+    setTimeout(() => {
+        $('body').addClass('player-actived');
+    }, loadingTime);
+    $("#loader-finish-rate").hide();
+    $("#finish-rate").hide();
+    $("#loader-get-translation").hide();
+
+    localStorage.setItem('tamkinPlayerOpen', 1)
+   
+}
+  $(".tp-hero-talk").on("click", initiatePlayer);
          $(".tp-hero-talk").hover(
     function () {
         $(".tp-hero-talk-text").addClass('active');
@@ -332,7 +257,6 @@ import events from 'events';
     }
 );
 
-$(".tp-hero-talk").on("click", initiatePlayer);
 
 $("#icon-close-main").on("click", closePlayer);
 
@@ -722,28 +646,7 @@ function restoreJQHandlers(){
         });
     });
 }
-function initiatePlayer() {
-    console.log("ok");
-    wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
-    if(!window.attachedPlayerListeners)
-        attachPlayerListeners();
-    backupJQHandlers();
 
-    var loadingTime = 6000;
-    $(".tp-hero-talk").delay(300).fadeOut();
-    $('#player-card').addClass('player-active');
-    $("#loader").show().delay(loadingTime / 2).fadeOut();
-    $("#loader-hand").show().delay(loadingTime).fadeOut();
-    setTimeout(() => {
-        $('body').addClass('player-actived');
-    }, loadingTime);
-    $("#loader-finish-rate").hide();
-    $("#finish-rate").hide();
-    $("#loader-get-translation").hide();
-
-    localStorage.setItem('tamkinPlayerOpen', 1)
-   
-}
 function closePlayer() {
     restoreJQHandlers();
 
@@ -1053,7 +956,7 @@ $(function () {
         },
     };
     window.keyboardable = false;
-   // $(keyboardInputs).keyboard(kbOptions)
+   //$(keyboardInputs).keyboard(kbOptions)
 
     var initialKB = $('#tamkinInitialKb').data('keyboard');
     $('#set-keyboard').on('click', function(e){
@@ -1122,14 +1025,16 @@ $(function () {
                         return response.json();
                     })
                     .then(data => {
-                        //this.player_settings = data.message;
-                        this.$set(this, 'player_settings', data.message);
+                       // this.player_settings = data.message;
+                        //this.$set(this, 'player_settings', data.message);
+                        this.update({ player_settings: data.message });
+                        //console.log(this.player_settings)
                     })
                     .catch(error => {
                         // console.error('Fetch error:', error);
                     });
           
-   
+                 
 
                   },
       onUpdated() { 
