@@ -125,6 +125,17 @@
                  loadFile(path) {
                     return 'https://tamkin.app' + path;
                  },
+                       onMounted() {
+
+                 $(".icon-close-side").on("click", function () {
+    console.log("ok ");
+    console.log( $(this).closest('.side-menu-card'))
+    $(this).closest('.side-menu-card').removeClass('active');
+    // $("#player-card #links-container").removeClass("active");
+    // $('#links-container .menu-link').removeClass("active");
+    $('#start-menu').off();
+});
+                       }
           }
 
   </script>

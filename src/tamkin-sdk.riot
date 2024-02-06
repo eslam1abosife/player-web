@@ -135,22 +135,36 @@ $("#btn-tutorial-menu").on("click", function () {
 
 // Show the tutorial card at the given index
  //const animationJSONPath = 'http://149.102.142.237:5005/v1/api/Ai/GetAnimation';
+let action;
+function waitForAnimationToEnd() {
+    if (action.isRunning()) {
+        // If the animation is still running, check again after some delay
+        setTimeout(waitForAnimationToEnd, 100); // Check every 100 milliseconds
+    } else {
+        // Once the animation is not running, execute your code
+        console.log('Animation has stopped');
+                changePlayIcon(true)
 
-
+        // Execute any code here after confirming the animation has stopped
+    }
+}
 function getAdAnimate(text)
 {
     console.log(text)
 const load = new GLTFLoader();
             var loader = new FBXLoader();
 
-loader.load('http://localhost/xxx/animation_only_test.fbx', (gltf) => {
+load.load('http://localhost/xxx/xyz_euler.glb', (gltf) => {
 
     // Animation setup
     
     //if (gltf.animations && gltf.animations.length) {
         gltf.animations.forEach((clip) => {
             console.log(clip)
-            mixer.clipAction(clip).play();
+            action = mixer.clipAction(clip).play();
+            action.loop = THREE.LoopOnce; // Ensure the animation only plays once
+//action.clampWhenFinished = true; // Optional: clamp the animation's ending state
+waitForAnimationToEnd();
         });
     //}
 }, undefined, (error) => {
@@ -305,12 +319,7 @@ $("#translation-tutorial-container .doneBtn, #translation-tutorial-container .ic
 
 
 
-$(".icon-close-side").on("click", function () {
-    $(this).closest('.side-menu-card').removeClass('active');
-    // $("#player-card #links-container").removeClass("active");
-    // $('#links-container .menu-link').removeClass("active");
-    $('#start-menu').off();
-});
+
 
 $("#icon-close-rate").on("click", function () {
     $(this).closest('#rate-translate-content').hide();
@@ -515,7 +524,7 @@ function handleTextClick(e) {
                 $("#loader-get-translation").show();
                 setTimeout(() => {
                     $("#loader-get-translation").fadeOut();
-                    changePlayIcon(true);    
+                    changePlayIcon(false);    
                 }, 3000);
 
                 if ($el.is('a, button') || $el.closest('a, button').length) {
@@ -596,23 +605,26 @@ function showWarning(){
 }
 var playImageSrc = {initial:"", new:""};
 function changePlayIcon(play) {
+    console.log("ok")
     $(".btn-play").addClass('translating');
     var image = $(".btn-play img");
     if (!playImageSrc.initial.length)
         playImageSrc.initial = image.attr("src");
-    playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
-    image.attr("src", playImageSrc.new);
+    //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
+    playImageSrc.new =  "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" 
 
+    image.attr("src", playImageSrc.new);
+    console.log(playImageSrc)
     // rate
     rateable(false)
     // simulate translation ended
     if (play) {
-        setTimeout(() => {
+           
             $(".btn-play").removeClass('translating');
             image.attr("src", playImageSrc.initial);
             // show rate icon
             rateable(true)
-        }, 3000);    
+     
     }
 }
 function rateable(canRate){
@@ -847,10 +859,13 @@ $(function () {
             {
                 mixer.timeScale = 0;
                 play=false;
+                changePlayIcon(true); 
             }
             else{
                 mixer.timeScale = 1;      
                 play=true;  
+                changePlayIcon(false); 
+
             }
         }
     
