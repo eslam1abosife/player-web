@@ -1,7 +1,6 @@
 <my-component>
    <div id="tamkinPlayerApp">
         <div>
-        <H2>This is a test</H2>
             <div class="player-icon-container">
                 <div class="tp-hero-talk">
                     <img src={loadFile(state.player_settings.icon_image)}>
@@ -210,6 +209,9 @@
     
    <script >
     import $ from 'jquery';
+    window.jQuery = window.$ = $;
+    import lottie from './player_files/lottie-player.js'
+
     import SideMenu from './Side-Menu.riot'
 
     import TaminSDK from './tamkin-sdk.riot';

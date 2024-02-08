@@ -33,7 +33,6 @@
         "webpack-dev-server": "^4.15.1"
     },
     "dependencies": {
-        "@arcgis/core": "^4.28.10",
         "@riotjs/hot-reload": "^9.0.1",
         "@riotjs/lazy": "^9.0.0",
         "@riotjs/route": "^9.1.2",
