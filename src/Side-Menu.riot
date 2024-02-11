@@ -6,8 +6,8 @@
                       <!--
                         <div v-for="trans_tut_card in player_settings.translation_tutorial" :key="trans_tut_card.name" class="item-menu-translation">
                             <div class="side-menu-content">
-                                <h3>{ (trans_tut_card?.title) }</h3>
-                                <p>{ (trans_tut_card?.description) }</p>
+                                <h3>{ (state.trans_tut_card?.title) }</h3>
+                                <p>{ (state.trans_tut_card?.description) }</p>
                          
                             </div>
                         </div>
@@ -53,7 +53,8 @@
 
                 <div class="side-menu-card" id="tutorial-config">
                     <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close-side">
-                    <div v-for="config_tut_card in player_settings?.translation_tutorial" :key="config_tut_card.name" class="item-menu-config">
+                   <div each="{config_tut_card  in props.message.config_tutorial }" class="item-menu-config">
+
                         <div class="side-menu-content">
                             <h3>{ (config_tut_card?.title) }</h3>
                             <p>{ (config_tut_card?.description) }</p>
@@ -72,7 +73,7 @@
 
                 <div class="side-menu-card" id="tutorial-info">
                     <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close-side">
-                    <div v-for="info_tut_card in player_settings?.translation_tutorial" :key="info_tut_card.name" class="item-menu-info">
+                       <div each="{info_tut_card in props.message.info_tutorial }" class="item-menu-info">
                         <div class="side-menu-content">
                             <h3>{ (info_tut_card?.title) }</h3>
                             <p>{ (info_tut_card?.description) }</p>
@@ -123,11 +124,12 @@
   <script >
    import $ from 'jquery';
           export default { 
+            
                  loadFile(path) {
                     return 'https://tamkin.app' + path;
                  },
                        onMounted() {
-
+          
                  $(".icon-close-side").on("click", function () {
     console.log("ok ");
     console.log( $(this).closest('.side-menu-card'))
@@ -135,6 +137,149 @@
     // $("#player-card #links-container").removeClass("active");
     // $('#links-container .menu-link').removeClass("active");
     $('#start-menu').off();
+});
+// should be outside $("#start-menu").on("click") just in case the icon-close-side is clicked before
+// #start-menu click then the coming function will not be executed
+$("#translation-tutorial-container .doneBtn, #translation-tutorial-container .icon-close-side").on("click", function () {
+    var $links = $('#links-container .menu-link');
+    $links.removeClass("active");
+    $("#links-container").removeClass("active");
+    $('#translation-tutorial-container').removeClass("active");
+    $("#translation-tutorial-container .nextBtn").show();
+    $("#translation-tutorial-container .doneBtn").hide();
+});
+
+$("#tutorial-config-btn").on("click", function () {
+    
+    $("#tutorial-menu").removeClass("active");
+    $("#tutorial-config").addClass('active');
+    $("#links-container").hide();
+    $("#tutorial-content").hide();
+    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
+    $(".btns-config").addClass("active").show();
+
+    var $cards = $('.item-menu-config'); // Select all cards
+    var $links = $('.btns-config .menu-link');
+    var currentIndexConfig = 0; // Index of the currently displayed card
+    var cardsContainer = "#tutorial-config";
+
+    // Display the first card initially
+    showCard(currentIndexConfig, $cards, $links, cardsContainer);
+    // Previous button click event handler
+    $('#tutorial-config .prevBtn').click(function () {
+        currentIndexConfig = currentIndexConfig > 0 ? currentIndexConfig - 1 : 0; // Decrement the index
+        showCard(currentIndexConfig, $cards, $links, cardsContainer);
+    });
+    // Next button click event handler
+    $('#tutorial-config .nextBtn').click(function () {
+        currentIndexConfig++;
+        showCard(currentIndexConfig, $cards, $links, cardsContainer);
+    });
+
+
+    $("#tutorial-config .doneBtn, #tutorial-config .icon-close-side").on("click", function () {
+        $links.removeClass("active");
+        $('#tutorial-menu').removeClass("active");
+        $('#tutorial-config').removeClass("active");
+        $(".btns-config").hide();
+        $("#links-container").show();
+        $("#tutorial-config .nextBtn").show();
+        $("#tutorial-config .doneBtn").hide();
+    });
+
+});
+
+$("#tutorial-info-btn").on("click", function () {
+    
+    $("#tutorial-menu").removeClass("active");
+    $("#tutorial-info").addClass('active');
+    $("#links-container").hide();
+    $("#tutorial-content").hide();
+    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
+    $(".btns-info").addClass("active").show();
+
+    var $cards = $('.item-menu-info'); // Select all cards
+    var $links = $('.btns-info .menu-link');
+    var currentIndexInfo = 0; // Index of the currently displayed card
+    var cardsContainer = "#tutorial-info";
+    // Display the first card initially
+    showCard(currentIndexInfo, $cards, $links, cardsContainer);
+    // Previous button click event handler
+    $('#tutorial-info .prevBtn').click(function () {
+        currentIndexInfo = currentIndexInfo > 0 ? currentIndexInfo - 1 : 0; // Decrement the index
+        showCard(currentIndexInfo, $cards, $links, cardsContainer);
+    });
+    // Next button click event handler
+    $('#tutorial-info .nextBtn').click(function () {
+        currentIndexInfo++;
+        showCard(currentIndexInfo, $cards, $links, cardsContainer);
+    });
+    $("#tutorial-info .doneBtn, #tutorial-info .icon-close-side").on("click", function () {
+        $links.removeClass("active");
+        $('#tutorial-menu').removeClass("active");
+        $('#tutorial-info').removeClass("active");
+        $(".btns-info").hide();
+        $("#links-container").show();
+        $("#tutorial-info .nextBtn").show();
+        $("#tutorial-info .doneBtn").hide();
+    });
+
+});
+
+// translation tutorial
+function showCard(index, cards, links, cardsContainer) {
+    var prevBtn = $(cardsContainer + ' .prevBtn')
+    if (index == 0) {
+        prevBtn.css('visibility', 'hidden');
+    }else{
+        prevBtn.css('visibility', 'visible');
+    }
+    if (index === cards.length - 1 ) {
+        $(cardsContainer + " .nextBtn").hide();
+        $(cardsContainer + " .doneBtn").show();
+        links.removeClass("active");
+    }else{
+        $(cardsContainer + " .doneBtn").hide();
+        $(cardsContainer + " .nextBtn").show();
+    }
+    
+    // add highlighting border around icon close main in translation tutorial
+    if (index === cards.length - 2 && cardsContainer == '#translation-tutorial-container'){
+        $('#icon-close-main').addClass("tut-active");
+    }else{
+        if($('#icon-close-main').hasClass("tut-active"))
+            $('#icon-close-main').removeClass("tut-active");
+    }
+
+    cards.hide(); // Hide all cards
+    cards.eq(index).show(); // Show the card at the specified index
+    links.removeClass('active'); // Remove "active" class from all links
+    links.eq(index).addClass('active'); // Add "active" class to the link at the specified index
+}
+
+$("#btn-tutorial-translation").on("click", function () {
+    $("#tutorial-content").hide();
+    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
+    $('#translation-tutorial-container').addClass('active');
+    $("#player-card #links-container").addClass("active");
+
+    var $cards = $('.item-menu-translation'); // Select all cards
+    var $links = $('#links-container .menu-link');
+    var currentIndexTranslation = 0; // Index of the currently displayed card
+    var cardsContainer = "#translation-tutorial-container";
+    // Display the first card initially
+    showCard(currentIndexTranslation, $cards, $links, cardsContainer);
+    // Previous button click event handler
+    $('#translation-tutorial-container .prevBtn').click(function () {
+        currentIndexTranslation = currentIndexTranslation > 0 ? currentIndexTranslation - 1 : 0; // Decrement the index
+        showCard(currentIndexTranslation, $cards, $links, cardsContainer);
+    });
+    // Next button click event handler
+    $('#translation-tutorial-container .nextBtn').click(function () {
+        currentIndexTranslation++;
+        showCard(currentIndexTranslation, $cards, $links, cardsContainer);
+    });
+
 });
                        }
           }

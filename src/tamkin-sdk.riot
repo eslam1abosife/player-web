@@ -1,11 +1,10 @@
 <my-component>
 
   <!-- layout -->
-    <div id="buttons"> <div id="character1"></div>
-	  <div id="character2"></div></div>
+  
+    <div id="buttons" style="display: none;margin-top:-40%"> 
 	
-		<div id="container"></div>
-
+		<div id="container" ></div>
 
     
    <script >
@@ -13,8 +12,13 @@
    import * as THREE from 'three';
    let mixer;
    let play;
+   let action;
+let initialSpeed;
+ window.tmk_trans_background_100 = ("Background 100%");
+        window.tmk_trans_background_50 = ("Background 50%");
+        window.tmk_trans_transparent = ("Transparent");
     import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
-    import fares_rigging from "./files3D/fares_rig/fares_rigging_001.fbx";
+    import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
 
 			import Stats from 'three/addons/libs/stats.module.js';
 
@@ -135,7 +139,6 @@ $("#btn-tutorial-menu").on("click", function () {
 
 // Show the tutorial card at the given index
  //const animationJSONPath = 'http://149.102.142.237:5005/v1/api/Ai/GetAnimation';
-let action;
 function waitForAnimationToEnd() {
     if (action.isRunning()) {
         // If the animation is still running, check again after some delay
@@ -162,6 +165,7 @@ load.load('https://tamkin.app/assets/tamkin_website/player/xxx/xyz_euler.glb', (
         gltf.animations.forEach((clip) => {
             console.log(clip)
             action = mixer.clipAction(clip).play();
+            initialSpeed = action.timeScale;
             action.loop = THREE.LoopOnce; // Ensure the animation only plays once
 //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
 waitForAnimationToEnd();
@@ -172,148 +176,9 @@ waitForAnimationToEnd();
 });
 
 }
-function showCard(index, cards, links, cardsContainer) {
-    var prevBtn = $(cardsContainer + ' .prevBtn')
-    if (index == 0) {
-        prevBtn.css('visibility', 'hidden');
-    }else{
-        prevBtn.css('visibility', 'visible');
-    }
-    if (index === cards.length - 1 ) {
-        $(cardsContainer + " .nextBtn").hide();
-        $(cardsContainer + " .doneBtn").show();
-        links.removeClass("active");
-    }else{
-        $(cardsContainer + " .doneBtn").hide();
-        $(cardsContainer + " .nextBtn").show();
-    }
-    
-    // add highlighting border around icon close main in translation tutorial
-    if (index === cards.length - 2 && cardsContainer == '#translation-tutorial-container'){
-        $('#icon-close-main').addClass("tut-active");
-    }else{
-        if($('#icon-close-main').hasClass("tut-active"))
-            $('#icon-close-main').removeClass("tut-active");
-    }
 
-    cards.hide(); // Hide all cards
-    cards.eq(index).show(); // Show the card at the specified index
-    links.removeClass('active'); // Remove "active" class from all links
-    links.eq(index).addClass('active'); // Add "active" class to the link at the specified index
-}
 
-$("#tutorial-config-btn").on("click", function () {
-    
-    $("#tutorial-menu").removeClass("active");
-    $("#tutorial-config").addClass('active');
-    $("#links-container").hide();
-    $("#tutorial-content").hide();
-    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
-    $(".btns-config").addClass("active").show();
 
-    var $cards = $('.item-menu-config'); // Select all cards
-    var $links = $('.btns-config .menu-link');
-    var currentIndexConfig = 0; // Index of the currently displayed card
-    var cardsContainer = "#tutorial-config";
-
-    // Display the first card initially
-    showCard(currentIndexConfig, $cards, $links, cardsContainer);
-    // Previous button click event handler
-    $('#tutorial-config .prevBtn').click(function () {
-        currentIndexConfig = currentIndexConfig > 0 ? currentIndexConfig - 1 : 0; // Decrement the index
-        showCard(currentIndexConfig, $cards, $links, cardsContainer);
-    });
-    // Next button click event handler
-    $('#tutorial-config .nextBtn').click(function () {
-        currentIndexConfig++;
-        showCard(currentIndexConfig, $cards, $links, cardsContainer);
-    });
-
-    $("#tutorial-config .doneBtn, #tutorial-config .icon-close-side").on("click", function () {
-        $links.removeClass("active");
-        $('#tutorial-menu').removeClass("active");
-        $('#tutorial-config').removeClass("active");
-        $(".btns-config").hide();
-        $("#links-container").show();
-        $("#tutorial-config .nextBtn").show();
-        $("#tutorial-config .doneBtn").hide();
-    });
-
-});
-
-$("#tutorial-info-btn").on("click", function () {
-    
-    $("#tutorial-menu").removeClass("active");
-    $("#tutorial-info").addClass('active');
-    $("#links-container").hide();
-    $("#tutorial-content").hide();
-    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
-    $(".btns-info").addClass("active").show();
-
-    var $cards = $('.item-menu-info'); // Select all cards
-    var $links = $('.btns-info .menu-link');
-    var currentIndexInfo = 0; // Index of the currently displayed card
-    var cardsContainer = "#tutorial-info";
-    // Display the first card initially
-    showCard(currentIndexInfo, $cards, $links, cardsContainer);
-    // Previous button click event handler
-    $('#tutorial-info .prevBtn').click(function () {
-        currentIndexInfo = currentIndexInfo > 0 ? currentIndexInfo - 1 : 0; // Decrement the index
-        showCard(currentIndexInfo, $cards, $links, cardsContainer);
-    });
-    // Next button click event handler
-    $('#tutorial-info .nextBtn').click(function () {
-        currentIndexInfo++;
-        showCard(currentIndexInfo, $cards, $links, cardsContainer);
-    });
-    $("#tutorial-info .doneBtn, #tutorial-info .icon-close-side").on("click", function () {
-        $links.removeClass("active");
-        $('#tutorial-menu').removeClass("active");
-        $('#tutorial-info').removeClass("active");
-        $(".btns-info").hide();
-        $("#links-container").show();
-        $("#tutorial-info .nextBtn").show();
-        $("#tutorial-info .doneBtn").hide();
-    });
-
-});
-
-// translation tutorial
-$("#btn-tutorial-translation").on("click", function () {
-    $("#tutorial-content").hide();
-    $(".btn-tutorial").trigger('click'); // $(".tutorial-card").hide();
-    $('#translation-tutorial-container').addClass('active');
-    $("#player-card #links-container").addClass("active");
-
-    var $cards = $('.item-menu-translation'); // Select all cards
-    var $links = $('#links-container .menu-link');
-    var currentIndexTranslation = 0; // Index of the currently displayed card
-    var cardsContainer = "#translation-tutorial-container";
-    // Display the first card initially
-    showCard(currentIndexTranslation, $cards, $links, cardsContainer);
-    // Previous button click event handler
-    $('#translation-tutorial-container .prevBtn').click(function () {
-        currentIndexTranslation = currentIndexTranslation > 0 ? currentIndexTranslation - 1 : 0; // Decrement the index
-        showCard(currentIndexTranslation, $cards, $links, cardsContainer);
-    });
-    // Next button click event handler
-    $('#translation-tutorial-container .nextBtn').click(function () {
-        currentIndexTranslation++;
-        showCard(currentIndexTranslation, $cards, $links, cardsContainer);
-    });
-
-});
-
-// should be outside $("#start-menu").on("click") just in case the icon-close-side is clicked before
-// #start-menu click then the coming function will not be executed
-$("#translation-tutorial-container .doneBtn, #translation-tutorial-container .icon-close-side").on("click", function () {
-    var $links = $('#links-container .menu-link');
-    $links.removeClass("active");
-    $("#links-container").removeClass("active");
-    $('#translation-tutorial-container').removeClass("active");
-    $("#translation-tutorial-container .nextBtn").show();
-    $("#translation-tutorial-container .doneBtn").hide();
-});
 
 
 
@@ -340,6 +205,7 @@ $('#set-background').click(function () {
         clickCountBackground = 1;
     }
     if (clickCountBackground === 1) {
+        console.log("ok")
         backgroundText = window.tmk_trans_background_100;
         trans = 1;
     } else if (clickCountBackground === 2) {
@@ -381,10 +247,12 @@ $("#set-position").on("click", function () {
 });
 
 // start button speed 
-var speedText = window.tmk_trans_slow;
-var speed = '0.5';
-var clickCountSpeed = 1;
+var speedText = window.tmk_trans_normal;
+var speed = '1.0';
+var clickCountSpeed = 2;
 $('.btn-change-speed').click(function () {
+    if(action && action.isRunning())
+    {
     closeOpenCards();
     clickCountSpeed++;
     if (clickCountSpeed > 3) {
@@ -393,15 +261,22 @@ $('.btn-change-speed').click(function () {
     if (clickCountSpeed === 1) {
         speedText = window.tmk_trans_slow;
         speed = '0.5';
+action.timeScale = 0.5 ;
     } else if (clickCountSpeed === 2) {
         speedText = window.tmk_trans_normal;
         speed = '1.0';
+        action.timeScale = 1 ;
     } else if (clickCountSpeed === 3) {
         speedText = window.tmk_trans_fast;
         speed = '1.5';
+        action.timeScale = 2 ;
     }
     $('.change-speed-card span').text(speedText);
     $('.btn-change-speed span').text(speed);
+    }
+    else{
+        console.log("animation not running")
+    }
 });
 
 $(".btn-change-speed").hover(function () {
@@ -854,9 +729,10 @@ $(function () {
 });
       $(".btn-play").on('click', function(){
         console.log("ok");
-        if (mixer) {
+        if (mixer && action && action.isRunning()) {
             if(play==true)
             {
+
                 mixer.timeScale = 0;
                 play=false;
                 changePlayIcon(true); 
@@ -907,13 +783,16 @@ if (element) {
     height = rect.height;
 
 } 
-						const container = document.getElementById( 'container' );
 
             scene = new THREE.Scene();
-            renderer = new THREE.WebGLRenderer({ alpha: true });
-            renderer.setSize(width/2,height/2);
-            $this.root.appendChild(renderer.domElement);
-            renderer.setClearColor(0x000000, 0);
+            renderer = new THREE.WebGLRenderer({ antialias: true,alpha: true  });
+            renderer.setSize(width, height);
+            renderer.shadowMap.enabled = true;
+            
+           //$this.root.appendChild(renderer.domElement);
+           container.appendChild(renderer.domElement);
+
+            //renderer.setClearColor(0x000022, 0);
             clock = new THREE.Clock();
 				//scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
 
@@ -930,29 +809,23 @@ if (element) {
 				dirLight.shadow.camera.near = 0.1;
 				dirLight.shadow.camera.far = 40;
 				scene.add( dirLight );
-				const mesh = new THREE.Mesh( new THREE.PlaneGeometry( 100, 100 ), new THREE.MeshPhongMaterial( { depthWrite: false,transparent:0 } ) );
-				//mesh.rotation.x = - Math.PI / 2;
-				//mesh.receiveShadow = true;
-				scene.add( mesh );
+				
 
 				var car = loadCharacter(rigNewOutfit);
             var light = new THREE.AmbientLight(0xffffff);
             scene.add(light);
-			renderer = new THREE.WebGLRenderer( { antialias: true } );
-				renderer.setPixelRatio( window.devicePixelRatio );
-				renderer.setSize( width, height );
-				renderer.shadowMap.enabled = true;
-				renderer.useLegacyLights = false;
-				container.appendChild( renderer.domElement );
+				
 
 				// camera
-					camera = new THREE.PerspectiveCamera(30, (width / height),0.1, 10);
-                    camera.position.set(0, 0.5, 2);
-
+					camera = new THREE.PerspectiveCamera(40, (width / height ),0.1, 10);
+                    camera.position.set(0, 1, 2);
+                camera.zoom = 1.2; 
+                camera.updateProjectionMatrix();
 				const controls = new OrbitControls( camera, renderer.domElement );
 				controls.enablePan = false;
 				controls.enableZoom = false;
 				controls.target.set( 0, 1, 0 );
+                controls.enabled = false;
 				controls.update();
 
 				
@@ -970,19 +843,37 @@ function recursiveTraversal(object, callback) {
         }
     }
 }
+function hideElementTemporarily(duration) {
+  const element = document.getElementById("container");
+  // Add the class to hide the element
+  element.classList.add('hidden');
+
+  // Remove the class after 'duration' milliseconds
+  setTimeout(() => {
+    element.classList.remove('hidden');
+  }, duration);
+}
+
+// Example usage: Hide #myElement for 5 seconds
 function loadCharacter(url) {
             var loader = new FBXLoader();
 			var shirtT ;
             var obj;
-           
-            loader.load(fares_rigging, function (object1) {
+
+const worker = new Worker(new URL('./worker.js', import.meta.url));
+
+                            worker.onmessage = function(e) {
+
+               const objectURL = e.data; // URLs fetched or determined by the worker
+
+
+            loader.load(objectURL, function (object1) {
+      
 				obj = object1;
-                console.log(object1)
+          
                 object1.scale.set(0.01, 0.01, 0.01);
                 object1.position.y -= 0.41
-						const clothesTexture = textureLoader.load('./files3D/newC/Assets01_tshirt1_BaseColor.png');
-						const clothesTextureNor = textureLoader.load('./files3D/newC/Assets01_tshirt1_Normal.png');
-			   
+						
          
 			      
 	
@@ -991,60 +882,22 @@ function loadCharacter(url) {
                 scene.add(object1);
 				console.log(object1);
           
-
-		recursiveTraversal(object1, (child) => {
-    // Perform actions on each child object here
-    if (child instanceof THREE.Mesh) {
-        // This is a mesh; you can manipulate it
-  if (child.name == 'tshirt') {
-
-
-							}
-            }
-    });
-
-	recursiveTraversal(object1, (child) => {
-    // Perform actions on each child object here
-    if (child instanceof THREE.Mesh) {
-        // This is a mesh; you can manipulate it
-    if (child.name == "tshirt")
-	 {
-	console.log(child);
-	child.visible = false;
-	}
-
-            
-    }
-            
+console.log("finish");
+document.getElementById('buttons').style.display = 'block';
 return obj;
-});
+   
 
 
-      // Then load the FBX files for each animation
-	 
-// Load the JSON file
-
-   /* .catch(error => {
-        console.error('Error loading animation JSON:', error);
-    });*/
-               /* fbxFiles.forEach(function (file, index) {
-                    loader.load(file, function (object1) {
-                        var action = mixer.clipAction(object1.animations[0]);
-						console.log(object1.animations[0].tracks);
-
-                        action.play();
-						
-
-
-                       
-                    });
-                });
-				      */  
-        // Replace the existing clothing mesh with the new one
-	
+         
           
-            });
+          });
+           
+                }
+               worker.postMessage(fares_rigging);
+               
 			}
+
+            
 			       
 
 			

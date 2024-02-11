@@ -11,7 +11,9 @@ export default {
     path: path.resolve("./dist"),
     filename: "[name].bundle.js",
     //publicPath: "/assets/",
+    library: 'MyLibrary',
     clean: true,
+    libraryTarget: 'umd',
   },
   devtool: "source-map",
   optimization: {
@@ -85,6 +87,18 @@ export default {
             options: {
               name: '[name].[ext]',
               outputPath: 'files3D/'
+            }
+          }
+        ]
+      },
+      {
+        test: /\.svg$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+              outputPath: 'images/'
             }
           }
         ]
