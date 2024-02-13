@@ -68,6 +68,11 @@ export default {
         use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
+        test: /\.json$/,
+        use: 'json-loader',
+        type: 'javascript/auto'
+      },
+      {
         test: /\.fbx$/,
         use: [
           {

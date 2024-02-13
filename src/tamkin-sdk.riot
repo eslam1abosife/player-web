@@ -27,37 +27,41 @@ let initialSpeed;
 
             import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
             import {Keyboard} from 'virtual-keyboard';
-            
+            const componentElement = document.querySelector('tamkin-player-sdk');
+            const lang = componentElement.getAttribute('lang');
     export default { 
+    state : {
+      lang:lang
+     },
       onMounted() {
 
         play=true;
        var $this = this;
        
          function initiatePlayer() {
-    console.log("ok");
     wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
     if(!window.attachedPlayerListeners)
         attachPlayerListeners();
     backupJQHandlers();
-
+    $("#loader").show();
+    $("#loader-hand").show();
     var loadingTime = 6000;
     $(".tp-hero-talk").delay(300).fadeOut();
     $('#player-card').addClass('player-active');
-    $("#loader").show().delay(loadingTime / 2).fadeOut();
-    $("#loader-hand").show().delay(loadingTime).fadeOut();
+  
     setTimeout(() => {
         $('body').addClass('player-actived');
     }, loadingTime);
     $("#loader-finish-rate").hide();
     $("#finish-rate").hide();
     $("#loader-get-translation").hide();
+    $(".tp-hero-talk-text").removeClass('active');
 
     localStorage.setItem('tamkinPlayerOpen', 1)
    
 }
  
-       $(".tp-hero-talk").on("click", initiatePlayer);
+    $(".tp-hero-talk").on("click", initiatePlayer);
          $(".tp-hero-talk").hover(
     function () {
         $(".tp-hero-talk-text").addClass('active');
@@ -138,7 +142,7 @@ $("#btn-tutorial-menu").on("click", function () {
 });
 
 // Show the tutorial card at the given index
- //const animationJSONPath = 'http://149.102.142.237:5005/v1/api/Ai/GetAnimation';
+ const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
 function waitForAnimationToEnd() {
     if (action.isRunning()) {
         // If the animation is still running, check again after some delay
@@ -154,10 +158,30 @@ function waitForAnimationToEnd() {
 function getAdAnimate(text)
 {
     console.log(text)
-const load = new GLTFLoader();
+    let arr;
+    console.log(lang)
+    const load = new GLTFLoader();
             var loader = new FBXLoader();
+    fetch(animationJSONPath,{
+method: 'POST',
+  headers: {
+    'Content-Type': 'application/json' ,
+    'Accept' :'*/*'
+  },
+  body:JSON.stringify({
+    "text":text,
+    "lang" : lang
+})
+}
 
-load.load('https://tamkin.app/assets/tamkin_website/player/xxx/xyz_euler.glb', (gltf) => {
+)
+    .then(response => response.json())
+    .then(animationData => {
+        console.log(animationData)
+      
+        arr = animationData.data;
+        arr.map((animation) => {
+load.load('https://aiapi.tamkin.app/'+animation, (gltf) => {
 
     // Animation setup
     
@@ -174,6 +198,12 @@ waitForAnimationToEnd();
 }, undefined, (error) => {
     console.error('An error happened while loading the model:', error);
 });
+});
+        // Process the loaded animation data
+        
+    }) 
+
+
 
 }
 
@@ -261,15 +291,15 @@ $('.btn-change-speed').click(function () {
     if (clickCountSpeed === 1) {
         speedText = window.tmk_trans_slow;
         speed = '0.5';
-action.timeScale = 0.5 ;
+action.timeScale = 0.2 ;
     } else if (clickCountSpeed === 2) {
         speedText = window.tmk_trans_normal;
         speed = '1.0';
-        action.timeScale = 1 ;
+        action.timeScale = 2 ;
     } else if (clickCountSpeed === 3) {
         speedText = window.tmk_trans_fast;
         speed = '1.5';
-        action.timeScale = 2 ;
+        action.timeScale = 3 ;
     }
     $('.change-speed-card span').text(speedText);
     $('.btn-change-speed span').text(speed);
@@ -363,6 +393,9 @@ function restoreJQHandlers(){
 
 function closePlayer() {
     restoreJQHandlers();
+    var initialKB = $('.ui-keyboard').data('keyboard');
+    initialKB.close(initialKB.options.autoAccept);
+    
 
     $(".tp-hero-talk").fadeIn();
     // hide the player
@@ -774,8 +807,9 @@ function handleLoadedAnimations(animationData,mixer) {
 
         function init() {
 var element = document.getElementById("player-card");
- var width = 0;
-    var height = 0;
+var container= document.getElementById("container");
+ var width = 500;
+var height = 500;
 
 if (element) {
     var rect = element.getBoundingClientRect();
@@ -859,12 +893,22 @@ function loadCharacter(url) {
             var loader = new FBXLoader();
 			var shirtT ;
             var obj;
+            const workerScript = `
+self.addEventListener('message', e => {
+  const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
+  // Example: Directly send back the received URLs or modify as needed
+  self.postMessage(urlsToFetch);
+  // Add any fetching or processing logic here
+});
+`;
+const blob = new Blob([workerScript], { type: 'application/javascript' });
+const workerUrl = URL.createObjectURL(blob);
 
-const worker = new Worker(new URL('./worker.js', import.meta.url));
+const worker = new Worker(workerUrl);
+           
+worker.onmessage = function(e) {
 
-                            worker.onmessage = function(e) {
-
-               const objectURL = e.data; // URLs fetched or determined by the worker
+const objectURL = e.data; // URLs fetched or determined by the worker
 
 
             loader.load(objectURL, function (object1) {
@@ -883,7 +927,11 @@ const worker = new Worker(new URL('./worker.js', import.meta.url));
 				console.log(object1);
           
 console.log("finish");
+$("#loader").delay(1000).fadeOut();
+$("#loader-hand").delay(2000).fadeOut();
 document.getElementById('buttons').style.display = 'block';
+URL.revokeObjectURL(workerUrl);
+
 return obj;
    
 
