@@ -85,6 +85,18 @@ export default {
         ]
       },
       {
+        test: /\.glb$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+              outputPath: 'files3D/'
+            }
+          }
+        ]
+      },
+      {
         test: /\.png$/,
         use: [
           {

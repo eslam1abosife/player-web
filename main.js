@@ -13,7 +13,7 @@ import * as riot from 'riot'
 // import  './src/player_files/jquery-3.5.1.min.js'
 
  
- import TaminSDK from './src/tamkin-sdk.riot'
+ //import TaminSDK from './src/tamkin-sdk.riot'
  import prin from './src/principalApp.riot'
 
 
