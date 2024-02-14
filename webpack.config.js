@@ -9,7 +9,7 @@ export default {
   },
   output: {
     path: path.resolve("./dist"),
-    filename: "[name].bundle.js",
+    filename: "[name].[contenthash].bundle.js",
     //publicPath: "/assets/",
     library: 'MyLibrary',
     clean: true,

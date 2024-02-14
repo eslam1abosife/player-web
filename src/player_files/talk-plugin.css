@@ -1205,8 +1205,8 @@ button:focus {
 }
 
 :root{
-    --cursor-text: url("https://tamkin.app/assets/tamkin_website/img/player/Hand translation.png");
-    --cursor-non-text: url("https://tamkin.app/assets/tamkin_website/img/player/icon-warning.png");
+    --cursor-text: url("https://tamkin.app/assets/tamkin_website/img/player/Hand translation.svg");
+    --cursor-non-text: url("https://tamkin.app/assets/tamkin_website/img/player/icon-warning.svg");
 }
 body.player-actived .translatable-tamkin:not(#player-card *){
     cursor: var(--cursor-text), auto !important;
