@@ -123,6 +123,10 @@ export default {
     ],
   },
   plugins: [
+    new webpack.ProvidePlugin({
+        $: 'jquery',
+        jQuery: 'jquery',
+    }),
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
       template: "index.html",
