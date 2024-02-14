@@ -210,9 +210,11 @@
 
 
    <script >
-    import $ from 'jquery';
-    window.jQuery = window.$ = $;
-    jQuery.noConflict();
+    // jQuery is now available in all project see webpack.config.js:126
+    //import $ from 'jquery';
+    //window.jQuery = window.$ = $;
+    //jQuery.noConflict();
+
     import "@lottiefiles/lottie-player";
     import loader from "./player_files/images/h.svg"
 

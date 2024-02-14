@@ -8,7 +8,8 @@
   
       
      <script >
-     import $ from 'jquery';
+    // jQuery is now available in all project see webpack.config.js:126
+    // import $ from 'jquery';
      import * as THREE from 'three';
      let mixer;
      let play;
@@ -37,6 +38,9 @@
   
               import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
               import {Keyboard} from 'virtual-keyboard';
+              import 'jquery-ui/ui/widgets/draggable';
+              import './libs/jquery.ui.touch-punch.min.js';
+
               const componentElement = document.querySelector('tamkin-player-sdk');
               let lang;
               if (componentElement)
@@ -773,7 +777,12 @@
               keyboard.options.layout = keyboard.options.layout == 'english' ? 'arabic' : 'english';
               keyboard.redraw();
           });
-  
+
+          $('.ui-keyboard').draggable({
+            containment: "window"
+          });
+          
+        /*
         // Drag the keyboard
         var isDragging = false;
         var offsetX, offsetY;
@@ -815,7 +824,7 @@
             isDragging = false;
         });
         // end drag keyboard
-        
+        */
               
       });
   
