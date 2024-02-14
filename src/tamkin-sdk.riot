@@ -774,30 +774,41 @@
               keyboard.redraw();
           });
   
-          // Drag the keyboard
-          var isDragging = false;
-          var offsetX, offsetY;
-          // Add event listeners for mouse down, move, and up events
-          $('.ui-keyboard').on('mousedown touchstart', function (e) {
-              isDragging = true;
-              var boundingBox = $(this).offset();
-              offsetX = e.clientX - boundingBox.left;
-              offsetY = e.clientY - boundingBox.top;
-          });
-      
-          $(document).on('mousemove touchmove', function (e) {
-              if (isDragging) {
-              var x = e.clientX - offsetX;
-              var y = e.clientY - offsetY;
-      
-              // Set the new position of the draggable div
-              $('.ui-keyboard').css({ left: x + 'px', top: y + 'px' });
-              }
-          });
-      
-          $(document).on('mouseup touchend', function () {
-              isDragging = false;
-          });
+        // Drag the keyboard
+        var isDragging = false;
+        var offsetX, offsetY;
+        // Add event listeners for mouse down, move, and up events
+        $('.ui-keyboard').on('mousedown touchstart', function (e) {
+            isDragging = true;
+            var boundingBox = $(this).offset();
+            if(e.type == "mousedown"){
+                offsetX = e.clientX - boundingBox.left;
+                offsetY = e.clientY - boundingBox.top;
+            }else{
+                offsetX = e.touches[0].clientX - boundingBox.left;
+                offsetY = e.touches[0].clientY - boundingBox.top;
+            }
+        });
+    
+        $(document).on('mousemove touchmove', function (e) {
+            if (isDragging) {
+            if(e.type == "mousemove"){
+                var x = e.clientX - offsetX;
+                var y = e.clientY - offsetY;
+            }else{   
+                var x = e.touches[0].clientX - offsetX;
+                var y = e.touches[0].clientY - offsetY;
+            }
+            // Set the new position of the draggable div
+            $('.ui-keyboard').css({ left: x + 'px', top: y + 'px' });
+            }
+        });
+    
+        $(document).on('mouseup touchend', function () {
+            isDragging = false;
+        });
+        // end drag keyboard
+        
               
       });
   
