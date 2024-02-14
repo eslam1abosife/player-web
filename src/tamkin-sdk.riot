@@ -799,6 +799,13 @@
                 var x = e.touches[0].clientX - offsetX;
                 var y = e.touches[0].clientY - offsetY;
             }
+
+            // Contain within screen boundaries
+            var maxX = window.innerWidth - $('.ui-keyboard').width();
+            var maxY = window.innerHeight - $('.ui-keyboard').height();
+            x = Math.max(0, Math.min(x, maxX));
+            y = Math.max(0, Math.min(y, maxY));
+            
             // Set the new position of the draggable div
             $('.ui-keyboard').css({ left: x + 'px', top: y + 'px' });
             }
