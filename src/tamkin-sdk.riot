@@ -10,9 +10,9 @@
      <script >
      import $ from 'jquery';
      import * as THREE from 'three';
-     let mixer;
      let play;
      let action;
+     let Init_action;
      let speedCaracter = 1;
    window.tmk_trans_background_100 = ("Background 100%");
           window.tmk_trans_background_50 = ("Background 50%");
@@ -20,6 +20,7 @@
       import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
       //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
       import fares_rigging from "./player_files/files3D/tanslation_pose_body.fbx";
+      import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
       const componentElementVers = document.querySelector('tamkin-player-sdk');
       let version;
       if (componentElementVers)
@@ -167,14 +168,13 @@
   // Show the tutorial card at the given index
    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
   function waitForAnimationToEnd() {
-      if (action.isRunning()) {
+      if (action && action.isRunning()) {
           // If the animation is still running, check again after some delay
           setTimeout(waitForAnimationToEnd, 100); // Check every 100 milliseconds
       } else {
           // Once the animation is not running, execute your code
           console.log('Animation has stopped');
                   changePlayIcon(true)
-  
           // Execute any code here after confirming the animation has stopped
       }
   }
@@ -211,21 +211,28 @@
       
       //if (gltf.animations && gltf.animations.length) {
           gltf.animations.forEach((clip) => {
-              console.log(clip)
+            
               if (action && action.isRunning())
-            {
-                 
+             {
+                
                 action.stop();
 
                 mixer.uncacheRoot(clip);
                     
             }
-
-         
-            action = mixer.clipAction(clip).play();
+               if(Init_action)
+               {
+                Init_action.stop();
+                Init_action=null;
+                
+               }
+                
+            action = mixer.clipAction(clip);
+           
               //newAction.reset().fadeIn(duration).play();
-            action.timeScale = speedCaracter  ;
+              action.timeScale = speedCaracter  ;
               action.loop = THREE.LoopOnce; // Ensure the animation only plays once
+              action.play();
   //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
   waitForAnimationToEnd();
           });
@@ -987,7 +994,9 @@
                   console.log(object1);
             
   console.log("finish");
+  
   hideLoaders();
+  firstanimation();
   document.getElementById('buttons').style.display = 'block';
   URL.revokeObjectURL(workerUrl);
   
@@ -1074,8 +1083,9 @@
                        });                        
                        document.getElementById('buttons').appendChild(button);
                        */
-  function crossfade(actionFrom, actionTo, duration) {
-  
+ 
+function crossfade(actionFrom, actionTo, duration) {
+    console.log(actionFrom);
       // Start fading out the current action
       //actionFrom.fadeOut(duration);
       actionFrom.crossFadeTo( actionTo, duration, true );
@@ -1098,7 +1108,32 @@
                activeAction = action;
           }
           
+          function firstanimation()
+ {
+    const load = new FBXLoader();
+
+    load.load(pose_animation, (gltf) => {
+        console.log(gltf)
+
+  // Animation setup
   
+  //if (gltf.animations && gltf.animations.length) {
+        /*  if (Init_action && Init_action.isRunning())
+        {
+             
+            action.stop();
+
+            mixer.uncacheRoot(clip);
+                
+        }*/
+
+        Init_action =  mixer.clipAction(gltf.animations[0]).play();
+        console.log(mixer);
+         
+      });
+ }
+  
+ 
           function animate() {
               requestAnimationFrame(animate);
   
