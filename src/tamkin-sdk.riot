@@ -41,6 +41,7 @@
               //import {Keyboard} from 'virtual-keyboard';
               import {Keyboard} from './libs/jquery.keyboard.js';
               import 'jquery-ui/ui/widgets/draggable';
+              import 'jquery-ui/ui/position';
               //import './libs/jquery.ui.touch-punch.min.js';
               import './libs/jquery.ui.touch-punch.js';
 
@@ -449,6 +450,7 @@
       {
       initialKB.close(initialKB.options.autoAccept);
       }
+      window.keyboardable = false;
       
   
       $(".tp-hero-talk").fadeIn();
