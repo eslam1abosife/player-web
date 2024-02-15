@@ -174,17 +174,7 @@
   
   // Show the tutorial card at the given index
    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
-  function waitForAnimationToEnd() {
-      if (action && action.isRunning()) {
-          // If the animation is still running, check again after some delay
-          setTimeout(waitForAnimationToEnd, 100); // Check every 100 milliseconds
-      } else {
-          // Once the animation is not running, execute your code
-          console.log('Animation has stopped');
-                  changePlayIcon(true)
-          // Execute any code here after confirming the animation has stopped
-      }
-  }
+
   function getAdAnimate(text)
   {
       console.log(text)
@@ -227,21 +217,33 @@
                 mixer.uncacheRoot(clip);
                     
             }
-               if(Init_action)
-               {
-                Init_action.stop();
-                Init_action=null;
-                
-               }
-                
+               
+            mixer.stopAllAction();
+
             action = mixer.clipAction(clip);
-           
               //newAction.reset().fadeIn(duration).play();
-              action.timeScale = speedCaracter  ;
+              action.timeScale = speedCaracter;
+              console.log(action.timeScale);
               action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-              action.play();
+              action.time = 0;
+              action.stop();
   //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
-  waitForAnimationToEnd();
+  mixer.addEventListener('finished', function onFinished(e) {
+            if (e.action === action) {
+                // Remove the event listener to prevent it from being called multiple times
+                //mixer.stopAllAction();
+
+                mixer.removeEventListener('finished', onFinished);
+               
+                // When the animation finishes, possibly resume the principal animation
+                crossfade(action, Init_action, 1)
+                //Init_action.reset().play();
+            console.log("this anim finished")   
+            changePlayIcon(true);
+                 }
+        });
+        action.reset().play().clampWhenFinished = true;
+
           });
       //}
   }, undefined, (error) => {
