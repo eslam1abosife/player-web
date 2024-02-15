@@ -680,11 +680,16 @@
           if (outsidePlayer($el) && playerCardActive()) {
               e.stopPropagation();
               if ($el.hasClass('translatable-tamkin')) {
-                  $el.removeClass('translatable-tamkin');
-                  // extra action for mtp dialog
-                  // if ($el.is('a, button') || $el.closest('a, button').length) {
-                     restoreHref($el)
-                  // }
+                $el.removeClass('translatable-tamkin');
+                    // Check if the mouse is moving to the parent not outside the parent
+                    // to fix issue of (when the mouse was moving from child to its parent, the parent.mouseenter was not being triggered)
+                    if ($(e.relatedTarget).closest($el.parent()).length) {
+                        $el.parent().trigger('mouseenter');
+                    }
+                    // extra action for mtp dialog
+                    // if ($el.is('a, button') || $el.closest('a, button').length) {
+                        restoreHref($el)
+                    // }
               }
       
           }
