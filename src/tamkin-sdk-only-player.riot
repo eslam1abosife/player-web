@@ -1,22 +1,19 @@
 <my-component>
-
+<!--  
+todo  
+1- mobile character full screen
+2- loader
+-->
     <!-- layout -->
     
-      <div id="buttons" > 
-        <div class="tp-talk-card" id="player-card1">
-        <div class="talk-content">
-
-                <lottie-player src={createBlob(state.handload)}  background="transparent" speed="1"
-                    direction="1" mode="normal" loop autoplay></lottie-player>
-                
-            <div class="man-container">
-                <div id="{state.dynamicId}"  ></div>
-
-                <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
-
-            </div>
-           
-
+    <div id="buttons" > 
+        <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
+            direction="1" mode="normal" loop autoplay>
+        </lottie-player>
+            
+        <div class="man-container">
+            <div id="{state.dynamicId}"></div>
+            <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
         </div>
     </div>
       
@@ -116,9 +113,13 @@ return url;
   function init(idContainner,callback) {
   var element = document.getElementById("player-card");
   var container= document.getElementById(idContainner);
-   var width = 500;
-  var height = 500;
-  
+    //var width = 500;
+  //var height = 500;
+  // set width to be window.innerWidth
+  // set height to be window.innerHeight
+  var width = window.innerWidth;
+  var height = window.innerHeight;
+
   if (element) {
       var rect = element.getBoundingClientRect();
       width = rect.width;
