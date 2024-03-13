@@ -206,7 +206,19 @@ button:focus {
 }
 
 
-
+#player-card1 {
+    right: -1000px;
+    /* width: 357px; */
+    /* height: 488px; */
+    width: 250px;
+    height: 400px;
+    transition: right 0.7s ease-out;
+    border-radius: 30px 30px 0px 0px;
+    background-color: #F6F6F6;
+    top: 20%;
+    z-index: 9999;
+    /* display: none; */
+}
 #player-card {
     position: fixed;
     right: -1000px;

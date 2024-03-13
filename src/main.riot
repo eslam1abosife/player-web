@@ -1,6 +1,7 @@
 <my-component>
-   <div id="tamkinPlayerApp" >
-            <div class="player-icon-container" >
+    
+   <div >
+            <div class="player-icon-container">
                 <div class="tp-hero-talk" >
                    <!--  <img src={loadFile(state.player_settings.icon_image)}>  -->
                    <img src={loader} id="image_pricipal">
@@ -226,10 +227,16 @@
 
     import TaminSDK from './tamkin-sdk.riot';
     const componentElement = document.querySelector('tamkin-player-sdk');
-    const version = componentElement.getAttribute('with-player');
+    let version;
+    if(componentElement)
+    {
+    version = componentElement.getAttribute('with-player');
+    }
     export default {         
        components: {
         'tamkin-sdk': TaminSDK,
+        'tamkin-sdk1': TaminSDK,
+
         'Side-Menu':SideMenu
       },
      state : {
@@ -251,10 +258,12 @@
     const url = URL.createObjectURL(blob);
     return url;
     } ,
+      
       onMounted() {
          let player_settings ;
         console.log(this.state.with_player)
-       
+     
+
         console.log(version);
         window.tmk_trans_slow = ("Slow");
         window.tmk_trans_normal = ("Normal");

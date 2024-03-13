@@ -2,15 +2,16 @@
 
     <!-- layout -->
     
-      <div id="buttons" style="display: none;margin-top:-40%"> 
+      <div id="buttons" > 
       
-          <div id="container" ></div>
+          <div id="{state.dynamicId}"  style="margin-bottom:70px ;"></div>
   
       
      <script >
     // jQuery is now available in all project see webpack.config.js:126
     // import $ from 'jquery';
      import * as THREE from 'three';
+     let char;
      let play;
      let action;
      let Init_action;
@@ -52,15 +53,20 @@
               lang = componentElement.getAttribute('lang');
               }
       export default { 
+        
       state : {
         lang:lang,
-        with_player:version
+        with_player:version,
        },
+       onBeforeMount() {
+    // Generate a unique ID for each component instance before it mounts
+            this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
+        },
         onMounted() {
-  
           play=true;
          var $this = this;
-         
+         let dynamicId = this.state.dynamicId;
+         let withplayer = this.state.with_player;
            function initiatePlayer() {
       wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
       if(!window.attachedPlayerListeners)
@@ -79,13 +85,23 @@
       localStorage.setItem('tamkinPlayerOpen', 1)
       if(!window.characterInitialized){
           window.characterInitialized = true
+          let c;
+          init(dynamicId, function(loadedCharacter) {
+            animate();
+          const allClothesNames = getClothesNames(loadedCharacter);
+          console.log(allClothesNames);
+          toggleClothesVisibility();
           
-          init();
-           
-          animate();
+      });
+      console.log(c);
+         
+
+          
       }else{
           hideLoaders();
+          
       }
+      
   }
    
       $(".tp-hero-talk").on("click", initiatePlayer);
@@ -177,7 +193,6 @@
 
   function getAdAnimate(text)
   {
-      console.log(text)
       let arr;
       console.log(lang)
       const load = new GLTFLoader();
@@ -198,7 +213,6 @@
   )
       .then(response => response.json())
       .then(animationData => {
-          console.log(animationData)
          
           arr = animationData.data;
           arr.map((animation) => {
@@ -223,7 +237,6 @@
             action = mixer.clipAction(clip);
               //newAction.reset().fadeIn(duration).play();
               action.timeScale = speedCaracter;
-              console.log(action.timeScale);
               action.loop = THREE.LoopOnce; // Ensure the animation only plays once
               action.time = 0;
               action.stop();
@@ -871,7 +884,7 @@
         var scene, camera, renderer,character;			
           var i=0;
           var clock, mixer, actions = {}, activeAction;
-         
+          let Character ;
           // animate();
   
   function handleLoadedAnimations(animationData,mixer) {
@@ -892,9 +905,9 @@
   }
   
   
-          function init() {
+          function init(idContainner,callback) {
   var element = document.getElementById("player-card");
-  var container= document.getElementById("container");
+  var container= document.getElementById(idContainner);
    var width = 500;
   var height = 500;
   
@@ -911,8 +924,11 @@
               renderer.shadowMap.enabled = true;
               
              //$this.root.appendChild(renderer.domElement);
+             console.log(withplayer);
+                
              container.appendChild(renderer.domElement);
-  
+        
+        
               //renderer.setClearColor(0x000022, 0);
               clock = new THREE.Clock();
                   //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
@@ -930,17 +946,21 @@
                   dirLight.shadow.camera.near = 0.1;
                   dirLight.shadow.camera.far = 40;
                   scene.add( dirLight );
+                  let c ;
+                  loadCharacter(rigNewOutfit, function(loadedCharacter) {
+   
+                       callback(loadedCharacter);
+                  });
                   
-  
-                  var car = loadCharacter(rigNewOutfit);
+                
               var light = new THREE.AmbientLight(0xffffff);
               scene.add(light);
                   
   
                   // camera
-                      camera = new THREE.PerspectiveCamera(36, (width / height ),0.1, 10);
+                      camera = new THREE.PerspectiveCamera(50, (width / height ),0.1, 10);
                       camera.position.set(0, 1, 2);
-                  camera.zoom = 1.2; 
+                  camera.zoom = 1.5; 
                   camera.updateProjectionMatrix();
                   const controls = new OrbitControls( camera, renderer.domElement );
                   controls.enablePan = false;
@@ -951,7 +971,7 @@
   
                   
               // Load the character model first
-              
+              return (c);
               
           }
           
@@ -964,8 +984,10 @@
           }
       }
   }
-  function hideElementTemporarily(duration) {
-    const element = document.getElementById("container");
+
+
+function hideElementTemporarily(duration) {
+    const element = document.getElementById(idContainner);
     // Add the class to hide the element
     element.classList.add('hidden');
   
@@ -976,7 +998,7 @@
   }
   
   // Example usage: Hide #myElement for 5 seconds
-  function loadCharacter(url) {
+  function loadCharacter(url,callback) {
               var loader = new FBXLoader();
               var lad = new GLTFLoader();
               var shirtT ;
@@ -1001,17 +1023,28 @@
   
   loader.load(objectURL, function (object1) {
                   //let object1 =  obj.scene;
-                  let obj =object1
+                  obj =object1
+                  character = object1;
+                  console.log(character);
                   object1.scale.set(0.01, 0.01, 0.01);
                   object1.position.y -= 0.41
-                          
-           
+                  object1.name = 'Fares';      
+                  object1.userData.name = "Fares";
                     
       
                   mixer = new THREE.AnimationMixer(object1);
               
                   scene.add(object1);
+                  console.log(scene.children);
                   console.log(object1);
+                  scene.traverse(function (node) {
+        if (node.material && node.material.map) {
+            const texture = node.material.map;
+
+            console.log(texture)
+        }
+    });
+
             
   console.log("finish");
   
@@ -1019,8 +1052,10 @@
   firstanimation();
   document.getElementById('buttons').style.display = 'block';
   URL.revokeObjectURL(workerUrl);
-  
-  return obj;
+  console.log(obj)
+  if (callback) {
+    callback(obj); // Invoke the callback with the loaded object
+  }
      
   
   
@@ -1128,7 +1163,7 @@ function crossfade(actionFrom, actionTo, duration) {
                activeAction = action;
           }
           
-          function firstanimation()
+function firstanimation()
  {
     const load = new FBXLoader();
 
@@ -1152,6 +1187,30 @@ function crossfade(actionFrom, actionTo, duration) {
          
       });
  }
+ function getClothesNames(character) {
+    let clothesNames = [];
+    
+    character.traverse(function (child) {
+        // Here, you might want to include some logic to determine whether the child is considered 'clothes'
+        // This could be based on naming conventions, specific object properties, or layers
+        console.log(child)
+        if (child.isMesh) {
+            clothesNames.push(child.name);
+    }   
+    });
+
+   
+    return clothesNames;
+}
+  
+function toggleClothesVisibility() {
+    character.traverse((child) => {
+        if (child.isMesh && child.name.toLowerCase().includes("CLOTHES")) {
+     
+            child.visible = !child.visible; 
+        }
+    });
+}
   
  
           function animate() {
