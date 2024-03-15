@@ -30,7 +30,7 @@ todo
           window.tmk_trans_transparent = ("Transparent");
       import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
       //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
-      import fares_rigging from "./player_files/files3D/tanslation_pose_body.fbx";
+      import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
       import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
       const componentElementVers = document.querySelector('tamkin-player-sdk');
       let version;
@@ -49,11 +49,11 @@ todo
   
               import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
               //import {Keyboard} from 'virtual-keyboard';
-              import {Keyboard} from './libs/jquery.keyboard.js';
-              import 'jquery-ui/ui/widgets/draggable';
-              import 'jquery-ui/ui/position';
+            //   import {Keyboard} from './libs/jquery.keyboard.js';
+            //   import 'jquery-ui/ui/widgets/draggable';
+            //   import 'jquery-ui/ui/position';
               //import './libs/jquery.ui.touch-punch.min.js';
-              import './libs/jquery.ui.touch-punch.js';
+            //   import './libs/jquery.ui.touch-punch.js';
               import "@lottiefiles/lottie-player";
               import handload from './player_files/json/handload.json';
     import hearts from './player_files/json/hearts.json';
@@ -101,13 +101,27 @@ return url;
     var i=0;
     var clock, mixer, actions = {}, activeAction;
     let Character ;
+    
  function initiatePlayer() {
       
 
           
-          init(dynamicId);
+    init(dynamicId, function(loadedCharacter) {
+        
+        animate();
+        window.character= loadedCharacter;
+        console.log("ok")
            
-          animate();
+          const allClothesNames = getClothesNames(loadedCharacter);
+          console.log(allClothesNames);
+          console.log(character);
+      
+      });
+      
+      
+      
+        //   const allClothesNames = getClothesNames(loadedCharacter);
+        //   console.log(allClothesNames);
    
   }
   function init(idContainner,callback) {
@@ -156,7 +170,7 @@ return url;
                   scene.add( dirLight );
                   let c ;
                   loadCharacter(rigNewOutfit, function(loadedCharacter) {
-   
+                    console.log(loadedCharacter);
                        callback(loadedCharacter);
                   });
                   
@@ -183,8 +197,38 @@ return url;
               
           }
        
- 
+          function showClothesVisibility(name) {
+            window.character.traverse((child) => {
+        if (child.name.toLowerCase() === name.toLowerCase()) {
+     
+            child.visible = true; 
+        }
+    });
+}
+function hideClothesVisibility(name) {
+    window.character.traverse((child) => {
+        if (child.name.toLowerCase() === name.toLowerCase()) {
+     
+            child.visible = false; 
+        }
+    });
+}
+          function getClothesNames(character) {
+    let clothesNames = [];
+    
+    character.traverse(function (child) {
+        // Here, you might want to include some logic to determine whether the child is considered 'clothes'
+        // This could be based on naming conventions, specific object properties, or layers
+        console.log(child)
+        if (child.isMesh) {
+            clothesNames.push(child.name);
+    }   
+    });
 
+   
+    return clothesNames;
+}
+  
    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
 
   function getAdAnimate(text)
@@ -287,7 +331,7 @@ return url;
   
  
       
-  function loadCharacter(url) {
+  function loadCharacter(url,callback) {
               var loader = new FBXLoader();
               var lad = new GLTFLoader();
               var shirtT ;
@@ -339,8 +383,9 @@ return url;
   document.getElementById('buttons').style.display = 'block';
   URL.revokeObjectURL(workerUrl);
   
-  return obj;
-     
+  if (callback) {
+    callback(obj); // Invoke the callback with the loaded object
+  }     
   
   
            
@@ -421,6 +466,9 @@ function crossfade(actionFrom, actionTo, duration) {
           }
        
           initiatePlayer();
+
+          window.showClothesVisibility = showClothesVisibility;
+          window.hideClothesVisibility = hideClothesVisibility;
         },
         onUpdated() { 
         },
@@ -430,8 +478,8 @@ function crossfade(actionFrom, actionTo, duration) {
       }
     </script>
     <style>
-      :host { display: block }
-      h3 { font-size: 120% } 
+      /* :host { display: block } */
+      /* h3 { font-size: 120% }  */
     </style>
   
   </my-component>

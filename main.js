@@ -1,7 +1,7 @@
-import "./src/style.css";
-import "./src/player_files/bootstrap.css";
-import "./src/player_files/talk-plugin.css";
-import "./src/player_files/keyboard.css";
+// import "./src/style.css";
+// import "./src/player_files/bootstrap.css";
+// import "./src/player_files/talk-plugin.css";
+// import "./src/player_files/keyboard.css";
 
 import "@riotjs/hot-reload";
 import { mount } from "riot";
