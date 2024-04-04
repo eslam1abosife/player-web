@@ -7,9 +7,9 @@ todo
     <!-- layout -->
     
     <div id="buttons" > 
-        <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
+        <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
             direction="1" mode="normal" loop autoplay>
-        </lottie-player>
+        </lottie-player> -->
             
         <div class="man-container">
             <div id="{state.dynamicId}"></div>
@@ -25,12 +25,17 @@ todo
      let action;
      let Init_action;
      let speedCaracter = 1;
-   window.tmk_trans_background_100 = ("Background 100%");
-          window.tmk_trans_background_50 = ("Background 50%");
-          window.tmk_trans_transparent = ("Transparent");
+     let controls;
+
+      window.state_animation = "idle"; 
+      window.tmk_trans_background_100 = ("Background 100%");
+      window.tmk_trans_background_50 = ("Background 50%");
+      window.tmk_trans_transparent = ("Transparent");
+
       import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
       //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
       import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
+      import qassem_rigging from "./player_files/files3D/qassem.fbx";
       import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
       const componentElementVers = document.querySelector('tamkin-player-sdk');
       let version;
@@ -54,29 +59,40 @@ todo
             //   import 'jquery-ui/ui/position';
               //import './libs/jquery.ui.touch-punch.min.js';
             //   import './libs/jquery.ui.touch-punch.js';
-              import "@lottiefiles/lottie-player";
+              // import "@lottiefiles/lottie-player";
               import handload from './player_files/json/handload.json';
     import hearts from './player_files/json/hearts.json';
     import loading from './player_files/json/loading.json';
     import twohand from './player_files/json/twohand.json'; 
-
-              const componentElement = document.querySelector('tamkin-player-sdk');
+              const componentElement = document.querySelector('tamkin-sdk');
               let lang;
               if (componentElement)
               {
               lang = componentElement.getAttribute('lang');
               }
+              let charWidth;
+              let charHeight;
+              if (componentElement)
+              {
+                charWidth = componentElement.getAttribute('charWidth');
+                charHeight = componentElement.getAttribute('charHeight');
+
+              }
+             
+              
+              
       export default { 
         
       state : {
-        lang:lang,
-        with_player:version,
-        with_player:version,
+      lang:lang,
+      with_player:version,
+      with_player:version,
       handload:handload,
       hearts:hearts,
       loading:loading,
-      twohand:twohand
-
+      twohand:twohand,
+      charWidth:parseInt(charWidth),
+      charHeight:parseInt(charHeight)
        },
        onBeforeMount() {
     // Generate a unique ID for each component instance before it mounts
@@ -96,50 +112,140 @@ return url;
          var $this = this;
          let dynamicId = this.state.dynamicId;
          const textureLoader = new THREE.TextureLoader();
-  
+         let stream ; // Capture at 60 fps if possible
+let recordedChunks = [];
   var scene, camera, renderer,character;			
     var i=0;
     var clock, mixer, actions = {}, activeAction;
     let Character ;
-    
- function initiatePlayer() {
-      
 
+  
+
+
+
+    function adjustCameraBasedOnCharacter(position) {
+      if(position == 1)
+   {
+  
+    
+  // Adjust camera position. The Y position is set to half the character's height
+  // to aim at the middle of the character. Adjust Z to move the camera back
+  // a distance calculated above. X is set to 0 assuming the character is centered.
+  var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
+  camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
+  
+  camera.position.set(0, 1, 2);
+  
+  
+  // Update the camera's projection matrix to apply changes
+  camera.zoom = 1.5; 
+
+  camera.updateProjectionMatrix();
+                  
+  // If using OrbitControls or similar, you might want to update the target
+  if (controls) {
+    controls.target.set( 0, 1, 0 );
+        controls.update();
+  }
+
+  
+  }
+
+   
+   
+      else if(position == 2)
+   {
+   
+  var bbox = new THREE.Box3().setFromObject(window.character);
+
+  var size = new THREE.Vector3();
+  bbox.getSize(size);
+ 
+  // Calculate a suitable distance of the camera from the character
+  // This is a bit arbitrary and depends on your scene scale and FOV
+  var distance = size.y * 1.8;
+
+  // Adjust camera position. The Y position is set to half the character's height
+  // to aim at the middle of the character. Adjust Z to move the camera back
+  // a distance calculated above. X is set to 0 assuming the character is centered.
+  camera.position.set(0, size.y / 3.2, distance);
+
+  // Adjust the camera's near and far planes to avoid clipping
+  camera.near = distance * 0.1;
+  camera.far = distance * 10;
+
+  // Update the camera's projection matrix to apply changes
+  camera.updateProjectionMatrix();
+
+  // If using OrbitControls or similar, you might want to update the target
+  if (controls) {
+    controls.target.set(0, size.y / 3.8, 0);
+    controls.update();
+  }
+  }
+  
+
+}
+  
+ function initiatePlayer() {
+  setTimeout(() => {
+    if(window.characterLoadStarted)
+  {   
+    window.characterLoadStarted();
+  }
+  if(window.flutter_inappwebview)
+  {
+  window.flutter_inappwebview.callHandler('characterLoadStarted');
+  }
+	}, 10);
+ 
           
     init(dynamicId, function(loadedCharacter) {
         
         animate();
         window.character= loadedCharacter;
-        console.log("ok")
            
           const allClothesNames = getClothesNames(loadedCharacter);
-          console.log(allClothesNames);
-          console.log(character);
-      
+          adjustCameraBasedOnCharacter(1);
+          var width = $this.state.charWidth ;
+          if(width == 0)
+          {
+            adjustCameraBasedOnCharacter(2);
+          }
+
       });
       
+
       
       
         //   const allClothesNames = getClothesNames(loadedCharacter);
         //   console.log(allClothesNames);
+
+        // loadCharacter(qassem_rigging, function(loadedCharacter) {
+        //                callback(loadedCharacter);
+        //           });
    
   }
+ function changeSpeed(speed) {
+      
+         window.action.timeScale = speed ;
+     
+ }
+  
   function init(idContainner,callback) {
   var element = document.getElementById("player-card");
   var container= document.getElementById(idContainner);
-    //var width = 500;
-  //var height = 500;
-  // set width to be window.innerWidth
-  // set height to be window.innerHeight
-  var width = window.innerWidth;
-  var height = window.innerHeight;
 
-  if (element) {
-      var rect = element.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
+  var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
+
+  // if (element) {
+  //     var rect = element.getBoundingClientRect();
+  //     width = rect.width;
+  //     height = rect.height;
   
-  } 
+  // } 
   
               scene = new THREE.Scene();
               renderer = new THREE.WebGLRenderer({ antialias: true,alpha: true  });
@@ -147,12 +253,11 @@ return url;
               renderer.shadowMap.enabled = true;
               
              //$this.root.appendChild(renderer.domElement);
-                
              container.appendChild(renderer.domElement);
-        
+
         
               //renderer.setClearColor(0x000022, 0);
-              clock = new THREE.Clock();
+                  clock = new THREE.Clock();
                   //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
   
                   const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
@@ -169,8 +274,7 @@ return url;
                   dirLight.shadow.camera.far = 40;
                   scene.add( dirLight );
                   let c ;
-                  loadCharacter(rigNewOutfit, function(loadedCharacter) {
-                    console.log(loadedCharacter);
+                  loadCharacter(fares_rigging, function(loadedCharacter) {
                        callback(loadedCharacter);
                   });
                   
@@ -179,12 +283,11 @@ return url;
               scene.add(light);
                   
   
-                  // camera
-                      camera = new THREE.PerspectiveCamera(50, (width / height ),0.1, 10);
+                      camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
                       camera.position.set(0, 1, 2);
                   camera.zoom = 1.5; 
                   camera.updateProjectionMatrix();
-                  const controls = new OrbitControls( camera, renderer.domElement );
+                  controls = new OrbitControls( camera, renderer.domElement );
                   controls.enablePan = false;
                   controls.enableZoom = false;
                   controls.target.set( 0, 1, 0 );
@@ -219,7 +322,6 @@ function hideClothesVisibility(name) {
     character.traverse(function (child) {
         // Here, you might want to include some logic to determine whether the child is considered 'clothes'
         // This could be based on naming conventions, specific object properties, or layers
-        console.log(child)
         if (child.isMesh) {
             clothesNames.push(child.name);
     }   
@@ -231,13 +333,14 @@ function hideClothesVisibility(name) {
   
    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
 
-  function getAdAnimate(text)
+
+  function getAdAnimate(text,speed)
   {
-      console.log(text)
+    
       let arr;
-      console.log(lang)
       const load = new GLTFLoader();
               var loader = new FBXLoader();
+              
               
       fetch(animationJSONPath,{
   method: 'POST',
@@ -254,7 +357,6 @@ function hideClothesVisibility(name) {
   )
       .then(response => response.json())
       .then(animationData => {
-          console.log(animationData)
          
           arr = animationData.data;
           arr.map((animation) => {
@@ -263,43 +365,72 @@ function hideClothesVisibility(name) {
       // Animation setup
       
       //if (gltf.animations && gltf.animations.length) {
+
           gltf.animations.forEach((clip) => {
-            
+
               if (action && action.isRunning())
              {
-                
+              window.state_animation = "Running"
+
+              if (window.onRunning)
+              {
+                window.onRunning();
+              }
+              if (window.flutter_inappwebview)
+              {
+                window.flutter_inappwebview.callHandler('onRunning');
+              }
+
                 action.stop();
 
                 mixer.uncacheRoot(clip);
                     
-            }
+             }
                
             mixer.stopAllAction();
-
+            window.mixer = mixer;
             action = mixer.clipAction(clip);
               //newAction.reset().fadeIn(duration).play();
-              action.timeScale = speedCaracter;
-              console.log(action.timeScale);
+              action.timeScale = speed;
               action.loop = THREE.LoopOnce; // Ensure the animation only plays once
               action.time = 0;
               action.stop();
-  //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
-  mixer.addEventListener('finished', function onFinished(e) {
+            
+       mixer.addEventListener('finished', function onFinished(e) {
             if (e.action === action) {
                 // Remove the event listener to prevent it from being called multiple times
                 //mixer.stopAllAction();
 
                 mixer.removeEventListener('finished', onFinished);
-               
+                
+
+              
                 // When the animation finishes, possibly resume the principal animation
                 crossfade(action, Init_action, 0)
-                //Init_action.reset().play();
-            console.log("this anim finished")   
-            changePlayIcon(true);
-                 }
-        });
-        action.reset().play().clampWhenFinished = true;
 
+                //Init_action.reset().play();
+            window.state_animation = "Finished"
+            if (window.onFinished)
+              {
+                window.onFinished();
+              }
+              if (window.flutter_inappwebview)
+              {
+                window.flutter_inappwebview.callHandler('onFinished');              }
+              
+              }
+            
+            });
+        setTimeout(() => {
+          if (window.flutter_inappwebview)
+              {
+          window.flutter_inappwebview.callHandler('onAnimFinished');              
+              }
+
+          }, 500);
+        action.reset().play().clampWhenFinished = true;
+        window.action = action;
+        
           });
       //}
   }, undefined, (error) => {
@@ -324,10 +455,13 @@ function hideClothesVisibility(name) {
   
   
   
- 
   
   
- 
+ function replay()
+ {
+  console.log(window.action);
+   window.action.reset().play();
+ }
   
  
       
@@ -356,8 +490,10 @@ function hideClothesVisibility(name) {
   
   loader.load(objectURL, function (object1) {
                   //let object1 =  obj.scene;
+                 
+                  
                   let obj =object1
-                  object1.scale.set(0.01, 0.01, 0.01);
+                  object1.scale.set(0.0119, 0.0119, 0.0119);
                   object1.position.y -= 0.41
                           
            
@@ -366,17 +502,22 @@ function hideClothesVisibility(name) {
                   mixer = new THREE.AnimationMixer(object1);
               
                   scene.add(object1);
-                  console.log(object1);
-                  scene.traverse(function (node) {
-        if (node.material && node.material.map) {
-            const texture = node.material.map;
-
-            console.log(texture)
-        }
-    });
+                  obj.traverse(function (node) {
+                    if(node.name.includes("clothes"))
+                    {
+        if (node.name !== "clothes_glasses1" &&  node.name !==  "clothes_tie1_blueblack" &&
+            node.name !== "clothes_orignal_pants_blueblack" &&
+            node.name !== "clothes_orignal_shirt_aquamarine" &&
+            node.name !== "clothes_orignal_shoes_Havana"
+            // node.name !== "clothes_shirt_purple"
+            ) {
+           node.visible = false;
+                  }
+                  
+                }
+                   });
 
             
-  console.log("finish");
   
   hideLoaders();
   firstanimation();
@@ -393,7 +534,8 @@ function hideClothesVisibility(name) {
             });
              
                   }
-                 worker.postMessage(fares_rigging);
+                  
+                 worker.postMessage(url);
                  
               }
   
@@ -403,7 +545,6 @@ function hideClothesVisibility(name) {
               
               
 function crossfade(actionFrom, actionTo, duration) {
-    console.log(actionFrom);
       // Start fading out the current action
       //actionFrom.fadeOut(duration);
       actionFrom.crossFadeTo( actionTo, duration, true );
@@ -415,6 +556,7 @@ function crossfade(actionFrom, actionTo, duration) {
   
       // Start playing the new action
       actionTo.play();
+      console.log(renderer.domElement);
   }
   
           function setActiveAction(name) {
@@ -431,7 +573,6 @@ function crossfade(actionFrom, actionTo, duration) {
     const load = new FBXLoader();
 
     load.load(pose_animation, (gltf) => {
-        console.log(gltf)
 
   // Animation setup
   
@@ -446,11 +587,20 @@ function crossfade(actionFrom, actionTo, duration) {
         }*/
 
         Init_action =  mixer.clipAction(gltf.animations[0]).play();
-        console.log(mixer);
          
       });
  }
  function hideLoaders(){
+      if(window.characterLoadFinished)
+      {
+        window.characterLoadFinished();
+      }
+      if(window.flutter_inappwebview)
+      {
+        window.flutter_inappwebview.callHandler('characterLoadFinished');
+      }
+
+
       $("#loader").delay(1000).fadeOut();
       $("#loader-hand").delay(2000).fadeOut();
       $('body').delay(3000).addClass('player-actived');
@@ -469,7 +619,13 @@ function crossfade(actionFrom, actionTo, duration) {
 
           window.showClothesVisibility = showClothesVisibility;
           window.hideClothesVisibility = hideClothesVisibility;
+          window.changeSpeed = changeSpeed;
+          window.getAdAnimate = getAdAnimate;
+          window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
+          window.replay = replay;
         },
+        
+        
         onUpdated() { 
         },
         alert(e) {

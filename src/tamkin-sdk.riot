@@ -221,8 +221,9 @@
       // Animation setup
       
       //if (gltf.animations && gltf.animations.length) {
+
           gltf.animations.forEach((clip) => {
-            
+
               if (action && action.isRunning())
              {
                 
@@ -235,11 +236,14 @@
             mixer.stopAllAction();
 
             action = mixer.clipAction(clip);
+            
               //newAction.reset().fadeIn(duration).play();
               action.timeScale = speedCaracter;
               action.loop = THREE.LoopOnce; // Ensure the animation only plays once
               action.time = 0;
               action.stop();
+              
+
   //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
   mixer.addEventListener('finished', function onFinished(e) {
             if (e.action === action) {
@@ -247,7 +251,7 @@
                 //mixer.stopAllAction();
 
                 mixer.removeEventListener('finished', onFinished);
-               
+
                 // When the animation finishes, possibly resume the principal animation
                 crossfade(action, Init_action, 0)
                 //Init_action.reset().play();
@@ -255,7 +259,15 @@
             changePlayIcon(true);
                  }
         });
+
+        setTimeout(() => {
+
+              changePlayIcon(false);
+              $("#loader-get-translation").fadeOut();
+
+            }, 500);
         action.reset().play().clampWhenFinished = true;
+        
 
           });
       //}
@@ -501,10 +513,10 @@
                   window.clickedText = $el.text();
                   // show loader while sending ajax to get translation animation
                   $("#loader-get-translation").show();
-                  setTimeout(() => {
-                      $("#loader-get-translation").fadeOut();
-                      changePlayIcon(false);    
-                  }, 3000);
+                //   setTimeout(() => {
+                //       $("#loader-get-translation").fadeOut();
+                //       changePlayIcon(false);    
+                //   }, 3000);
   
                   if ($el.is('a, button') || $el.closest('a, button').length) {
                       var $elPosition = $el;
@@ -1149,7 +1161,7 @@ function crossfade(actionFrom, actionTo, duration) {
   
       // Start fading in the new action
       actionTo.fadeIn(duration);
-  
+      
       // Start playing the new action
       actionTo.play();
   }

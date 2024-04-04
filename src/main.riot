@@ -1,6 +1,7 @@
 <my-component>
     
    <div >
+    <!-- <h5>text</h5> -->
             <div class="player-icon-container">
                 <div class="tp-hero-talk" >
                    <!--  <img src={loadFile(state.player_settings.icon_image)}>  -->
@@ -262,16 +263,21 @@
       onMounted() {
          let player_settings ;
         console.log(this.state.with_player)
-     
+        const componentElement = document.querySelector('tamkin-player-sdk');
+        let lang;
+        if (componentElement)
+        {
+        lang = componentElement.getAttribute('lang');
+        }
 
-        console.log(version);
+        console.log(lang);
         window.tmk_trans_slow = ("Slow");
         window.tmk_trans_normal = ("Normal");
         window.tmk_trans_fast = ("Fast");
         window.tmk_trans_access_link = ("Access Link");
 
 
-             fetch('https://tamkin.app/api/method/tamkin_website.api.playerSettings')
+             fetch('https://tamkin.app/api/method/tamkin_website.api.playerSettings?_lang='+lang)
                     .then(response => {
                       console.log("ex")
                         if (!response.ok) {
