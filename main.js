@@ -23,10 +23,10 @@ riot.register('tamkin-player-sdk', prin)
 
 
 
- //riot.mount('my-test')
- riot.mount('main-player')
- riot.mount('tamkin-sdk')
+riot.mount('main-player')
+riot.mount('tamkin-sdk')
+riot.mount('accessibility')
 
- riot.mount('Side-Menu')
+riot.mount('Side-Menu')
 riot.mount('tamkin-player-sdk')
 
