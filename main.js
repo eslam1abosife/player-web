@@ -1,5 +1,6 @@
 import "./src/style.css";
-import "./src/player_files/bootstrap.css";
+// import "./src/player_files/bootstrap.css";
+import "./src/player_files/bootstrap-scoped.css";
 import "./src/player_files/talk-plugin.css";
 import "./src/player_files/keyboard.css";
 

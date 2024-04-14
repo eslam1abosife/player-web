@@ -3,8 +3,6 @@
    <div id="tamkinPlayerApp">
   
     <main-player > </main-player>
-
-    <accessibility></accessibility>
   
    </div>
 
@@ -14,7 +12,6 @@
 
     import main from './main.riot';
     import TaminSDK from './tamkin-sdk.riot';
-    import Accessibility from './accessibility.riot';
     let version;
 
     const componentElement = document.querySelector('tamkin-player-sdk');
@@ -26,7 +23,6 @@
         
        components: {
         'main-player':main,
-        'accessibility':Accessibility,
         'tamkin-sdk': TaminSDK
         
       },
@@ -48,11 +44,5 @@
     }
   </script>
 
-   <style>
-        /* accessibility */
-        :host #collapseLang .list-group-item.active::before {
-            background-image: url('./images/check.svg');
-        }
-    </style>
 
 </my-component>

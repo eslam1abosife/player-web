@@ -409,7 +409,7 @@
                         </div>
                         <button style="display: none;" class="font-14 btn btn-primary btn-translate-asl asl-video tp-bg-primary px-4 border-0 h-40px rounded-4 ms-auto me-4">
                             Open ASL
-                            <img style="height: 35px;" src="./images/asl.svg" alt="">
+                            <img class="mx-1" style="height: 21px;" src="./images/asl.svg" alt="">
                         </button>
                         <button type="button" data-bs-dismiss="modal" aria-label="Close">
                             <img src="./images/icon-close-modal.svg" alt="Close">
@@ -439,7 +439,8 @@
                                 </div>
                                 <div class="ps-3 character-preview" style="display:none;">
                                     <div class="rounded-3" style="background-color: var(--tp-light-2);">
-                                        <img style="height: 217px" class="w-100" src="./images/fares.svg" alt="">
+                                        <!-- <img style="height: 217px" class="w-100" src="./images/fares.svg" alt=""> -->
+                                        <tamkin-sdk style="height: 212px" class="d-inline-block w-100"></tamkin-sdk>
                                         <button class="btn btn-close-asl asl-video d-block w-100 rounded-3" style="background-color: #D9D9D9; color: #6d6d6d;" type="button">
                                             Close Character
                                         </button>
@@ -498,7 +499,8 @@
                                         <img style="height: 35px;" src="./images/asl.svg" alt="">
                                     </button>
                                     <div class="character-preview position-relative mh-100" style="display:none;">
-                                        <img style="height: 242px;" class="w-100" src="./images/fares.svg" alt="">
+                                        <!-- <img style="height: 242px;" class="w-100" src="./images/fares.svg" alt=""> -->
+                                        <!-- <tamkin-sdk ></tamkin-sdk> -->
                                         <button class="btn btn-close-asl asl-audio d-block position-absolute top-0 start-0 rounded-3" style="background-color: #D9D9D9; color: #6d6d6d;" type="button">
                                             Close Character
                                         </button>
@@ -545,8 +547,12 @@
         import "./player_files/accessibility/bootstrap.min.js";
         import "./player_files/accessibility/accessibility.js";
         import "./player_files/accessibility/accessibility.css";
+
+        import TaminSDK from './tamkin-sdk.riot';
+
         export default {
             components: {
+                'tamkin-sdk': TaminSDK,
             },
             state: {
                 player_settings: {},

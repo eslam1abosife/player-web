@@ -2,6 +2,7 @@
     
    <div >
     <!-- <h5>text</h5> -->
+
             <div class="player-icon-container">
                 <div class="tp-hero-talk" >
                    <!--  <img src={loadFile(state.player_settings.icon_image)}>  -->
@@ -205,8 +206,9 @@
                 </div>
                        <side-menu  message="{ state.player_settings }"></side-menu>
             </div>
-        </div>
-       
+
+            <accessibility></accessibility> 
+
     </div>
    
 
@@ -225,6 +227,7 @@
     import hearts from './player_files/json/hearts.json';
     import loading from './player_files/json/loading.json';
     import twohand from './player_files/json/twohand.json'; 
+    import Accessibility from './accessibility.riot';
 
     import TaminSDK from './tamkin-sdk.riot';
     const componentElement = document.querySelector('tamkin-player-sdk');
@@ -237,8 +240,8 @@
        components: {
         'tamkin-sdk': TaminSDK,
         'tamkin-sdk1': TaminSDK,
-
-        'Side-Menu':SideMenu
+        'Side-Menu':SideMenu,
+        'accessibility':Accessibility,
       },
      state : {
       player_settings: {},
@@ -308,6 +311,11 @@
       }
     }
   </script>
-
+  <style>
+    /* accessibility */
+    :host #collapseLang .list-group-item.active::before {
+        background-image: url('./images/check.svg');
+    }
+</style>
 
 </my-component>
