@@ -1,0 +1,108 @@
+<accessibility>
+
+    <div>
+        <div>
+            <div class="accessibility-icon-container">
+                <div class="tp-accessibility">
+                    <img src="./images/accessibility.svg">
+                </div>
+                <div class="tp-accessibility-text">
+                    Accessibility
+                </div>
+                <div class="tp-accessibility-actions">
+                    <img data-bs-toggle="modal" data-bs-target="#translateModal" class="access-video" src="./images/access-video.svg" alt="">
+                    <span class="mx-2"></span>
+                    <img class="tp-accessibility-sidebar-open access-pointer" src="./images/access-pointer.svg" alt="">
+                </div>
+            </div>
+        </div>
+        
+        <accessibility-sidebar></accessibility-sidebar>
+        <div id="sidebody"></div>
+        
+        <translation></translation>
+
+    </div>
+
+    <!-- <script src="./player_files/accessibility/accessibility.js"></script> -->
+    <script>
+        // this puts svg images inside file3D/images. see webpack.config.js 
+        const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
+        const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+        
+        import "@lottiefiles/lottie-player";
+        import loader from "/src/player_files/images/h.svg"
+        import handload from '/src/player_files/json/handload.json';
+        import hearts from '/src/player_files/json/hearts.json';
+        import loading from '/src/player_files/json/loading.json';
+        import twohand from '/src/player_files/json/twohand.json';
+        
+        import "/src/player_files/accessibility/bootstrap.min.js";
+        import "/src/player_files/accessibility/accessibility.js";
+        import "/src/player_files/accessibility/accessibility.css";
+
+        import TaminSDK from '/src/tamkin-sdk-only-player.riot';
+        import AccessibilitySidebar from '/src/accessibility/accessibility-sidebar.riot';
+        import Translation from '/src/accessibility/translation.riot';
+
+        export default {
+            components: {
+                'tamkin-sdk-only-player': TaminSDK,
+                'accessibility-sidebar': AccessibilitySidebar,
+                'translation': Translation,
+            },
+            state: {
+                player_settings: {},
+            },
+            //onBeforeMount(props, state) {
+                // initial state
+                /*this.state = {
+                  player_settings: props.player_settings,
+                }*/
+                /*this.update({
+                  player_settings: props.player_settings
+                })*/
+            // },
+            
+            /*
+            add(e) {
+                e.preventDefault()
+        
+                if (this.state.text) {
+                  this.update({
+                    items: [
+                      ...this.state.items,
+                      // add a new item
+                      {title: this.state.text}
+                    ],
+                    text: ''
+                  })
+                }
+            },
+            toggle(item) {
+                item.done = !item.done
+                // trigger a component update
+                this.update()
+            },*/
+            
+            onMounted() {
+                // accessibility.js contents
+                    
+                // End of accessibility.js
+
+            },
+            onUpdated() {
+            },
+            alert(e) {
+                alert(1)
+            }
+        }
+    </script>
+    
+    <style>
+        /*
+        some styles fot accessibility are in pricipalApp.riot because not working here any styles
+        */
+    </style>
+
+</accessibility>

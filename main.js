@@ -16,17 +16,21 @@ import * as riot from 'riot'
  
  import prin from './src/principalApp.riot'
 // import TaminSDK from './src/tamkin-sdk-only-player.riot'
+ import SamplePage from './src/sample-page.riot'
 
 
 
 // riot.register('tamkin-sdk', TaminSDK)
 riot.register('tamkin-player-sdk', prin)
 
+// sample test page
+riot.register('sample-page', SamplePage)
+riot.mount('sample-page')
 
 
 riot.mount('main-player')
 riot.mount('tamkin-sdk')
-riot.mount('accessibility')
+riot.mount('tamkin-sdk-only-player')
 
 riot.mount('Side-Menu')
 riot.mount('tamkin-player-sdk')

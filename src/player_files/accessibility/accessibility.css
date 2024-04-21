@@ -12,6 +12,7 @@
     --tp-light-2: #E7E7E7;
     --tp-dark: #1E1E1E;
     --tp-border: #C8CFEB;
+    --tp-inactive: #D9D9D9;
 }
 #tamkinPlayerApp .modal{
     --bs-modal-bg: var(--tp-light);
@@ -433,4 +434,53 @@ body.stop{
 }
 #tamkinPlayerApp .no-style-scroll::-webkit-scrollbar{
 	display: none;
+}
+
+/* accessibility features effect on dom */
+/* highlight links */
+a.tp-highlight{
+    transition: all 0.3s ease 0s;
+    text-decoration: underline !important;
+    color: rgb(255, 255, 0) !important;
+    background-color: rgb(0, 0, 0) !important;
+}
+/* text spacing */
+.tp-spacing-1{
+    word-spacing: .16em !important;
+    letter-spacing: .12em !important;
+}
+.tp-spacing-2{
+    word-spacing: .32em !important;
+    letter-spacing: .24em !important;
+}
+.tp-spacing-3{
+    word-spacing: .48em !important;
+    letter-spacing: .36em !important;
+}
+/* line height */
+.tp-lh-1{
+    line-height: 1.5 !important;
+}
+.tp-lh-2{
+    line-height: 2 !important;
+}
+.tp-lh-3{
+    line-height: 3 !important;
+}
+/* text align */
+.tp-text-align-1{
+    text-align: left !important;
+}
+.tp-text-align-2{
+    text-align: right !important;
+}
+.tp-text-align-3{
+    text-align: center !important;
+}
+.tp-text-align-4{
+    text-align: justify !important;
+}
+/* hide images */
+img.tp-hide{
+    visibility: hidden !important;
 }

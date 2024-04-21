@@ -1,12 +1,13 @@
-<my-component>
+<tamkin-sdk-only>
 <!--  
+this component is used for Mobile, Dashboard and transcription player
 todo  
 1- mobile character full screen
 2- loader
 -->
     <!-- layout -->
     
-    <div id="buttons" > 
+    <div id="buttons-only-player" > 
         <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
             direction="1" mode="normal" loop autoplay>
         </lottie-player> -->
@@ -70,8 +71,8 @@ todo
               {
               lang = componentElement.getAttribute('lang');
               }
-              let charWidth;
-              let charHeight;
+              let charWidth = 200;
+              let charHeight = 218;
               if (componentElement)
               {
                 charWidth = componentElement.getAttribute('charWidth');
@@ -334,7 +335,7 @@ function hideClothesVisibility(name) {
    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
 
 
-  function getAdAnimate(text,speed)
+  function getAdAnimate(text,speed=1)
   {
     
       let arr;
@@ -521,7 +522,7 @@ function hideClothesVisibility(name) {
   
   hideLoaders();
   firstanimation();
-  document.getElementById('buttons').style.display = 'block';
+  document.getElementById('buttons-only-player').style.display = 'block';
   URL.revokeObjectURL(workerUrl);
   
   if (callback) {
@@ -601,9 +602,9 @@ function crossfade(actionFrom, actionTo, duration) {
       }
 
 
-      $("#loader").delay(1000).fadeOut();
-      $("#loader-hand").delay(2000).fadeOut();
-      $('body').delay(3000).addClass('player-actived');
+      //$("#loader").delay(1000).fadeOut();
+      //$("#loader-hand").delay(2000).fadeOut();
+      //$('body').delay(3000).addClass('player-actived');
   }
  
           function animate() {
@@ -638,4 +639,4 @@ function crossfade(actionFrom, actionTo, duration) {
       /* h3 { font-size: 120% }  */
     </style>
   
-  </my-component>
+  </tamkin-sdk-only>

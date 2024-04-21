@@ -1,0 +1,418 @@
+<accessibility-controls>
+    <div class="rounded-4 mb-3">
+        <div class="d-flex flex-wrap">
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/screen-reader.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Screen Reader</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/voice.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Voice Navigation</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/contrast.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Smart Contrast</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="highlight-links" onclick={ highlightLinks }>
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/link-simple.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Highlight Links</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="text-spacing" onclick={ textSpacing }>
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/text-spacing-0.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Text Spacing</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/Pause_Circle.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Pause Animation</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/cursor.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Cursor</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/tooltip.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Tooltip</span>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="hide-images" onclick="{hideImages}">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/bigger-text-1.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Hide Images</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="bigger-text" onclick="{biggerText}">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/bigger-text-1.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Bigger Text</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="line-height" onclick="{lineHeight}">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/line-height-0.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Line Height</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item" id="text-align" onclick="{textAlign}">
+                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+                        <img class="feature-img" src="./images/text-align-0.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Text Align</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-3">
+        <button class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-16 font-w500 w-100 h-40px">
+            <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84"><path d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001"></path><path stroke-linejoin="round" d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694"></path></g></svg>
+            Reset All Accessibility Settings
+        </button>
+    </div>
+    
+    <script>
+        export default {
+            state: {
+                textSizeLevel: 0,
+                textSpacingLevel: 0,
+                lineHeightLevel: 0,
+                textAlignLevel: 0,
+                highlightLinks: false,
+            },
+            onMounted() {
+            },
+            updateGlobalStyle() {
+                let styleContent = '';
+                const activeFeatures = this.features.filter(f => f.active);
+                if (activeFeatures) {
+                    switch (activeFeature.id) {
+                        case 'high-contrast':
+                            styleContent = 'body { background-color: #000; color: #fff; }';
+                            break;
+                        case 'light-contrast':
+                            styleContent = 'body { background-color: #fff; color: #000; }';
+                            break;
+                        case 'invert-colors':
+                            styleContent = 'body { filter: invert(100%); }';
+                            break;
+                    }
+                }
+                
+                const styleEl = document.head.querySelector('#global-style') || document.createElement('style');
+                styleEl.id = 'global-style';
+                styleEl.innerHTML = styleContent;
+                document.head.appendChild(styleEl);
+            },
+
+            textSpacing(e) {
+                let $el = $('#tamkinPlayerApp #text-spacing');
+                let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
+                let levelsCount = 3
+                this.state.textSpacingLevel = (this.state.textSpacingLevel + 1) % (levelsCount + 1);
+                if(this.state.textSpacingLevel > 0){
+                    $el.addClass('active');
+                } else {
+                    $el.removeClass('active');
+                }
+                $('.tp-spacing-1, .tp-spacing-2, .tp-spacing-3').removeClass('tp-spacing-1 tp-spacing-2 tp-spacing-3');
+                switch (this.state.textSpacingLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/text-spacing-0.svg');
+                        $el.find('.feature-title').text('Text Spacing');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/text-spacing-1.svg');
+                        $el.find('.feature-title').text('Light Spacing');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-spacing-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/text-spacing-2.svg');
+                        $el.find('.feature-title').text('Moderate Spacing');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-spacing-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/text-spacing-3.svg');
+                        $el.find('.feature-title').text('Heavy Spacing');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-spacing-3');
+                        break;
+                }
+            },           
+            lineHeight(e) {
+                let $el = $('#tamkinPlayerApp #line-height');
+                let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
+                let levelsCount = 3
+                this.state.lineHeightLevel = (this.state.lineHeightLevel + 1) % (levelsCount + 1);
+                if(this.state.lineHeightLevel > 0){
+                    $el.addClass('active');
+                } else {
+                    $el.removeClass('active');
+                }
+                $('.tp-lh-1, .tp-lh-2, .tp-lh-3').removeClass('tp-lh-1 tp-lh-2 tp-lh-3');
+                switch (this.state.lineHeightLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/line-height-0.svg');
+                        $el.find('.feature-title').text('Line Height');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/line-height-1.svg');
+                        $el.find('.feature-title').text('Line Height(1.5x)');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-lh-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/line-height-2.svg');
+                        $el.find('.feature-title').text('Line Height(1.75x)');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-lh-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/line-height-3.svg');
+                        $el.find('.feature-title').text('Line Height(2x)');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-lh-3');
+                        break;
+                }
+            },           
+            textAlign(e) {
+                let $el = $('#tamkinPlayerApp #text-align');
+                let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
+                let levelsCount = 4
+                this.state.textAlignLevel = (this.state.textAlignLevel + 1) % (levelsCount + 1);
+                if(this.state.textAlignLevel > 0){
+                    $el.addClass('active');
+                } else {
+                    $el.removeClass('active');
+                }
+                $('.tp-text-align-1, .tp-text-align-2, .tp-text-align-3, .tp-text-align-4').removeClass('tp-text-align-1 tp-text-align-2 tp-text-align-3 tp-text-align-4');
+                switch (this.state.textAlignLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/text-align-0.svg');
+                        $el.find('.feature-title').text('Line Height');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/text-align-1.svg');
+                        $el.find('.feature-title').text('Align Left');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-text-align-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/text-align-2.svg');
+                        $el.find('.feature-title').text('Align Right');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-text-align-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/text-align-3.svg');
+                        $el.find('.feature-title').text('Align Center');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-text-align-3');
+                        break;
+                    case 4:
+                        $el.find('.feature-img').attr('src', './images/text-align-4.svg');
+                        $el.find('.feature-title').text('Align Justify');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-text-align-4');
+                        break;
+                }
+            },           
+            biggerText(e) {
+                let $el = $('#tamkinPlayerApp #bigger-text');
+                let $affectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
+                let levelsCount = 4
+                this.state.textSizeLevel = (this.state.textSizeLevel + 1) % (levelsCount + 1);
+                if(this.state.textSizeLevel > 0){
+                    $el.addClass('active');
+                    $el.find('.feature-img').attr('src', './images/bigger-text-2.svg');
+                } else {
+                    $el.removeClass('active');
+                    $el.find('.feature-img').attr('src', './images/bigger-text-1.svg');
+                }
+                switch (this.state.textSizeLevel) {
+                    case 0:
+                        $affectedEl.css('zoom', '100%');
+                        break;
+                    case 1:
+                        $affectedEl.css('zoom', '110%');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span><span></span>');
+                        break;
+                    case 2:
+                        $affectedEl.css('zoom', '125%');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span><span></span>');
+                        break;
+                    case 3:
+                        $affectedEl.css('zoom', '135%');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span><span></span>');
+                        break;
+                    case 4:
+                        $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)').css('zoom', '150%');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span></span><span class="active"></span>');
+                        break;
+                }
+            },           
+            highlightLinks(e) {
+                let $el = $('#tamkinPlayerApp #highlight-links');
+                let $affectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
+                this.state.highlightLinks = !this.state.highlightLinks;
+                if(this.state.highlightLinks){
+                    $el.addClass('active');
+                    $affectedEl.find('a').addClass('tp-highlight');
+                } else {
+                    $el.removeClass('active');
+                    $('a.tp-highlight').removeClass('tp-highlight');
+                }
+            },            
+            hideImages(e) {
+                let $el = $('#tamkinPlayerApp #hide-images');
+                let $affectedEl = $('body img:not(tamkin-player-sdk img, #tamkinPlayerApp img)')
+                this.state.hideImages = !this.state.hideImages;
+                if(this.state.hideImages){
+                    $el.addClass('active');
+                    $affectedEl.addClass('tp-hide');
+                } else {
+                    $el.removeClass('active');
+                    $affectedEl.removeClass('tp-hide');
+                }
+            },            
+            toggleContrast(mode) {
+                const body = document.querySelector('body');
+                body.className = mode;  // Set the class to toggle styles
+            },
+            detectLanguage(text) {
+                const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDCF\uFDF0-\uFDFF\uFE70-\uFEFF]/;
+                return arabicRegex.test(text) ? 'ar' : 'en';
+            },
+
+            readAloud() {
+                const text = document.getElementById('sample-text').textContent;
+                const language = this.detectLanguage(text);
+                const speech = new SpeechSynthesisUtterance(text);
+                
+                // Fetch voices and set the appropriate one based on detected language.
+                window.speechSynthesis.onvoiceschanged = function() {
+                    const voices = window.speechSynthesis.getVoices();
+                    const voice = voices.find(voice => voice.lang.startsWith(language));
+                    if (voice) {
+                        speech.voice = voice;
+                    } else {
+                        console.log('No voice available for detected language: ' + language);
+                    }
+                    window.speechSynthesis.speak(speech);
+                };
+
+                // Ensure voices are loaded.
+                if (speechSynthesis.getVoices().length === 0) {
+                    window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); // trigger voice loading
+                } else {
+                    window.speechSynthesis.onvoiceschanged();
+                }
+            },
+        }
+    </script>
+
+    <style>
+    /*
+        .high-contrast {
+            background-color: #000;
+            color: #fff;
+        }
+        .light-contrast {
+            background-color: #fff;
+            color: #000;
+        }
+        .invert-colors {
+            filter: invert(100%);
+        }
+        */
+        .accessibility-item.active > div {
+            border: 1px solid var(--tp-primary);
+            position: relative;
+            background-color: var(--tp-primary-light)!important;
+        }
+        .accessibility-item.active > div:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 14px;
+            background-image: url('./images/feature-check.svg');
+            width: 24px;
+            height: 24px;
+        }
+        .accessibility-item .feature-levels {
+            height: 18px;
+        }
+        .accessibility-item .feature-levels > div {
+            display: none;
+        }
+        .accessibility-item.active .feature-levels > div {
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80px;
+        }
+        #text-spacing.accessibility-item.active .feature-levels > div,
+        #line-height.accessibility-item.active .feature-levels > div {
+            width: 60px;
+        }
+        .accessibility-item.active .feature-levels > div span {
+            background: var(--tp-inactive);
+            width: 15%;
+            height: 5px;
+            border-radius: 10px;
+        }
+        .accessibility-item.active .feature-levels > div span.active {
+            width: 40%;
+            background-color: var(--tp-primary);
+        }
+    </style>
+</accessibility-controls>
