@@ -1,3 +1,37 @@
+/* start dyslexia-friendly font */
+@font-face {
+    font-family: 'UDF';
+    src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff"),
+    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'UDF';
+    src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff"),
+    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff");
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'UDF';
+    src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff"),
+    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff");
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'UDF';
+    src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff"),
+    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff");
+    font-weight: bold;
+    font-style: italic;
+}
+/* end dyslexia-friendly font */
+
 #tamkinPlayerApp {
     --tp-accessibility-icon-width: 48px;
     --tp-accessibility-icon-height: 48px;
@@ -7,7 +41,7 @@
     --tp-primary-border: #3cd8cb;
     --tp-primary-light: #F2FBF9;
     --tp-secondary: #F2F2F2;
-    --tp-accessibility-sidebar-width: 440px;
+    --tp-accessibility-sidebar-width: 360px;
     --tp-light: #F6F6F6;
     --tp-light-2: #E7E7E7;
     --tp-dark: #1E1E1E;
@@ -90,6 +124,9 @@
 #tamkinPlayerApp .tp-text-secondary {
     color: var(--tp-secondary);
 }
+#tamkinPlayerApp .cursor-pointer {
+    cursor: pointer;
+}
 #tamkinPlayerApp .font-12 {
     font-size: 12px;
 }
@@ -98,6 +135,9 @@
 }
 #tamkinPlayerApp .font-14 {
     font-size: 14px;
+}
+#tamkinPlayerApp .font-15 {
+    font-size: 15px;
 }
 #tamkinPlayerApp .font-16 {
     font-size: 16px;
@@ -180,20 +220,6 @@
     background-color: var(--tp-primary);
     color: white;
 }
-#tamkinPlayerApp #collapseProfile .profile-item {
-    cursor: pointer;
-    margin-bottom: .75rem;
-}
-#tamkinPlayerApp #collapseProfile .profile-item:nth-last-child(1), #tamkinPlayerApp #collapseProfile .profile-item:nth-last-child(2) {
-    margin-bottom: 0;
-}
-#tamkinPlayerApp #collapseProfile .profile-item > div {
-    background-color: #F7F7F7;
-}
-#tamkinPlayerApp #collapseProfile .profile-item.active > div {
-    background-color: var(--tp-primary);
-    color: white;
-}
 #tamkinPlayerApp #collapseLang .list-group-item.active {
     background-color: var(--tp-primary-light);
     border-color: var(--tp-primary-light);
@@ -213,22 +239,6 @@
     background-repeat: no-repeat;
 }
 
-#tamkinPlayerApp .accessibility-item:nth-child(even) {
-    padding-inline-start: .5rem;
-}
-#tamkinPlayerApp .accessibility-item:nth-child(odd) {
-    padding-inline-end: .5rem;
-}
-#tamkinPlayerApp .accessibility-item {
-    cursor: pointer;
-    margin-bottom: 1rem;
-}
-#tamkinPlayerApp .accessibility-item:nth-last-child(1), #tamkinPlayerApp .accessibility-item:nth-last-child(2) {
-    margin-bottom: 0;
-}
-#tamkinPlayerApp .accessibility-item > div {
-    background-color: white;
-}
 /* media tabs */
 #tamkinPlayerApp #translateModal #mediaTabs .nav-link{
     color: var(--tp-dark);
@@ -303,6 +313,9 @@
     align-items: center;
 }
 /* outside icons */
+.accessibility-icon-container * {
+    z-index: 10;
+}
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility-actions {
     display: none;
     position: fixed;
@@ -369,7 +382,7 @@
 	background-color: var(--tp-secondary);
 	transition: 0.7s;
 }
-#tamkinPlayerApp .rtl .tp-accessibility-sidebar{
+#tamkinPlayerApp .tp-accessibility-sidebar.ltr{
   right: auto;
   left: calc(var(--tp-accessibility-sidebar-width) * -1);
   /* border-radius: 0 12px 12px 0; */
@@ -377,24 +390,84 @@
 #tamkinPlayerApp .tp-accessibility-sidebar.active{
 	right: 0;
 }
-#tamkinPlayerApp .rtl .tp-accessibility-sidebar.active{
+#tamkinPlayerApp .tp-accessibility-sidebar.ltr.active{
   right: auto;
   left: 0;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar.oversized{
+    /*--tp-accessibility-sidebar-width: 440px;*/
+    zoom: 120%;
 }
 /* sidebar header */
 #tamkinPlayerApp .tp-accessibility-sidebar-header{
 	border-radius: 0 0 12px 12px;
 	height: 56px;
 }
+#tamkinPlayerApp .tp-modal-header{
+	border-radius: 0 0 12px 12px;
+    /* text-white tp-bg-primary border-bottom p-4 d-flex align-items-center justify-content-between */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.3rem 1rem;
+    background-color: var(--tp-primary);
+}
 #tamkinPlayerApp .tp-accessibility-sidebar-footer{
 	height: 85px;
     background-size: cover;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar-body{
-	height: calc(100vh - 56px - 85px);
+	height: calc(100% - 56px - 85px);
 	overflow-x: hidden;
 	overflow-y: scroll
 }
+/* page structure modal */
+#tamkinPlayerApp #pageStructureModal .modal-body{
+    padding: 0;
+    max-height: calc(100vh - 205px);
+    overflow: auto;
+}
+#tamkinPlayerApp #pageStructureModal #pageStructureTabs .nav-link{
+    background: none !important;
+    border: none;
+    color: #878787;
+    margin: auto;
+    width: 100%;
+    font-size: 17px;
+}
+#tamkinPlayerApp #pageStructureModal #pageStructureTabs .nav-link.active{
+    border-bottom: 3px solid var(--tp-primary);
+    color: var(--tp-primary);
+    font-weight: 600;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container{
+    padding: 8px 18px;
+    height: 60px;
+    align-content: center;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container .heading-link{
+    height: 100%;
+    display: block;
+    align-content: center;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container:hover{
+    background-color: #ebebeb;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container .heading-icon{
+    background-color: var(--tp-primary);
+    color: white;
+    padding: 5px;
+    margin-inline-end: 10px;
+    border-radius: 5px;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container .link-heading-icon{
+    margin-inline-end: 10px;
+}
+#tamkinPlayerApp #pageStructureModal .heading-link-container .heading-title{
+    color: #077BBAD1;
+}
+
 /* #tamkinPlayerApp .tp-accessibility-sidebar-close{
 	width: 48px;
 	height: 48px;
@@ -435,8 +508,66 @@ body.stop{
 #tamkinPlayerApp .no-style-scroll::-webkit-scrollbar{
 	display: none;
 }
+/* Style the sidebar scrollbar */
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll {
+    scrollbar-color: transparent transparent; /* For Firefox */
+    scrollbar-width: thin;
+    transition: scrollbar-color 0.3s ease; /* Transition for Firefox */
+}
+/* Style the scrollbar itself (the track) */
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll::-webkit-scrollbar {
+    background-color: transparent; /* Initially set to transparent */
+    transition: background-color 0.3s ease; /* Smooth transition on hover */
+    width: 10px; /* Set the width of the scrollbar */
+}
+/* Style the draggable part of the scrollbar (the thumb) */
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll::-webkit-scrollbar-thumb {
+    background-color: transparent; /* Scrollbar color */
+    border-radius: 6px; /* Rounded corners for the thumb */
+    border: 2px solid transparent; /* Makes room for margin */
+    background-clip: padding-box; /* Ensures the border doesn't overlap the background color */
+}
+#tamkinPlayerApp .tp-accessibility-sidebar:hover .tp-style-scroll{
+    scrollbar-color: var(--tp-primary) #e8e8e8;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar:hover .tp-style-scroll::-webkit-scrollbar{
+    background-color: #f0f0f0;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar:hover .tp-style-scroll::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: var(--tp-primary);
+}
+/* Style the top and bottom buttons (if present) - Not all browsers support styling these */
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll::-webkit-scrollbar-button {
+    /* display: none; */
+}
+/* Round caps for the top and bottom parts of the scrollbar */
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll::-webkit-scrollbar-button:single-button:vertical:decrement {
+    background-color: #c1c1c1; /* Button color */
+    border-radius: 10px 10px 0 0; /* Rounded top */
+    /* display: none; */
+}
 
+#tamkinPlayerApp .tp-accessibility-sidebar .tp-style-scroll::-webkit-scrollbar-button:single-button:vertical:increment {
+    background-color: #c1c1c1; /* Button color */
+    border-radius: 0 0 10px 10px; /* Rounded bottom */
+    /* display: none; */
+}
 /* accessibility features effect on dom */
+/* bigger text */
+.tp-bigger-text-1{
+    zoom: 110%
+}
+.tp-bigger-text-2{
+    zoom: 125%
+}
+.tp-bigger-text-3{
+    zoom: 135%
+}
+.to-bigger-text-4{
+    zoom: 150%
+}
+
 /* highlight links */
 a.tp-highlight{
     transition: all 0.3s ease 0s;
@@ -470,17 +601,171 @@ a.tp-highlight{
 /* text align */
 .tp-text-align-1{
     text-align: left !important;
+    justify-content: left !important;
 }
 .tp-text-align-2{
     text-align: right !important;
+    justify-content: right !important;
 }
 .tp-text-align-3{
     text-align: center !important;
+    justify-content: center !important;
 }
 .tp-text-align-4{
     text-align: justify !important;
+    justify-content: justify !important;
 }
 /* hide images */
-img.tp-hide{
+.tp-hide-image{
+    background-image: none !important;
+}
+img.tp-hide-image{
     visibility: hidden !important;
+}
+/* contrast */
+/* invert colors */
+.tp-contrast-1{
+    filter: invert(100%);
+    -webkit-filter: invert(100%);
+}
+/* dark contrast */
+:not(a,img).tp-contrast-2{
+    background-color: rgb(0, 0, 0) !important;
+    border-color: rgb(255, 255, 255) !important;
+    color: rgb(80, 208, 160) !important;
+}
+a.tp-contrast-2{
+    background-color: rgb(0, 0, 0) !important;
+    border-color: rgb(255, 255, 255) !important;
+    color: rgb(252, 255, 60) !important;
+}
+/* light contrast */
+:not(a,img).tp-contrast-3{
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgb(0, 0, 0) !important;
+    color: rgb(0, 0, 0) !important;
+}
+a.tp-contrast-3{
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgb(0, 0, 0) !important;
+    color: rgb(0, 0, 211) !important;
+}
+/* saturation */
+.tp-saturation-1{
+    filter: saturate(0.5) !important;
+    -webkit-filter: saturate(0.5) !important;
+}
+.tp-saturation-2{
+    filter: saturate(3) !important;
+    -webkit-filter: saturate(3) !important;
+}
+.tp-saturation-3{
+    filter: saturate(0) !important;
+    -webkit-filter: saturate(0) !important;
+}
+/* cursor */
+/* white big cursor */
+.tp-cursor-1, .tp-cursor-1 * {
+    cursor: url(https://p.tamkin.app/accessibility/assets/arrow-large.svg), auto !important;
+}
+/* black big cursor */
+.tp-cursor-2, .tp-cursor-2 * {
+    cursor: url(https://p.tamkin.app/accessibility/assets/arrow-large-black.svg), auto !important;
+}
+/* reading mask */
+.tp-reading-mask {
+    position: fixed;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 10000;
+}
+.tp-reading-mask#top-mask {
+    top: 0;
+    border-bottom: 10px solid darkblue;
+}
+.tp-reading-mask#bottom-mask {
+    bottom: 0;
+    border-top: 10px solid #35C0B4;
+}
+/* reading guide */
+.tp-reading-guide {
+    position: fixed;
+    /* left: 0; */
+    /* right: 0; */
+    background-color: black;
+    height: 8px;
+    border: 4px solid yellow;
+    border-radius: 10px;
+    max-width: 100%;
+    width: 530px;
+    pointer-events: none; /* Ensures the line doesn't interfere with text selection */
+    z-index: 10000;
+}
+.tp-reading-guide .marker {
+    position: fixed;
+    pointer-events: none; /* Ensures the marker doesn't interfere with text selection */
+}
+
+.tp-reading-guide .marker::before {
+    content: "";
+    bottom: 100%;
+    left: 50%;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-bottom-color: #fff300;
+    border-width: 17px;
+    margin-left: -17px;
+}
+.tp-reading-guide .marker::after {
+    content: "";
+    bottom: 100%;
+    left: 50%;
+    border: solid transparent;
+    height: 0;
+    width: 0;
+    position: absolute;
+    pointer-events: none;
+    border-bottom-color: #000;
+    border-width: 14px;
+    margin-left: -14px;
+}
+/* tooltip */
+.tp-tooltip-container {
+    display: none;
+    white-space: nowrap;
+    position: absolute !important;
+    box-sizing: border-box !important;
+    border: solid 2px #fff !important;
+    background: #34394d !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 17px !important;
+    border-radius: 10px;
+    padding: 13px 18px;
+    box-shadow: 0 0 15px rgba(66, 73, 96, .4);
+    height: auto !important;
+    z-index: 2147483647;
+    pointer-events: none;
+}
+
+/* dyslexia friendly */
+.tp-dyslexia-friendly-1 {
+    font-family: 'UDF', sans-serif;
+}
+.tp-dyslexia-friendly-2 {
+    font-family: Arial, serif
+}
+/* pause animation */
+.tp-animation-paused {
+    /* transition: all 0s steps(1) 0s; */
+    transition-timing-function: step-end !important;
+    transition-duration: 0s !important;
+    animation-timing-function: step-end !important;
+    animation-iteration-count: 1 !important;
+    animation-duration: 0s !important;
+    animation: none !important;
 }

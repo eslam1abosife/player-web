@@ -1,166 +1,549 @@
 <accessibility-controls>
     <div class="rounded-4 mb-3">
         <div class="d-flex flex-wrap">
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.screenReader ? 'active' : ''}" id="screen-reader" onclick="{screenReader}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <!--  <div class="rounded-circle tp-icon lg tp-bg-secondary">  -->
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/screen-reader.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Screen Reader</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Screen Reader</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.voiceNavigation ? 'active' : ''}" id="voice-navigation" onclick="{voiceNavigation}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/voice.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Voice Navigation</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Voice Navigation</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
-                        <img class="feature-img" src="./images/contrast.svg" alt="">
+            <div class="col-6 accessibility-item {state.contrastLevel ? 'active' : ''}" id="contrast" onclick={ contrast }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/contrast-0.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Smart Contrast</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Contrast +</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item" id="highlight-links" onclick={ highlightLinks }>
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.smartContrast ? 'active' : ''}" id="smart-contrast" onclick={ smartContrast }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/smart-contrast.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Smart Contrast</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.highlightLinks ? 'active' : ''}" id="highlight-links" onclick={ highlightLinks }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/link-simple.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Highlight Links</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Highlight Links</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item" id="text-spacing" onclick={ textSpacing }>
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.textSpacingLevel ? 'active' : ''}" id="text-spacing" onclick={ textSpacing }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/text-spacing-0.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Text Spacing</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Text Spacing</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.pauseAnimation ? 'active' : ''}" id="pause-animation" onclick={ pauseAnimation }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/Pause_Circle.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Pause Animation</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Pause Animation</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
-                        <img class="feature-img" src="./images/cursor.svg" alt="">
+            <div class="col-6 accessibility-item {state.cursorLevel ? 'active' : ''}" id="cursor" onclick={ cursor }>
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/cursor-0.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Cursor</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Cursor</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.tpTooltip ? 'active' : ''}" id="tp-tooltip" onclick="{tpTooltip}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/tooltip.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Tooltip</span>
-                </div>
-            </div>
-            <div class="col-6 accessibility-item" id="hide-images" onclick="{hideImages}">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
-                        <img class="feature-img" src="./images/bigger-text-1.svg" alt="">
-                    </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Hide Images</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Tooltip</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item" id="bigger-text" onclick="{biggerText}">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
-                        <img class="feature-img" src="./images/bigger-text-1.svg" alt="">
+            <div class="col-6 accessibility-item {state.hideImages ? 'active' : ''}" id="hide-images" onclick="{hideImages}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/hide-images.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Bigger Text</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Hide Images</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item" id="line-height" onclick="{lineHeight}">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.biggerTextLevel ? 'active' : ''}" id="bigger-text" onclick="{biggerText}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/bigger-text-1.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Bigger Text</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.saturationLevel ? 'active' : ''}" id="saturation" onclick="{saturation}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/saturation-0.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Saturation</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.dictionary ? 'active' : ''}" id="dictionary" onclick="{dictionary}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/dictionary.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Dictionary</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.dyslexiaFriendlyLevel ? 'active' : ''}" id="dyslexia-friendly" onclick="{dyslexiaFriendly}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/df-0.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Dyslexia Friendly</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.pageStructure ? 'active' : ''}" id="page-structure" onclick="{pageStructure}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="./images/page-structure.svg" alt="">
+                    </div>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Page Structure</span>
+                    <div class="feature-levels"><div></div></div>
+                </div>
+            </div>
+            <div class="col-6 accessibility-item {state.lineHeightLevel ? 'active' : ''}" id="line-height" onclick="{lineHeight}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/line-height-0.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Line Height</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Line Height</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
-            <div class="col-6 accessibility-item" id="text-align" onclick="{textAlign}">
-                <div class="rounded-4 p-3 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg tp-bg-secondary mb-2">
+            <div class="col-6 accessibility-item {state.textAlignLevel ? 'active' : ''}" id="text-align" onclick="{textAlign}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
                         <img class="feature-img" src="./images/text-align-0.svg" alt="">
                     </div>
-                    <span class="feature-title ps-2 font-18 font-w400 mb-0 align-content-center">Text Align</span>
+                    <span class="feature-title ps-2 font-15 font-w500 mb-2 align-content-center">Text Align</span>
                     <div class="feature-levels"><div></div></div>
                 </div>
             </div>
         </div>
     </div>
     <div class="mb-3">
-        <button class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-16 font-w500 w-100 h-40px">
+        <button onclick="{resetAccessibilitySettings}" class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-16 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84"><path d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001"></path><path stroke-linejoin="round" d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694"></path></g></svg>
             Reset All Accessibility Settings
         </button>
     </div>
-    
+
     <script>
         export default {
             state: {
-                textSizeLevel: 0,
+                biggerTextLevel: 0,
                 textSpacingLevel: 0,
                 lineHeightLevel: 0,
                 textAlignLevel: 0,
+                contrastLevel: 0,
+                saturationLevel: 0,
+                cursorLevel: 0,
+                dyslexiaFriendlyLevel: 0,
+                pauseAnimation: false,
                 highlightLinks: false,
+                tpTooltip: false,
+            },
+            resetAccessibilitySettings() {
+                this.update({
+                    biggerTextLevel: 0,
+                    textSpacingLevel: 0,
+                    lineHeightLevel: 0,
+                    textAlignLevel: 0,
+                    contrastLevel: 0,
+                    saturationLevel: 0,
+                    cursorLevel: 0,
+                    dyslexiaFriendlyLevel: 0,
+                    pauseAnimation: false,
+                    highlightLinks: false,
+                    tpTooltip: false,
+                });
+                let addedClassesSelector = '.tp-bigger-text-1, .tp-bigger-text-2, .tp-bigger-text-3, .tp-bigger-text-4, .tp-animation-paused, .tp-dyslexia-friendly-1, .tp-dyslexia-friendly-2, .tp-cursor-1, .tp-cursor-2, .tp-saturation-1, .tp-saturation-2, .tp-saturation-3, .tp-contrast-2, .tp-contrast-3, .tp-spacing-1, .tp-spacing-2, .tp-spacing-3, .tp-lh-1, .tp-lh-2, .tp-lh-3, .tp-text-align-1, .tp-text-align-2, .tp-text-align-3, .tp-text-align-4, .tp-hide-image'
+                let addedClasses = 'tp-bigger-text-1 tp-bigger-text-2 tp-bigger-text-3 tp-bigger-text-4 tp-animation-paused tp-dyslexia-friendly-1 tp-dyslexia-friendly-2 tp-cursor-1 tp-cursor-2 tp-saturation-1 tp-saturation-2 tp-saturation-3 tp-contrast-2 tp-contrast-3 tp-spacing-1 tp-spacing-2 tp-spacing-3 tp-lh-1 tp-lh-2 tp-lh-3 tp-text-align-1 tp-text-align-2 tp-text-align-3 tp-text-align-4 tp-hide-image'
+                $(addedClassesSelector).removeClass(addedClasses);
+
             },
             onMounted() {
-            },
-            updateGlobalStyle() {
-                let styleContent = '';
-                const activeFeatures = this.features.filter(f => f.active);
-                if (activeFeatures) {
-                    switch (activeFeature.id) {
-                        case 'high-contrast':
-                            styleContent = 'body { background-color: #000; color: #fff; }';
-                            break;
-                        case 'light-contrast':
-                            styleContent = 'body { background-color: #fff; color: #000; }';
-                            break;
-                        case 'invert-colors':
-                            styleContent = 'body { filter: invert(100%); }';
-                            break;
+                $(document).ready(function() {
+                    window.pageStructureModal = $('#pageStructureModal');
+                    window.translationModal = new bootstrap.Modal(window.pageStructureModal[0],{});
+                    // Function to handle scrolling to clicked item
+                    function scrollToItem(selector) {
+                        console.log(selector, $(selector));
+                        $('html, body').animate({
+                        scrollTop: $(selector).offset().top - 100 // Adjust for navbar height
+                        }, 500);
                     }
-                }
-                
-                const styleEl = document.head.querySelector('#global-style') || document.createElement('style');
-                styleEl.id = 'global-style';
-                styleEl.innerHTML = styleContent;
-                document.head.appendChild(styleEl);
-            },
+                    // Handle clicking on headings
+                    $(document).on('click', '#headingsList li', function() {
+                        var headingText = $(this).find('.heading-title').text();
+                        let tagName = $(this).find('a').data('level');
+                        scrollToItem(tagName + ':contains("' + headingText + '")'); // Scroll to matching heading
+                        window.translationModal.hide();
+                    });
+                    // Handle clicking on landmarks
+                    $(document).on('click', '#landmarksList li', function() {
+                        var landmarkTag = $(this).text();
+                        scrollToItem(landmarkTag); // Scroll to matching landmark
+                        window.translationModal.hide();
+                    });
+                });
+                // end page structure
 
+
+
+                // open accessibility menu
+                $(document).on('keydown', function(event) {
+                    if (event.ctrlKey && event.key.toLowerCase() === 'u') {
+                        event.preventDefault();
+                        window.toggleAccessibility();
+                    }
+                });
+
+                // TOOLTIP
+                function tpTooltipInit($this) {
+                    
+                    $('body').append('<div class="tp-tooltip-container"></div>');
+                    var $tooltip = $('.tp-tooltip-container');
+                    // Function to update and position the tooltip
+                    function updateTooltip(text, x, y) {
+                        $tooltip.text(text).css({
+                            'left': x + 20 + 'px', // Offset by 20px from cursor
+                            'top': y + 20 + 'px'
+                        }).show();
+                    }
+                    //var $this = this
+                    $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function(event) {
+                        console.log()
+                        if(!$this.state.tpTooltip) return;
+                        // Check if the attribute has a value
+                        var attrValue = $(this).attr('aria-label') || $(this).attr('aria-labelledby') || $(this).attr('aria-describedby') || $(this).attr('alt') || $(this).attr('title');
+                        if (attrValue) {
+                            updateTooltip(attrValue, event.pageX, event.pageY);
+                        }
+                    }, function() {
+                        if(!$this.state.tpTooltip) return;
+                        $tooltip.hide(); // Hide tooltip when not hovering
+                    });
+                }
+                tpTooltipInit(this);
+            },
+            tpTooltip(e) {
+                let $el = $('#tamkinPlayerApp #tp-tooltip');
+                let $affectedEl = $('[alt], [aria-label], [title]')
+                this.update({tpTooltip: !this.state.tpTooltip});
+            },
+            pageStructureHandler() {
+                // Clear previous content
+                $('#headingsList').empty();
+                $('#landmarksList').empty();
+                $('#linksList').empty();
+                
+                // Get all headings and append to the modal
+                $(':not(#tamkinPlayerApp *):header').each(function(index) {
+                    console.log(this, $(this).prop('tagName'));
+                    var level = $(this).prop('tagName');
+                    var text = $(this).text();
+                    var $headingItem = $(`<li class="heading-link-container">
+                    <a href="javascript:void(0)" class="heading-link" data-level="${level.toLowerCase()}">
+                        <span class="heading-icon">${level}</span> <span class="heading-title">${text}</span>
+                    </a>
+                    </li>`);
+                    $('#headingsList').append($headingItem);
+                });
+
+                // Get all landmarks and append to the modal
+                $('main, header, footer, nav, section, article, aside, form').not('#tamkinPlayerApp *').each(function(index) {
+                    var tagName = $(this).prop('tagName').toLowerCase();
+                    tagName = tagName[0].toUpperCase() + tagName.slice(1).toLowerCase();
+                    var text = $(this).text().trim().substring(0, 50);
+                    text = text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : text;
+                    var $landmarkItem = $(`<li class="heading-link-container">
+                        <a href="javascript:void(0)" class="heading-link">
+                            <img class="link-heading-icon" src="./images/landmark.svg" /> <span class="heading-title">${tagName}: ${text}</span>
+                        </a>
+                        </li>`);
+                    $('#landmarksList').append($landmarkItem);
+                });
+                // Get all links and append to the modal
+                $('a:not(#tamkinPlayerApp *)').each(function(index) {
+                    var href = $(this).attr('href');
+                    var text = $(this).text();
+                    var target = $(this).attr('target');
+                    var targetAttr = target ? `target="${target}"` : '';
+                    $('#linksList').append(`<li class="heading-link-container">
+                        <a href="${href}" class="heading-link" ${targetAttr}>
+                            <img class="link-heading-icon" src="./images/link.svg" /> <span class="heading-title">${text}</span>
+                        </a>
+                    </li>`);
+                });
+
+                // Show the modal
+                window.translationModal.show();
+            },
+            pageStructure(e) {
+                let $el = $('#tamkinPlayerApp #page-structure');
+                this.update({pageStructure: !this.state.pageStructure});
+                if(this.state.pageStructure){
+                    this.pageStructureHandler();
+                }
+            },
+            pauseAnimation(e) {
+                let $el = $('#tamkinPlayerApp #pause-animation');
+                let $affectedEl = $('*')
+                this.update({pauseAnimation: !this.state.pauseAnimation})
+                if(this.state.pauseAnimation){
+                    //$affectedEl.css('animation-play-state', 'paused')
+                    $affectedEl.addClass('tp-animation-paused');
+
+                    // $('*').css('animation-play-state', 'paused');
+                    // $('*').css('-webkit-animation-play-state', 'paused');
+                    // $('*').css('transition-play-state', 'paused');
+                    // $('*').css('-webkit-transition-play-state', 'paused');
+
+                    // Pause all videos and audios
+                    $('video, audio').each(function() {
+                        this.pause();
+                    });
+
+                    // Pause Lottie animations if they exist
+                    if (window.lottieAnimations) {
+                        window.lottieAnimations.forEach(animation => animation.pause());
+                    }
+
+                    // Stop WOW.js animations if WOW is used
+                    if (window.wow) {
+                        $('.wow').css('visibility', 'hidden'); // Hide all WOW elements
+                        window.wow.stop(); // Stop WOW.js from revealing new animations
+                    }
+                } else {
+                    // $affectedEl.css('animation-play-state', 'running')
+                    $affectedEl.removeClass('tp-animation-paused');
+                }
+            },
+            dyslexiaFriendly(e) {
+                let $el = $('#tamkinPlayerApp #dyslexia-friendly');
+                let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
+                let levelsCount = 2
+                this.update({dyslexiaFriendlyLevel: (this.state.dyslexiaFriendlyLevel + 1) % (levelsCount + 1)});
+                $('.tp-dyslexia-friendly-1, .tp-dyslexia-friendly-2').removeClass('tp-dyslexia-friendly-1 tp-dyslexia-friendly-2');
+                switch (this.state.dyslexiaFriendlyLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/df-0.svg');
+                        $el.find('.feature-title').text('Dyslexia Friendly');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/df-1.svg');
+                        $el.find('.feature-title').text('Dyslexia Friendly');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-dyslexia-friendly-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/df-2.svg');
+                        $el.find('.feature-title').text('Legible Fonts');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-dyslexia-friendly-2');
+                        break;
+                }
+            },
+            cursor(e) {
+                let $el = $('#tamkinPlayerApp #cursor');
+                let $affectedEl = $('html')
+                let levelsCount = 4
+                this.update({cursorLevel: (this.state.cursorLevel + 1) % (levelsCount + 1)});
+                // reset
+                $('.tp-cursor-1, .tp-cursor-2').removeClass('tp-cursor-1 tp-cursor-2');
+                $(document).off('mousemove', this.readingMaskListener);
+                $(document).off('mousemove', this.readingGuideListener);
+                if(window.$topMask) window.$topMask.remove();
+                if(window.$bottomMask) window.$bottomMask.remove();
+                if(window.$readingGuide) window.$readingGuide.remove();
+
+                switch (this.state.cursorLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/cursor-0.svg');
+                        $el.find('.feature-title').text('Cursor');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/cursor-1.svg');
+                        $el.find('.feature-title').text('White Big Cursor');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-cursor-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/cursor-1.svg');
+                        $el.find('.feature-title').text('Black Big Cursor');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-cursor-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/cursor-2.svg');
+                        $el.find('.feature-title').text('Reading Mask');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span><span></span>');
+                        this.readingMask();
+                        break;
+                    case 4:
+                        $el.find('.feature-img').attr('src', './images/cursor-3.svg');
+                        $el.find('.feature-title').text('Reading Guide');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span></span><span class="active"></span>');
+                        this.readingGuide();
+                        break;
+                }
+            },
+            readingMaskListener(e) {
+                let maskHeight = 100;  // Height of the unmasked area
+                let topMaskHeight = e.clientY - maskHeight / 2;
+                let bottomMaskHeight = window.innerHeight - e.clientY - maskHeight / 2;
+                window.$topMask.css({
+                    'height': `${Math.max(0, topMaskHeight)}px`,
+                    'bottom': `${e.clientY + maskHeight / 2}px`
+                });
+                window.$bottomMask.css({
+                    'height': `${Math.max(0, bottomMaskHeight)}px`,
+                    'top': `${e.clientY + maskHeight / 2}px`
+                });
+            },
+            readingMask() {
+                window.$topMask = $('.tp-reading-mask#top-mask');
+                window.$bottomMask = $('.tp-reading-mask#bottom-mask');
+                if(!window.$topMask.length || !window.$bottomMask.length) {
+                    window.$topMask = $('<div id="top-mask" class="tp-reading-mask"></div>');
+                    $bottomMask = $('<div id="bottom-mask" class="tp-reading-mask"></div>');
+                    $('body').append(window.$topMask, window.$bottomMask);
+                }
+                $(document).mousemove(this.readingMaskListener);
+            },
+             readingGuideListener(e) {
+                var guideWidth = window.$readingGuide.width();
+                var windowWidth = $(window).width();
+                var guideLeft = Math.max(0, Math.min(windowWidth - guideWidth, e.clientX - guideWidth / 2));
+                
+                window.$readingGuide.css({
+                    'top': `${e.clientY - 20}px`,
+                    'left': `${guideLeft}px`
+                });
+                 window.$readingGuideMarker.css({
+                    'top': (e.clientY - 20 + 4) + 'px', // Position above the guide
+                    'left': `${e.clientX}px`,
+                });
+
+            },
+            readingGuide() {
+                window.$readingGuide = $('.tp-reading-guide#tp-reading-guide');
+                if(!window.$readingGuide.length) {
+                    window.$readingGuide = $('<div id="tp-reading-guide" class="tp-reading-guide"><div class="marker"></div></div>');
+                    $('body').append(window.$readingGuide);
+                }
+                window.$readingGuideMarker = $('.tp-reading-guide#tp-reading-guide .marker');
+                $(document).mousemove(this.readingGuideListener);
+            },
+            saturation(e) {
+                let $el = $('#tamkinPlayerApp #saturation');
+                //let $affectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
+                let $affectedEl = $('html')
+                let levelsCount = 3
+                this.update({saturationLevel: (this.state.saturationLevel + 1) % (levelsCount + 1)});
+                $('.tp-saturation-1, .tp-saturation-2, .tp-saturation-3').removeClass('tp-saturation-1 tp-saturation-2 tp-saturation-3');
+                switch (this.state.saturationLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/saturation-0.svg');
+                        $el.find('.feature-title').text('Saturation');
+                        break;
+                    case 1:
+                        $el.find('.feature-img').attr('src', './images/saturation-1.svg');
+                        $el.find('.feature-title').text('Low Saturation');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span>');
+                        $affectedEl.addClass('tp-saturation-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/saturation-2.svg');
+                        $el.find('.feature-title').text('High Saturation');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-saturation-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/saturation-3.svg');
+                        $el.find('.feature-title').text('Desaturate');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-saturation-3');
+                        break;
+                }
+            },   
+            contrast(e) {
+                let $el = $('#tamkinPlayerApp #contrast');
+                //let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
+                //let $invertColorAffectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
+                let $affectedEl = $('body *')
+                let $invertColorAffectedEl = $('html')
+                let levelsCount = 3
+                this.update({contrastLevel: (this.state.contrastLevel + 1) % (levelsCount + 1)});
+                $('.tp-contrast-1, .tp-contrast-2, .tp-contrast-3').removeClass('tp-contrast-1 tp-contrast-2 tp-contrast-3');
+                switch (this.state.contrastLevel) {
+                    case 0:
+                        $el.find('.feature-img').attr('src', './images/contrast-0.svg');
+                        $el.find('.feature-title').text('Contrast +');
+                        break;
+                    case 1:
+                        // invert colors: applied on body not all elements
+                        $el.find('.feature-img').attr('src', './images/contrast-1.svg');
+                        $el.find('.feature-title').text('Invert Colors');
+                        $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span>');
+                        $invertColorAffectedEl.addClass('tp-contrast-1');
+                        break;
+                    case 2:
+                        $el.find('.feature-img').attr('src', './images/contrast-2.svg');
+                        $el.find('.feature-title').text('Dark Contrast');
+                        $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span>');
+                        $affectedEl.addClass('tp-contrast-2');
+                        break;
+                    case 3:
+                        $el.find('.feature-img').attr('src', './images/contrast-3.svg');
+                        $el.find('.feature-title').text('Light Contrast');
+                        $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span>');
+                        $affectedEl.addClass('tp-contrast-3');
+                        break;
+                }
+            },           
             textSpacing(e) {
                 let $el = $('#tamkinPlayerApp #text-spacing');
                 let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
                 let levelsCount = 3
-                this.state.textSpacingLevel = (this.state.textSpacingLevel + 1) % (levelsCount + 1);
-                if(this.state.textSpacingLevel > 0){
-                    $el.addClass('active');
-                } else {
-                    $el.removeClass('active');
-                }
+                this.update({textSpacingLevel: (this.state.textSpacingLevel + 1) % (levelsCount + 1)});
                 $('.tp-spacing-1, .tp-spacing-2, .tp-spacing-3').removeClass('tp-spacing-1 tp-spacing-2 tp-spacing-3');
                 switch (this.state.textSpacingLevel) {
                     case 0:
@@ -191,12 +574,7 @@
                 let $el = $('#tamkinPlayerApp #line-height');
                 let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
                 let levelsCount = 3
-                this.state.lineHeightLevel = (this.state.lineHeightLevel + 1) % (levelsCount + 1);
-                if(this.state.lineHeightLevel > 0){
-                    $el.addClass('active');
-                } else {
-                    $el.removeClass('active');
-                }
+                this.update({lineHeightLevel: (this.state.lineHeightLevel + 1) % (levelsCount + 1)});
                 $('.tp-lh-1, .tp-lh-2, .tp-lh-3').removeClass('tp-lh-1 tp-lh-2 tp-lh-3');
                 switch (this.state.lineHeightLevel) {
                     case 0:
@@ -227,17 +605,12 @@
                 let $el = $('#tamkinPlayerApp #text-align');
                 let $affectedEl = $('body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *)')
                 let levelsCount = 4
-                this.state.textAlignLevel = (this.state.textAlignLevel + 1) % (levelsCount + 1);
-                if(this.state.textAlignLevel > 0){
-                    $el.addClass('active');
-                } else {
-                    $el.removeClass('active');
-                }
+                this.update({textAlignLevel: (this.state.textAlignLevel + 1) % (levelsCount + 1)});
                 $('.tp-text-align-1, .tp-text-align-2, .tp-text-align-3, .tp-text-align-4').removeClass('tp-text-align-1 tp-text-align-2 tp-text-align-3 tp-text-align-4');
                 switch (this.state.textAlignLevel) {
                     case 0:
                         $el.find('.feature-img').attr('src', './images/text-align-0.svg');
-                        $el.find('.feature-title').text('Line Height');
+                        $el.find('.feature-title').text('Text Align');
                         break;
                     case 1:
                         $el.find('.feature-img').attr('src', './images/text-align-1.svg');
@@ -269,32 +642,31 @@
                 let $el = $('#tamkinPlayerApp #bigger-text');
                 let $affectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
                 let levelsCount = 4
-                this.state.textSizeLevel = (this.state.textSizeLevel + 1) % (levelsCount + 1);
-                if(this.state.textSizeLevel > 0){
-                    $el.addClass('active');
+                this.update({biggerTextLevel: (this.state.biggerTextLevel + 1) % (levelsCount + 1)});
+                if(this.state.biggerTextLevel > 0){
                     $el.find('.feature-img').attr('src', './images/bigger-text-2.svg');
                 } else {
-                    $el.removeClass('active');
                     $el.find('.feature-img').attr('src', './images/bigger-text-1.svg');
                 }
-                switch (this.state.textSizeLevel) {
-                    case 0:
-                        $affectedEl.css('zoom', '100%');
-                        break;
+                $('.tp-bigger-text-1, .tp-bigger-text-2, .tp-bigger-text-3, .tp-bigger-text-4').removeClass('tp-bigger-text-1 tp-bigger-text-2 tp-bigger-text-3 tp-bigger-text-4');
+                switch (this.state.biggerTextLevel) {
+                    //case 0:
+                    //    $affectedEl.css('zoom', '100%');
+                    //    break;
                     case 1:
-                        $affectedEl.css('zoom', '110%');
+                        $affectedEl.addClass('tp-bigger-text-1');
                         $el.find('.feature-levels > div').html('<span class="active"></span><span></span><span></span><span></span>');
                         break;
                     case 2:
-                        $affectedEl.css('zoom', '125%');
+                        $affectedEl.addClass('tp-bigger-text-2');
                         $el.find('.feature-levels > div').html('<span></span><span class="active"></span><span></span><span></span>');
                         break;
                     case 3:
-                        $affectedEl.css('zoom', '135%');
+                        $affectedEl.addClass('tp-bigger-text-3');
                         $el.find('.feature-levels > div').html('<span></span><span></span><span class="active"></span><span></span>');
                         break;
                     case 4:
-                        $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)').css('zoom', '150%');
+                        $affectedEl.addClass('tp-bigger-text-4');
                         $el.find('.feature-levels > div').html('<span></span><span></span><span></span><span class="active"></span>');
                         break;
                 }
@@ -302,25 +674,21 @@
             highlightLinks(e) {
                 let $el = $('#tamkinPlayerApp #highlight-links');
                 let $affectedEl = $('body > *:not(tamkin-player-sdk, #tamkinPlayerApp)')
-                this.state.highlightLinks = !this.state.highlightLinks;
+                this.update({highlightLinks: !this.state.highlightLinks});
                 if(this.state.highlightLinks){
-                    $el.addClass('active');
                     $affectedEl.find('a').addClass('tp-highlight');
                 } else {
-                    $el.removeClass('active');
                     $('a.tp-highlight').removeClass('tp-highlight');
                 }
             },            
             hideImages(e) {
                 let $el = $('#tamkinPlayerApp #hide-images');
-                let $affectedEl = $('body img:not(tamkin-player-sdk img, #tamkinPlayerApp img)')
-                this.state.hideImages = !this.state.hideImages;
+                let $affectedEl = $('body *:not(tamkin-player-sdk *, #tamkinPlayerApp *)')
+                this.update({hideImages: !this.state.hideImages});
                 if(this.state.hideImages){
-                    $el.addClass('active');
-                    $affectedEl.addClass('tp-hide');
+                    $affectedEl.addClass('tp-hide-image');
                 } else {
-                    $el.removeClass('active');
-                    $affectedEl.removeClass('tp-hide');
+                    $affectedEl.removeClass('tp-hide-image');
                 }
             },            
             toggleContrast(mode) {
@@ -360,21 +728,33 @@
     </script>
 
     <style>
-    /*
-        .high-contrast {
-            background-color: #000;
-            color: #fff;
+        .accessibility-item:nth-child(even) {
+            padding-inline-start: 4px;
         }
-        .light-contrast {
-            background-color: #fff;
-            color: #000;
+        .accessibility-item:nth-child(odd) {
+            padding-inline-end: 4px;
         }
-        .invert-colors {
-            filter: invert(100%);
+        .accessibility-item {
+            cursor: pointer;
+            margin-bottom: 8px;
         }
-        */
+        .accessibility-item .inner-item {
+            padding: 12px 0;
+        }
+        .accessibility-item:nth-last-child(1), .accessibility-item:nth-last-child(2) {
+            margin-bottom: 0;
+        }
+        .accessibility-item > div {
+            background-color: white;
+            transition: border 0.15s ease;
+            border: 2px solid transparent;
+        }
+        .accessibility-item > div:hover {
+            border: 2px solid var(--tp-primary);
+        }
+
         .accessibility-item.active > div {
-            border: 1px solid var(--tp-primary);
+            border: 2px solid var(--tp-primary);
             position: relative;
             background-color: var(--tp-primary-light)!important;
         }
@@ -388,21 +768,26 @@
             height: 24px;
         }
         .accessibility-item .feature-levels {
-            height: 18px;
+            /*height: 18px;*/
         }
         .accessibility-item .feature-levels > div {
             display: none;
         }
         .accessibility-item.active .feature-levels > div {
-            padding-top: 12px;
+            /* padding-top: 12px;*/
             display: flex;
             justify-content: space-between;
             align-items: center;
             width: 80px;
         }
         #text-spacing.accessibility-item.active .feature-levels > div,
-        #line-height.accessibility-item.active .feature-levels > div {
+        #line-height.accessibility-item.active .feature-levels > div,
+        #saturation.accessibility-item.active .feature-levels > div,
+        #contrast.accessibility-item.active .feature-levels > div {
             width: 60px;
+        }
+        #dyslexia-friendly.accessibility-item.active .feature-levels > div {
+            width: 40px;
         }
         .accessibility-item.active .feature-levels > div span {
             background: var(--tp-inactive);
@@ -413,6 +798,9 @@
         .accessibility-item.active .feature-levels > div span.active {
             width: 40%;
             background-color: var(--tp-primary);
+        }
+        #dyslexia-friendly.accessibility-item.active .feature-levels > div span.active {
+            width: 70%;
         }
     </style>
 </accessibility-controls>

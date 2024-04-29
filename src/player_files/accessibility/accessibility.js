@@ -13,12 +13,10 @@ $(function () {
    
     $('#tamkinPlayerApp .tp-accessibility').on('click', function () {
         if (window.accessibility_actions_opened) {
-            console.log('close accessibility actions');
             $('#tamkinPlayerApp .tp-accessibility-actions').removeClass('active');
             $('#tamkinPlayerApp .tp-accessibility img').attr('src', './images/accessibility.svg');
             window.accessibility_actions_opened = false;
         } else {
-            console.log('open accessibility actions');
             $('#tamkinPlayerApp .tp-accessibility-actions').addClass('active');
             $('#tamkinPlayerApp .tp-accessibility-text').removeClass('active');
             $('#tamkinPlayerApp .tp-accessibility img').attr('src', './images/access-close.svg');
@@ -33,22 +31,24 @@ $(function () {
         }
     });
 
-
-    window.openAccessibility = function() {
-        console.log('open accessibility');
+    window.toggleAccessibility = function() {
         $('#tamkinPlayerApp #tp-accessibility-sidebar').toggleClass('active');
-        $('body').toggleClass('stop');
-        $('#tamkinPlayerApp #sidebody').toggleClass('active');
+    }
+    window.openAccessibility = function() {
+        $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('active');
+        // $('body').toggleClass('stop');
+        // $('#tamkinPlayerApp #sidebody').toggleClass('active');
     }
     window.closeAccessibility = function() {
         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
-        $('body').removeClass('stop');
-        $('#tamkinPlayerApp #sidebody').removeClass('active');
+        // $('body').removeClass('stop');
+        // $('#tamkinPlayerApp #sidebody').removeClass('active');
     }
 
     $('.tp-accessibility-sidebar-open').on('click', window.openAccessibility)
     $('.tp-accessibility-sidebar-close').on('click', window.closeAccessibility)
-    $('#tamkinPlayerApp #sidebody').on('click', window.closeAccessibility);
+    // close accessibility sidebar when clicking outside it
+    $('body > *:not(#tamkinPlayerApp,tamkin-player-sdk, #tamkinPlayerApp *,tamkin-player-sdk *)').on('click', window.closeAccessibility);
 
     // dropzone
     var $dropZone = $('#tamkinPlayerApp #mediaUpload');
@@ -75,17 +75,14 @@ $(function () {
             $uploadError.text(`Maximum file size is ${maxFileSizeMB}MB.`).show();
             return false
         }
-        console.log('file is valid');
         return isValidType && isValidSize;
     }
     window.uploadStarted = function() {
-        console.log('upload started');
         $btnUpload.attr('disabled', 'disabled');
         $('#uploadContainer').hide()
         $('#filePreview').show()
     }
     window.uploadFinished = function() {
-        console.log('upload finished');
         $btnUpload.removeAttr('disabled');
         // set btn data audio or video
         $('#tamkinPlayerApp #filePreview').removeClass('py-3').addClass('py-1');
@@ -96,7 +93,6 @@ $(function () {
         $uploadError.text('').hide()
     }
     window.resetUpload = function() {
-        console.log('reset upload');
         $fileInput.val('');
         $('#tamkinPlayerApp #filePreview').removeClass('py-1').addClass('py-3');
         $('#tamkinPlayerApp #filePreview .btn-close').css('top', '1rem')
@@ -139,7 +135,6 @@ $(function () {
                 return myXhr;
             },
             success: function(data) {
-                console.log('Upload success:', data);
                 window.uploadEnded = true
                 let generatedTextEl = window.currentFiletype == 'audio' ? $('#tamkinPlayerApp .generated-text-audio') : $('#tamkinPlayerApp .generated-text-video')
                 generatedTextEl.text(data)
@@ -221,7 +216,6 @@ $(function () {
     
     window.openASL = function(e) {
         let $btn = $(e.target)
-        console.log($btn);
         let isAudio = $btn.hasClass('asl-audio')
         let isVideo = $btn.hasClass('asl-video')
         btntranslateASL.hide();
@@ -294,7 +288,7 @@ $(function () {
                     window.playTranslation(isAudio)
                 // })
             }
-        }, 2000);
+        }, 20000);
     }
 
     btntranslateASL.on('click', window.openASL);

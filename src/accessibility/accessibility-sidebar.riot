@@ -10,7 +10,7 @@
             </a>
         </div>
         <!-- body -->
-        <div class="tp-accessibility-sidebar-body no-style-scroll">
+        <div class="tp-accessibility-sidebar-body tp-style-scroll">
             <div class="mx-3 mt-3">
                 <div id="tp-accordion">
                     <!-- languages -->
@@ -53,71 +53,7 @@
                         </div>
                     </div>
                     <!-- profiles -->
-                    <div class="bg-white rounded-4 mb-2">
-                        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapseProfile">
-                            <div class="d-flex">
-                                <div class="rounded-circle tp-icon tp-bg-primary">
-                                    <img src="./images/accessibility-profiles.svg" alt="">
-                                </div>
-                                <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Accessibility Profiles</span>
-                            </div>
-                            <div>
-                                <img class="accordion-arrow" src="./images/arrow-right.svg" alt="arrow">
-                            </div>
-                        </a>
-                    </div>
-                    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mb-4" data-bs-parent="#tp-accordion">
-                        <div class="d-flex flex-wrap">
-                            <div class="col-6 px-2 profile-item active">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                            <div class="col-6 px-2 profile-item">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                            <div class="col-6 px-2 profile-item">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                            <div class="col-6 px-2 profile-item">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                            <div class="col-6 px-2 profile-item">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                            <div class="col-6 px-2 profile-item">
-                                <div class="rounded-4 p-2 d-flex align-items-center">
-                                    <div class="rounded-circle tp-icon bg-white">
-                                        <img src="./images/motor-impaired.svg" alt="">
-                                    </div>
-                                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">Motor Impaired</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <accessibility-profiles></accessibility-profiles>
                 </div>
                 <!-- XL -->
                 <div class="bg-white rounded-4 mb-3">
@@ -125,10 +61,10 @@
                         <span class="ps-2 font-18 font-w400 mb-0 align-content-center">XL oversized widget</span>
                         <ul class="nav nav-pills" id="xlTabs" role="tablist">
                             <li class="nav-item">
-                                <a class="nav-link active" data-bs-toggle="pill" href="#menu1">No</a>
+                                <a class="nav-link active" onclick="{oversized}" data-bs-toggle="pill" href="#no">No</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" data-bs-toggle="pill" href="#menu2">Yes</a>
+                                <a class="nav-link" onclick="{oversized}" data-bs-toggle="pill" href="#yes">Yes</a>
                             </li>
                         </ul>
                     </div>
@@ -136,13 +72,13 @@
                 
                 <accessibility-controls></accessibility-controls>
 
-                <div id="tp-accordion-hide">
+                <div id="tp-accordion-position">
                     <!-- hide/move -->
                     <div class="bg-white rounded-4 mb-2">
-                        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapseHide">
+                        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapsePosition">
                             <div class="d-flex">
                                 <div class="rounded-circle tp-icon tp-bg-primary text-white ">
-                                    <img src="./images/motor-impaired.svg" alt="">
+                                    <img style="margin-bottom: 3px;" src="./images/settings.svg" alt="">
                                 </div>
                                 <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Move / Hide Accessibility</span>
                             </div>
@@ -151,14 +87,14 @@
                             </div>
                         </a>
                     </div>
-                    <div id="collapseHide" class="collapse rounded-4 bg-white py-3" data-bs-parent="#tp-accordion-hide">
+                    <div id="collapsePosition" class="mb-3 collapse rounded-4 bg-white py-3" data-bs-parent="#tp-accordion-position">
                         <div class="list-group list-group-flush">
                             <label for="rightCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
                                     <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Right Side</span>
                                 </div>
                                 <div class="form-check">
-                                    <input checked name="acc-position" class="form-check-input" type="radio" value="right" id="rightCheck">
+                                    <input onchange="{sidebarPosition}" checked name="acc-position" class="form-check-input" type="radio" value="right" id="rightCheck">
                                 </div>
                             </label>
                             <label for="leftCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
@@ -166,7 +102,7 @@
                                     <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Left Side</span>
                                 </div>
                                 <div class="form-check">
-                                    <input name="acc-position" class="form-check-input" type="radio" value="left" id="leftCheck">
+                                    <input onchange="{sidebarPosition}" name="acc-position" class="form-check-input" type="radio" value="left" id="leftCheck">
                                 </div>
                             </label>
                             <label for="hideCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
@@ -174,7 +110,56 @@
                                     <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Hide</span>
                                 </div>
                                 <div class="form-check">
-                                    <input name="acc-position" class="form-check-input" type="radio" value="hide" id="hideCheck">
+                                    <input onchange="{sidebarPosition}" name="acc-position" class="form-check-input" type="radio" value="hide" id="hideCheck">
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div id="tp-accordion-hide" if="{state.sidebarPosition === 'hide'}">
+                    <div id="collapseHide" class="collapse show rounded-4 bg-white py-3" data-bs-parent="#tp-accordion-hide">
+                        <div class="list-group list-group-flush">
+                            <label class="d-flex d-block px-4 pb-2 align-items-center">
+                                <span class="ps-2 font-18 font-w500 mb-0 align-content-center">Hide Period</span>
+                            </label>
+                            <label for="sessionCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Current Session</span>
+                                </div>
+                                <div class="form-check">
+                                    <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="session" id="sessionCheck">
+                                </div>
+                            </label>
+                            <label for="dayCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <span class="ps-2 font-18 font-w400 mb-0 align-content-center">One Day</span>
+                                </div>
+                                <div class="form-check">
+                                    <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="day" id="dayCheck">
+                                </div>
+                            </label>
+                            <label for="weekCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <span class="ps-2 font-18 font-w400 mb-0 align-content-center">One Week</span>
+                                </div>
+                                <div class="form-check">
+                                    <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="week" id="weekCheck">
+                                </div>
+                            </label>
+                            <label for="monthCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <span class="ps-2 font-18 font-w400 mb-0 align-content-center">One Month</span>
+                                </div>
+                                <div class="form-check">
+                                    <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="month" id="monthCheck">
+                                </div>
+                            </label>
+                            <label for="alwaysCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex">
+                                    <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Always</span>
+                                </div>
+                                <div class="form-check">
+                                    <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="always" id="alwaysCheck">
                                 </div>
                             </label>
                         </div>
@@ -198,11 +183,77 @@
 
     <script>
         import AccessibilityControls from '/src/accessibility/accessibility-controls.riot';
+        import AccessibilityProfiles from '/src/accessibility/accessibility-profiles.riot';
         export default {
             components: {
                 'accessibility-controls': AccessibilityControls,
+                'accessibility-profiles': AccessibilityProfiles
             },
             state: {
+                sidebarPosition: 'right',
+            },
+            onMounted() {
+            },
+            oversized(e){
+                if ($(e.target).attr('href') == '#no'){
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
+                }else if ($(e.target).attr('href') == '#yes'){
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
+                }
+            },
+            sidebarPosition(e){
+                if ($(e.target).attr('value') == 'left'){
+                    this.update({sidebarPosition: 'left'})
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                }else if ($(e.target).attr('value') == 'right'){
+                    this.update({sidebarPosition: 'right'})
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
+                }else if ($(e.target).attr('value') == 'hide'){
+                    this.update({sidebarPosition: 'hide'})
+                    
+                    //window.closeAccessibility();
+                }
+            },
+            sidebarHide(e){
+                let duration = $(e.target).val();
+                if (duration === 'always') {
+                    localStorage.setItem('hideUntil', 'forever');
+                } else {
+                    const now = new Date();
+                    let hideUntil = new Date();
+                    switch (duration) {
+                        case 'session':
+                        hideUntil.setTime(now.getTime() + 20 * 1000); // 3600000 ms = 1 hour
+                        break;
+                        case 'day':
+                        hideUntil.setDate(now.getDate() + 1);
+                        break;
+                        case 'week':
+                        hideUntil.setDate(now.getDate() + 7);
+                        break;
+                        case 'month':
+                        hideUntil.setMonth(now.getMonth() + 1);
+                        break;
+                    }
+                    localStorage.setItem('hideUntil', hideUntil.toString());
+                }
+
+                this.update();
+
+                $('accessibility > div').fadeOut().delay(2000).remove();
+            },
+            isHidden(){
+                const hideUntil = localStorage.getItem('hideUntil');
+                if (!hideUntil) {
+                    return false;
+                }else{
+                    if(new Date() < new Date(hideUntil)){
+                        return true;
+                    }else{
+                        localStorage.removeItem('hideUntil');
+                        return false;
+                    }
+                }
             },
         }
     </script>

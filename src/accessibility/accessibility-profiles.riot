@@ -1,0 +1,131 @@
+<accessibility-profiles>
+    <div class="bg-white rounded-4 mb-2">
+        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapseProfile">
+            <div class="d-flex">
+                <div class="rounded-circle tp-icon tp-bg-primary">
+                    <img style="margin-bottom: 3px; width: 23px" src="./images/accessibility-profiles.svg" alt="">
+                </div>
+                <span class="ps-2 font-18 font-w400 mb-0 align-content-center">Accessibility Profiles</span>
+            </div>
+            <div>
+                <img class="accordion-arrow" src="./images/arrow-right.svg" alt="arrow">
+            </div>
+        </a>
+    </div>
+    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mb-4" data-bs-parent="#tp-accordion">
+        <div class="d-flex flex-wrap">
+            <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}" onclick="{() =>activateProfile(profile)}">
+                <div class="rounded-4 p-2 d-flex align-items-center">
+                    <div class="rounded-circle tp-icon bg-white">
+                        <img class="imggray" src="{profile.image}" alt="{profile.title}">
+                    </div>
+                    <span class="ps-2 font-14 font-w400 mb-0 align-content-center">{profile.title}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+         export default {
+            state: {
+                profiles: [
+                    {
+                        name: 'adhd',
+                        title: 'ADHD',
+                        image: './images/profile-adhd.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'blind',
+                        title: 'Blind',
+                        image: './images/profile-blind.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'color-blind',
+                        title: 'Color Blind',
+                        image: './images/profile-color-blind.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'dyslexia',
+                        title: 'Dyslexia',
+                        image: './images/profile-df.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'visually-impaired',
+                        title: 'Visually Impaired',
+                        image: './images/profile-visually-impaired.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'cognitive',
+                        title: 'Cognitive & Learning',
+                        image: './images/profile-cognitive.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'seizure',
+                        title: 'Seizure & Epileptic',
+                        image: './images/profile-seizure.svg',
+                        active: false,
+                    },
+                    {
+                        name: 'motor-impaired',
+                        title: 'Motor Impaired',
+                        image: './images/profile-motor-impaired.svg',
+                        active: false,
+                    },
+                ],
+            },
+            activeProfile() {
+                return this.state.profiles.find(profile => profile.active)
+            },
+            activateProfile(selectedProfile) {
+                this.state.profiles.forEach(profile => {
+                    profile.active = profile.name === selectedProfile.name;
+                })
+                switch (selectedProfile.name) {
+                    case 'motor-impaired':
+                        $('#tp-tooltip, #pause-animation').trigger('click');
+                        break;
+                
+                    default:
+                        break;
+                }
+                this.update()
+            }
+        }
+    </script>
+
+    <style>
+        #collapseProfile .profile-item {
+            cursor: pointer;
+            margin-bottom: .4rem;
+            padding-left: .2rem;
+            padding-right: .2rem;
+        }
+        #collapseProfile .profile-item:nth-last-child(1), #collapseProfile .profile-item:nth-last-child(2) {
+            margin-bottom: 0;
+        }
+        #collapseProfile .profile-item > div {
+            background-color: #F7F7F7;
+        }
+        #collapseProfile .profile-item.active > div {
+            background-color: var(--tp-primary);
+            color: white;
+        }
+        #collapseProfile .profile-item .tp-icon {
+            flex: 40%;
+        }
+        #collapseProfile .profile-item .tp-icon + span {
+            flex: 99%;
+        }
+        #collapseProfile .profile-item > div {
+            border: 2px solid transparent;
+        }
+        #collapseProfile .profile-item > div:hover {
+            border: 2px solid var(--tp-primary);
+        }
+    </style>
+</accessibility-profiles>

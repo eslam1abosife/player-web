@@ -1,0 +1,48 @@
+<svg width="33" height="32" viewBox="0 0 33 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.434 3C16.434 3 25.534 9.65 25.534 18.2C25.534 20.7196 24.5752 23.1356 22.8686 24.9172C21.162 26.6988 18.8476 27.6992 16.4341 27.6992C14.0206 27.6992 11.7059 26.6993 9.99931 24.9177C8.29273 23.1361 7.33398 20.7196 7.33398 18.2C7.33398 9.65 16.434 3 16.434 3Z" stroke="#2DB9B0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<mask id="mask0_6278_14981" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="16" y="5" width="10" height="23">
+<circle cx="17.0836" cy="6.24985" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="7.5499" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="8.84995" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="8.84995" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="10.1498" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="11.4498" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="10.1498" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="12.7499" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="14.0499" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="14.0499" r="0.65" fill="#D9D9D9"/>
+<circle cx="23.5836" cy="15.35" r="0.65" fill="#D9D9D9"/>
+<circle cx="23.5836" cy="17.9498" r="0.65" fill="#D9D9D9"/>
+<circle cx="24.8844" cy="19.2499" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="16.6498" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="19.2499" r="0.65" fill="#D9D9D9"/>
+<circle cx="23.5836" cy="20.5499" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="17.9498" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="20.5499" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="21.85" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="19.2499" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="21.85" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="23.1498" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="24.4498" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="20.5499" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="23.1498" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="24.4498" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="21.85" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="24.4498" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="25.7499" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="27.0499" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="15.35" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="16.6498" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="19.2499" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="17.9498" r="0.65" fill="#D9D9D9"/>
+<circle cx="19.6832" cy="14.0499" r="0.65" fill="#D9D9D9"/>
+<circle cx="18.3844" cy="15.35" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="16.6498" r="0.65" fill="#D9D9D9"/>
+<circle cx="20.984" cy="12.7499" r="0.65" fill="#D9D9D9"/>
+<circle cx="22.2828" cy="11.4498" r="0.65" fill="#D9D9D9"/>
+<circle cx="17.0836" cy="11.4498" r="0.65" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_6278_14981)">
+<path d="M16.4336 27.6998V2.99976C17.5169 4.51642 18.6292 5.19536 20.9836 7.54976C24.2336 10.7998 26.1836 14.6998 25.5336 19.8998C24.8836 25.0998 19.2503 27.4831 16.4336 27.6998Z" fill="#2DB9B0" fill-opacity="0.31"/>
+</g>
+</svg>
