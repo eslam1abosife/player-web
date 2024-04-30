@@ -564,12 +564,12 @@ body.stop{
 .tp-bigger-text-3{
     zoom: 135%
 }
-.to-bigger-text-4{
+.tp-bigger-text-4{
     zoom: 150%
 }
 
 /* highlight links */
-a.tp-highlight{
+a.tp-highlight-links-1, a.tp-highlight-links-1 *{
     transition: all 0.3s ease 0s;
     text-decoration: underline !important;
     color: rgb(255, 255, 0) !important;
@@ -589,37 +589,46 @@ a.tp-highlight{
     letter-spacing: .36em !important;
 }
 /* line height */
-.tp-lh-1{
+.tp-text-only.tp-line-height-1{
     line-height: 1.5 !important;
 }
-.tp-lh-2{
+.tp-text-only.tp-line-height-2{
     line-height: 2 !important;
 }
-.tp-lh-3{
-    line-height: 3 !important;
+.tp-text-only.tp-line-height-3{
+    line-height: 2.5 !important;
 }
 /* text align */
-.tp-text-align-1{
+/* added .tp-text-align for stronger selector */
+.tp-class-added.tp-text-align-1{
     text-align: left !important;
+}
+.tp-class-added.tp-text-align-2{
+    text-align: right !important;
+}
+.tp-class-added.tp-text-align-3{
+    text-align: center !important;
+}
+.tp-class-added.tp-text-align-4{
+    text-align: justify !important;
+}
+.tp-class-added.tp-text-align-plus-justify.tp-text-align-1{
     justify-content: left !important;
 }
-.tp-text-align-2{
-    text-align: right !important;
+.tp-class-added.tp-text-align-plus-justify.tp-text-align-2{
     justify-content: right !important;
 }
-.tp-text-align-3{
-    text-align: center !important;
+.tp-class-added.tp-text-align-plus-justify.tp-text-align-3{
     justify-content: center !important;
 }
-.tp-text-align-4{
-    text-align: justify !important;
+.tp-class-added.tp-text-align-plus-justify.tp-text-align-4{
     justify-content: justify !important;
 }
 /* hide images */
-.tp-hide-image{
+.tp-hide-images-1{
     background-image: none !important;
 }
-img.tp-hide-image{
+img.tp-hide-images-1{
     visibility: hidden !important;
 }
 /* contrast */
@@ -691,11 +700,9 @@ a.tp-contrast-3{
 /* reading guide */
 .tp-reading-guide {
     position: fixed;
-    /* left: 0; */
-    /* right: 0; */
     background-color: black;
-    height: 8px;
-    border: 4px solid yellow;
+    height: 10px;
+    border: 3px solid yellow;
     border-radius: 10px;
     max-width: 100%;
     width: 530px;
@@ -760,7 +767,7 @@ a.tp-contrast-3{
     font-family: Arial, serif
 }
 /* pause animation */
-.tp-animation-paused {
+.tp-pause-animation-1 {
     /* transition: all 0s steps(1) 0s; */
     transition-timing-function: step-end !important;
     transition-duration: 0s !important;

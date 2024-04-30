@@ -10,11 +10,30 @@
      <!-- <tamkin-sdk charWidth="350" charHeight="350"></tamkin-sdk>  -->
     <!-- <events title="aaa"></events> -->
 
-     <tamkin-player-sdk  lang="ar" >  </tamkin-player-sdk>  
-    
-     <!-- <sample-page></sample-page> -->
+    <tamkin-player-sdk  lang="ar" >  </tamkin-player-sdk>  
+    <script src="https://cdn.userway.org/widget.js" data-account="RuHLcAQmCr"></script>
+    <script>
+        (function(d,t) {
+          var BASE_URL="https://chat.tamkin.app";
+          var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+          g.src=BASE_URL+"/packs/js/sdk.js";
+          g.defer = true;
+          g.async = true;
+          s.parentNode.insertBefore(g,s);
+          g.onload=function(){
+            window.chatwootSDK.run({
+              websiteToken: 'H9C7GwEsEZJpz3DNuu6e5bwX',
+              baseUrl: BASE_URL
+            })
+          }
+        })(document,"script");
+    </script>
 
-     <script src="https://cdn.userway.org/widget.js" data-account="RuHLcAQmCr"></script>
+
+    <script>
+        // We pre-filled your app ID in the widget URL: 'https://widget.intercom.io/widget/opwaaln7'
+        (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/opwaaln7';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+    </script>
 
     <!-- audio -->
     <!-- for testing pause animation -->
@@ -846,6 +865,42 @@
   <!-- Template Main JS File -->
   <script src="https://p.tamkin.app/accessibility/assets/arsha/js/main.js"></script>
      <!-- end arsha -->
+
+
+    <!-- start intercom chat -->
+     <script>
+        let user_id = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+        let name = "User " + Math.random().toString(36).substring(2, 15);
+        let email = Math.random().toString(36).substring(2, 15) + "@example.com";
+        let created_at = Math.floor(Date.now() / 1000);
+        if (!localStorage.getItem("user_id")) {
+            localStorage.setItem("user_id", user_id);
+        }
+        if (!localStorage.getItem("name")) {
+            localStorage.setItem("name", name);
+        }
+        if (!localStorage.getItem("email")) {
+            localStorage.setItem("email", email);
+        }
+        if (!localStorage.getItem("created_at")) {
+            localStorage.setItem("created_at", created_at);
+        }
+        window.intercomSettings = {
+          api_base: "https://api-iam.intercom.io",
+          app_id: "opwaaln7",
+          name: localStorage.getItem('name'), // Full name
+          user_id: localStorage.getItem('user_id'), // a UUID for your user
+          email: localStorage.getItem('email'), // the email for your user
+          created_at: localStorage.getItem('created_at') // Signup date as a Unix timestamp
+        };
+      </script>
+      
+      <script>
+        // We pre-filled your app ID in the widget URL: 'https://widget.intercom.io/widget/opwaaln7'
+        (function(){var w=window;var ic=w.Intercom;if(typeof ic==="function"){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/opwaaln7';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();
+      </script>
+      <!-- end intercom chat -->
+
   </body>
   
 </html>

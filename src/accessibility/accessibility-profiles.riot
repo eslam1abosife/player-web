@@ -14,7 +14,7 @@
     </div>
     <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mb-4" data-bs-parent="#tp-accordion">
         <div class="d-flex flex-wrap">
-            <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}" onclick="{() =>activateProfile(profile)}">
+            <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}" onclick="{() => activateProfile(profile)}">
                 <div class="rounded-4 p-2 d-flex align-items-center">
                     <div class="rounded-circle tp-icon bg-white">
                         <img class="imggray" src="{profile.image}" alt="{profile.title}">
@@ -26,6 +26,9 @@
     </div>
     <script>
          export default {
+            triggerEvent(event, data=null) {
+                window.EventBus.dispatch(event, data);
+            },
             state: {
                 profiles: [
                     {
@@ -33,65 +36,126 @@
                         title: 'ADHD',
                         image: './images/profile-adhd.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-saturation', activeState: 1},
+                            {id: 'tp-feature-cursor', activeState: 3},
+                        ]
                     },
                     {
                         name: 'blind',
                         title: 'Blind',
                         image: './images/profile-blind.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-screen-reader', activeState: 1},
+                        ]
                     },
                     {
                         name: 'color-blind',
                         title: 'Color Blind',
                         image: './images/profile-color-blind.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-smart-contrast', activeState: 1},
+                            {id: 'tp-feature-saturation', activeState: 2},
+                        ]
                     },
                     {
                         name: 'dyslexia',
                         title: 'Dyslexia',
                         image: './images/profile-df.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-dyslexia-friendly', activeState: 1},
+                        ]
                     },
                     {
                         name: 'visually-impaired',
                         title: 'Visually Impaired',
                         image: './images/profile-visually-impaired.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-bigger-text', activeState: 1},
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-dyslexia-friendly', activeState: 2},
+                            {id: 'tp-feature-cursor', activeState: 1},
+                            {id: 'tp-feature-tooltip', activeState: 1},
+                            {id: 'tp-feature-saturation', activeState: 2},
+                        ]
                     },
                     {
                         name: 'cognitive',
                         title: 'Cognitive & Learning',
                         image: './images/profile-cognitive.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-smart-contrast', activeState: 1},
+                            {id: 'tp-feature-bigger-text', activeState: 1},
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-cursor', activeState: 4},
+                            {id: 'tp-feature-tooltip', activeState: 1},
+                        ]
                     },
                     {
                         name: 'seizure',
                         title: 'Seizure & Epileptic',
                         image: './images/profile-seizure.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-saturation', activeState: 1},
+                        ]
                     },
                     {
                         name: 'motor-impaired',
                         title: 'Motor Impaired',
                         image: './images/profile-motor-impaired.svg',
                         active: false,
+                        features: [
+                            {id: 'tp-feature-pause-animation', activeState: 1},
+                            {id: 'tp-feature-tooltip', activeState: 1},
+                        ]
                     },
+                ],
+                features: [
+                    {id: 'tp-feature-tooltip', activeStatesCount: 1},
+                    {id: 'tp-feature-page-structure', activeStatesCount: 1},
+                    {id: 'tp-feature-pause-animation', activeStatesCount: 1},
+                    {id: 'tp-feature-dyslexia-friendly', activeStatesCount: 2},
+                    {id: 'tp-feature-cursor', activeStatesCount: 4},
+                    {id: 'tp-feature-saturation', activeStatesCount: 3},
+                    {id: 'tp-feature-contrast', activeStatesCount: 3},
+                    {id: 'tp-feature-text-spacing', activeStatesCount: 3},
+                    {id: 'tp-feature-line-height', activeStatesCount: 3},
+                    {id: 'tp-feature-text-align', activeStatesCount: 4},
+                    {id: 'tp-feature-bigger-text', activeStatesCount: 4},
+                    {id: 'tp-feature-highlight-links', activeStatesCount: 1},
+                    {id: 'tp-feature-hide-images', activeStatesCount: 1},
                 ],
             },
             activeProfile() {
                 return this.state.profiles.find(profile => profile.active)
             },
             activateProfile(selectedProfile) {
-                this.state.profiles.forEach(profile => {
-                    profile.active = profile.name === selectedProfile.name;
-                })
-                switch (selectedProfile.name) {
-                    case 'motor-impaired':
-                        $('#tp-tooltip, #pause-animation').trigger('click');
-                        break;
+                // deactivate others first if clicking a not active profile
+                if(!selectedProfile.active)
+                    this.state.profiles.map(profile => profile.active = false);
+                // if clicking an active profile, toggle its state or if it's not active, activate it
+                selectedProfile.active = !selectedProfile.active;
                 
-                    default:
-                        break;
+                // reset all first
+                this.triggerEvent('resetAccessibility');
+
+                // the same function of accessibility-controls.riot of reset
+                if (selectedProfile.active) {
+                    selectedProfile.features.forEach(feature => {
+                        // trigger click feature.actiedState times
+                        for (let i = 1; i <= feature.activeState; i++) {
+                            $('#'+feature.id).trigger('click');
+                        }
+                    })
                 }
                 this.update()
             }
