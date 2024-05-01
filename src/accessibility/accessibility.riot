@@ -17,7 +17,7 @@
             </div>
         </div>
         
-        <accessibility-sidebar></accessibility-sidebar>
+        <accessibility-sidebar accessibility_settings="{ props.accessibility_settings }"></accessibility-sidebar>
         <div id="sidebody"></div>
         
         <translation></translation>
@@ -101,18 +101,8 @@
                 'translation': Translation,
             },
             state: {
-                player_settings: {},
+                // accessibility_settings: {},
             },
-            //onBeforeMount(props, state) {
-                // initial state
-                /*this.state = {
-                  player_settings: props.player_settings,
-                }*/
-                /*this.update({
-                  player_settings: props.player_settings
-                })*/
-            // },
-            
             /*
             add(e) {
                 e.preventDefault()
@@ -134,13 +124,10 @@
                 this.update()
             },*/
             
-            onMounted() {
-                // accessibility.js contents
-                    
-                // End of accessibility.js
-
+            onMounted(props, state) {
             },
-            onUpdated() {
+            onUpdated(props, state) {
+                
             },
             isHidden(){
                 const hideUntil = localStorage.getItem('hideUntil');

@@ -12,7 +12,7 @@
                         <div>
                             <!-- 
                             why if condition ?
-                            (index) => because when equals 0, 0 refers to the first feature state (which shouldn't be represented by a progress span)
+                            (index) => because when equals 0, 0 refers to the first inactive feature state (which shouldn't be represented by a progress span)
                             (feature.activeState) => because when equals 0, this means the feature is in-active and no progress spans should show
                             length > 2 => because only two states means there is only one possible active state and one possible span and this is not right
                             -->
@@ -24,7 +24,7 @@
         </div>
     </div>
     <div class="mb-3">
-        <button onclick="{resetAccessibilitySettings}" class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-16 font-w500 w-100 h-40px">
+        <button onclick="{resetAccessibilitySettings}" class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-15 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84"><path d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001"></path><path stroke-linejoin="round" d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694"></path></g></svg>
             Reset All Accessibility Settings
         </button>
@@ -36,6 +36,7 @@
                 features: [],
             },
             handleFeature(e, feature) {
+                // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
                 switch (feature.id) {
@@ -300,7 +301,6 @@
                         }).show();
                     }
                     var tooltipFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tooltip');
-                    console.log();
                     $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function(event) {
                         if(!tooltipFeature.activeState) return;
                         // Check if the attribute has a value
@@ -316,11 +316,16 @@
                 tpTooltipInit(this);
             },
             onUpdated(props, state) {
-                // right after the component template is updated after an update call
+                let hasActiveFeature = state.features.some(feature => feature.activeState);
+                if (hasActiveFeature)
+                $('.accessibility-icon-container .tp-accessibility').addClass('active');
+                else
+                $('.accessibility-icon-container .tp-accessibility').removeClass('active');
             },
             resetAndAddNewClasses($affectedEl, feature) {
                 // remove all classes (reset)
                 let addedClasses = this.resetOldClasses(feature);
+                // add classes based on activeState which refers to the index of the state (represents the suitable class)
                 if (feature.activeState){
                     let addedClass = feature.states[feature.activeState].addedClass;
                     addedClass && $affectedEl.addClass(addedClass);
@@ -338,7 +343,6 @@
                 // Optionally, remove duplicates
                 addedClasses = Array.from(new Set(addedClasses));
                 this.removeClassesFromDom(addedClasses);
-                console.log(addedClasses);
                 
                 return addedClasses;
             },

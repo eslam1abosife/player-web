@@ -142,8 +142,14 @@
 #tamkinPlayerApp .font-16 {
     font-size: 16px;
 }
+#tamkinPlayerApp .font-17 {
+    font-size: 17px;
+}
 #tamkinPlayerApp .font-18 {
     font-size: 18px;
+}
+#tamkinPlayerApp .font-19 {
+    font-size: 19px;
 }
 #tamkinPlayerApp .font-20 {
     font-size: 20px;
@@ -316,12 +322,33 @@
 .accessibility-icon-container * {
     z-index: 10;
 }
+.accessibility-icon-container .tp-accessibility.active:before {
+    content: "";
+    background-image: url('https://p.tamkin.app/accessibility/assets/check_on.svg');
+    background-size: cover;
+    display: block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+    position: absolute;
+    z-index: 11;
+    top: -2px;
+    left: -5px;
+}
+.accessibility-icon-container.ltr .tp-accessibility.active:before {
+    right: -5px;
+    left: auto;
+}
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility-actions {
     display: none;
     position: fixed;
     right: var(--tp-accessibility-right);
     top: var(--tp-accessibility-top);
-    
+}
+#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility-actions {
+    left: var(--tp-accessibility-right);
+    right: auto;
 }
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility-actions.active {
     display: flex;
@@ -335,6 +362,7 @@
     top: var(--tp-accessibility-top);
     background-image: url('https://tamkin.app/assets/tamkin_website/img/player/bg-icon-hero.png');
     background-size: 100% 100%;
+    border-radius: 12px;
     width: var(--tp-accessibility-icon-width);
     height: var(--tp-accessibility-icon-height);
     background-position: center;
@@ -344,6 +372,10 @@
     align-items: center;
     justify-content: center;
     z-index: 10;
+}
+#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility {
+    left: 0;
+    right: auto;
 }
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text {
     position: fixed;
@@ -365,8 +397,17 @@
     padding: 0 9px;
     border-radius: 4px;
 }
+#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility-text {
+    left: -1000px;
+    right: auto;
+}
+
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text.active {
     right: calc(var(--tp-accessibility-icon-width) + 2px);
+}
+#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility-text.active {
+    left: calc(var(--tp-accessibility-icon-width) + 2px);
+    right: auto;
 }
 
 /* sidebar accessibility */

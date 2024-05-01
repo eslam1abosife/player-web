@@ -207,7 +207,7 @@
                        <side-menu  message="{ state.player_settings }"></side-menu>
             </div>
 
-            <accessibility></accessibility> 
+            <accessibility accessibility_settings="{ state.player_settings }"></accessibility> 
 
     </div>
    
@@ -289,8 +289,8 @@
                         return response.json();
                     })
                     .then(data => {
-                       // this.player_settings = data.message;
-                        //this.$set(this, 'player_settings', data.message);
+                        this.state.player_settings = data.message;
+                        // this.update();
                         this.update({ player_settings: data.message });
                         document.getElementById('image_pricipal').src = loadFile(data.message.icon_image);
 
