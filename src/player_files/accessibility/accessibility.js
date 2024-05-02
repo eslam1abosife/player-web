@@ -10,8 +10,16 @@ $(function () {
         }
     );
 
-   
-    $('#tamkinPlayerApp .tp-accessibility').on('click', function () {
+    
+    $('#tamkinPlayerApp #linkInput, #tamkinPlayerApp #liveInput').on('input', function () {
+        if ($(this).val() != '') {
+            $(this).next('button').attr('disabled', false);
+        }else{
+            $(this).next('button').attr('disabled', true);
+        }
+    });
+    
+    window.toggleAccessibilityActions = function() {
         if (window.accessibility_actions_opened) {
             $('#tamkinPlayerApp .tp-accessibility-actions').removeClass('active');
             $('#tamkinPlayerApp .tp-accessibility img').attr('src', './images/accessibility.svg');
@@ -22,15 +30,8 @@ $(function () {
             $('#tamkinPlayerApp .tp-accessibility img').attr('src', './images/access-close.svg');
             window.accessibility_actions_opened = true;
         }
-    });
-    $('#tamkinPlayerApp #linkInput, #tamkinPlayerApp #liveInput').on('input', function () {
-        if ($(this).val() != '') {
-            $(this).next('button').attr('disabled', false);
-        }else{
-            $(this).next('button').attr('disabled', true);
-        }
-    });
-
+    }
+    
     window.toggleAccessibility = function() {
         $('#tamkinPlayerApp #tp-accessibility-sidebar').toggleClass('active');
     }
@@ -44,6 +45,10 @@ $(function () {
         // $('body').removeClass('stop');
         // $('#tamkinPlayerApp #sidebody').removeClass('active');
     }
+
+    // $('#tamkinPlayerApp .tp-accessibility').on('click', window.toggleAccessibilityActions);
+    $('#tamkinPlayerApp .tp-accessibility').on('click', window.openAccessibility);
+
 
     $('.tp-accessibility-sidebar-open').on('click', window.openAccessibility)
     $('.tp-accessibility-sidebar-close').on('click', window.closeAccessibility)
@@ -205,14 +210,14 @@ $(function () {
 
     
 
-    var translateModal = $('#tamkinPlayerApp #translateModal')
-    var btntranslateASL = $('#tamkinPlayerApp .translation-modal .btn-translate-asl')
-    var btncloseASL = $('#tamkinPlayerApp .translation-modal .btn-close-asl')
-    var translationLoaderContainer = $('#tamkinPlayerApp .translationLoaderContainer')
-    // var translationPreviewContainer =$('#tamkinPlayerApp #translationModal #translationPreviewContainer')
-    var translationPlayerContainer = $('#tamkinPlayerApp .translationPlayerContainer')
-    var videoPreview = $('#tamkinPlayerApp .translationPlayerContainer .video-preview')
-    var characterPreview = $('#tamkinPlayerApp .translationPlayerContainer .character-preview')
+    window.translateModal = $('#tamkinPlayerApp #translateModal')
+    window.btntranslateASL = $('#tamkinPlayerApp .translation-modal .btn-translate-asl')
+    window.btncloseASL = $('#tamkinPlayerApp .translation-modal .btn-close-asl')
+    window.translationLoaderContainer = $('#tamkinPlayerApp .translationLoaderContainer')
+    // window.translationPreviewContainer =$('#tamkinPlayerApp #translationModal #translationPreviewContainer')
+    window.translationPlayerContainer = $('#tamkinPlayerApp .translationPlayerContainer')
+    window.videoPreview = $('#tamkinPlayerApp .translationPlayerContainer .video-preview')
+    window.characterPreview = $('#tamkinPlayerApp .translationPlayerContainer .character-preview')
     
     window.openASL = function(e) {
         let $btn = $(e.target)

@@ -1,6 +1,6 @@
 <accessibility>
 
-    <div if="{!isHidden()}">
+    <div if="{!sidebarIsHidden()}">
         <div>
             <div class="accessibility-icon-container">
                 <div class="tp-accessibility">
@@ -48,21 +48,21 @@
                     </ul>
                 </div>
                 <div class="modal-body tab-content" id="pageStructureTabContent">
-                <div class="tab-pane fade show active" id="headings" role="tabpanel" aria-labelledby="headings-tab">
-                    <ul class="list-unstyled page-structure-list" id="headingsList">
-                    <!-- Headings will be dynamically inserted here -->
-                    </ul>
-                </div>
-                <div class="tab-pane fade" id="landmarks" role="tabpanel" aria-labelledby="landmarks-tab">
-                    <ul class="list-unstyled page-structure-list" id="landmarksList">
-                    <!-- Landmarks will be dynamically inserted here -->
-                    </ul>
-                </div>
-                <div class="tab-pane fade" id="links" role="tabpanel" aria-labelledby="links-tab">
-                    <ul class="list-unstyled page-structure-list" id="linksList">
-                    <!-- Links will be dynamically inserted here -->
-                    </ul>
-                </div>
+                    <div class="tab-pane fade show active" id="headings" role="tabpanel" aria-labelledby="headings-tab">
+                        <ul class="list-unstyled page-structure-list" id="headingsList">
+                        <!-- Headings will be dynamically inserted here -->
+                        </ul>
+                    </div>
+                    <div class="tab-pane fade" id="landmarks" role="tabpanel" aria-labelledby="landmarks-tab">
+                        <ul class="list-unstyled page-structure-list" id="landmarksList">
+                        <!-- Landmarks will be dynamically inserted here -->
+                        </ul>
+                    </div>
+                    <div class="tab-pane fade" id="links" role="tabpanel" aria-labelledby="links-tab">
+                        <ul class="list-unstyled page-structure-list" id="linksList">
+                        <!-- Links will be dynamically inserted here -->
+                        </ul>
+                    </div>
                 </div>
             </div>
             </div>
@@ -129,7 +129,7 @@
             onUpdated(props, state) {
                 
             },
-            isHidden(){
+            sidebarIsHidden(){
                 const hideUntil = localStorage.getItem('hideUntil');
                 if (!hideUntil) {
                     return false;

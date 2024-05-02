@@ -320,7 +320,7 @@
 }
 /* outside icons */
 .accessibility-icon-container * {
-    z-index: 10;
+    z-index: 1001;
 }
 .accessibility-icon-container .tp-accessibility.active:before {
     content: "";
@@ -332,7 +332,7 @@
     border-radius: 50%;
     border: 1px solid #fff;
     position: absolute;
-    z-index: 11;
+    z-index: 1002;
     top: -2px;
     left: -5px;
 }
@@ -371,7 +371,6 @@
     cursor: pointer;
     align-items: center;
     justify-content: center;
-    z-index: 10;
 }
 #tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility {
     left: 0;
@@ -491,6 +490,7 @@
     height: 100%;
     display: block;
     align-content: center;
+    text-decoration: none!important;
 }
 #tamkinPlayerApp #pageStructureModal .heading-link-container:hover{
     background-color: #ebebeb;
@@ -816,4 +816,47 @@ a.tp-contrast-3{
     animation-iteration-count: 1 !important;
     animation-duration: 0s !important;
     animation: none !important;
+}
+/* reading mode */
+.reading-mode {
+  
+}
+
+/* .reading-mode-container * {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+} */
+
+#reading-mode-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-y: scroll;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+#reading-mode-container.tp-dark-reading-mode {
+    color: #f4f4f4;
+    background-color: #333;
+}
+#reading-mode-container #reading-mode-inner {
+    max-width: 800px;
+    margin: auto;
+}
+#reading-mode-container #reading-mode-inner * {
+    margin-bottom: 20px;
+}
+/* #reading-mode-container #reading-mode-inner h2 {
+    margin-top: 40px;
+} */
+.reading-mode-d-none {
+    display: none !important;
 }

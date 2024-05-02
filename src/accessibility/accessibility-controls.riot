@@ -91,10 +91,48 @@
                     case 'tp-feature-dictionary':
                         this.dictionary(e, feature)
                         break;
+                    case 'tp-feature-reading-mode':
+                        this.readingMode(e, feature)
+                        break;
+                    case 'tp-feature-tamkin-player':
+                        this.tamkinPlayer(e, feature)
+                        break;
+                    case 'tp-feature-media-player':
+                        this.mediaPlayer(e, feature)
+                        break;
                     default:
                         break;
                 }
                 this.update()
+            },
+            deactivateMediaPlayerFeature(e, feature) {
+                feature.activeState = 0;
+                this.update();
+            },
+            mediaPlayer(e, feature) {
+                let modal = window.translateModal[0];
+                // deactivate media player acc feature when closing the modal
+                if (!modal.listenerBound) {
+                    modal.addEventListener('hide.bs.modal', (e) => this.deactivateMediaPlayerFeature(e, feature));
+                    modal.listenerBound = true;  // Set a flag indicating the listener is bound
+                }
+
+                let translateModalBs = new bootstrap.Modal(modal,{});
+                if (feature.activeState) {
+                    translateModalBs.show();
+                }else{
+                    window.translateModal.find('[data-bs-dismiss="modal"]').trigger('click');
+                }
+            },
+            tamkinPlayerOpen() {
+                return localStorage.getItem('tamkinPlayerOpen')
+            },
+            tamkinPlayer(e, feature) {
+                if (feature.activeState) {
+                    window.initiatePlayer();
+                }else{
+                    window.closePlayer();
+                }
             },
             resetAccessibilitySettings() {
                 // this.update({features: window.accFeatures});
@@ -113,6 +151,9 @@
                 if(window.$topMask) window.$topMask.remove();
                 if(window.$bottomMask) window.$bottomMask.remove();
                 if(window.$readingGuide) window.$readingGuide.remove();
+                // reset reading mode
+                this.resetReadingMode();
+                
 
             },
             removeClassesFromDom(classes) {
@@ -122,6 +163,14 @@
             },
             onBeforeMount() {
                 window.accFeatures = [
+                    {id: 'tp-feature-tamkin-player', activeState: 0, states: [
+                        {title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '',},
+                        {title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '',},
+                    ]},
+                    {id: 'tp-feature-media-player', activeState: 0, states: [
+                        {title: 'Media Player', image: './images/media-player-0.svg', addedClass: '',},
+                        {title: 'Media Player', image: './images/media-player-0.svg', addedClass: '',},
+                    ]},
                     {id: 'tp-feature-screen-reader', activeState: 0, states: [
                         {title: 'Screen Reader', image: './images/screen-reader-0.svg', addedClass: '',},
                         {title: 'Read Normal', image: './images/screen-reader-1.svg', addedClass: '',},
@@ -210,10 +259,16 @@
                         {title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: '',},
                         {title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: 'tp-hide-images-1',},
                     ]},
+                    {id: 'tp-feature-reading-mode', activeState: 0, states: [
+                        {title: 'Reading Mode', image: './images/reading-mode-0.svg', addedClass: '',},
+                        {title: 'Light Mode', image: './images/reading-mode-0.svg', addedClass: '',},
+                        {title: 'Dark Mode', image: './images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode',},
+                    ]},
                 ];
                 this.state.features = window.accFeatures
 
                 // Event bus
+                // made to allow accessibility-profile to call the resetAccessibilitySettings function present on accessibility-controls.riot
                 window.EventBus = {
                     events: {},
                     dispatch(event, data) {
@@ -231,32 +286,49 @@
                 window.globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'    
             },
             onMounted() {
+                // activate and deactivate tamkinPlayer feature if player is opened or closed without using acc sidebar
+                var $this = this
+                document.addEventListener('tamkinPlayerStateChanged', function(e){
+                    let open = e.detail.state;
+                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tamkin-player');
+                    if (open) {
+                        tamkinPlayerAccFeature.activeState = 1;
+                    }else{
+                        tamkinPlayerAccFeature.activeState = 0;
+                    }
+                    $this.update();
+                });
                 // event subscription
                 window.EventBus.subscribe('resetAccessibility', this.resetAccessibilitySettings.bind(this));
-
                 // page structure
                 $(document).ready(function() {
-                    window.pageStructureModal = $('#pageStructureModal');
-                    window.translationModal = new bootstrap.Modal(window.pageStructureModal[0],{});
+                    window.pageStructureModal = document.getElementById('pageStructureModal');
+                    window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal,{});
+                    // deactivate page structure feature on modal hide
+                    window.pageStructureModal.addEventListener('hide.bs.modal', function() {
+                        $('#tp-feature-page-structure').trigger('click');
+                    })
+                   
                     // Function to handle scrolling to clicked item
                     function scrollToItem(selector) {
                         console.log(selector, $(selector));
                         $('html, body').animate({
-                        scrollTop: $(selector).offset().top - 100 // Adjust for navbar height
+                        scrollTop: $(selector).offset().top
                         }, 500);
                     }
                     // Handle clicking on headings
                     $(document).on('click', '#headingsList li', function() {
-                        var headingText = $(this).find('.heading-title').text();
-                        let tagName = $(this).find('a').data('level');
-                        scrollToItem(tagName + ':contains("' + headingText + '")'); // Scroll to matching heading
-                        window.translationModal.hide();
+                        let text = $(this).find('a').data('text');
+                        let tagName = $(this).find('a').data('tagname');
+                        scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching heading
+                        window.pageStructureModalBs.hide();
                     });
                     // Handle clicking on landmarks
                     $(document).on('click', '#landmarksList li', function() {
-                        var landmarkTag = $(this).text();
-                        scrollToItem(landmarkTag); // Scroll to matching landmark
-                        window.translationModal.hide();
+                        let text = $(this).find('a').data('text');
+                        let tagName = $(this).find('a').data('tagname');
+                        scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching landmark
+                        window.pageStructureModalBs.hide();
                     });
                 });
                 // end page structure
@@ -280,7 +352,7 @@
                     });
                 });
 
-                // open accessibility menu
+                // open accessibility menu ctrl+u
                 $(document).on('keydown', function(event) {
                     if (event.ctrlKey && event.key.toLowerCase() === 'u') {
                         event.preventDefault();
@@ -289,8 +361,7 @@
                 });
 
                 // TOOLTIP
-                function tpTooltipInit($this) {
-                    
+                function tpTooltipInit($this) { 
                     $('body').append('<div class="tp-tooltip-container"></div>');
                     var $tooltip = $('.tp-tooltip-container');
                     // Function to update and position the tooltip
@@ -360,6 +431,37 @@
             },
             tooltip(e, feature) {
             },
+            readingMode(e, feature) {
+                let container = $('#reading-mode-container');
+                if(!container.length){
+                    $('body').append('<div id="reading-mode-container"><div id="reading-mode-inner"></div></div>');
+                    container = $('#reading-mode-container');
+                }
+                let containerInner = container.find('#reading-mode-inner');
+                if(feature.activeState){
+                    if(feature.activeState < 2){
+                        containerInner.empty();
+                        containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
+                        $('.tp-text-only, img').not('a,button,li,i,header *,footer *,nav *, aside *,#tamkinPlayerApp *, #tamkinPlayerApp, tamkin-player-sdk, tamkin-player-sdk *').each(function() {
+                            containerInner.append($(this).clone());
+                        });
+                        $('body > *:not(#reading-mode-container, tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)').addClass('reading-mode-d-none');
+                        container.show();
+                    }else{
+                        // just add dark mode if state is 2
+                        container.addClass(feature.states[feature.activeState].addedClass);
+                    }
+                } else {
+                    this.resetReadingMode();
+                }
+            },
+            resetReadingMode() {
+                $('.reading-mode-d-none').removeClass('reading-mode-d-none');
+                let container = $('#reading-mode-container');
+                if(container.length){
+                    container.remove();
+                }
+            },
             pageStructureHandler() {
                 // Clear previous content
                 $('#headingsList').empty();
@@ -368,11 +470,11 @@
                 
                 // Get all headings and append to the modal
                 $(':not(#tamkinPlayerApp *):header').each(function(index) {
-                    var level = $(this).prop('tagName');
-                    var text = $(this).text();
-                    var $headingItem = $(`<li class="heading-link-container">
-                    <a href="javascript:void(0)" class="heading-link" data-level="${level.toLowerCase()}">
-                        <span class="heading-icon">${level}</span> <span class="heading-title">${text}</span>
+                    let tagName = $(this).prop('tagName');
+                    let text = $(this).text();
+                    let $headingItem = $(`<li class="heading-link-container">
+                    <a href="javascript:void(0)" class="heading-link" data-text="${text}" data-tagname="${tagName.toLowerCase()}">
+                        <span class="heading-icon">${tagName}</span> <span class="heading-title">${text}</span>
                     </a>
                     </li>`);
                     $('#headingsList').append($headingItem);
@@ -380,13 +482,14 @@
 
                 // Get all landmarks and append to the modal
                 $('main, header, footer, nav, section, article, aside, form').not('#tamkinPlayerApp *').each(function(index) {
-                    var tagName = $(this).prop('tagName').toLowerCase();
-                    tagName = tagName[0].toUpperCase() + tagName.slice(1).toLowerCase();
-                    var text = $(this).text().trim().substring(0, 50);
-                    text = text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : text;
-                    var $landmarkItem = $(`<li class="heading-link-container">
-                        <a href="javascript:void(0)" class="heading-link">
-                            <img class="link-heading-icon" src="./images/landmark.svg" /> <span class="heading-title">${tagName}: ${text}</span>
+                    let tagName = $(this).prop('tagName').toLowerCase();
+                    let tagNameFormatted = tagName[0].toUpperCase() + tagName.slice(1).toLowerCase();
+                    let text = $(this).text();
+                    let textFormatted = text.trim().substring(0, 50);
+                    textFormatted = textFormatted ? textFormatted[0].toUpperCase() + textFormatted.slice(1).toLowerCase() : textFormatted;
+                    let $landmarkItem = $(`<li class="heading-link-container">
+                        <a href="javascript:void(0)" class="heading-link" data-text="${text}" data-tagname="${tagName.toLowerCase()}">
+                            <img class="link-heading-icon" src="./images/landmark.svg" /> <span class="heading-title">${tagNameFormatted}: ${textFormatted}</span>
                         </a>
                         </li>`);
                     $('#landmarksList').append($landmarkItem);
@@ -405,7 +508,7 @@
                 });
 
                 // Show the modal
-                window.translationModal.show();
+                window.pageStructureModalBs.show();
             },
             pageStructure(e, feature) {
                 let $el = $('#tamkinPlayerApp #tp-feature-page-structure');
@@ -631,7 +734,8 @@
         #tp-feature-contrast.accessibility-item.active .feature-levels > div {
             width: 60px;
         }
-        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels > div {
+        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels > div,
+        #tp-feature-reading-mode.accessibility-item.active .feature-levels > div {
             width: 40px;
         }
         .accessibility-item.active .feature-levels > div span {
@@ -644,7 +748,8 @@
             width: 40%;
             background-color: var(--tp-primary);
         }
-        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels > div span.active {
+        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels > div span.active,
+        #tp-feature-reading-mode.accessibility-item.active .feature-levels > div span.active {
             width: 70%;
         }
     </style>
