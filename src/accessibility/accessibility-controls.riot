@@ -119,6 +119,7 @@
 
                 let translateModalBs = new bootstrap.Modal(modal,{});
                 if (feature.activeState) {
+                    window.closeAccessibility();
                     translateModalBs.show();
                 }else{
                     window.translateModal.find('[data-bs-dismiss="modal"]').trigger('click');
@@ -129,6 +130,7 @@
             },
             tamkinPlayer(e, feature) {
                 if (feature.activeState) {
+                    window.closeAccessibility();
                     window.initiatePlayer();
                 }else{
                     window.closePlayer();
@@ -338,7 +340,7 @@
                         let element = this;
                         let $element = $(this);
                         
-                        // for line-height
+                        // for line-height and reading mode
                         if (element.childNodes.length === 1 && element.childNodes[0].nodeType === Node.TEXT_NODE) {
                             $(element).addClass('tp-text-only');
                         }
@@ -689,6 +691,10 @@
         .accessibility-item .inner-item {
             padding: 12px 0;
         }
+        .accessibility-item .inner-item .tp-icon {
+            background-image: url('https://p.tamkin.app/accessibility/assets/bg-circle.svg');
+            background-position: center;
+        }
         .accessibility-item:nth-last-child(1), .accessibility-item:nth-last-child(2) {
             margin-bottom: 0;
         }
@@ -716,7 +722,8 @@
             height: 24px;
         }
         .accessibility-item .feature-levels {
-            /*height: 18px;*/
+            position: absolute;
+            bottom: 8px;
         }
         .accessibility-item .feature-levels > div {
             display: none;
