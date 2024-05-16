@@ -244,6 +244,10 @@
     background-size: contain;
     background-repeat: no-repeat;
 }
+#tamkinPlayerApp .rtl #collapseLang .list-group-item.active::before {
+    right: auto;
+    left: 24px;
+}
 
 /* media tabs */
 #tamkinPlayerApp #translateModal #mediaTabs .nav-link{
@@ -426,6 +430,10 @@
   right: auto;
   left: calc(var(--tp-accessibility-sidebar-width) * -1);
   /* border-radius: 0 12px 12px 0; */
+}
+/* used in sidebar language accordion */
+#tamkinPlayerApp .tp-accessibility-sidebar.rtl{
+    direction: rtl;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.active{
 	right: 0;

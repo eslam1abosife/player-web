@@ -15,39 +15,31 @@
                 <div id="tp-accordion">
                     <!-- languages -->
                     <div class="bg-white rounded-4 mb-2">
-                        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapseLang">
-                            <div class="d-flex">
-                                <div class="rounded-circle tp-icon tp-bg-primary text-white "><span>EN</span></div>
-                                <span class="ps-2 font-16 font-w400 mb-0 align-content-center">English</span>
+                        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" id="g-lang-active" href="#collapseLang">
+                            <div class="d-flex g-lang-inside">
+                                <div class="rounded-circle tp-bg-primary text-white"><img style="width: 30px" src="{loadFile((activeLang()).image)}" alt="{(activeLang()).language_name}"></div>
+                                <span class="px-2 font-16 font-w400 mb-0 align-content-center">{(activeLang()).language_name}</span>
                             </div>
+                            
                             <div>
                                 <img class="accordion-arrow" src="./images/arrow-right.svg" alt="arrow">
                             </div>
                         </a>
                     </div>
-                    <div id="collapseLang" class="collapse rounded-4 bg-white py-3 mb-4" data-bs-parent="#tp-accordion">
+                    <div id="collapseLang" style="max-height: 350px;overflow-y: auto;" class="no-style-scroll collapse rounded-4 bg-white py-3 mb-4" data-bs-parent="#tp-accordion">
+                        <div id="google_translate_element"></div>
+                        
                         <div class="form-group mb-3 px-3" id="tp-search-gp">
                             <label for="tp-search"><img class="h-25px" src="./images/icon-search.svg" alt="search"></label>
-                            <input type="text" id="tp-search" class="form-control rounded-4 ps-5 h-50px" placeholder="Search by Keyword...">
+                            <input oninput="{searchLanguages}" type="text" id="tp-search" class="form-control rounded-4 ps-5 h-50px" placeholder="Search by Keyword...">
                         </div>
                         <hr class="mb-2">
                         <div class="list-group list-group-flush">
-                            <a href="#" class="active px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                <div class="d-flex">
-                                    <div class="rounded-circle tp-icon text-center"><span>EN</span></div>
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">English</span>
-                                </div>
-                            </a>
-                            <a href="#" class="px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                <div class="d-flex">
-                                    <div class="rounded-circle tp-icon text-center"><span>EN</span></div>
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">English</span>
-                                </div>
-                            </a>
-                            <a href="#" class="px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                                <div class="d-flex">
-                                    <div class="rounded-circle tp-icon text-center"><span>EN</span></div>
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">English</span>
+                            <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.name}" key="{lang.name}" href="#" onclick="{() => changeLanguage(lang)}" class="{(activeLang())?.name && lang.name==(activeLang()).name?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div class="d-flex g-lang-inside">
+                                    <!-- <div class="rounded-circle tp-icon text-center"><span>{lang.name}</span></div> -->
+                                    <div class="rounded-circle text-center"><img style="width: 30px" src="{loadFile(lang.image)}" alt="{lang.language_name}" /></div>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">{lang.language_name}</span>
                                 </div>
                             </a>
                         </div>
@@ -58,7 +50,7 @@
                 <!-- XL -->
                 <div class="bg-white rounded-4 mb-3">
                     <div class="px-3 py-2 d-flex align-items-center justify-content-between">
-                        <span class="ps-2 font-16 font-w400 mb-0 align-content-center">XL oversized widget</span>
+                        <span class="px-2 font-16 font-w400 mb-0 align-content-center">XL oversized widget</span>
                         <ul class="nav nav-pills" id="xlTabs" role="tablist">
                             <li class="nav-item">
                                 <a class="nav-link active" onclick="{oversized}" data-bs-toggle="pill" href="#no">No</a>
@@ -80,7 +72,7 @@
                                 <div class="rounded-circle tp-icon tp-bg-primary text-white ">
                                     <img style="margin-bottom: 3px;" src="./images/settings.svg" alt="">
                                 </div>
-                                <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Move / Hide Accessibility</span>
+                                <span class="px-2 font-16 font-w400 mb-0 align-content-center">Move / Hide Accessibility</span>
                             </div>
                             <div>
                                 <img class="accordion-arrow" src="./images/arrow-right.svg" alt="arrow">
@@ -91,7 +83,7 @@
                         <div class="list-group list-group-flush">
                             <label for="rightCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Right Side</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Right Side</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarPosition}" checked="{ !sidebarIsLeft() ? 'checked' : false}" name="acc-position" class="form-check-input" type="radio" value="right" id="rightCheck">
@@ -99,7 +91,7 @@
                             </label>
                             <label for="leftCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Left Side</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Left Side</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarPosition}" checked="{ sidebarIsLeft() ? 'checked' : false}" name="acc-position" class="form-check-input" type="radio" value="left" id="leftCheck">
@@ -107,7 +99,7 @@
                             </label>
                             <label for="hideCheck" class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Hide</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Hide</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarPosition}" name="acc-position" class="form-check-input" type="radio" value="hide" id="hideCheck">
@@ -120,11 +112,11 @@
                     <div id="collapseHide" class="collapse show rounded-4 bg-white py-3" data-bs-parent="#tp-accordion-hide">
                         <div class="list-group list-group-flush">
                             <label class="d-flex d-block px-4 pb-2 align-items-center">
-                                <span class="ps-2 font-16 font-w500 mb-0 align-content-center">Hide Period</span>
+                                <span class="px-2 font-16 font-w500 mb-0 align-content-center">Hide Period</span>
                             </label>
                             <label for="sessionCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Current Session</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Current Session</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="session" id="sessionCheck">
@@ -132,7 +124,7 @@
                             </label>
                             <label for="dayCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">One Day</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">One Day</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="day" id="dayCheck">
@@ -140,7 +132,7 @@
                             </label>
                             <label for="weekCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">One Week</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">One Week</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="week" id="weekCheck">
@@ -148,7 +140,7 @@
                             </label>
                             <label for="monthCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">One Month</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">One Month</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="month" id="monthCheck">
@@ -156,7 +148,7 @@
                             </label>
                             <label for="alwaysCheck" class="cursor-pointer d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex">
-                                    <span class="ps-2 font-16 font-w400 mb-0 align-content-center">Always</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Always</span>
                                 </div>
                                 <div class="form-check">
                                     <input onchange="{sidebarHide}" name="acc-hide" class="form-check-input" type="radio" value="always" id="alwaysCheck">
@@ -191,7 +183,158 @@
             },
             state: {
                 sidebarPosition: 'right',
-                // accessibility_settings: null,
+                defaultLang: {'name': 'en', 'language_name': 'English', 'image': '/files/united-states-of-america.png'},
+                languages: [
+                    {"name": "af", "language_name": "Afrikaans"},
+                    {"name": "sq", "language_name": "Albanian"},
+                    {"name": "am", "language_name": "Amharic"},
+                    {"name": "ar", "language_name": "Arabic"},
+                    {"name": "hy", "language_name": "Armenian"},
+                    {"name": "as", "language_name": "Assamese"},
+                    {"name": "ay", "language_name": "Aymara"},
+                    {"name": "az", "language_name": "Azerbaijani"},
+                    {"name": "bm", "language_name": "Bambara"},
+                    {"name": "eu", "language_name": "Basque"},
+                    {"name": "be", "language_name": "Belarusian"},
+                    {"name": "bn", "language_name": "Bengali"},
+                    {"name": "bho", "language_name": "Bhojpuri"},
+                    {"name": "bs", "language_name": "Bosnian"},
+                    {"name": "bg", "language_name": "Bulgarian"},
+                    {"name": "ca", "language_name": "Catalan"},
+                    {"name": "ceb", "language_name": "Cebuano"},
+                    {"name": "ny", "language_name": "Chichewa"},
+                    {"name": "zh-CN", "language_name": "Chinese (Simplified)"},
+                    {"name": "zh-TW", "language_name": "Chinese (Traditional)"},
+                    {"name": "co", "language_name": "Corsican"},
+                    {"name": "hr", "language_name": "Croatian"},
+                    {"name": "cs", "language_name": "Czech"},
+                    {"name": "da", "language_name": "Danish"},
+                    {"name": "dv", "language_name": "Dhivehi"},
+                    {"name": "doi", "language_name": "Dogri"},
+                    {"name": "nl", "language_name": "Dutch"},
+                    {"name": "eo", "language_name": "Esperanto"},
+                    {"name": "et", "language_name": "Estonian"},
+                    {"name": "ee", "language_name": "Ewe"},
+                    {"name": "tl", "language_name": "Filipino"},
+                    {"name": "fi", "language_name": "Finnish"},
+                    {"name": "fr", "language_name": "French"},
+                    {"name": "fy", "language_name": "Frisian"},
+                    {"name": "gl", "language_name": "Galician"},
+                    {"name": "ka", "language_name": "Georgian"},
+                    {"name": "de", "language_name": "German"},
+                    {"name": "el", "language_name": "Greek"},
+                    {"name": "gn", "language_name": "Guarani"},
+                    {"name": "gu", "language_name": "Gujarati"},
+                    {"name": "ht", "language_name": "Haitian Creole"},
+                    {"name": "ha", "language_name": "Hausa"},
+                    {"name": "haw", "language_name": "Hawaiian"},
+                    {"name": "iw", "language_name": "Hebrew"},
+                    {"name": "hi", "language_name": "Hindi"},
+                    {"name": "hmn", "language_name": "Hmong"},
+                    {"name": "hu", "language_name": "Hungarian"},
+                    {"name": "is", "language_name": "Icelandic"},
+                    {"name": "ig", "language_name": "Igbo"},
+                    {"name": "ilo", "language_name": "Ilocano"},
+                    {"name": "id", "language_name": "Indonesian"},
+                    {"name": "ga", "language_name": "Irish Gaelic"},
+                    {"name": "it", "language_name": "Italian"},
+                    {"name": "ja", "language_name": "Japanese"},
+                    {"name": "jw", "language_name": "Javanese"},
+                    {"name": "kn", "language_name": "Kannada"},
+                    {"name": "kk", "language_name": "Kazakh"},
+                    {"name": "km", "language_name": "Khmer"},
+                    {"name": "rw", "language_name": "Kinyarwanda"},
+                    {"name": "gom", "language_name": "Konkani"},
+                    {"name": "ko", "language_name": "Korean"},
+                    {"name": "kri", "language_name": "Krio"},
+                    {"name": "ku", "language_name": "Kurdish (Kurmanji)"},
+                    {"name": "ckb", "language_name": "Kurdish (Sorani)"},
+                    {"name": "ky", "language_name": "Kyrgyz"},
+                    {"name": "lo", "language_name": "Lao"},
+                    {"name": "la", "language_name": "Latin"},
+                    {"name": "lv", "language_name": "Latvian"},
+                    {"name": "ln", "language_name": "Lingala"},
+                    {"name": "lt", "language_name": "Lithuanian"},
+                    {"name": "lg", "language_name": "Luganda"},
+                    {"name": "lb", "language_name": "Luxembourgish"},
+                    {"name": "mk", "language_name": "Macedonian"},
+                    {"name": "mai", "language_name": "Maithili"},
+                    {"name": "mg", "language_name": "Malagasy"},
+                    {"name": "ms", "language_name": "Malay"},
+                    {"name": "ml", "language_name": "Malayalam"},
+                    {"name": "mt", "language_name": "Maltese"},
+                    {"name": "mi", "language_name": "Maori"},
+                    {"name": "mr", "language_name": "Marathi"},
+                    {"name": "mni-Mtei", "language_name": "Meiteilon (Manipuri)"},
+                    {"name": "lus", "language_name": "Mizo"},
+                    {"name": "mn", "language_name": "Mongolian"},
+                    {"name": "my", "language_name": "Myanmar (Burmese)"},
+                    {"name": "ne", "language_name": "Nepali"},
+                    {"name": "no", "language_name": "Norwegian"},
+                    {"name": "or", "language_name": "Odia (Oriya)"},
+                    {"name": "om", "language_name": "Oromo"},
+                    {"name": "ps", "language_name": "Pashto"},
+                    {"name": "fa", "language_name": "Persian"},
+                    {"name": "pl", "language_name": "Polish"},
+                    {"name": "pt", "language_name": "Portuguese"},
+                    {"name": "pa", "language_name": "Punjabi"},
+                    {"name": "qu", "language_name": "Quechua"},
+                    {"name": "ro", "language_name": "Romanian"},
+                    {"name": "ru", "language_name": "Russian"},
+                    {"name": "sm", "language_name": "Samoan"},
+                    {"name": "sa", "language_name": "Sanskrit"},
+                    {"name": "gd", "language_name": "Scots Gaelic"},
+                    {"name": "nso", "language_name": "Sepedi"},
+                    {"name": "sr", "language_name": "Serbian"},
+                    {"name": "st", "language_name": "Sesotho"},
+                    {"name": "sn", "language_name": "Shona"},
+                    {"name": "sd", "language_name": "Sindhi"},
+                    {"name": "si", "language_name": "Sinhala"},
+                    {"name": "sk", "language_name": "Slovak"},
+                    {"name": "sl", "language_name": "Slovenian"},
+                    {"name": "so", "language_name": "Somali"},
+                    {"name": "es", "language_name": "Spanish"},
+                    {"name": "su", "language_name": "Sundanese"},
+                    {"name": "sw", "language_name": "Swahili"},
+                    {"name": "sv", "language_name": "Swedish"},
+                    {"name": "tg", "language_name": "Tajik"},
+                    {"name": "ta", "language_name": "Tamil"},
+                    {"name": "tt", "language_name": "Tatar"},
+                    {"name": "te", "language_name": "Telugu"},
+                    {"name": "th", "language_name": "Thai"},
+                    {"name": "ti", "language_name": "Tigrinya"},
+                    {"name": "ts", "language_name": "Tsonga"},
+                    {"name": "tr", "language_name": "Turkish"},
+                    {"name": "tk", "language_name": "Turkmen"},
+                    {"name": "ak", "language_name": "Twi"},
+                    {"name": "uk", "language_name": "Ukrainian"},
+                    {"name": "ur", "language_name": "Urdu"},
+                    {"name": "ug", "language_name": "Uyghur"},
+                    {"name": "uz", "language_name": "Uzbek"},
+                    {"name": "vi", "language_name": "Vietnamese"},
+                    {"name": "cy", "language_name": "Welsh"},
+                    {"name": "xh", "language_name": "Xhosa"},
+                    {"name": "yi", "language_name": "Yiddish"},
+                    {"name": "yo", "language_name": "Yoruba"},
+                    {"name": "zu", "language_name": "Zulu"},
+                ],
+                filteredLanguages: [],
+            },
+            activeLang() {
+                let activeLang = this.state.filteredLanguages.find(lang => lang.active);
+                return activeLang ?? this.state.defaultLang
+            },
+            onBeforeMount(props, state) {
+                fetch('https://tamkin.app/api/resource/Google Language?fields=["name","language_name","language_code","image"]&filters=[["enabled","=","1"]]')
+                .then(response => {
+                    if (!response.ok)
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    return response.json();
+                })
+                .then(data => {
+                    this.update({ languages: data.data, filteredLanguages: data.data });
+                })
+                .catch(error => {});
             },
             onMounted(props, state) {
                 // fix: when opening the last accordion collapse in the sidebar it doesn't trigger scrolling to see its contents
@@ -205,6 +348,46 @@
 
                 // set sidebar saved position
                 this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+
+                // google trans
+                var selectBoxContainer = document.querySelector("#google_translate_element");
+                var $this = this;
+                selectBoxContainer.addEventListener('elementLoaded', () => {
+                    var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+                    let secondsPassed = 0;
+                    let langInterval = setInterval(() => {
+                        if (selectBox.value){
+                            $this.activateLanguage(selectBox.value);
+                            clearInterval(langInterval);
+                        }
+                        if (secondsPassed > 5){
+                            clearInterval(langInterval);
+                        }
+                        secondsPassed ++;
+                    }, 1000);
+                })
+            },
+            activateLanguage(active_lang){
+                // check lang_name is string
+                let activeLanguage;
+                if (typeof active_lang == 'string'){
+                    activeLanguage = this.state.languages.find(l => l.name == active_lang);
+                }else{
+                    activeLanguage = active_lang
+                }
+                let rtlLangs = ['ar','arc','prs','dv','he','iw','ckb','ps','fa','sd','ur','yi'];
+                if(rtlLangs.includes(activeLanguage.name)){
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                }else{
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                }
+                // set lang as active and deactivate others
+                this.state.filteredLanguages.forEach(function(l){if(l.active){l.active = false}});
+                activeLanguage.active = true;
+                this.update()
+                // clone the active language html to inside #g-lang-active (accordion btn)
+                let activeLangHTML = $("#g-lang-"+activeLanguage.name+" .g-lang-inside").html()
+                $("#g-lang-active .g-lang-inside").html(activeLangHTML);
             },
             onUpdated(props, state) {
                 /**
@@ -222,6 +405,24 @@
 
                 }
                 */
+            },
+            searchLanguages(e){
+                let search = $(e.target).val();
+                this.update({filteredLanguages: this.state.languages.filter(lang => lang.language_name.toLowerCase().includes(search.toLowerCase()))});
+            },
+            changeLanguage(lang){
+                var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+                if (selectBox) {
+                    this.activateLanguage(lang);
+                    
+                    // trigger google change translate the website
+                    selectBox.value = lang.name;
+                    var event = new Event('change', {'bubbles': true, 'cancelable': true});
+                    selectBox.dispatchEvent(event);
+                }
+            },
+            loadFile(path) {
+                return 'https://tamkin.app' + path;
             },
             oversized(e){
                 if ($(e.target).attr('href') == '#no'){
