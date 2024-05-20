@@ -163,7 +163,7 @@
                 let addedClassesJoined = classes.join(' ');
                 $(addedClassesSelector).removeClass(addedClassesJoined);
             },
-            onBeforeMount() {
+            onBeforeMount(props, state) {
                 window.accFeatures = [
                     {id: 'tp-feature-tamkin-player', activeState: 0, states: [
                         {title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '',},
@@ -267,7 +267,23 @@
                         {title: 'Dark Mode', image: './images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode',},
                     ]},
                 ];
-                this.state.features = window.accFeatures
+                console.log(props);
+                
+                if(props.enabledFeatures){
+                    let featuresToEnable = [];
+                    for (let i = 0; i < window.accFeatures.length; i++) {
+                        let feature = window.accFeatures[i];
+                        // get enabled features where name = feature.id
+                        // console.log(feature)
+                        let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
+                        if(enabledFeature) {
+                            feature.states[0].title = enabledFeature.title;
+                            featuresToEnable.push(feature);
+                        }
+                    }
+                    // this.update({features: featuresToEnable});
+                    this.state.features = featuresToEnable
+                }
 
                 // Event bus
                 // made to allow accessibility-profile to call the resetAccessibilitySettings function present on accessibility-controls.riot
@@ -287,7 +303,7 @@
                 window.globalAffectedElDirect = 'body > *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
                 window.globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'    
             },
-            onMounted() {
+            onMounted(props, state) {
                 // activate and deactivate tamkinPlayer feature if player is opened or closed without using acc sidebar
                 var $this = this
                 document.addEventListener('tamkinPlayerStateChanged', function(e){
@@ -374,17 +390,19 @@
                         }).show();
                     }
                     var tooltipFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tooltip');
-                    $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function(event) {
-                        if(!tooltipFeature.activeState) return;
-                        // Check if the attribute has a value
-                        var attrValue = $(this).attr('aria-label') || $(this).attr('aria-labelledby') || $(this).attr('aria-describedby') || $(this).attr('alt') || $(this).attr('title');
-                        if (attrValue) {
-                            updateTooltip(attrValue, event.pageX, event.pageY);
-                        }
-                    }, function() {
-                        if(!tooltipFeature.activeState) return;
-                        $tooltip.hide(); // Hide tooltip when not hovering
-                    });
+                    if(tooltipFeature){
+                        $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function(event) {
+                            if(!tooltipFeature.activeState) return;
+                            // Check if the attribute has a value
+                            var attrValue = $(this).attr('aria-label') || $(this).attr('aria-labelledby') || $(this).attr('aria-describedby') || $(this).attr('alt') || $(this).attr('title');
+                            if (attrValue) {
+                                updateTooltip(attrValue, event.pageX, event.pageY);
+                            }
+                        }, function() {
+                            if(!tooltipFeature.activeState) return;
+                            $tooltip.hide(); // Hide tooltip when not hovering
+                        });
+                    }
                 }
                 tpTooltipInit(this);
             },

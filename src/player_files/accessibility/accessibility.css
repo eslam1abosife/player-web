@@ -434,6 +434,11 @@
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl{
     direction: rtl;
+    text-align: right;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar.rtl input#tp-search{
+    direction: rtl!important;
+    text-align: right!important;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.active{
 	right: 0;
