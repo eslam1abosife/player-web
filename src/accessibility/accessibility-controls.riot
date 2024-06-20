@@ -267,7 +267,6 @@
                         {title: 'Dark Mode', image: './images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode',},
                     ]},
                 ];
-                console.log(props);
                 
                 if(props.enabledFeatures){
                     let featuresToEnable = [];
@@ -329,7 +328,6 @@
                    
                     // Function to handle scrolling to clicked item
                     function scrollToItem(selector) {
-                        console.log(selector, $(selector));
                         $('html, body').animate({
                         scrollTop: $(selector).offset().top
                         }, 500);

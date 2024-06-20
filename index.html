@@ -910,6 +910,7 @@
     body {
         top: 0px !important;
     }
+    /* hide the logo showing while traslating a language */
     [class*="VIpgJd-ZVi9od"] {
         display: none !important;
     }
@@ -919,7 +920,6 @@
 
     <script type="text/javascript">
         function googleTranslateElementInit() {
-            console.log(document.querySelector('#google_translate_element'));
             if(document.querySelector('#google_translate_element')){
                 new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
                 // trigger #google_translate_element loaded event

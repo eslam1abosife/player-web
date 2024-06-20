@@ -188,7 +188,7 @@
     height: 100px;
 }
 #tamkinPlayerApp a[aria-expanded="true"] img.accordion-arrow {
-    transform: rotate(90deg);
+    transform: rotate(90deg)!important;
 }
 #tamkinPlayerApp .form-group {
     position: relative;
@@ -222,7 +222,8 @@
     background-color: var(--tp-primary-light);
     color: var(--tp-primary);
 }
-#tamkinPlayerApp #collapseLang .list-group-item.active .tp-icon {
+#tamkinPlayerApp #collapseLang .list-group-item.active .tp-icon,
+#tamkinPlayerApp #g-lang-active .tp-icon {
     background-color: var(--tp-primary);
     color: white;
 }
@@ -439,6 +440,9 @@
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl input#tp-search{
     direction: rtl!important;
     text-align: right!important;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar.rtl img.accordion-arrow {
+    transform: rotate(180deg);
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.active{
 	right: 0;
