@@ -32,6 +32,7 @@
                         <div class="form-group mb-3 px-3" id="tp-search-gp">
                             <label for="tp-search"><img class="h-25px" src="./images/icon-search.svg" alt="search"></label>
                             <input oninput="{searchLanguages}" type="text" id="tp-search" class="form-control rounded-4 ps-5 h-50px" placeholder="Search by Keyword...">
+                             <span onclick="{(e) => removeSearchLanguageTrim(e)}" id="tp-search-remove">X</span>
                         </div>
                         <hr class="mb-2">
                         <div class="list-group list-group-flush notranslate">
@@ -447,6 +448,9 @@
             searchLanguages(e){
                 let search = $(e.target).val();
                 this.update({filteredLanguages: this.state.languages.filter(lang => lang.language_name.toLowerCase().includes(search.toLowerCase()))});
+            },
+            removeSearchLanguageTrim(e){
+                $("#tp-search").val('')
             },
             changeLanguage(e, lang){
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
