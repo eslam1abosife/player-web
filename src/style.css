@@ -11,9 +11,9 @@
 }
 #tp-search-remove{
     position: absolute;
-    font-size: 20px;
+    font-size: 22px;
     cursor: pointer;
     z-index: 9999999999;
     right: 30px;
-    top: 10px;
+    top: 4px;
 }

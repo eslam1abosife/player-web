@@ -32,7 +32,7 @@
                         <div class="form-group mb-3 px-3" id="tp-search-gp">
                             <label for="tp-search"><img class="h-25px" src="./images/icon-search.svg" alt="search"></label>
                             <input oninput="{searchLanguages}" type="text" id="tp-search" class="form-control rounded-4 ps-5 h-50px" placeholder="Search by Keyword...">
-                             <span onclick="{(e) => removeSearchLanguageTrim(e)}" id="tp-search-remove">X</span>
+                             <span onclick="{(e) => removeSearchLanguageTrim(e)}" id="tp-search-remove">x</span>
                         </div>
                         <hr class="mb-2">
                         <div class="list-group list-group-flush notranslate">
@@ -68,7 +68,7 @@
                     <div id="tp-accordion-position">
                         <!-- hide/move -->
                         <div class="bg-white rounded-4 mb-2">
-                            <a class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapsePosition">
+                            <a onclick="{(e) => HidePostion(e)}" class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse" href="#collapsePosition">
                                 <div class="d-flex">
                                     <div class="rounded-circle tp-icon tp-bg-primary text-white ">
                                         <img style="margin-bottom: 3px;" src="./images/settings.svg" alt="">
@@ -552,6 +552,9 @@
             },
             sidebarIsLeft(){
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
+            },
+            HidePostion(e){
+                $("#tp-accordion-hide").toggle()
             }
             
         }
