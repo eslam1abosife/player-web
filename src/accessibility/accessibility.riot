@@ -130,14 +130,14 @@
                 
             },
             sidebarIsHidden(){
-                const hideUntil = localStorage.getItem('hideUntil');
+                const hideUntil = localStorage.getItem('tpAccHideUntil');
                 if (!hideUntil) {
                     return false;
                 }else{
                     if(new Date() < new Date(hideUntil)){
                         return true;
                     }else{
-                        localStorage.removeItem('hideUntil');
+                        localStorage.removeItem('tpAccHideUntil');
                         return false;
                     }
                 }

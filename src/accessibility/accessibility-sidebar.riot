@@ -451,6 +451,7 @@
             },
             removeSearchLanguageTrim(e){
                 $("#tp-search").val('')
+                this.update({filteredLanguages: this.state.languages})
             },
             changeLanguage(e, lang){
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
