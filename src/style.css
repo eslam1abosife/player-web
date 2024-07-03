@@ -1,6 +1,5 @@
 @import "https://tamkin.app/assets/tamkin_website/player/tamkin_player/arcgis_main.css";
-
-
+ 
 /*Accessibility Menu*/
 #tp-search-gp{
     position: relative;
@@ -16,4 +15,8 @@
     z-index: 9999999999;
     right: 30px;
     top: 4px;
+}
+
+.highlight {
+    background-color: #36bfb444 !important; 
 }
