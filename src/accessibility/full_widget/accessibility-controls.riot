@@ -1,0 +1,957 @@
+<accessibility-controls>
+    <div class="rounded-4 mb-3">
+        <div class="d-flex flex-wrap">
+            <!-- dynamic -->
+            <div each="{feature in state.features}"
+                class="{props.cols ? props.cols : 'col-4'} accessibility-item {feature.activeState ? 'active' : ''}"
+                key="{feature.id}" id="{feature.id}" onclick="{(e) => handleFeature(e, feature)}">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    <div class="rounded-circle tp-icon lg">
+                        <img class="feature-img" src="{feature.states[feature.activeState].image}" alt="">
+                    </div>
+                    <span
+                        class="feature-title ps-2 font-12 font-w500 mb-2 align-content-center text-center">{feature.states[feature.activeState].title}</span>
+                    <div class="feature-levels">
+                        <div>
+                            <span each="{(state, index) in feature.states}" key="{index}"
+                                if="{index && feature.activeState && feature.states.length > 2}"
+                                class="{feature.activeState === index ? 'active' : ''}"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <voice-navigation></voice-navigation>
+
+    <div class="modal fade" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered rounded-2">
+            <div class="modal-content" style="position: relative;">
+                <div class="modal-header bg-white tp-modal-header" style="border-radius:12px">
+                    <button class="modal_close_dic" type="button" onclick="{closeDictionaryModal}" aria-label="Close">
+                        <svg class="nonehovered" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L6 18" stroke="#FFF" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M6 6L18 18" stroke="#FFF" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="modal-body bg-white" style="border-radius:12px">
+                    <div style="position: relative;">
+                        <input type="text" class="form-control h-50px input-border px-4 rounded-4 
+                             ui-keyboard-input ui-widget-content ui-corner-all" id="linkInput" placeholder="Search"
+                            aria-haspopup="true" role="textbox">
+                        <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
+                            alt="search">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3" if="{props.widget_type && props.widget_type == 'full_widget'}">
+        <button onclick="{resetAccessibilitySettings}"
+            class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-15 font-w500 w-100 h-40px">
+            <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
+                <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84">
+                    <path
+                        d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001">
+                    </path>
+                    <path stroke-linejoin="round"
+                        d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694">
+                    </path>
+                </g>
+            </svg>
+            Reset All Accessibility Settings
+        </button>
+    </div>
+
+    <script>
+        import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
+        export default {
+            components: {
+                'voice-navigation': voiceNavigation,
+            },
+            state: {
+                features: [],
+            },
+            handleFeature(e, feature) {
+                // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
+                feature.activeState = (feature.activeState + 1) % feature.states.length
+                let activeStateData = feature.states[feature.activeState]
+                switch (feature.id) {
+                    case 'tp-feature-dyslexia-friendly':
+                        this.dyslexiaFriendly(e, feature)
+                        break;
+                    case 'tp-feature-pause-animation':
+                        this.pauseAnimation(e, feature)
+                        break;
+                    case 'tp-feature-bigger-text':
+                        this.biggerText(e, feature)
+                        break;
+                    case 'tp-feature-highlight-links':
+                        this.highlightLinks(e, feature)
+                        break;
+                    case 'tp-feature-hide-images':
+                        this.hideImages(e, feature)
+                        break;
+                    case 'tp-feature-text-align':
+                        this.textAlign(e, feature)
+                        break;
+                    case 'tp-feature-text-spacing':
+                        this.textSpacing(e, feature)
+                        break;
+                    case 'tp-feature-line-height':
+                        this.lineHeight(e, feature)
+                        break;
+                    case 'tp-feature-page-structure':
+                        this.pageStructure(e, feature)
+                        break;
+                    case 'tp-feature-saturation':
+                        this.saturation(e, feature)
+                        break;
+                    case 'tp-feature-cursor':
+                        this.cursor(e, feature)
+                        break;
+                    case 'tp-feature-contrast':
+                        this.contrast(e, feature)
+                        break;
+                    case 'tp-feature-smart-contrast':
+                        this.smartContrast(e, feature)
+                        break;
+                    case 'tp-feature-tooltip':
+                        this.tooltip(e, feature)
+                        break;
+                    case 'tp-feature-voice-navigation':
+                        this.voiceNavigation(e, feature)
+                        break;
+                    case 'tp-feature-screen-reader':
+                        this.screenReader(e, feature)
+                        break;
+                    case 'tp-feature-dictionary':
+                        this.dictionary(e, feature)
+                        break;
+                    case 'tp-feature-reading-mode':
+                        this.readingMode(e, feature)
+                        break;
+                    case 'tp-feature-tamkin-player':
+                        this.tamkinPlayer(e, feature)
+                        break;
+                    case 'tp-feature-media-player':
+                        this.mediaPlayer(e, feature)
+                        break;
+                    default:
+                        break;
+                }
+                this.update()
+            },
+            deactivateMediaPlayerFeature(e, feature) {
+                feature.activeState = 0;
+                this.update();
+            },
+            mediaPlayer(e, feature) {
+                let modal = window.translateModal[0];
+                // deactivate media player acc feature when closing the modal
+                if (!modal.listenerBound) {
+                    modal.addEventListener('hide.bs.modal', (e) => this.deactivateMediaPlayerFeature(e, feature));
+                    modal.listenerBound = true;  // Set a flag indicating the listener is bound
+                }
+
+                let translateModalBs = new bootstrap.Modal(modal, {});
+                if (feature.activeState) {
+                    translateModalBs.show();
+                }
+            },
+            tamkinPlayerOpen() {
+                return localStorage.getItem('tamkinPlayerOpen')
+            },
+            tamkinPlayer(e, feature) {
+                if (feature.activeState) {
+                    window.closeAccessibility();
+                    window.initiatePlayer();
+                } else {
+                    window.closePlayer();
+                }
+            },
+            resetAccessibilitySettings() {
+                // this.update({features: window.accFeatures});
+                // or
+                this.state.features.map(feature => feature.activeState = 0)
+                this.update();
+                // remove all classes from the dom
+                let allAddedClasses = this.state.features.map(feature =>
+                    feature.states.map(state => state.addedClass.split(' ')) // Split multiple classes into arrays
+                ).reduce((acc, classes) => acc.concat(...classes), []).filter(className => className !== ""); // Flatten the array of arrays
+                allAddedClasses = Array.from(new Set(allAddedClasses)); // Remove duplicates
+                this.removeClassesFromDom(allAddedClasses);
+                // reset cursor guide and mask
+                $(document).off('mousemove', this.readingMaskListener);
+                $(document).off('mousemove', this.readingGuideListener);
+                if (window.$topMask) window.$topMask.remove();
+                if (window.$bottomMask) window.$bottomMask.remove();
+                if (window.$readingGuide) window.$readingGuide.remove();
+                // reset reading mode
+                this.resetReadingMode();
+
+
+            },
+            removeClassesFromDom(classes) {
+                let addedClassesSelector = classes.map(className => '.' + className).join(', ');
+                let addedClassesJoined = classes.join(' ');
+                $(addedClassesSelector).removeClass(addedClassesJoined);
+            },
+            onBeforeMount(props, state) {
+                window.accFeatures = [
+                    {
+                        id: 'tp-feature-tamkin-player', activeState: 0, states: [
+                            { title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '', },
+                            { title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-media-player', activeState: 0, states: [
+                            { title: 'Media Player', image: './images/media-player-0.svg', addedClass: '', },
+                            { title: 'Media Player', image: './images/media-player-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-screen-reader', activeState: 0, states: [
+                            { title: 'Screen Reader', image: './images/screen-reader-0.svg', addedClass: '', },
+                            { title: 'Read Normal', image: './images/screen-reader-1.svg', addedClass: '', },
+                            { title: 'Read Fast', image: './images/screen-reader-2.svg', addedClass: '', },
+                            { title: 'Read Slow', image: './images/screen-reader-3.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-voice-navigation', activeState: 0, states: [
+                            { title: 'Voice Navigation', image: './images/voice-navigation-0.svg', addedClass: '', },
+                            { title: 'Voice Navigation', image: './images/voice-navigation-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-dictionary', activeState: 0, states: [
+                            { title: 'Dictionary', image: './images/dictionary-0.svg', addedClass: '', },
+                            { title: 'Dictionary', image: './images/dictionary-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-contrast', activeState: 0, states: [
+                            { title: 'Contrast +', image: './images/contrast-0.svg', addedClass: '', },
+                            { title: 'Invert Colors', image: './images/contrast-1.svg', addedClass: 'tp-contrast-1', },
+                            { title: 'Dark Contrast', image: './images/contrast-2.svg', addedClass: 'tp-contrast-2', },
+                            { title: 'Light Contrast', image: './images/contrast-3.svg', addedClass: 'tp-contrast-3', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-smart-contrast', activeState: 0, states: [
+                            { title: 'Smart Contrast', image: './images/smart-contrast-0.svg', addedClass: '', },
+                            { title: 'Smart Contrast', image: './images/smart-contrast-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-tooltip', activeState: 0, states: [
+                            { title: 'Tooltip', image: './images/tooltip-0.svg', addedClass: '', },
+                            { title: 'Tooltip', image: './images/tooltip-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-page-structure', activeState: 0, states: [
+                            { title: 'Page Structure', image: './images/page-structure-0.svg', addedClass: '', },
+                            { title: 'Page Structure', image: './images/page-structure-0.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-pause-animation', activeState: 0, states: [
+                            { title: 'Pause Animation', image: './images/pause-animation-0.svg', addedClass: '', },
+                            { title: 'Play Animation', image: './images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-dyslexia-friendly', activeState: 0, states: [
+                            { title: 'Dyslexia Friendly', image: './images/df-0.svg', addedClass: '', },
+                            { title: 'Dyslexia Friendly', image: './images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
+                            { title: 'Legible Fonts', image: './images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-cursor', activeState: 0, states: [
+                            { title: 'Cursor', image: './images/cursor-0.svg', addedClass: '', },
+                            { title: 'White Big Cursor', image: './images/cursor-1.svg', addedClass: 'tp-cursor-1', },
+                            { title: 'Black Big Cursor', image: './images/cursor-2.svg', addedClass: 'tp-cursor-2', },
+                            { title: 'Reading Mask', image: './images/cursor-3.svg', addedClass: '', },
+                            { title: 'Reading Guide', image: './images/cursor-4.svg', addedClass: '', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-saturation', activeState: 0, states: [
+                            { title: 'Saturation', image: './images/saturation-0.svg', addedClass: '', },
+                            { title: 'Low Saturation', image: './images/saturation-1.svg', addedClass: 'tp-saturation-1', },
+                            { title: 'High Saturation', image: './images/saturation-2.svg', addedClass: 'tp-saturation-2', },
+                            { title: 'Desaturate', image: './images/saturation-3.svg', addedClass: 'tp-saturation-3', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-text-spacing', activeState: 0, states: [
+                            { title: 'Text Spacing', image: './images/text-spacing-0.svg', addedClass: '', },
+                            { title: 'Light Spacing', image: './images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
+                            { title: 'Moderate Spacing', image: './images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
+                            { title: 'Heavy Spacing', image: './images/text-spacing-3.svg', addedClass: 'tp-spacing-3', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-line-height', activeState: 0, states: [
+                            { title: 'Line Height', image: './images/line-height-0.svg', addedClass: '', },
+                            { title: 'Line Height(1.5x)', image: './images/line-height-1.svg', addedClass: 'tp-line-height-1', },
+                            { title: 'Line Height(1.75x)', image: './images/line-height-2.svg', addedClass: 'tp-line-height-2', },
+                            { title: 'Line Height(2x)', image: './images/line-height-3.svg', addedClass: 'tp-line-height-3', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-text-align', activeState: 0, states: [
+                            { title: 'Text Align', image: './images/text-align-0.svg', addedClass: '', },
+                            { title: 'Left Align', image: './images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
+                            { title: 'Right Align', image: './images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
+                            { title: 'Center Align', image: './images/text-align-3.svg', addedClass: 'tp-class-added tp-text-align-3', },
+                            { title: 'Justify Align', image: './images/text-align-4.svg', addedClass: 'tp-class-added tp-text-align-4', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-bigger-text', activeState: 0, states: [
+                            { title: 'Bigger Text', image: './images/bigger-text-0.svg', addedClass: '', },
+                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
+                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
+                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
+                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-highlight-links', activeState: 0, states: [
+                            { title: 'Highlight Links', image: './images/highlight-links-0.svg', addedClass: '', },
+                            { title: 'Highlight Links', image: './images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-hide-images', activeState: 0, states: [
+                            { title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: '', },
+                            { title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
+                        ]
+                    },
+                    {
+                        id: 'tp-feature-reading-mode', activeState: 0, states: [
+                            { title: 'Reading Mode', image: './images/reading-mode-0.svg', addedClass: '', },
+                            { title: 'Light Mode', image: './images/reading-mode-0.svg', addedClass: '', },
+                            { title: 'Dark Mode', image: './images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
+                        ]
+                    },
+                ];
+
+                if (props.enabledFeatures) {
+                    let featuresToEnable = [];
+                    for (let i = 0; i < window.accFeatures.length; i++) {
+                        let feature = window.accFeatures[i];
+                        // get enabled features where name = feature.id
+                        // console.log(feature)
+                        let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
+                        if (enabledFeature) {
+                            feature.states[0].title = enabledFeature.title;
+                            featuresToEnable.push(feature);
+                        }
+                    }
+                    // this.update({features: featuresToEnable});
+                    this.state.features = featuresToEnable
+                }
+
+                // Event bus
+                // made to allow accessibility-profile to call the resetAccessibilitySettings function present on accessibility-controls.riot
+                window.EventBus = {
+                    events: {},
+                    dispatch(event, data) {
+                        if (!this.events[event]) return; // No subscribers
+                        this.events[event].forEach(callback => callback(data));
+                    },
+                    subscribe(event, callback) {
+                        if (!this.events[event]) this.events[event] = []; // New event
+                        this.events[event].push(callback);
+                    }
+                };
+                // End Event Bus
+
+                window.globalAffectedElDirect = 'body > *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
+                window.globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
+            },
+            onBeforeUnmount() {
+                if (this.observer) {
+                    this.observer.disconnect();
+                }
+            },
+
+            onMounted(props, state) {
+                const targetNode = this.$('#voice-nav-modal');
+                const observer = new MutationObserver((mutationsList) => {
+                    for (const mutation of mutationsList) {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            if (mutation.target.classList.contains('active')) {
+                                console.log('Class "active" added or present on #divid');
+                            } else {
+                                const feature = this.state.features.filter((el) => {
+                                    return el.id === "tp-feature-voice-navigation";
+                                })[0];
+
+                                if (feature) {
+                                    feature.activeState = 0;
+                                }
+                                this.update();
+                            }
+                        }
+                    }
+                });
+                observer.observe(targetNode, { attributes: true });
+                this.observer = observer;
+
+                // activate and deactivate tamkinPlayer feature if player is opened or closed without using acc sidebar
+                var $this = this
+                document.addEventListener('tamkinPlayerStateChanged', function (e) {
+                    let open = e.detail.state;
+                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tamkin-player');
+                    if (open) {
+                        tamkinPlayerAccFeature.activeState = 1;
+                    } else {
+                        tamkinPlayerAccFeature.activeState = 0;
+                    }
+                    $this.update();
+                });
+                // event subscription
+                window.EventBus.subscribe('resetAccessibility', this.resetAccessibilitySettings.bind(this));
+                // page structure
+                $(document).ready(function () {
+                    window.pageStructureModal = document.getElementById('pageStructureModal');
+                    window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
+                    // deactivate page structure feature on modal hide
+                    window.pageStructureModal.addEventListener('hide.bs.modal', function () {
+                        $('#tp-feature-page-structure').trigger('click');
+                    })
+
+                    // Function to handle scrolling to clicked item
+                    function scrollToItem(selector) {
+                        $('html, body').animate({
+                            scrollTop: $(selector).offset().top
+                        }, 500);
+                    }
+                    // Handle clicking on headings
+                    $(document).on('click', '#headingsList li', function () {
+                        let text = $(this).find('a').data('text');
+                        let tagName = $(this).find('a').data('tagname');
+                        scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching heading
+                        window.pageStructureModalBs.hide();
+                    });
+                    // Handle clicking on landmarks
+                    $(document).on('click', '#landmarksList li', function () {
+                        let text = $(this).find('a').data('text');
+                        let tagName = $(this).find('a').data('tagname');
+                        scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching landmark
+                        window.pageStructureModalBs.hide();
+                    });
+                });
+                // end page structure
+
+                $(function () {
+                    $(window.globalAffectedEl).each(function () {
+                        let element = this;
+                        let $element = $(this);
+
+                        // for line-height and reading mode
+                        if (element.childNodes.length === 1 && element.childNodes[0].nodeType === Node.TEXT_NODE) {
+                            $(element).addClass('tp-text-only');
+                        }
+                        // for text-align to add proper styles based on display property
+                        let style = window.getComputedStyle(element);
+                        let flexDirection = style.getPropertyValue('flex-direction');
+                        let display = style.getPropertyValue('display');
+                        if (display == 'flex' && (flexDirection != 'column' && flexDirection != 'column-reverse')) {
+                            $element.addClass('tp-text-align-plus-justify');
+                        }
+                    });
+                });
+
+                // open accessibility menu ctrl+u
+                $(document).on('keydown', function (event) {
+                    if (event.ctrlKey && event.key.toLowerCase() === 'u') {
+                        event.preventDefault();
+                        window.toggleAccessibility();
+                    }
+                });
+
+                // TOOLTIP
+                function tpTooltipInit($this) {
+                    $('body').append('<div class="tp-tooltip-container"></div>');
+                    var $tooltip = $('.tp-tooltip-container');
+                    // Function to update and position the tooltip
+                    function updateTooltip(text, x, y) {
+                        $tooltip.text(text).css({
+                            'left': x + 20 + 'px', // Offset by 20px from cursor
+                            'top': y + 20 + 'px'
+                        }).show();
+                    }
+                    var tooltipFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tooltip');
+                    if (tooltipFeature) {
+                        $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function (event) {
+                            if (!tooltipFeature.activeState) return;
+                            // Check if the attribute has a value
+                            var attrValue = $(this).attr('aria-label') || $(this).attr('aria-labelledby') || $(this).attr('aria-describedby') || $(this).attr('alt') || $(this).attr('title');
+                            if (attrValue) {
+                                updateTooltip(attrValue, event.pageX, event.pageY);
+                            }
+                        }, function () {
+                            if (!tooltipFeature.activeState) return;
+                            $tooltip.hide(); // Hide tooltip when not hovering
+                        });
+                    }
+                }
+                tpTooltipInit(this);
+            },
+            onUpdated(props, state) {
+                let hasActiveFeature = state.features.some(feature => feature.activeState);
+                if (hasActiveFeature)
+                    $('.accessibility-icon-container .tp-accessibility').addClass('active');
+                else
+                    $('.accessibility-icon-container .tp-accessibility').removeClass('active');
+            },
+            resetAndAddNewClasses($affectedEl, feature) {
+                // remove all classes (reset)
+                let addedClasses = this.resetOldClasses(feature);
+                // add classes based on activeState which refers to the index of the state (represents the suitable class)
+                if (feature.activeState) {
+                    let addedClass = feature.states[feature.activeState].addedClass;
+                    addedClass && $affectedEl.addClass(addedClass);
+                }
+            },
+            // return possible added classes
+            resetOldClasses(feature) {
+                // let addedClasses = feature.states.filter(state => state.addedClass).map(state => state.addedClass);
+                // Extract and flatten all addedClass values, excluding empty strings and split multiple classes
+                let addedClasses = feature.states
+                    .map(state => state.addedClass) // Extract the addedClass strings
+                    .filter(addedClass => addedClass) // Filter out empty strings
+                    .flatMap(addedClass => addedClass.split(' ')); // Split multiple classes and flatten
+
+                // Optionally, remove duplicates
+                addedClasses = Array.from(new Set(addedClasses));
+                this.removeClassesFromDom(addedClasses);
+
+                return addedClasses;
+            },
+            screenReader(e, feature) {
+
+            },
+
+            voiceNavigation(e, feature) {
+                $("#voice-nav-modal").addClass("active")
+            },
+            closeDictionaryModal() {
+                var modalElement = document.getElementById('DictionaryModal');
+
+                var DictionaryModal = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+
+                // Hide the modal
+                DictionaryModal.hide();
+
+                const feature = this.state.features.filter((el) => {
+                    return el.id === "tp-feature-dictionary";
+                })[0];
+
+                if (feature) {
+                    feature.activeState = 0;
+                }
+                this.update();
+            },
+            dictionary(e, feature) {
+                var DictionaryModal = new bootstrap.Modal(document.getElementById('DictionaryModal'), {
+                    backdrop: false // Disables the backdrop
+                });
+                if (feature.activeState) {
+                    window.closeAccessibility();
+                    DictionaryModal.show();
+                } else {
+                    window.DictionaryModal.find('[data-bs-dismiss="modal"]').trigger('click');
+                }
+            },
+            smartContrast(e, feature) {
+
+            },
+            tooltip(e, feature) {
+            },
+            readingMode(e, feature) {
+                let container = $('#reading-mode-container');
+                if (!container.length) {
+                    $('body').append('<div id="reading-mode-container"><div id="reading-mode-inner"></div></div>');
+                    container = $('#reading-mode-container');
+                }
+                let containerInner = container.find('#reading-mode-inner');
+                if (feature.activeState) {
+                    if (feature.activeState < 2) {
+                        containerInner.empty();
+                        containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
+                        $('.tp-text-only, img').not('a,button,li,i,header *,footer *,nav *, aside *,#tamkinPlayerApp *, #tamkinPlayerApp, tamkin-player-sdk, tamkin-player-sdk *').each(function () {
+                            containerInner.append($(this).clone());
+                        });
+                        $('body > *:not(#reading-mode-container, tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)').addClass('reading-mode-d-none');
+                        container.show();
+                    } else {
+                        // just add dark mode if state is 2
+                        container.addClass(feature.states[feature.activeState].addedClass);
+                    }
+                } else {
+                    this.resetReadingMode();
+                }
+            },
+            resetReadingMode() {
+                $('.reading-mode-d-none').removeClass('reading-mode-d-none');
+                let container = $('#reading-mode-container');
+                if (container.length) {
+                    container.remove();
+                }
+            },
+            pageStructureHandler() {
+                // Clear previous content
+                $('#headingsList').empty();
+                $('#landmarksList').empty();
+                $('#linksList').empty();
+
+                // Get all headings and append to the modal
+                $(':not(#tamkinPlayerApp *):header').each(function (index) {
+                    let tagName = $(this).prop('tagName');
+                    let text = $(this).text();
+                    let $headingItem = $(`<li class="heading-link-container">
+                    <a href="javascript:void(0)" class="heading-link" data-text="${text}" data-tagname="${tagName.toLowerCase()}">
+                        <span class="heading-icon">${tagName}</span> <span class="heading-title">${text}</span>
+                    </a>
+                    </li>`);
+                    $('#headingsList').append($headingItem);
+                });
+
+                // Get all landmarks and append to the modal
+                $('main, header, footer, nav, section, article, aside, form').not('#tamkinPlayerApp *').each(function (index) {
+                    let tagName = $(this).prop('tagName').toLowerCase();
+                    let tagNameFormatted = tagName[0].toUpperCase() + tagName.slice(1).toLowerCase();
+                    let text = $(this).text();
+                    let textFormatted = text.trim().substring(0, 50);
+                    textFormatted = textFormatted ? textFormatted[0].toUpperCase() + textFormatted.slice(1).toLowerCase() : textFormatted;
+                    let $landmarkItem = $(`<li class="heading-link-container">
+                        <a href="javascript:void(0)" class="heading-link" data-text="${text}" data-tagname="${tagName.toLowerCase()}">
+                            <img class="link-heading-icon" src="./images/landmark.svg" /> <span class="heading-title">${tagNameFormatted}: ${textFormatted}</span>
+                        </a>
+                        </li>`);
+                    $('#landmarksList').append($landmarkItem);
+                });
+                // Get all links and append to the modal
+                $('a:not(#tamkinPlayerApp *)').each(function (index) {
+                    var href = $(this).attr('href');
+                    var text = $(this).text();
+                    var target = $(this).attr('target');
+                    var targetAttr = target ? `target="${target}"` : '';
+                    $('#linksList').append(`<li class="heading-link-container">
+                        <a href="${href}" class="heading-link" ${targetAttr}>
+                            <img class="link-heading-icon" src="./images/link.svg" /> <span class="heading-title">${text}</span>
+                        </a>
+                    </li>`);
+                });
+
+                // Show the modal
+                window.pageStructureModalBs.show();
+            },
+            pageStructure(e, feature) {
+                let $el = $('#tamkinPlayerApp #tp-feature-page-structure');
+                if (feature.activeState) {
+                    this.pageStructureHandler();
+                }
+            },
+            pauseAnimation(e, feature) {
+                let $affectedEl = $('*')
+                this.resetAndAddNewClasses($affectedEl, feature)
+                if (feature.activeState) {
+                    // Pause all videos and audios
+                    $('video, audio').each(function () {
+                        this.pause();
+                    });
+                    // Pause Lottie animations if they exist
+                    if (window.lottieAnimations) {
+                        window.lottieAnimations.forEach(animation => animation.pause());
+                    }
+                    // Stop WOW.js animations if WOW is used
+                    if (window.wow) {
+                        $('.wow').css('visibility', 'hidden'); // Hide all WOW elements
+                        window.wow.stop(); // Stop WOW.js from revealing new animations
+                    }
+                }
+            },
+            dyslexiaFriendly(e, feature) {
+                let $affectedEl = $(window.globalAffectedEl)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            cursor(e, feature) {
+                let $affectedEl = $('html')
+                // reset
+                $(document).off('mousemove', this.readingMaskListener);
+                $(document).off('mousemove', this.readingGuideListener);
+                if (window.$topMask) window.$topMask.remove();
+                if (window.$bottomMask) window.$bottomMask.remove();
+                if (window.$readingGuide) window.$readingGuide.remove();
+                this.resetAndAddNewClasses($affectedEl, feature)
+                switch (feature.activeState) {
+                    case 3:
+                        this.readingMask();
+                        break;
+                    case 4:
+                        this.readingGuide();
+                        break;
+                }
+            },
+            readingMaskListener(e) {
+                let maskHeight = 100;  // Height of the unmasked area
+                let topMaskHeight = e.clientY - maskHeight / 2;
+                let bottomMaskHeight = window.innerHeight - e.clientY - maskHeight / 2;
+                window.$topMask.css({
+                    'height': `${Math.max(0, topMaskHeight)}px`,
+                    'bottom': `${e.clientY + maskHeight / 2}px`
+                });
+                window.$bottomMask.css({
+                    'height': `${Math.max(0, bottomMaskHeight)}px`,
+                    'top': `${e.clientY + maskHeight / 2}px`
+                });
+            },
+            readingMask() {
+                window.$topMask = $('.tp-reading-mask#top-mask');
+                window.$bottomMask = $('.tp-reading-mask#bottom-mask');
+                if (!window.$topMask.length || !window.$bottomMask.length) {
+                    window.$topMask = $('<div id="top-mask" class="tp-reading-mask"></div>');
+                    $bottomMask = $('<div id="bottom-mask" class="tp-reading-mask"></div>');
+                    $('body').append(window.$topMask, window.$bottomMask);
+                }
+                $(document).mousemove(this.readingMaskListener);
+            },
+            readingGuideListener(e) {
+                var guideWidth = window.$readingGuide.width();
+                var windowWidth = $(window).width();
+                var guideLeft = Math.max(0, Math.min(windowWidth - guideWidth, e.clientX - guideWidth / 2));
+
+                window.$readingGuide.css({
+                    'top': `${e.clientY - 20}px`,
+                    'left': `${guideLeft}px`
+                });
+                window.$readingGuideMarker.css({
+                    'top': (e.clientY - 20 + 4) + 'px', // Position above the guide
+                    'left': `${e.clientX}px`,
+                });
+
+            },
+            readingGuide() {
+                window.$readingGuide = $('.tp-reading-guide#tp-reading-guide');
+                if (!window.$readingGuide.length) {
+                    window.$readingGuide = $('<div id="tp-reading-guide" class="tp-reading-guide"><div class="marker"></div></div>');
+                    $('body').append(window.$readingGuide);
+                }
+                window.$readingGuideMarker = $('.tp-reading-guide#tp-reading-guide .marker');
+                $(document).mousemove(this.readingGuideListener);
+            },
+            saturation(e, feature) {
+                let $affectedEl = $('html')
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            contrast(e, feature) {
+                let $affectedEl = $('body *')
+                let $invertColorAffectedEl = $('html')
+                let addedClasses = this.resetOldClasses(feature)
+                let classIndex = feature.activeState - 1; // because added classes start with 1 (not include 0 (default state)) 
+                if (feature.activeState == 1) {
+                    // invert colors: applied on body not all elements
+                    $invertColorAffectedEl.addClass(addedClasses[classIndex]);
+                } else if (feature.activeState > 1) {
+                    $affectedEl.addClass(addedClasses[classIndex]);
+                }
+            },
+            textSpacing(e, feature) {
+                let $affectedEl = $(window.globalAffectedEl)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            lineHeight(e, feature) {
+                let $affectedEl = $(window.globalAffectedEl)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            textAlign(e, feature) {
+                let $affectedEl = $(window.globalAffectedEl)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            biggerText(e, feature) {
+                let $affectedEl = $(window.globalAffectedElDirect)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            highlightLinks(e, feature) {
+                let $affectedEl = $(window.globalAffectedElDirect)
+                this.resetAndAddNewClasses($affectedEl.find('a'), feature)
+            },
+            hideImages(e, feature) {
+                let $affectedEl = $(window.globalAffectedEl)
+                this.resetAndAddNewClasses($affectedEl, feature)
+            },
+            detectLanguage(text) {
+                const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDCF\uFDF0-\uFDFF\uFE70-\uFEFF]/;
+                return arabicRegex.test(text) ? 'ar' : 'en';
+            },
+            readAloud() {
+                const text = document.getElementById('sample-text').textContent;
+                const language = this.detectLanguage(text);
+                const speech = new SpeechSynthesisUtterance(text);
+
+                // Fetch voices and set the appropriate one based on detected language.
+                window.speechSynthesis.onvoiceschanged = function () {
+                    const voices = window.speechSynthesis.getVoices();
+                    const voice = voices.find(voice => voice.lang.startsWith(language));
+                    if (voice) {
+                        speech.voice = voice;
+                    } else {
+                        console.log('No voice available for detected language: ' + language);
+                    }
+                    window.speechSynthesis.speak(speech);
+                };
+
+                // Ensure voices are loaded.
+                if (speechSynthesis.getVoices().length === 0) {
+                    window.speechSynthesis.speak(new SpeechSynthesisUtterance('')); // trigger voice loading
+                } else {
+                    window.speechSynthesis.onvoiceschanged();
+                }
+            },
+        }
+    </script>
+
+    <style>
+        /* .accessibility-item:nth-child(even) {
+            padding-inline-start: 4px;
+        }
+
+        .accessibility-item:nth-child(odd) {
+            padding-inline-end: 4px;
+        } */
+
+        .accessibility-item {
+            cursor: pointer;
+            margin-bottom: 4px;
+        }
+
+        .accessibility-item.col-4 {
+            padding: 0px 2px;
+        }
+
+        .accessibility-item .inner-item {
+            padding: 12px 0;
+        }
+
+        .accessibility-item .inner-item .tp-icon {
+            background-image: url('https://p.tamkin.app/accessibility/assets/bg-circle.svg');
+            background-position: center;
+        }
+
+        /* .accessibility-item:nth-last-child(1),
+        .accessibility-item:nth-last-child(2) {
+            margin-bottom: 0;
+        } */
+
+        .accessibility-item>div {
+            background-color: white;
+            transition: all 0.15s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 .1875rem .75rem 0 rgba(47, 43, 61, .14);
+        }
+
+        .accessibility-item>div:hover {
+            border: 2px solid var(--tp-primary);
+            background-color: var(--tp-primary-light) !important;
+        }
+
+        .accessibility-item.active>div {
+            border: 2px solid var(--tp-primary);
+            position: relative;
+            background-color: var(--tp-primary-light) !important;
+        }
+
+        .accessibility-item.active>div:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 14px;
+            background-image: url('./images/feature-check.svg');
+            width: 24px;
+            height: 24px;
+        }
+
+        .accessibility-item .feature-levels {
+            position: absolute;
+            bottom: 8px;
+        }
+
+        .accessibility-item .feature-levels>div {
+            display: none;
+        }
+
+        .accessibility-item.active .feature-levels>div {
+            /* padding-top: 12px;*/
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80px;
+        }
+
+        #tp-feature-text-spacing.accessibility-item.active .feature-levels>div,
+        #tp-feature-line-height.accessibility-item.active .feature-levels>div,
+        #tp-feature-saturation.accessibility-item.active .feature-levels>div,
+        #tp-feature-contrast.accessibility-item.active .feature-levels>div {
+            width: 60px;
+        }
+
+        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels>div,
+        #tp-feature-reading-mode.accessibility-item.active .feature-levels>div {
+            width: 40px;
+        }
+
+        .accessibility-item.active .feature-levels>div span {
+            background: var(--tp-inactive);
+            width: 15%;
+            height: 5px;
+            border-radius: 10px;
+        }
+
+        .accessibility-item.active .feature-levels>div span.active {
+            width: 40%;
+            background-color: var(--tp-primary);
+        }
+
+        #tp-feature-dyslexia-friendly.accessibility-item.active .feature-levels>div span.active,
+        #tp-feature-reading-mode.accessibility-item.active .feature-levels>div span.active {
+            width: 70%;
+        }
+
+        .form-control:focus {
+            color: #212529;
+            background-color: #fff;
+            border-color: var(--tp-primary);
+            border: 2px solid var(--tp-primary) !important;
+            outline: 0;
+            box-shadow: none !important;
+        }
+
+        #DictionaryModal .modal_close_dic {
+            position: absolute;
+            top: -35px;
+            right: -35px;
+            height: 35px;
+            width: 35px;
+            background-color: var(--tp-primary);
+            border-radius: 50%;
+        }
+    </style>
+</accessibility-controls>

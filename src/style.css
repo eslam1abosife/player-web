@@ -1,22 +1,22 @@
 @import "https://tamkin.app/assets/tamkin_website/player/tamkin_player/arcgis_main.css";
- 
+
 /*Accessibility Menu*/
-#tp-search-gp{
-    position: relative;
+#tp-search-gp {
+  position: relative;
 }
-#tp-search:focus{  
-    box-shadow: none !important;
-    outline:3px  solid #35C0B4 !important;
+#tp-search:focus {
+  box-shadow: none !important;
+  outline: 3px solid #35c0b4 !important;
 }
-#tp-search-remove{
-    position: absolute;
-    font-size: 22px;
-    cursor: pointer;
-    z-index: 9999999999;
-    right: 30px;
-    top: 4px;
+#tp-search-remove {
+  position: absolute;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999999999;
+  right: 30px;
+  top: 4px;
 }
 
 .highlight {
-    background-color: #36bfb444 !important; 
+  background-color: #36bfb444 !important;
 }
