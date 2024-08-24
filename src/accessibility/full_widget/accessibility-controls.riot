@@ -28,7 +28,7 @@
 
     <voice-navigation></voice-navigation>
 
-    <div class="modal fade" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
+    <div class="modal fade " id="DictionaryModal" tabindex="0" aria-labelledby="DictionaryModalLabel"
         aria-hidden="false">
         <div class="modal-dialog modal-dialog-centered rounded-2">
             <div class="modal-content" style="position: relative;">
@@ -44,18 +44,22 @@
                     </button>
                 </div>
 
-                <div class="modal-body bg-white" style="border-radius:12px">
+                <div class="modal-body bg-white"
+                    style="border-radius:12px;max-height: 90vh;overflow-y: auto;scrollbar-width: thin;">
                     <div style="position: relative;">
-                        <input type="text" class="form-control h-50px input-border px-4 rounded-4 
+                        <input type="text" oninput="{sendDataDictionary}" class="form-control h-50px input-border px-4 rounded-4 
                              ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
                             placeholder="Search" aria-haspopup="true" role="textbox">
                         <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
                             alt="search">
                     </div>
-                    <div id="dictionarybody mt-2">
+
+                    <div id="dictionarybody" class="mt-2">
 
                     </div>
+                    <div id="dictionfooter" class="dictionfooter mt-2 d-flex align-items-center" style="gap: 20px;">
 
+                    </div>
                 </div>
             </div>
         </div>
@@ -79,6 +83,10 @@
     </div>
 
     <script>
+        const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
+        const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+
+
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
         import tinycolor from "tinycolor2";
         export default {
@@ -400,6 +408,7 @@
             },
 
             onMounted(props, state) {
+
                 this.state.currentLang = props.activeLang.toLowerCase()
 
                 const targetNode = this.$('#voice-nav-modal');
@@ -558,19 +567,20 @@
             },
 
             speak(text, rate, element = '') {
+                document.querySelectorAll("*").forEach((el) => {
+                    el.classList.remove("highlight")
+                })
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                 const speech = new SpeechSynthesisUtterance(text);
-                speech.lang = 'en-US';
+                speech.lang = `${this.state.currentLang}-US`;
                 speech.rate = validRate;
 
                 if (element) {
-                    console.log("class", element);
                     element.classList.add("highlight")
                 }
 
                 window.speechSynthesis.speak(speech);
-                console.log("speech", speech);
 
                 speech.onend = () => {
                     if (element) {
@@ -580,6 +590,9 @@
 
             },
             handleFocus(event, rate) {
+                document.querySelectorAll("*").forEach((el) => {
+                    el.classList.remove("highlight")
+                })
                 const text = event.target.textContent || event.target.value || event.target.alt;
                 const element = event.target;
                 if (text) {
@@ -588,7 +601,7 @@
 
                     const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                     const speech = new SpeechSynthesisUtterance(text);
-                    speech.lang = 'en-US';
+                    speech.lang = `${this.state.currentLang}-US`;
                     speech.rate = validRate;
 
                     if (element) {
@@ -601,7 +614,6 @@
                         if (element) {
                             element.classList.remove("highlight")
                         }
-
                     };
 
                 }
@@ -609,63 +621,72 @@
 
 
             screenReader(n, feature) {
-                if (feature.activeState == 1) {
+                if (feature.activeState == 0) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.removeEventListener('click', this.handleFocus.bind(this));
+                    });
+
+                    window.speechSynthesis.cancel();
+                    this.speak("Tamkeen Screen reader  mode disabled", 1.0);
+
+                }
+                else if (feature.activeState == 1) {
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('click', (e) => {
-                            if (e.target != n.target) {
+                            if (e.target != n.target && feature.activeState == 1) {
                                 this.handleFocus(e, 1.0);
                             } else {
-                                this.speak("Tamkeen Screen reader normal mode is enabled", 1.0);
+                                if (feature.activeState == 1) {
+
+                                    this.speak("Tamkeen Screen reader normal mode is enabled", 1.0);
+                                }
                             }
                         });
                     });
                 } else if (feature.activeState == 2) {
+
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('click', (e) => {
-                            if (e.target != n.target) {
+                            if (e.target != n.target && feature.activeState == 2) {
                                 this.handleFocus(e, 2.0);
                             } else {
-                                this.speak("Screen reader speed mode enabled", 2.0);
+                                if (feature.activeState == 2) {
+                                    this.speak("Tamkeen Screen reader speed mode enabled", 2.0);
+                                }
                             }
                         });
                     });
 
                 } else if (feature.activeState == 3) {
+                    console.log("false");
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('click', (e) => {
-                            if (e.target != n.target) {
+                            if (e.target != n.target && feature.activeState == 3) {
                                 this.handleFocus(e, 0.5);
-                            } else {
-                                this.speak("Screen reader slow mode enabled", 0.5);
+                            }
+                            if (e.target == n.target && feature.activeState == 3) {
+                                this.speak("Tamkeen Screen reader slow mode enabled", 0.5);
                             }
                         });
                     });
 
                 } else {
-
                     document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target == n.target) {
-                                this.speak("Screen reader  mode disabled", 1.0);
-                            }
-                        });
+                        element.removeEventListener('click', this.handleFocus.bind(this));
                     });
                     window.speechSynthesis.cancel();
-                    document.querySelectorAll('*').forEach(element => {
-                        element.removeEventListener('click', this.handleFocus);
-                    });
-
-
+                    this.speak("Tamkeen Screen reader  mode disabled", 1.0);
                 }
+
 
             },
 
             voiceNavigation(e, feature) {
                 $("#voice-nav-modal").addClass("active")
+
             },
             closeDictionaryModal() {
                 var modalElement = document.getElementById('DictionaryModal');
-
                 var DictionaryModal = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
 
                 // Hide the modal
@@ -678,31 +699,94 @@
                 if (feature) {
                     feature.activeState = 0;
                 }
+                window.speechSynthesis.cancel();
+                $('#DictionaryModal #dictionfooter').empty();
+                $('#DictionaryModal #dictionarybody').empty();
                 this.update();
             },
-            sendDataDictionary(text) {
 
-                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        lang: this.state.currentLang,
-                        text: text
+            sendDataDictionary() {
+                $('#DictionaryModal #dictionfooter').empty();
+                $('#DictionaryModal #dictionarybody').empty();
+                let selectedText = document.getElementById("dictionaryInput").value;
+                if (selectedText) {
+                    fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            lang: this.state.currentLang,
+                            text: selectedText
+                        })
                     })
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! Status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .catch(error => {
-                        console.error('Fetch error:', error);
-                    });
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data?.data) {
+                                $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
+
+                                $('#DictionaryModal #dictionfooter').append(`
+                                            <button class="readBtn">
+                                                <span class="inner">
+                                                    <img src="./images/innerWave.svg">
+                                                </span>
+                                                Read
+                                            </button>
+                                            <button class="spillBtn">
+                                                <span class="inner">
+                                                    <img src="./images/innerWave.svg">
+                                                </span>
+                                                Spell
+                                            </button>
+                                            `);
+
+                                document.querySelector(".readBtn").addEventListener('click', () => {
+                                    this.speak(data.data, 1.0)
+                                })
+                                document.querySelector(".spillBtn").addEventListener('click', () => {
+                                    this.spellWord(selectedText, 1.0);
+
+                                })
+                                this.update()
+
+
+
+                            }
+
+                        })
+
+                        .catch(error => {
+                            console.error('Fetch error:', error);
+                        });
+
+
+
+                }
+            },
+            spellWord(word, rate = 1.0) {
+                window.speechSynthesis.cancel();
+                const self = this;
+                const synth = window.speechSynthesis;
+
+                const letters = word.split('');
+
+                function speakLetter(index) {
+                    if (index >= letters.length) return;
+                    const utterance = new SpeechSynthesisUtterance(letters[index]);
+                    utterance.rate = rate;
+                    utterance.lang = `${self.state.currentLang}-US`
+                    synth.speak(utterance);
+                    utterance.onend = () => speakLetter(index + 1);
+                }
+                speakLetter(0);
             },
             dictionary(e, feature) {
+
                 function getSelectedWords(event) {
                     const range = document.caretRangeFromPoint(event.clientX, event.clientY);
                     if (!range || !range.startContainer || range.startContainer.nodeType !== Node.TEXT_NODE) {
@@ -734,48 +818,77 @@
                 if (feature.activeState) {
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('dblclick', (e) => {
-                            const selectedText = getSelectedWords(e);
-                            if (selectedText) {
-                                document.getElementById("dictionaryInput").value = selectedText;
+                            const specificElement = document.querySelector('#dictionarybody div');
 
-                                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({
-                                        lang: this.state.currentLang,
-                                        text: selectedText
+                            if (e.target === specificElement) {
+                                return false;
+                            } else {
+                                $('#DictionaryModal #dictionfooter').empty();
+                                $('#DictionaryModal #dictionarybody').empty();
+                                const selectedText = getSelectedWords(e);
+                                if (selectedText) {
+                                    document.getElementById("dictionaryInput").value = selectedText;
+
+                                    fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: JSON.stringify({
+                                            lang: this.state.currentLang,
+                                            text: selectedText
+                                        })
                                     })
-                                })
-                                    .then(response => {
-                                        if (!response.ok) {
-                                            throw new Error(`HTTP error! Status: ${response.status}`);
-                                        }
-                                        return response.json();
-                                    })
-                                    .then(data => {
+                                        .then(response => {
+                                            if (!response.ok) {
+                                                throw new Error(`HTTP error! Status: ${response.status}`);
+                                            }
+                                            return response.json();
+                                        })
+                                        .then(data => {
+                                            if (data?.data) {
+                                                $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
 
-                                        if (data?.data) {
-                                            console.log('Response data:', data.data);
-                                            console.log("dkjd", document.querySelector("#DictionaryModal #dictionarybody"));
+                                                $('#DictionaryModal #dictionfooter').append(`
+                                            <button class="readBtn">
+                                                <span class="inner">
+                                                    <img src="./images/innerWave.svg">
+                                                </span>
+                                                Read
+                                            </button>
+                                            <button class="spillBtn">
+                                                <span class="inner">
+                                                    <img src="./images/innerWave.svg">
+                                                </span>
+                                                Spell
+                                            </button>
+                                            `);
 
-                                            // document.getElementById("dictionarybody").innerText = data.data
-                                            $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
-                                            this.update()
-                                        }
+                                                document.querySelector(".readBtn").addEventListener('click', () => {
+                                                    this.speak(data.data, 1.0)
+                                                })
+                                                document.querySelector(".spillBtn").addEventListener('click', () => {
+                                                    this.spellWord(selectedText, 1.0);
 
-                                    })
-
-                                    .catch(error => {
-                                        console.error('Fetch error:', error);
-                                    });
+                                                })
+                                                this.update()
 
 
-                                window.closeAccessibility();
-                                DictionaryModal.show();
+
+                                            }
+
+                                        })
+
+                                        .catch(error => {
+                                            console.error('Fetch error:', error);
+                                        });
+
+
+                                    window.closeAccessibility();
+                                    DictionaryModal.show();
+                                }
+
                             }
-
                         })
                     })
 
@@ -1201,6 +1314,54 @@
             font-weight: 700;
             line-height: 48px;
             display: inline-block;
+        }
+
+        .dictionfooter .readBtn {
+            box-shadow: 0px 0px 6.5px 0px #A4F6EF96;
+            border-radius: 10px !important;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dictionfooter .readBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #DAF3F1;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn {
+            background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%);
+            border-radius: 10px !important;
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #fff;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
     </style>
 </accessibility-controls>
