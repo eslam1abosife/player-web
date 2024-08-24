@@ -37,8 +37,8 @@
     </div>
 
     <voice-navigation></voice-navigation>
-    <div class="modal fade" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
-        aria-hidden="true">
+    <div class="modal fade " id="DictionaryModal" tabindex="0" aria-labelledby="DictionaryModalLabel"
+        aria-hidden="false">
         <div class="modal-dialog modal-dialog-centered rounded-2">
             <div class="modal-content" style="position: relative;">
                 <div class="modal-header bg-white tp-modal-header" style="border-radius:12px">
@@ -53,13 +53,21 @@
                     </button>
                 </div>
 
-                <div class="modal-body bg-white" style="border-radius:12px">
+                <div class="modal-body bg-white"
+                    style="border-radius:12px;max-height: 90vh;overflow-y: auto;scrollbar-width: thin;">
                     <div style="position: relative;">
-                        <input type="text" class="form-control h-50px input-border px-4 rounded-4 
-                             ui-keyboard-input ui-widget-content ui-corner-all" id="linkInput" placeholder="Search"
-                            aria-haspopup="true" role="textbox">
+                        <input type="text" oninput="{sendDataDictionary}" class="form-control h-50px input-border px-4 rounded-4 
+                             ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
+                            placeholder="Search" aria-haspopup="true" role="textbox">
                         <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
                             alt="search">
+                    </div>
+
+                    <div id="dictionarybody" class="mt-2">
+
+                    </div>
+                    <div id="dictionfooter" class="dictionfooter mt-2 d-flex align-items-center" style="gap: 20px;">
+
                     </div>
                 </div>
             </div>
@@ -69,6 +77,9 @@
 
 
     <script>
+        const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
+        const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
 
         export default {
@@ -968,6 +979,54 @@
             width: 35px;
             background-color: var(--tp-primary);
             border-radius: 50%;
+        }
+
+        .dictionfooter .readBtn {
+            box-shadow: 0px 0px 6.5px 0px #A4F6EF96;
+            border-radius: 10px !important;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dictionfooter .readBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #DAF3F1;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn {
+            background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%);
+            border-radius: 10px !important;
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #fff;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
     </style>
 </accessibility-controls>
