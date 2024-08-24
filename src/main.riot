@@ -293,7 +293,6 @@
 
             onMounted() {
                 let player_settings;
-                console.log(this.state.with_player)
                 const componentElement = document.querySelector('tamkin-player-sdk');
                 let lang;
                 if (componentElement) {
@@ -307,9 +306,9 @@
                 window.tmk_trans_access_link = ("Access Link");
 
 
+                // fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                 fetch('https://tamkin.app/api/method/tamkin_website.api.playerSettings?_lang=' + lang)
                     .then(response => {
-                        console.log("ex")
                         if (!response.ok) {
                             throw new Error(`HTTP error! Status: ${response.status}`);
                         }

@@ -1,5 +1,8 @@
 <accessibility-controls>
     <div class="rounded-4 mb-3">
+        <!-- <h2 class="section-title" aria-label="Latest Accessories" role="presentation" data-uw-rm-ae="">Latest
+            Accessories</h2> -->
+
         <div class="d-flex flex-wrap">
             <!-- dynamic -->
             <div each="{feature in state.features}"
@@ -26,7 +29,7 @@
     <voice-navigation></voice-navigation>
 
     <div class="modal fade" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
-        aria-hidden="true">
+        aria-hidden="false">
         <div class="modal-dialog modal-dialog-centered rounded-2">
             <div class="modal-content" style="position: relative;">
                 <div class="modal-header bg-white tp-modal-header" style="border-radius:12px">
@@ -44,11 +47,15 @@
                 <div class="modal-body bg-white" style="border-radius:12px">
                     <div style="position: relative;">
                         <input type="text" class="form-control h-50px input-border px-4 rounded-4 
-                             ui-keyboard-input ui-widget-content ui-corner-all" id="linkInput" placeholder="Search"
-                            aria-haspopup="true" role="textbox">
+                             ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
+                            placeholder="Search" aria-haspopup="true" role="textbox">
                         <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
                             alt="search">
                     </div>
+                    <div id="dictionarybody mt-2">
+
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -73,12 +80,14 @@
 
     <script>
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
+        import tinycolor from "tinycolor2";
         export default {
             components: {
                 'voice-navigation': voiceNavigation,
             },
             state: {
                 features: [],
+                currentLang: ""
             },
             handleFeature(e, feature) {
                 // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
@@ -391,6 +400,8 @@
             },
 
             onMounted(props, state) {
+                this.state.currentLang = props.activeLang.toLowerCase()
+
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
                     for (const mutation of mutationsList) {
@@ -545,7 +556,107 @@
 
                 return addedClasses;
             },
-            screenReader(e, feature) {
+
+            speak(text, rate, element = '') {
+                window.speechSynthesis.cancel();
+                const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
+                const speech = new SpeechSynthesisUtterance(text);
+                speech.lang = 'en-US';
+                speech.rate = validRate;
+
+                if (element) {
+                    console.log("class", element);
+                    element.classList.add("highlight")
+                }
+
+                window.speechSynthesis.speak(speech);
+                console.log("speech", speech);
+
+                speech.onend = () => {
+                    if (element) {
+                        element.classList.remove("highlight")
+                    }
+                };
+
+            },
+            handleFocus(event, rate) {
+                const text = event.target.textContent || event.target.value || event.target.alt;
+                const element = event.target;
+                if (text) {
+                    // this.speak(text, rate, event.target);
+                    window.speechSynthesis.cancel();
+
+                    const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
+                    const speech = new SpeechSynthesisUtterance(text);
+                    speech.lang = 'en-US';
+                    speech.rate = validRate;
+
+                    if (element) {
+                        console.log("class", element);
+                        element.classList.add("highlight")
+                    }
+
+                    window.speechSynthesis.speak(speech);
+                    speech.onend = () => {
+                        if (element) {
+                            element.classList.remove("highlight")
+                        }
+
+                    };
+
+                }
+            },
+
+
+            screenReader(n, feature) {
+                if (feature.activeState == 1) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target) {
+                                this.handleFocus(e, 1.0);
+                            } else {
+                                this.speak("Tamkeen Screen reader normal mode is enabled", 1.0);
+                            }
+                        });
+                    });
+                } else if (feature.activeState == 2) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target) {
+                                this.handleFocus(e, 2.0);
+                            } else {
+                                this.speak("Screen reader speed mode enabled", 2.0);
+                            }
+                        });
+                    });
+
+                } else if (feature.activeState == 3) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target) {
+                                this.handleFocus(e, 0.5);
+                            } else {
+                                this.speak("Screen reader slow mode enabled", 0.5);
+                            }
+                        });
+                    });
+
+                } else {
+
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target == n.target) {
+                                this.speak("Screen reader  mode disabled", 1.0);
+                            }
+                        });
+                    });
+                    window.speechSynthesis.cancel();
+                    document.querySelectorAll('*').forEach(element => {
+                        element.removeEventListener('click', this.handleFocus);
+                    });
+
+
+                }
 
             },
 
@@ -569,20 +680,146 @@
                 }
                 this.update();
             },
+            sendDataDictionary(text) {
+
+                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        lang: this.state.currentLang,
+                        text: text
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+            },
             dictionary(e, feature) {
+                function getSelectedWords(event) {
+                    const range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    if (!range || !range.startContainer || range.startContainer.nodeType !== Node.TEXT_NODE) {
+                        return null;
+                    }
+
+                    const text = range.startContainer.textContent;
+                    const offset = range.startOffset;
+
+                    let start = offset;
+                    let end = offset;
+
+                    while (start > 0 && !/\s/.test(text[start - 1])) {
+                        start--;
+                    }
+
+                    while (end < text.length && !/\s/.test(text[end])) {
+                        end++;
+                    }
+
+                    const selectedWords = text.substring(start, end).trim();
+
+                    return selectedWords;
+                }
+
                 var DictionaryModal = new bootstrap.Modal(document.getElementById('DictionaryModal'), {
-                    backdrop: false // Disables the backdrop
+                    backdrop: false
                 });
                 if (feature.activeState) {
-                    window.closeAccessibility();
-                    DictionaryModal.show();
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('dblclick', (e) => {
+                            const selectedText = getSelectedWords(e);
+                            if (selectedText) {
+                                document.getElementById("dictionaryInput").value = selectedText;
+
+                                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        lang: this.state.currentLang,
+                                        text: selectedText
+                                    })
+                                })
+                                    .then(response => {
+                                        if (!response.ok) {
+                                            throw new Error(`HTTP error! Status: ${response.status}`);
+                                        }
+                                        return response.json();
+                                    })
+                                    .then(data => {
+
+                                        if (data?.data) {
+                                            console.log('Response data:', data.data);
+                                            console.log("dkjd", document.querySelector("#DictionaryModal #dictionarybody"));
+
+                                            // document.getElementById("dictionarybody").innerText = data.data
+                                            $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
+                                            this.update()
+                                        }
+
+                                    })
+
+                                    .catch(error => {
+                                        console.error('Fetch error:', error);
+                                    });
+
+
+                                window.closeAccessibility();
+                                DictionaryModal.show();
+                            }
+
+                        })
+                    })
+
+
                 } else {
                     window.DictionaryModal.find('[data-bs-dismiss="modal"]').trigger('click');
                 }
             },
-            smartContrast(e, feature) {
 
-            },
+            smartContrast(e, feature) {
+                function suggestNewColor(element, activeState) {
+                    const style = getComputedStyle(element);
+                    const color = tinycolor(style.color);
+                    let bgcolor = tinycolor(style.backgroundColor);
+                    const oldcolor = element.dataset.originalColor || style.color;
+
+                    if (!bgcolor.isValid() || bgcolor.getAlpha() === 0) {
+                        bgcolor = tinycolor('#ffffff');
+                    }
+
+                    const readable = tinycolor.isReadable(color, bgcolor, {
+                        level: 'AA',
+                    });
+
+                    if (activeState === 1 && !readable) {
+                        if (!element.dataset.originalColor) {
+                            element.dataset.originalColor = oldcolor;
+                        }
+                        element.style.color = tinycolor(color).darken(60).toString();
+                    } else if (activeState === 0 && element.dataset.originalColor) {
+                        element.style.color = element.dataset.originalColor;
+                        delete element.dataset.originalColor;
+                    }
+                }
+
+                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
+                elements.forEach((element) => {
+                    if (element.offsetParent !== null) { // Check if the element is visible
+                        suggestNewColor(element, feature.activeState);
+                    }
+                });
+            }
+            ,
+
             tooltip(e, feature) {
             },
             readingMode(e, feature) {
@@ -766,6 +1003,8 @@
                 let $affectedEl = $('body *')
                 let $invertColorAffectedEl = $('html')
                 let addedClasses = this.resetOldClasses(feature)
+                console.log("addedClasses", addedClasses);
+
                 let classIndex = feature.activeState - 1; // because added classes start with 1 (not include 0 (default state)) 
                 if (feature.activeState == 1) {
                     // invert colors: applied on body not all elements
@@ -952,6 +1191,16 @@
             width: 35px;
             background-color: var(--tp-primary);
             border-radius: 50%;
+        }
+
+        .section-title {
+            color: #d9d6db;
+            margin-top: 0;
+            margin-bottom: 48px;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 48px;
+            display: inline-block;
         }
     </style>
 </accessibility-controls>

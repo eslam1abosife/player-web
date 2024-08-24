@@ -89,8 +89,9 @@
                     </div>
                 </div>
 
-                <accessibility-controls widget_type="full_widget" if='{state.enabledFeatures.length}'
-                    enabledFeatures="{state.enabledFeatures}" enabledFeaturesNames="{state.enabledFeaturesNames}">
+                <accessibility-controls activeLang="{(activeLang()).language_code_display}" widget_type="full_widget"
+                    if='{state.enabledFeatures.length}' enabledFeatures="{state.enabledFeatures}"
+                    enabledFeaturesNames="{state.enabledFeaturesNames}">
                 </accessibility-controls>
                 <div if="{widgetPositionActive()}">
                     <div id="tp-accordion-position">

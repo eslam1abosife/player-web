@@ -20,3 +20,8 @@
 .highlight {
   background-color: #36bfb444 !important;
 }
+
+.high-contrast * {
+  background-color: #000 !important;
+  color: #fff !important;
+}
