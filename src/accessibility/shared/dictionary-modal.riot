@@ -55,16 +55,13 @@
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
 
         import "/src/player_files/accessibility/bootstrap.min.js";
-        import "/src/player_files/accessibility/full_widget/accessibility.js";
-        import "/src/player_files/accessibility/full_widget/accessibility.css";
-
 
 
         export default {
             components: {
-
             },
             state: {
+                currentLang: ""
             },
             closeModal() {
                 window.DictionaryModalBs.hide();
@@ -92,8 +89,7 @@
                         })
                         .then(data => {
                             if (data?.data) {
-                                $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
-
+                                $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
                                 document.querySelector(".readBtn").addEventListener('click', () => {
                                     this.speak(data.data, 1.0)
                                 })
@@ -134,6 +130,30 @@
 
 
             onMounted(props, state) {
+                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: document.title
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.data) {
+                            this.state.currentLang = data.data
+                        }
+                    })
+
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
             },
             onUpdated(props, state) {
 
@@ -181,7 +201,7 @@
             box-shadow: 0px 0px 6.5px 0px #A4F6EF96;
             border-radius: 10px !important;
             color: #000;
-            padding: 10px 20px;
+            padding: 5px 15px;
             font-weight: 600;
             font-size: 16px;
             display: flex;
@@ -205,7 +225,7 @@
             background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%);
             border-radius: 10px !important;
             color: #fff;
-            padding: 10px 20px;
+            padding: 5px 15px;
             font-weight: 600;
             font-size: 16px;
             display: flex;
@@ -223,6 +243,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
+        }
+
+        #DictionaryModal .difenition .wordDif {
+            font-size: 14;
+            font-weight: 700;
+            color: #000;
         }
     </style>
 

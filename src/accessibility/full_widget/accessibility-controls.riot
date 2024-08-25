@@ -731,7 +731,7 @@
                                             .then(data => {
 
                                                 if (data?.data) {
-                                                    $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
+                                                    $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
                                                     $(".readBtn").on('click', () => {
                                                         this.speak(data?.data, 1.0);
                                                     });
