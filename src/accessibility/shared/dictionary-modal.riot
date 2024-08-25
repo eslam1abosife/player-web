@@ -1,0 +1,229 @@
+<dictionary-modal>
+    <div>
+        <div class="modal fade" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered rounded-2">
+                <div class="modal-content" style="position: relative;">
+                    <div class="modal-header bg-white tp-modal-header" style="border-radius:12px">
+                        <button class="modal_close_dic" type="button" onclick="{closeModal}" aria-label="Close">
+                            <svg class="nonehovered" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18" stroke="#FFF" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M6 6L18 18" stroke="#FFF" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="modal-body bg-white"
+                        style="border-radius:12px;max-height: 90vh;overflow-y: auto;scrollbar-width: thin;">
+                        <div style="position: relative;">
+                            <input type="text" oninput="{sendDataDictionary}" class="form-control h-50px input-border px-4 rounded-4 
+                             ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
+                                placeholder="Search" aria-haspopup="true" role="textbox">
+                            <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
+                                alt="search">
+                        </div>
+
+                        <div id="dictionarybody" class="mt-2">
+
+                        </div>
+                        <div id="dictionfooter" class="dictionfooter mt-2 d-flex align-items-center" style="gap: 20px;">
+                            <button class="readBtn">
+                                <span class="inner">
+                                    <img src="./images/innerWave.svg">
+                                </span>
+                                Read
+                            </button>
+                            <button class="spillBtn" onclick="{spellWord}">
+                                <span class="inner">
+                                    <img src="./images/innerWave.svg">
+                                </span>
+                                Spell
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // this puts svg images inside file3D/images. see webpack.config.js 
+        const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
+        const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+
+        import "/src/player_files/accessibility/bootstrap.min.js";
+        import "/src/player_files/accessibility/full_widget/accessibility.js";
+        import "/src/player_files/accessibility/full_widget/accessibility.css";
+
+
+
+        export default {
+            components: {
+
+            },
+            state: {
+            },
+            closeModal() {
+                window.DictionaryModalBs.hide();
+                window.speechSynthesis.cancel();
+            },
+            sendDataDictionary() {
+                $('#DictionaryModal #dictionarybody').empty();
+                let selectedText = document.getElementById("dictionaryInput").value;
+                if (selectedText) {
+                    fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            lang: this.state.currentLang,
+                            text: selectedText
+                        })
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data?.data) {
+                                $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
+
+                                document.querySelector(".readBtn").addEventListener('click', () => {
+                                    this.speak(data.data, 1.0)
+                                })
+
+                                this.update()
+
+                            }
+
+                        })
+
+                        .catch(error => {
+                            console.error('Fetch error:', error);
+                        });
+
+
+
+                }
+            },
+            spellWord() {
+                const rate = 1.0
+                const word = document.getElementById("dictionaryInput").value
+                window.speechSynthesis.cancel();
+                const self = this;
+                const synth = window.speechSynthesis;
+
+                const letters = word.split('');
+
+                function speakLetter(index) {
+                    if (index >= letters.length) return;
+                    const utterance = new SpeechSynthesisUtterance(letters[index]);
+                    utterance.rate = rate;
+                    utterance.lang = `${self.state.currentLang}-US`
+                    synth.speak(utterance);
+                    utterance.onend = () => speakLetter(index + 1);
+                }
+                speakLetter(0);
+            },
+
+
+            onMounted(props, state) {
+            },
+            onUpdated(props, state) {
+
+            },
+
+        }
+    </script>
+
+    <style>
+        /*
+        some styles fot accessibility are in pricipalApp.riot because not working here any styles
+        */
+
+
+        .form-control:focus {
+            color: #212529;
+            background-color: #fff;
+            border-color: var(--tp-primary);
+            border: 2px solid var(--tp-primary) !important;
+            outline: 0;
+            box-shadow: none !important;
+        }
+
+        #DictionaryModal .modal_close_dic {
+            position: absolute;
+            top: -35px;
+            right: -35px;
+            height: 35px;
+            width: 35px;
+            background-color: var(--tp-primary);
+            border-radius: 50%;
+        }
+
+        .section-title {
+            color: #d9d6db;
+            margin-top: 0;
+            margin-bottom: 48px;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 48px;
+            display: inline-block;
+        }
+
+        .dictionfooter .readBtn {
+            box-shadow: 0px 0px 6.5px 0px #A4F6EF96;
+            border-radius: 10px !important;
+            color: #000;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dictionfooter .readBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #DAF3F1;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn {
+            background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%);
+            border-radius: 10px !important;
+            color: #fff;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .dictionfooter .spillBtn .inner {
+            width: 35px;
+            height: 35px;
+            display: block;
+            background-color: #fff;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+
+</dictionary-modal>
