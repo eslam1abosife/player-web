@@ -2,7 +2,9 @@
     <div id="voice-nav-modal">
         <div class="voice-nav-header d-flex align-items-center justify-content-between">
             <div class=" d-flex justify-content-between" style="gap: 15px;">
-                <img src="./images/mic.svg" alt="Close">
+                <button id="openlisten">
+                    <img src="./images/mic.svg" alt="Close">
+                </button>
                 <p class="titleModal mt-2">Please allow access permission to your microphone</p>
             </div>
 
@@ -203,7 +205,102 @@
                 ]
             },
             onMounted(state, props) {
+                console.log("props", props.currentLang);
+
+                this.startListen();
             },
+
+            startListen() {
+                this.state.showDetails = true
+                var recordAudioButton = document.getElementById("openlisten");
+                var mediaRecorder;
+                var audioContext;
+                var scriptProcessor;
+                var autoStopAfter = 4000;
+                var time;
+                var isRecording = false;
+
+                var run = function (stream) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
+                    var source = audioContext.createMediaStreamSource(stream);
+                    source.connect(scriptProcessor);
+                    scriptProcessor.connect(audioContext.destination);
+
+                    scriptProcessor.onaudioprocess = function (event) {
+                        var inputData = event.inputBuffer.getChannelData(0);
+                        var hasAudio = inputData.some(value => Math.abs(value) > 0.01); // Adjust threshold as needed
+
+                        // if (hasAudio && !isRecording) {
+                        //     startRec();
+                        //     time = setTimeout(stopRec, autoStopAfter);
+                        // }
+                    };
+
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = getAudio;
+                    recordAudioButton.addEventListener("click", recordHandler);
+                };
+
+                function recordHandler() {
+                    if (isRecording) {
+                        stopRec();
+                    } else {
+                        startRec();
+                        time = setTimeout(stopRec, autoStopAfter);
+                    }
+                }
+
+                function startRec() {
+                    const speech = new SpeechSynthesisUtterance('listening');
+                    speech.lang = `en-US`;
+                    speech.rate = 1.0;
+
+                    window.speechSynthesis.speak(speech);
+
+                    speech.onend = () => {
+                        window.speechSynthesis.cancel();
+                    };
+
+                    $("#openlisten").addClass("active");
+                    mediaRecorder.start();
+                    isRecording = true;
+                }
+
+                function stopRec() {
+                    mediaRecorder.stop();
+                    isRecording = false;
+                    $("#openlisten").removeClass("active");
+                }
+
+                function getAudio(event) {
+                    if (event.data.size > 0) {
+                        var reader = new FileReader();
+                        reader.onloadend = function () {
+                            var base64data = reader.result;
+                            sendToServer(base64data);
+                        };
+                        reader.readAsDataURL(event.data);
+                    }
+                }
+
+                function sendToServer(base64String) {
+                    fetch('https://api.tamkin.app/v1/api/Widget/Voice2Text', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ audio: base64String })
+                    })
+                        .then(response => response.json())
+                        .then(data => console.log(data))
+                        .catch(error => console.error('Error sending audio:', error));
+                }
+
+                const enableAudio = { audio: true };
+                navigator.mediaDevices.getUserMedia(enableAudio).then(run).catch(error => console.error('Error accessing media devices.', error));
+            },
+
             closeVoiceNavigation() {
                 $("#voice-nav-modal").removeClass("active")
             },
@@ -276,6 +373,65 @@
             font-size: 14px;
             color: var(--tp-primary);
             border-radius: 8px;
+        }
+
+        @keyframes shadowWaveAnimation {
+            0% {
+                box-shadow: 0 0 0 rgba(53, 192, 180, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 30px 15px rgba(53, 192, 180, 0.8);
+            }
+
+            100% {
+                box-shadow: 0 0 0 rgba(53, 192, 180, 0);
+            }
+        }
+
+        #openlisten {
+            border-radius: 100%;
+            position: relative;
+        }
+
+        #openlisten.active {
+            animation: shadowWaveAnimation 2s ease infinite;
+            animation-direction: normal;
+            animation-fill-mode: none;
+            animation-play-state: running;
+        }
+
+        @keyframes pulseAnimation {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        #openlisten.active:before {
+            content: "";
+            animation: pulseAnimation 1.05s ease-out 1s infinite;
+            border-radius: 50%;
+            /* Ensures the element remains circular */
+            position: absolute;
+            z-index: -1;
+            border: 1px solid var(--tp-primary);
+            height: 50px;
+            width: 50px;
+            left: 0%;
+            top: 0%;
+            /* transform: translate(-50%, -50%); */
+            /* Centers the pseudo-element */
         }
     </style>
 </voice-navigation>

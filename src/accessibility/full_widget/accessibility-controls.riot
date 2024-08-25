@@ -26,10 +26,10 @@
         </div>
     </div>
 
-    <voice-navigation></voice-navigation>
+    <voice-navigation currentLang="{state.currentLang}"></voice-navigation>
 
-    <div class="modal fade " id="DictionaryModal" tabindex="0" aria-labelledby="DictionaryModalLabel"
-        aria-hidden="false">
+    <div class="modal fade show" id="DictionaryModal" tabindex="-1" aria-labelledby="DictionaryModalLabel"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered rounded-2">
             <div class="modal-content" style="position: relative;">
                 <div class="modal-header bg-white tp-modal-header" style="border-radius:12px">
@@ -58,7 +58,18 @@
 
                     </div>
                     <div id="dictionfooter" class="dictionfooter mt-2 d-flex align-items-center" style="gap: 20px;">
-
+                        <button class="readBtn">
+                            <span class="inner">
+                                <img src="./images/innerWave.svg">
+                            </span>
+                            Read
+                        </button>
+                        <button class="spillBtn" onclick="{spellWord}">
+                            <span class="inner">
+                                <img src="./images/innerWave.svg">
+                            </span>
+                            Spell
+                        </button>
                     </div>
                 </div>
             </div>
@@ -410,6 +421,7 @@
             onMounted(props, state) {
 
                 this.state.currentLang = props.activeLang.toLowerCase()
+                this.update()
 
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
@@ -683,7 +695,6 @@
 
             voiceNavigation(e, feature) {
                 $("#voice-nav-modal").addClass("active")
-
             },
             closeDictionaryModal() {
                 var modalElement = document.getElementById('DictionaryModal');
@@ -700,13 +711,11 @@
                     feature.activeState = 0;
                 }
                 window.speechSynthesis.cancel();
-                $('#DictionaryModal #dictionfooter').empty();
                 $('#DictionaryModal #dictionarybody').empty();
                 this.update();
             },
 
             sendDataDictionary() {
-                $('#DictionaryModal #dictionfooter').empty();
                 $('#DictionaryModal #dictionarybody').empty();
                 let selectedText = document.getElementById("dictionaryInput").value;
                 if (selectedText) {
@@ -730,31 +739,11 @@
                             if (data?.data) {
                                 $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
 
-                                $('#DictionaryModal #dictionfooter').append(`
-                                            <button class="readBtn">
-                                                <span class="inner">
-                                                    <img src="./images/innerWave.svg">
-                                                </span>
-                                                Read
-                                            </button>
-                                            <button class="spillBtn">
-                                                <span class="inner">
-                                                    <img src="./images/innerWave.svg">
-                                                </span>
-                                                Spell
-                                            </button>
-                                            `);
-
                                 document.querySelector(".readBtn").addEventListener('click', () => {
                                     this.speak(data.data, 1.0)
                                 })
-                                document.querySelector(".spillBtn").addEventListener('click', () => {
-                                    this.spellWord(selectedText, 1.0);
 
-                                })
                                 this.update()
-
-
 
                             }
 
@@ -768,7 +757,9 @@
 
                 }
             },
-            spellWord(word, rate = 1.0) {
+            spellWord() {
+                const rate = 1.0
+                const word = document.getElementById("dictionaryInput").value
                 window.speechSynthesis.cancel();
                 const self = this;
                 const synth = window.speechSynthesis;
@@ -815,16 +806,21 @@
                 var DictionaryModal = new bootstrap.Modal(document.getElementById('DictionaryModal'), {
                     backdrop: false
                 });
+
+
+
                 if (feature.activeState) {
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('dblclick', (e) => {
                             const specificElement = document.querySelector('#dictionarybody div');
+                            const stop1 = document.querySelector(".readBtn");
+                            const stop2 = document.querySelector(".spillBtn");
 
-                            if (e.target === specificElement) {
+                            if (e.target === specificElement || e.target === stop1 || e.target === stop2) {
                                 return false;
                             } else {
-                                $('#DictionaryModal #dictionfooter').empty();
                                 $('#DictionaryModal #dictionarybody').empty();
+
                                 const selectedText = getSelectedWords(e);
                                 if (selectedText) {
                                     document.getElementById("dictionaryInput").value = selectedText;
@@ -846,35 +842,15 @@
                                             return response.json();
                                         })
                                         .then(data => {
+
                                             if (data?.data) {
                                                 $('#DictionaryModal #dictionarybody').append(`<div>${data.data}</div>`);
-
-                                                $('#DictionaryModal #dictionfooter').append(`
-                                            <button class="readBtn">
-                                                <span class="inner">
-                                                    <img src="./images/innerWave.svg">
-                                                </span>
-                                                Read
-                                            </button>
-                                            <button class="spillBtn">
-                                                <span class="inner">
-                                                    <img src="./images/innerWave.svg">
-                                                </span>
-                                                Spell
-                                            </button>
-                                            `);
-
-                                                document.querySelector(".readBtn").addEventListener('click', () => {
-                                                    this.speak(data.data, 1.0)
-                                                })
-                                                document.querySelector(".spillBtn").addEventListener('click', () => {
-                                                    this.spellWord(selectedText, 1.0);
-
-                                                })
+                                                $(".readBtn").on('click', () => {
+                                                    this.speak(data?.data, 1.0);
+                                                });
                                                 this.update()
-
-
-
+                                            } else {
+                                                $(".readBtn").off('click', this.speak(data?.data, 1.0));
                                             }
 
                                         })
@@ -883,7 +859,6 @@
                                             console.error('Fetch error:', error);
                                         });
 
-
                                     window.closeAccessibility();
                                     DictionaryModal.show();
                                 }
@@ -891,8 +866,6 @@
                             }
                         })
                     })
-
-
                 } else {
                     window.DictionaryModal.find('[data-bs-dismiss="modal"]').trigger('click');
                 }
