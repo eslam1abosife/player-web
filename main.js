@@ -7,6 +7,12 @@ import "./src/player_files/keyboard.css";
 import "@riotjs/hot-reload";
 import { mount } from "riot";
 
+// window.tamkin_src_base = "https://cdn.tamkin.app";
+// if (process.env.NODE_ENV === "production") {
+  
+// window.tamkin_src_base = "https://cdn.tamkin.app";
+// }
+ 
 
 import * as riot from 'riot'
 
