@@ -373,7 +373,7 @@
             },
 
             onMounted(props, state) {
-
+                console.log("dtttttttttttttt");
                 this.state.currentLang = props.activeLang.toLowerCase()
                 this.update()
 
@@ -413,6 +413,7 @@
                 // event subscription
                 window.EventBus.subscribe('resetAccessibility', this.resetAccessibilitySettings.bind(this));
                 // page structure
+
                 $(document).ready(function () {
                     window.pageStructureModal = document.getElementById('pageStructureModal');
                     window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
@@ -422,8 +423,8 @@
                     })
 
 
-                    window.DictionaryModal = document.getElementById('DictionaryModal');
-                    window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
+
+
                     // window.DictionaryModal.addEventListener('hide.bs.modal', function () {
                     //     $('#tp-feature-dictionary').trigger('click');
                     // })
@@ -669,6 +670,9 @@
 
 
             dictionary(e, feature) {
+                window.DictionaryModal = document.getElementById('DictionaryModal');
+                window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
+
 
                 function getSelectedWords(event) {
                     const range = document.caretRangeFromPoint(event.clientX, event.clientY);
