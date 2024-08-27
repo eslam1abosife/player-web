@@ -22,7 +22,8 @@
                             <input type="text" oninput="{sendDataDictionary}" class="form-control h-50px input-border rounded-4 
                              ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
                                 placeholder="Search" aria-haspopup="true" role="textbox">
-                            <img class="searchIcon" src="./images/searchicon.svg" alt="search">
+                            <img class="searchIcon" src="{window.tamkin_src_base+'/images/searchicon.svg'}"
+                                alt="search">
                         </div>
 
 
@@ -39,7 +40,7 @@
 
 
                         <div class="loading" id="no_data">
-                            <img class="nodata" src="./images/noData.svg" alt="noData">
+                            <img class="nodata" src="{window.tamkin_src_base+'/images/noData.svg'}" alt="noData">
                             <h3>No Results Found </h3>
                             <p>Please check your spelling and try again.</p>
                         </div>
@@ -48,19 +49,20 @@
                             class="dictionfooter mt-2 d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center" style="gap: 20px;">
                                 <button class="readBtn">
-                                    <img src="./images/read.svg">
+                                    <img src="{window.tamkin_src_base+'/images/read.svg'}">
                                     <span>Read</span>
                                 </button>
                                 <button class="spillBtn" onclick="{spellWord}">
-                                    <img src="./images/innerWave.svg">
+                                    <img src="{window.tamkin_src_base+'/images/innerWave.svg'}">
                                     <span>Spell</span>
                                 </button>
                             </div>
 
                             <div class="pagination">
-                                <button id="prev"><img src="./images/left_arrow.svg"></button>
+                                <button id="prev"><img src="{window.tamkin_src_base+'/images/left_arrow.svg'}"></button>
                                 <span id="page-numbers"></span>
-                                <button id="next"><img src="./images/right_arrow.svg"></button>
+                                <button id="next"><img
+                                        src="{window.tamkin_src_base+'/images/right_arrow.svg'}"></button>
                             </div>
                         </div>
 
@@ -87,6 +89,24 @@
                 currentLang: "",
                 loader: false
             },
+            speak(text, rate) {
+                document.querySelectorAll("*").forEach((el) => {
+                    el.classList.remove("highlight")
+                })
+                window.speechSynthesis.cancel();
+                const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
+                const speech = new SpeechSynthesisUtterance(text);
+                speech.lang = `${this.state.currentLang}-US`;
+                speech.rate = validRate;
+
+
+                window.speechSynthesis.speak(speech);
+
+                speech.onend = () => {
+                    window.speechSynthesis.cancel();
+                };
+
+            },
             closeModal() {
                 window.DictionaryModalBs.hide();
                 window.speechSynthesis.cancel();
@@ -97,126 +117,129 @@
                 $('#DictionaryModal #no_data').hide();
                 $('#DictionaryModal #loading').show();
 
+                window.speechSynthesis.cancel();
                 let selectedText = document.getElementById("dictionaryInput").value;
-                if (selectedText) {
-                    fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            lang: this.state.currentLang,
-                            text: selectedText
-                        })
+
+                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        lang: this.state.currentLang,
+                        text: selectedText
                     })
-                        .then(response => {
-                            if (!response.ok) {
-                                throw new Error(`HTTP error! Status: ${response.status}`);
-                            }
-                            return response.json();
-                        })
-                        .then(data => {
-                            if (data?.data) {
-                                $('#DictionaryModal #dictionarybody').show();
-                                $('#DictionaryModal #loading').hide();
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data?.data) {
+                            $('#DictionaryModal #dictionarybody').show();
+                            $('#DictionaryModal #loading').hide();
+                            $('#DictionaryModal #no_data').hide();
 
-                                const readBtn = document.querySelector(".readBtn");
-                                if (readBtn) {
-                                    readBtn.addEventListener('click', () => {
-                                        this.speak(data.data, 1.0);
-                                    });
-                                }
+                            const readBtn = document.querySelector(".readBtn");
 
-                                const text = data.data;
-                                const pageSize = 320;
-                                let currentPage = 1;
-
-                                const pages = Math.ceil(text.length / pageSize);
-                                const textContainer = document.getElementById('dictionarybody');
-                                const pageNumbers = document.getElementById('page-numbers');
-                                const prevButton = document.getElementById('prev');
-                                const nextButton = document.getElementById('next');
-
-                                if (!textContainer || !pageNumbers || !prevButton || !nextButton) {
-                                    return;
-                                }
-
-                                function createPage(pageNumber) {
-                                    const start = (pageNumber - 1) * pageSize;
-                                    const end = Math.min(start + pageSize, text.length);
-                                    return text.slice(start, end);
-                                }
-
-                                function showPage(pageNumber) {
-                                    if (pageNumber < 1 || pageNumber > pages) return;
-                                    textContainer.textContent = createPage(pageNumber);
-                                    currentPage = pageNumber;
-                                    updatePagination();
-                                }
-
-                                function updatePagination() {
-                                    pageNumbers.innerHTML = '';
-
-                                    const maxVisiblePages = 5;
-                                    const startPage = Math.max(1, currentPage - 2);
-                                    const endPage = Math.min(pages, currentPage + 2);
-
-                                    if (startPage > 1) {
-                                        addPageButton(1);
-                                        if (startPage > 2) {
-                                            addEllipsis();
-                                        }
-                                    }
-
-                                    for (let i = startPage; i <= endPage; i++) {
-                                        addPageButton(i);
-                                    }
-
-                                    if (endPage < pages) {
-                                        if (endPage < pages - 1) {
-                                            addEllipsis();
-                                        }
-                                        addPageButton(pages);
-                                    }
-
-                                    prevButton.disabled = currentPage === 1;
-                                    nextButton.disabled = currentPage === pages;
-                                }
-
-                                function addPageButton(pageNumber) {
-                                    const button = document.createElement('button');
-                                    button.textContent = pageNumber;
-                                    button.onclick = () => showPage(pageNumber);
-                                    if (pageNumber === currentPage) {
-                                        button.classList.add("active")
-                                    }
-                                    pageNumbers.appendChild(button);
-                                }
-
-                                function addEllipsis() {
-                                    const ellipsis = document.createElement('span');
-                                    ellipsis.textContent = '...';
-                                    pageNumbers.appendChild(ellipsis);
-                                }
-
-                                prevButton.onclick = () => showPage(currentPage - 1);
-                                nextButton.onclick = () => showPage(currentPage + 1);
-
-                                showPage(currentPage);
-
-                                this.update();
-
-                            } else {
-                                $('#DictionaryModal #dictionarybody').hide();
-                                $('#DictionaryModal #loading').hide();
-                                $('#DictionaryModal #no_data').show();
+                            if (readBtn && data.data) {
+                                readBtn.addEventListener('click', () => {
+                                    this.speak(data.data, 1.0);
+                                });
                             }
 
-                        })
-                        .catch(error => {
-                            console.error('Fetch error:', error);
-                        });
-                }
+                            const text = data.data;
+                            const pageSize = 320;
+                            let currentPage = 1;
+
+                            const pages = Math.ceil(text.length / pageSize);
+                            const textContainer = document.getElementById('dictionarybody');
+                            const pageNumbers = document.getElementById('page-numbers');
+                            const prevButton = document.getElementById('prev');
+                            const nextButton = document.getElementById('next');
+
+                            if (!textContainer || !pageNumbers || !prevButton || !nextButton) {
+                                return;
+                            }
+
+                            function createPage(pageNumber) {
+                                const start = (pageNumber - 1) * pageSize;
+                                const end = Math.min(start + pageSize, text.length);
+                                return text.slice(start, end);
+                            }
+
+                            function showPage(pageNumber) {
+                                if (pageNumber < 1 || pageNumber > pages) return;
+                                textContainer.textContent = createPage(pageNumber);
+                                currentPage = pageNumber;
+                                updatePagination();
+                            }
+
+                            function updatePagination() {
+                                pageNumbers.innerHTML = '';
+
+                                const maxVisiblePages = 5;
+                                const startPage = Math.max(1, currentPage - 2);
+                                const endPage = Math.min(pages, currentPage + 2);
+
+                                if (startPage > 1) {
+                                    addPageButton(1);
+                                    if (startPage > 2) {
+                                        addEllipsis();
+                                    }
+                                }
+
+                                for (let i = startPage; i <= endPage; i++) {
+                                    addPageButton(i);
+                                }
+
+                                if (endPage < pages) {
+                                    if (endPage < pages - 1) {
+                                        addEllipsis();
+                                    }
+                                    addPageButton(pages);
+                                }
+
+                                prevButton.disabled = currentPage === 1;
+                                nextButton.disabled = currentPage === pages;
+                            }
+
+                            function addPageButton(pageNumber) {
+                                const button = document.createElement('button');
+                                button.textContent = pageNumber;
+                                button.onclick = () => showPage(pageNumber);
+                                if (pageNumber === currentPage) {
+                                    button.classList.add("active")
+                                }
+                                pageNumbers.appendChild(button);
+                            }
+
+                            function addEllipsis() {
+                                const ellipsis = document.createElement('span');
+                                ellipsis.textContent = '...';
+                                pageNumbers.appendChild(ellipsis);
+                            }
+
+                            prevButton.onclick = () => showPage(currentPage - 1);
+                            nextButton.onclick = () => showPage(currentPage + 1);
+
+                            showPage(currentPage);
+
+                            this.update();
+
+                        } else {
+                            $('#DictionaryModal #dictionarybody').hide();
+                            $('#DictionaryModal #loading').hide();
+                            $('#DictionaryModal #no_data').show();
+                        }
+
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+
             },
 
             spellWord() {

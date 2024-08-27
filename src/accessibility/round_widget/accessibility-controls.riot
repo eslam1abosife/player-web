@@ -9,7 +9,7 @@
                     <div class="inner-item rounded-4 d-flex flex-column align-items-center">
                         <div class="tp-wrapper-icon">
                             <img class="feature-img" style="{getImageStyle(index)}"
-                                src="{feature.states[feature.activeState].image}" alt="">
+                                src="{window.tamkin_src_base+feature.states[feature.activeState].image}" alt="">
                         </div>
                     </div>
                 </div>
@@ -59,8 +59,8 @@
                         <input type="text" oninput="{sendDataDictionary}" class="form-control h-50px input-border px-4 rounded-4 
                              ui-keyboard-input ui-widget-content ui-corner-all" id="dictionaryInput"
                             placeholder="Search" aria-haspopup="true" role="textbox">
-                        <img style="position: absolute;top: 15px;right: 15px;" src="./images/icon-search.svg"
-                            alt="search">
+                        <img style="position: absolute;top: 15px;right: 15px;"
+                            src="{window.tamkin_src_base+'/images/icon-search.svg'}" alt="search">
                     </div>
 
                     <div id="dictionarybody" class="mt-2">
@@ -235,143 +235,143 @@
                 window.accFeatures = [
                     {
                         id: 'tp-feature-tamkin-player', activeState: 0, states: [
-                            { title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '', },
-                            { title: 'Tamkin Player', image: './images/tamkin-player-0.svg', addedClass: '', },
+                            { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
+                            { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-media-player', activeState: 0, states: [
-                            { title: 'Media Player', image: './images/media-player-0.svg', addedClass: '', },
-                            { title: 'Media Player', image: './images/media-player-0.svg', addedClass: '', },
+                            { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
+                            { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-screen-reader', activeState: 0, states: [
-                            { title: 'Screen Reader', image: './images/screen-reader-0.svg', addedClass: '', },
-                            { title: 'Read Normal', image: './images/screen-reader-1.svg', addedClass: '', },
-                            { title: 'Read Fast', image: './images/screen-reader-2.svg', addedClass: '', },
-                            { title: 'Read Slow', image: './images/screen-reader-3.svg', addedClass: '', },
+                            { title: 'Screen Reader', image: '/images/screen-reader-0.svg', addedClass: '', },
+                            { title: 'Read Normal', image: '/images/screen-reader-1.svg', addedClass: '', },
+                            { title: 'Read Fast', image: '/images/screen-reader-2.svg', addedClass: '', },
+                            { title: 'Read Slow', image: '/images/screen-reader-3.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-voice-navigation', activeState: 0, states: [
-                            { title: 'Voice Navigation', image: './images/voice-navigation-0.svg', addedClass: '', },
-                            { title: 'Voice Navigation', image: './images/voice-navigation-0.svg', addedClass: '', },
+                            { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
+                            { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-dictionary', activeState: 0, states: [
-                            { title: 'Dictionary', image: './images/dictionary-0.svg', addedClass: '', },
-                            { title: 'Dictionary', image: './images/dictionary-0.svg', addedClass: '', },
+                            { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
+                            { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-contrast', activeState: 0, states: [
-                            { title: 'Contrast +', image: './images/contrast-0.svg', addedClass: '', },
-                            { title: 'Invert Colors', image: './images/contrast-1.svg', addedClass: 'tp-contrast-1', },
-                            { title: 'Dark Contrast', image: './images/contrast-2.svg', addedClass: 'tp-contrast-2', },
-                            { title: 'Light Contrast', image: './images/contrast-3.svg', addedClass: 'tp-contrast-3', },
+                            { title: 'Contrast +', image: '/images/contrast-0.svg', addedClass: '', },
+                            { title: 'Invert Colors', image: '/images/contrast-1.svg', addedClass: 'tp-contrast-1', },
+                            { title: 'Dark Contrast', image: '/images/contrast-2.svg', addedClass: 'tp-contrast-2', },
+                            { title: 'Light Contrast', image: '/images/contrast-3.svg', addedClass: 'tp-contrast-3', },
                         ]
                     },
                     {
                         id: 'tp-feature-smart-contrast', activeState: 0, states: [
-                            { title: 'Smart Contrast', image: './images/smart-contrast-0.svg', addedClass: '', },
-                            { title: 'Smart Contrast', image: './images/smart-contrast-0.svg', addedClass: '', },
+                            { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
+                            { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-tooltip', activeState: 0, states: [
-                            { title: 'Tooltip', image: './images/tooltip-0.svg', addedClass: '', },
-                            { title: 'Tooltip', image: './images/tooltip-0.svg', addedClass: '', },
+                            { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
+                            { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-page-structure', activeState: 0, states: [
-                            { title: 'Page Structure', image: './images/page-structure-0.svg', addedClass: '', },
-                            { title: 'Page Structure', image: './images/page-structure-0.svg', addedClass: '', },
+                            { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
+                            { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-pause-animation', activeState: 0, states: [
-                            { title: 'Pause Animation', image: './images/pause-animation-0.svg', addedClass: '', },
-                            { title: 'Play Animation', image: './images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
+                            { title: 'Pause Animation', image: '/images/pause-animation-0.svg', addedClass: '', },
+                            { title: 'Play Animation', image: '/images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
                         ]
                     },
                     {
                         id: 'tp-feature-dyslexia-friendly', activeState: 0, states: [
-                            { title: 'Dyslexia Friendly', image: './images/df-0.svg', addedClass: '', },
-                            { title: 'Dyslexia Friendly', image: './images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
-                            { title: 'Legible Fonts', image: './images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
+                            { title: 'Dyslexia Friendly', image: '/images/df-0.svg', addedClass: '', },
+                            { title: 'Dyslexia Friendly', image: '/images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
+                            { title: 'Legible Fonts', image: '/images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
                         ]
                     },
                     {
                         id: 'tp-feature-cursor', activeState: 0, states: [
-                            { title: 'Cursor', image: './images/cursor-0.svg', addedClass: '', },
-                            { title: 'White Big Cursor', image: './images/cursor-1.svg', addedClass: 'tp-cursor-1', },
-                            { title: 'Black Big Cursor', image: './images/cursor-2.svg', addedClass: 'tp-cursor-2', },
-                            { title: 'Reading Mask', image: './images/cursor-3.svg', addedClass: '', },
-                            { title: 'Reading Guide', image: './images/cursor-4.svg', addedClass: '', },
+                            { title: 'Cursor', image: '/images/cursor-0.svg', addedClass: '', },
+                            { title: 'White Big Cursor', image: '/images/cursor-1.svg', addedClass: 'tp-cursor-1', },
+                            { title: 'Black Big Cursor', image: '/images/cursor-2.svg', addedClass: 'tp-cursor-2', },
+                            { title: 'Reading Mask', image: '/images/cursor-3.svg', addedClass: '', },
+                            { title: 'Reading Guide', image: '/images/cursor-4.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'tp-feature-saturation', activeState: 0, states: [
-                            { title: 'Saturation', image: './images/saturation-0.svg', addedClass: '', },
-                            { title: 'Low Saturation', image: './images/saturation-1.svg', addedClass: 'tp-saturation-1', },
-                            { title: 'High Saturation', image: './images/saturation-2.svg', addedClass: 'tp-saturation-2', },
-                            { title: 'Desaturate', image: './images/saturation-3.svg', addedClass: 'tp-saturation-3', },
+                            { title: 'Saturation', image: '/images/saturation-0.svg', addedClass: '', },
+                            { title: 'Low Saturation', image: '/images/saturation-1.svg', addedClass: 'tp-saturation-1', },
+                            { title: 'High Saturation', image: '/images/saturation-2.svg', addedClass: 'tp-saturation-2', },
+                            { title: 'Desaturate', image: '/images/saturation-3.svg', addedClass: 'tp-saturation-3', },
                         ]
                     },
                     {
                         id: 'tp-feature-text-spacing', activeState: 0, states: [
-                            { title: 'Text Spacing', image: './images/text-spacing-0.svg', addedClass: '', },
-                            { title: 'Light Spacing', image: './images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
-                            { title: 'Moderate Spacing', image: './images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
-                            { title: 'Heavy Spacing', image: './images/text-spacing-3.svg', addedClass: 'tp-spacing-3', },
+                            { title: 'Text Spacing', image: '/images/text-spacing-0.svg', addedClass: '', },
+                            { title: 'Light Spacing', image: '/images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
+                            { title: 'Moderate Spacing', image: '/images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
+                            { title: 'Heavy Spacing', image: '/images/text-spacing-3.svg', addedClass: 'tp-spacing-3', },
                         ]
                     },
                     {
                         id: 'tp-feature-line-height', activeState: 0, states: [
-                            { title: 'Line Height', image: './images/line-height-0.svg', addedClass: '', },
-                            { title: 'Line Height(1.5x)', image: './images/line-height-1.svg', addedClass: 'tp-line-height-1', },
-                            { title: 'Line Height(1.75x)', image: './images/line-height-2.svg', addedClass: 'tp-line-height-2', },
-                            { title: 'Line Height(2x)', image: './images/line-height-3.svg', addedClass: 'tp-line-height-3', },
+                            { title: 'Line Height', image: '/images/line-height-0.svg', addedClass: '', },
+                            { title: 'Line Height(1.5x)', image: '/images/line-height-1.svg', addedClass: 'tp-line-height-1', },
+                            { title: 'Line Height(1.75x)', image: '/images/line-height-2.svg', addedClass: 'tp-line-height-2', },
+                            { title: 'Line Height(2x)', image: '/images/line-height-3.svg', addedClass: 'tp-line-height-3', },
                         ]
                     },
                     {
                         id: 'tp-feature-text-align', activeState: 0, states: [
-                            { title: 'Text Align', image: './images/text-align-0.svg', addedClass: '', },
-                            { title: 'Left Align', image: './images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
-                            { title: 'Right Align', image: './images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
-                            { title: 'Center Align', image: './images/text-align-3.svg', addedClass: 'tp-class-added tp-text-align-3', },
-                            { title: 'Justify Align', image: './images/text-align-4.svg', addedClass: 'tp-class-added tp-text-align-4', },
+                            { title: 'Text Align', image: '/images/text-align-0.svg', addedClass: '', },
+                            { title: 'Left Align', image: '/images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
+                            { title: 'Right Align', image: '/images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
+                            { title: 'Center Align', image: '/images/text-align-3.svg', addedClass: 'tp-class-added tp-text-align-3', },
+                            { title: 'Justify Align', image: '/images/text-align-4.svg', addedClass: 'tp-class-added tp-text-align-4', },
                         ]
                     },
                     {
                         id: 'tp-feature-bigger-text', activeState: 0, states: [
-                            { title: 'Bigger Text', image: './images/bigger-text-0.svg', addedClass: '', },
-                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
-                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
-                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
-                            { title: 'Bigger Text', image: './images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
+                            { title: 'Bigger Text', image: '/images/bigger-text-0.svg', addedClass: '', },
+                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
+                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
+                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
+                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
                         ]
                     },
                     {
                         id: 'tp-feature-highlight-links', activeState: 0, states: [
-                            { title: 'Highlight Links', image: './images/highlight-links-0.svg', addedClass: '', },
-                            { title: 'Highlight Links', image: './images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
+                            { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: '', },
+                            { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
                         ]
                     },
                     {
                         id: 'tp-feature-hide-images', activeState: 0, states: [
-                            { title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: '', },
-                            { title: 'Hide Images', image: './images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
+                            { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: '', },
+                            { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
                         ]
                     },
                     {
                         id: 'tp-feature-reading-mode', activeState: 0, states: [
-                            { title: 'Reading Mode', image: './images/reading-mode-0.svg', addedClass: '', },
-                            { title: 'Light Mode', image: './images/reading-mode-0.svg', addedClass: '', },
-                            { title: 'Dark Mode', image: './images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
+                            { title: 'Reading Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
+                            { title: 'Light Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
+                            { title: 'Dark Mode', image: '/images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
                         ]
                     },
                 ];
@@ -665,7 +665,7 @@
                     textFormatted = textFormatted ? textFormatted[0].toUpperCase() + textFormatted.slice(1).toLowerCase() : textFormatted;
                     let $landmarkItem = $(`<li class="heading-link-container">
                         <a href="javascript:void(0)" class="heading-link" data-text="${text}" data-tagname="${tagName.toLowerCase()}">
-                            <img class="link-heading-icon" src="./images/landmark.svg" /> <span class="heading-title">${tagNameFormatted}: ${textFormatted}</span>
+                            <img class="link-heading-icon" src="${window.tamkin_src_base}/images/landmark.svg" /> <span class="heading-title">${tagNameFormatted}: ${textFormatted}</span>
                         </a>
                         </li>`);
                     $('#landmarksList').append($landmarkItem);
@@ -678,7 +678,7 @@
                     var targetAttr = target ? `target="${target}"` : '';
                     $('#linksList').append(`<li class="heading-link-container">
                         <a href="${href}" class="heading-link" ${targetAttr}>
-                            <img class="link-heading-icon" src="./images/link.svg" /> <span class="heading-title">${text}</span>
+                            <img class="link-heading-icon" src="${window.tamkin_src_base}/images/link.svg" /> <span class="heading-title">${text}</span>
                         </a>
                     </li>`);
                 });
@@ -911,7 +911,7 @@
             position: absolute;
             top: 0;
             right: 14px;
-            background-image: url('./images/feature-check.svg');
+            background-image: url('/images/feature-check.svg');
             width: 24px;
             height: 24px;
         }

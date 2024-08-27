@@ -3,17 +3,17 @@
         <div class="voice-nav-header d-flex align-items-center justify-content-between">
             <div class=" d-flex justify-content-between" style="gap: 15px;">
                 <button id="openlisten" onclick="{start}">
-                    <img src="{window.tamkin_src_base}/images/mic.svg" alt="Close">
+                    <img src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
                 <p class="titleModal mt-2">Please allow access permission to your microphone</p>
             </div>
 
             <div class=" d-flex justify-content-between" style="gap: 15px;">
-                <img src="{window.tamkin_src_base}/images/addvoice.svg" onclick="{updateShowDetails}"
+                <img src="{window.tamkin_src_base+'/images/addvoice.svg'}" onclick="{updateShowDetails}"
                     if="{state.showDetails==false}" alt="add">
-                <img src="{window.tamkin_src_base}/images/minvoice.svg" onclick="{updateHideDetails}"
+                <img src="{window.tamkin_src_base+'/images/minvoice.svg'}" onclick="{updateHideDetails}"
                     if="{state.showDetails==true}" alt="min">
-                <img src="{window.tamkin_src_base}/images/closebtn.svg" onclick="{closeVoiceNavigation}" alt="Close">
+                <img src="{window.tamkin_src_base+'/images/closebtn.svg'}" onclick="{closeVoiceNavigation}" alt="Close">
             </div>
         </div>
         <hr if="{state.showDetails==true}" style="border: 1px solid #A6A6A6;" />
