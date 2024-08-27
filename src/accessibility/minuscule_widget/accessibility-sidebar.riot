@@ -359,6 +359,9 @@
                     this.setSidebarPositionDom('right');
                 } else if ($(e.target).attr('value') == 'hide') {
                     this.update({ sidebarPosition: 'hide' })
+                    $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
+                        scrollTop: "+=200px"
+                    }, 100);
                 }
             },
             setSidebarPositionDom(position = 'right') {
@@ -380,6 +383,7 @@
                     switch (duration) {
                         case 'session':
                             tpAccHideUntil.setTime(now.getTime() + 20 * 1000); // 3600000 ms = 1 hour
+                            window.location.reload();
                             break;
                         case 'day':
                             tpAccHideUntil.setDate(now.getDate() + 1);
@@ -415,7 +419,10 @@
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
             },
             HidePostion(e) {
-                $("#tp-accordion-hide").toggle()
+                $("#tp-accordion-hide").toggle();
+                $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
+                    scrollTop: "+=200px"
+                }, 100);
             }
 
         }

@@ -93,6 +93,7 @@
                     if='{state.enabledFeatures.length}' enabledFeatures="{state.enabledFeatures}"
                     enabledFeaturesNames="{state.enabledFeaturesNames}">
                 </accessibility-controls>
+
                 <div if="{widgetPositionActive()}">
                     <div id="tp-accordion-position">
                         <!-- hide/move -->
@@ -104,8 +105,9 @@
                                     <div class="rounded-circle tp-icon tp-bg-primary text-white ">
                                         <img style="margin-bottom: 3px;" src="./images/settings.svg" alt="">
                                     </div>
-                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">Move / Hide
-                                        Accessibility</span>
+                                    <span class="px-2 font-16 font-w400 mb-0 align-content-center">
+                                        Move / Hide Accessibility
+                                    </span>
                                 </div>
                                 <div>
                                     <img class="accordion-arrow" src="./images/arrow-right.svg" alt="arrow">
@@ -563,6 +565,9 @@
                     this.setSidebarPositionDom('right');
                 } else if ($(e.target).attr('value') == 'hide') {
                     this.update({ sidebarPosition: 'hide' })
+                    $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
+                        scrollTop: "+=200px"
+                    }, 100);
                 }
             },
             setSidebarPositionDom(position = 'right') {
@@ -584,6 +589,7 @@
                     switch (duration) {
                         case 'session':
                             tpAccHideUntil.setTime(now.getTime() + 30 * 60 * 1000); // 3600000 ms = 1 hour
+                            window.location.reload();
                             break;
                         case 'day':
                             tpAccHideUntil.setDate(now.getDate() + 1);
@@ -620,6 +626,9 @@
             },
             HidePostion(e) {
                 $("#tp-accordion-hide").toggle()
+                $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
+                    scrollTop: "+=200px"
+                }, 100);
             }
 
         }

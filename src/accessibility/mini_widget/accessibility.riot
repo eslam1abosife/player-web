@@ -79,6 +79,8 @@
 
         <!-- end page structure modal -->
 
+        <!-- dictionary modal  -->
+        <dictionary-modal></dictionary-modal>
 
     </div>
 
@@ -99,6 +101,7 @@
         import "/src/player_files/accessibility/mini_widget/accessibility.js";
         import "/src/player_files/accessibility/mini_widget/accessibility.css";
 
+        import DictionaryModal from '/src/accessibility/shared/dictionary-modal.riot';
         import TaminSDK from '/src/tamkin-sdk-only-player.riot';
         import AccessibilitySidebar from '/src/accessibility/mini_widget/accessibility-sidebar.riot';
         import Translation from '/src/accessibility/translation.riot';
@@ -108,6 +111,7 @@
                 'tamkin-sdk-only-player': TaminSDK,
                 'mini-widget-accessibility-sidebar': AccessibilitySidebar,
                 'translation': Translation,
+                'dictionary-modal': DictionaryModal,
             },
             state: {
                 // accessibility_settings: {},

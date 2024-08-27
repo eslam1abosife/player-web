@@ -702,15 +702,27 @@
                 if (feature.activeState) {
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('dblclick', (e) => {
-                            const specificElement = document.querySelector('#dictionarybody div');
+                            const specificElement = document.querySelector('#dictionarybody');
                             const stop1 = document.querySelector(".readBtn");
                             const stop2 = document.querySelector(".spillBtn");
+                            const noDatah3 = document.querySelector("#loading h3");
+                            const noDatap = document.querySelector("#loading p");
+                            const loaderh3 = document.querySelector("#no_data h3");
+                            const loaderp = document.querySelector("#no_data p");
 
                             if (feature.activeState) {
-                                if (e.target === specificElement || e.target === stop1 || e.target === stop2) {
+                                if (e.target === specificElement || e.target === stop1 ||
+                                    e.target === stop2 || e.target === noDatah3 || e.target === noDatap ||
+                                    e.target === loaderh3 || e.target === loaderp) {
+                                    console.log("true");
+
                                     return false;
                                 } else {
                                     $('#DictionaryModal #dictionarybody').empty();
+
+                                    $('#DictionaryModal #dictionarybody').hide();
+                                    $('#DictionaryModal #no_data').hide();
+                                    $('#DictionaryModal #loading').show();
 
                                     const selectedText = getSelectedWords(e);
                                     if (selectedText) {
@@ -735,13 +747,96 @@
                                             .then(data => {
 
                                                 if (data?.data) {
-                                                    $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
+                                                    $('#DictionaryModal #dictionarybody').show();
+                                                    $('#DictionaryModal #loading').hide();
+                                                    // $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
                                                     $(".readBtn").on('click', () => {
                                                         this.speak(data?.data, 1.0);
                                                     });
+
+                                                    const text = data.data;
+                                                    const pageSize = 320;
+                                                    let currentPage = 1;
+
+                                                    const pages = Math.ceil(text.length / pageSize);
+                                                    const textContainer = document.getElementById('dictionarybody');
+                                                    const pageNumbers = document.getElementById('page-numbers');
+                                                    const prevButton = document.getElementById('prev');
+                                                    const nextButton = document.getElementById('next');
+
+                                                    if (!textContainer || !pageNumbers || !prevButton || !nextButton) {
+                                                        return;
+                                                    }
+
+                                                    function createPage(pageNumber) {
+                                                        const start = (pageNumber - 1) * pageSize;
+                                                        const end = Math.min(start + pageSize, text.length);
+                                                        return text.slice(start, end);
+                                                    }
+
+                                                    function showPage(pageNumber) {
+                                                        if (pageNumber < 1 || pageNumber > pages) return;
+                                                        textContainer.textContent = createPage(pageNumber);
+                                                        currentPage = pageNumber;
+                                                        updatePagination();
+                                                    }
+
+                                                    function updatePagination() {
+                                                        pageNumbers.innerHTML = '';
+
+                                                        const maxVisiblePages = 5;
+                                                        const startPage = Math.max(1, currentPage - 2);
+                                                        const endPage = Math.min(pages, currentPage + 2);
+
+                                                        if (startPage > 1) {
+                                                            addPageButton(1);
+                                                            if (startPage > 2) {
+                                                                addEllipsis();
+                                                            }
+                                                        }
+
+                                                        for (let i = startPage; i <= endPage; i++) {
+                                                            addPageButton(i);
+                                                        }
+
+                                                        if (endPage < pages) {
+                                                            if (endPage < pages - 1) {
+                                                                addEllipsis();
+                                                            }
+                                                            addPageButton(pages);
+                                                        }
+
+                                                        prevButton.disabled = currentPage === 1;
+                                                        nextButton.disabled = currentPage === pages;
+                                                    }
+
+                                                    function addPageButton(pageNumber) {
+                                                        const button = document.createElement('button');
+                                                        button.textContent = pageNumber;
+                                                        button.onclick = () => showPage(pageNumber);
+                                                        if (pageNumber === currentPage) {
+                                                            button.classList.add("active")
+                                                        }
+                                                        pageNumbers.appendChild(button);
+                                                    }
+
+                                                    function addEllipsis() {
+                                                        const ellipsis = document.createElement('span');
+                                                        ellipsis.textContent = '...';
+                                                        pageNumbers.appendChild(ellipsis);
+                                                    }
+
+                                                    prevButton.onclick = () => showPage(currentPage - 1);
+                                                    nextButton.onclick = () => showPage(currentPage + 1);
+
+                                                    showPage(currentPage);
+
                                                     this.update()
                                                 } else {
                                                     $(".readBtn").off('click', this.speak(data?.data, 1.0));
+                                                    $('#DictionaryModal #dictionarybody').hide();
+                                                    $('#DictionaryModal #loading').hide();
+                                                    $('#DictionaryModal #no_data').show();
                                                 }
 
                                             })

@@ -506,6 +506,7 @@
   overflow-x: hidden;
   overflow-y: scroll;
   vertical-align: middle;
+  scroll-behavior: smooth;
 }
 /* page structure modal */
 #tamkinPlayerApp #pageStructureModal .modal-body {

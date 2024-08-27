@@ -490,6 +490,7 @@
   height: calc(100% - 56px - 85px);
   overflow-x: hidden;
   overflow-y: scroll;
+  scroll-behavior: smooth;
 }
 /* page structure modal */
 #tamkinPlayerApp #pageStructureModal .modal-body {
