@@ -658,6 +658,12 @@
 
             voiceNavigation(e, feature) {
                 $("#voice-nav-modal").addClass("active");
+                let hasTriggered = false;
+
+                if (!hasTriggered) {
+                    $("#openlisten").trigger('click');
+                    hasTriggered = true;
+                }
                 $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
                 this.update()
             },

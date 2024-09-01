@@ -5,10 +5,15 @@
                 <button id="openlisten" onclick="{start}">
                     <img src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
-                <p class="titleModal mt-2">Please allow access permission to your microphone</p>
+                <p id="titleModal" class="titleModal mt-2">Please allow access permission to your microphone</p>
             </div>
 
             <div class=" d-flex justify-content-between" style="gap: 15px;">
+                <!-- <p class="" id="pleasestart">Say
+                    <bclass="">"Start"</b>
+                        or click on microphone
+                        to continue!
+                </p> -->
                 <img src="{window.tamkin_src_base+'/images/addvoice.svg'}" onclick="{updateShowDetails}"
                     if="{state.showDetails==false}" alt="add">
                 <img src="{window.tamkin_src_base+'/images/minvoice.svg'}" onclick="{updateHideDetails}"
@@ -18,15 +23,15 @@
         </div>
         <hr if="{state.showDetails==true}" style="border: 1px solid #A6A6A6;" />
         <div class="voice-nav-body" if="{state.showDetails==true}">
-            <div each="{command in state.commands}" class="command-item" key="{command.titlebold}">
+            <div each="{command in state.commands}" class="command-item" key="{command.title}">
                 <div>
-                    <span class="title-bold">{command.titlebold}</span>
-                    <span class="title-thin">
+                    <span class="title-bold">{command.description}</span>
+                    <!-- <span class="title-thin">
                         {command.titlethin}
-                    </span>
+                    </span> -->
                 </div>
                 <div style="display: flex;gap: 10px;flex-wrap: wrap;margin: 10px 0px;">
-                    <div class="command-item" each="{item in command.commands}">{item}</div>
+                    <div class="command-item" each="{item in command.words_list}">{item.word}</div>
                 </div>
 
             </div>
@@ -41,199 +46,62 @@
         export default {
             state: {
                 text: "",
+                listening: false,
                 showDetails: false,
-                commands: [
-                    {
-                        title: "title",
-                        commad: "help_me",
-                        lang: "en"
-                    },
-                    {
-                        titlebold: '"Help (Show available commands)"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Help me", "Please help", "Show Commands", "Available Commands", "List Commands"
-                        ]
-                    },
-                    {
-                        titlebold: '"Hide help"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Help me", "Hide Commands"
-                        ]
-                    },
-                    {
-                        titlebold: '"Show numbers"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Show Numbers", "Hide Numbers"
-                        ]
-                    },
-                    {
-                        titlebold: '"Scroll down"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Scroll Down", "Down", "Page Down", "Go Down"
-                        ]
-                    },
-                    {
-                        titlebold: '"Scroll up"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Scroll Up", "Up", "Page Up", "Go Up"
-                        ]
-                    },
-                    {
-                        titlebold: '"Go to top"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Go to Top", "Scroll to Top"
-                        ]
-                    },
-                    {
-                        titlebold: '"Go to bottom"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Go to Bottom", "Scroll to Bottom"
-                        ]
-                    },
-                    {
-                        titlebold: '"Tap"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Tap", "Next"
-                        ]
-                    },
-                    {
-                        titlebold: '"Tap back"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Tap back", "Back", "Previous"
-                        ]
-                    },
-                    {
-                        titlebold: '"Click number"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Click [Number]", "Go [Number]", "Open [Number]", "Press [Number]"
-                        ]
-                    },
-                    {
-                        titlebold: '"Select number"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Select [Number]", "Focus [Number]", "Show [Number]"
-                        ]
-                    },
-                    {
-                        titlebold: '"Numbers"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "[Number]"
-                        ]
-                    },
-                    {
-                        titlebold: '"Hide numbers"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Hide numbers"
-                        ]
-                    },
-                    {
-                        titlebold: '"Move Up"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Move Up", "Up"
-                        ]
-                    },
-                    {
-                        titlebold: '"Move Left"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Move Left", "Left"
-                        ]
-                    },
-                    {
-                        titlebold: '"Move Right"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Move Right", "Right"
-                        ]
-                    },
-                    {
-                        titlebold: '"Move Down"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Move Down", "Down"
-                        ]
-                    },
-                    {
-                        titlebold: '"Clear input"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Clear input", "Erase", "Remove", "Delete"
-                        ]
-                    },
-                    {
-                        titlebold: '"Enter"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Enter"
-                        ]
-                    },
-                    {
-                        titlebold: '"Stop Voice Navigation"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Stop Voice Navigation", "Stop"
-                        ]
-                    },
-                    {
-                        titlebold: '"Reload the page"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Reload page", "Refresh page"
-                        ]
-                    },
-                    {
-                        titlebold: '"Exit"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Exit"
-                        ]
-                    },
-                    {
-                        titlebold: '"Close widget"',
-                        titlethin: ' command and aliases:',
-                        commands: [
-                            "Close widget", "Hide widget"
-                        ]
-                    },
-                ]
+                commands: []
 
             },
             onMounted(state, props) {
-                // this.startListen();
+                this.getCommands();
             },
+
+
             initRec() {
+                this.showNumbers();
+
                 const recognition = new webkitSpeechRecognition();
-                recognition.lang = "ar-EG";
-                recognition.interimResults = true;
+                this.state.listening = !this.state.listening;
+                $("#pleasestart").hide();
 
-                recognition.onresult = (event) => {
-                    const transcript = event.results[event.results.length - 1][0].transcript;
-                    this.state.text = transcript;
-                };
-                recognition.onerror = (event) => {
-                    console.error("Error:", event.error);
-                };
-                recognition.onend = () => {
-                    console.log("log", this.state.text);
+                if (this.state.listening) {
+                    // recognition.lang = "ar-EG";
+                    recognition.lang = "en-US";
+                    recognition.interimResults = true;
 
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[event.results.length - 1][0].transcript;
+                        this.state.text = transcript;
+                    };
+                    recognition.onerror = (event) => {
+                        console.error("Error:", event.error);
+                    };
+                    recognition.onend = () => {
+                        console.log("test", this.state.text);
+                        if (this.state.text) {
+                            document.getElementById("titleModal").innerText = this.state.text
+                        }
+                        this.handleCommand(this.state.text)
+                    };
+                    $("#openlisten").addClass("active");
                     recognition.start();
-                };
-                $("#openlisten").addClass("active");
-                recognition.start();
+
+                    const speech = new SpeechSynthesisUtterance('listening');
+                    speech.lang = `en-US`;
+                    speech.rate = 1.0;
+
+                    window.speechSynthesis.speak(speech);
+
+                    speech.onend = () => {
+                        window.speechSynthesis.cancel();
+                    };
+
+                } else {
+                    recognition.stop();
+                    $("#openlisten").removeClass("active");
+                    $("#pleasestart").show();
+                }
+
+
             },
             start() {
                 this.initRec();
@@ -331,8 +199,93 @@
             //     navigator.mediaDevices.getUserMedia(enableAudio).then(run).catch(error => console.error('Error accessing media devices.', error));
             // },
 
+
+            handleCommand(command) {
+                if (command === "help me" || command === "show commands" || command === "please help" ||
+                    command === "available commands" || command === "list commands" || command === "help"
+                ) {
+                    this.state.showDetails = true;
+                    this.update();
+                } else if (command === "hide help" || command === "hide commands") {
+                    this.state.showDetails = false;
+                    this.update();
+                }
+                else if (command === "clear input" || command === "erase" ||
+                    command === "delete" || command === "remove"
+                ) {
+                    document.querySelectorAll("input").forEach((el) => {
+                        el.value = ""
+                    })
+                } else if (command === "refresh page" || command === "reload page") {
+                    window.location.reload();
+                } else if (command === "scroll to top" || command === "go to top") {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                } else if (command === "scroll to bottom" || command === "go to bottom") {
+                    window.scrollTo({
+                        top: document.body.scrollHeight,
+                        behavior: 'smooth'
+                    });
+                }
+                else if (command === "scroll down" || command === "down" ||
+                    command === "page down" || command === "go down"
+                ) {
+                    window.scrollBy({
+                        top: 150,
+                        behavior: 'smooth'
+                    });
+                }
+                else if (command === "scroll up" || command === "up" || command === "page up" ||
+                    command === "go up"
+                ) {
+                    window.scrollBy({
+                        top: -150,
+                        behavior: 'smooth'
+                    });
+                } else if (command === 'stop voice navigation' || command === 'stop') {
+                    this.closeVoiceNavigation();
+                } else if (command === 'hide widget' || command === 'close widget') {
+                    $("#tp-accessibility-sidebar").removeClass("active")
+                } else if (command === 'move up' || command === 'up') {
+                    window.scrollBy({
+                        top: -150,
+                        behavior: 'smooth'
+                    });
+                } else if (command === 'move down' || command === 'down') {
+                    window.scrollBy({
+                        top: 150,
+                        behavior: 'smooth'
+                    });
+                } else if (command === 'move left' || command === 'left') {
+                    window.scrollBy({
+                        left: -150,
+                        behavior: 'smooth'
+                    });
+                } else if (command === 'move right' || command === 'right') {
+                    window.scrollBy({
+                        left: 150,
+                        behavior: 'smooth'
+                    });
+                } else if (command === 'exit') {
+                    this.closeVoiceNavigation()
+                } else if (command === 'show numbers' || command === 'display numbers') {
+                    this.showNumbers()
+                } else if (command === 'hide numbers') {
+                    this.hideNumnbers()
+                } else if (command === 'click ') {
+                    // const index = parseInt(key) - 1;
+                    // if (!isNaN(index) && index >= 0 && index < clickableElements.length) {
+                    //     clickableElements[index].click();
+                    // }
+                }
+            },
             closeVoiceNavigation() {
-                $("#voice-nav-modal").removeClass("active")
+                $("#voice-nav-modal").removeClass("active");
+                const recognition = new webkitSpeechRecognition();
+                recognition.stop();
+                $("#openlisten").removeClass("active");
             },
             updateShowDetails(payload) {
                 this.state.showDetails = true;
@@ -342,9 +295,85 @@
                 this.state.showDetails = false;
                 this.update();
             },
+            showNumbers() {
+                $('a:not(#tamkinPlayerApp *)').each(function (index) {
+                    $(this).css('position', 'relative')
+                    $(this).css('display', 'inline-block')
+                    // var element = document.getElementById("elementId");
+                    // element.focus();
 
+                    $(this).append(`<span class="num_tooltip">${index + 1}</span>`)
+                    $('<style>')
+                        .prop('type', 'text/css')
+                        .html(`
+                            .num_tooltip {
+                                visibility: visible;
+                                
+                                background-color: black;
+                                color: #fff;
+                                text-align: center;
+                                border-radius: 5px;
+                                padding: 5px 10px;
+                                position: absolute;
+                                z-index: 1;
+                                bottom: -105%; 
+                                left: 50%;
+                                margin-left: -30px; 
+                                font-size: 12px;
+                                font-weight: 500;
+                                opacity: 1;
+                                transition: opacity 0.3s;
+                            }
+                                .num_tooltip::after {
+                                    content: "";
+                                    position: absolute;
+                                    bottom: 100%; 
+                                    left: 50%;
+                                    margin-left: -5px;
+                                    border-width: 5px;
+                                    border-style: solid;
+                                    border-color: transparent transparent black transparent;
+                                }
+                            
+                        
+                        `)
+                        .appendTo('head');
+                });
+            },
 
+            hideNumnbers() {
+                $('a:not(#tamkinPlayerApp *)').each(function () {
+                    $(this).find('.num_tooltip').remove();
+                });
+            },
+            getCommands() {
+                fetch('https://api.tamkin.app/v1/api/Widget/VoiceCommands', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
 
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        console.log("data", data);
+                        if (data?.data) {
+                            this.state.commands = data.data
+                        }
+
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+
+            },
         }
     </script>
     <style>
@@ -375,6 +404,7 @@
             font-size: 16px;
             font-weight: 500;
             color: #1E1E1E;
+            transition: all 0.5s;
         }
 
         .voice-nav-body {
@@ -452,7 +482,6 @@
             content: "";
             animation: pulseAnimation 1.05s ease-out 1s infinite;
             border-radius: 50%;
-            /* Ensures the element remains circular */
             position: absolute;
             z-index: -1;
             border: 1px solid var(--tp-primary);
@@ -460,8 +489,27 @@
             width: 50px;
             left: 0%;
             top: 0%;
-            /* transform: translate(-50%, -50%); */
-            /* Centers the pseudo-element */
+
+        }
+
+        .num_tooltip {
+            visibility: visible;
+            width: 60px;
+            /* Adjust width as needed */
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 5px 0;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            /* Adjust based on the size of your link */
+            left: 50%;
+            margin-left: -30px;
+            /* Half of the width to center it */
+            opacity: 1;
+            transition: opacity 0.3s;
         }
     </style>
 </voice-navigation>
