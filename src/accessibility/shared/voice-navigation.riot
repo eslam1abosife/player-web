@@ -274,11 +274,14 @@
                     this.showNumbers()
                 } else if (command === 'hide numbers') {
                     this.hideNumnbers()
-                } else if (command === 'click ') {
-                    // const index = parseInt(key) - 1;
-                    // if (!isNaN(index) && index >= 0 && index < clickableElements.length) {
-                    //     clickableElements[index].click();
-                    // }
+                } else if (command.toLowerCase().startsWith('click') || command.toLowerCase().startsWith('open') ||
+                    command.toLowerCase().startsWith('press') || command.toLowerCase().startsWith('go')
+                ) {
+                    const number = parseInt(command.split(' ')[1]);
+
+                    if (!isNaN(number)) {
+                        $('a:not(#tamkinPlayerApp *)').eq(number - 1).click();
+                    }
                 }
             },
             closeVoiceNavigation() {
