@@ -5,15 +5,19 @@
                 <button id="openlisten" onclick="{start}">
                     <img src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
-                <p id="titleModal" class="titleModal mt-2">Please allow access permission to your microphone</p>
+                <p id="titleModal" class="titleModal mt-2">
+                    <!-- Please allow access permission to your microphone -->
+                    <span>{state.listening ? 'Tamkin is listening' : 'Tamkin is paused'}</span>
+
+                </p>
             </div>
 
-            <div class=" d-flex justify-content-between" style="gap: 15px;">
-                <!-- <p class="" id="pleasestart">Say
+            <div class=" d-flex justify-content-between align-items-center" style="gap: 15px;">
+                <p class="" id="pleasestart">Say
                     <bclass="">"Start"</b>
                         or click on microphone
                         to continue!
-                </p> -->
+                </p>
                 <img src="{window.tamkin_src_base+'/images/addvoice.svg'}" onclick="{updateShowDetails}"
                     if="{state.showDetails==false}" alt="add">
                 <img src="{window.tamkin_src_base+'/images/minvoice.svg'}" onclick="{updateHideDetails}"
@@ -61,8 +65,7 @@
 
                 const recognition = new webkitSpeechRecognition();
                 this.state.listening = !this.state.listening;
-                $("#pleasestart").hide();
-
+                this.update();
                 if (this.state.listening) {
                     // recognition.lang = "ar-EG";
                     recognition.lang = "en-US";
@@ -98,7 +101,6 @@
                 } else {
                     recognition.stop();
                     $("#openlisten").removeClass("active");
-                    $("#pleasestart").show();
                 }
 
 
@@ -405,7 +407,7 @@
 
         .voice-nav-header .titleModal {
             font-size: 16px;
-            font-weight: 500;
+            font-weight: 600;
             color: #1E1E1E;
             transition: all 0.5s;
         }
@@ -513,6 +515,13 @@
             /* Half of the width to center it */
             opacity: 1;
             transition: opacity 0.3s;
+        }
+
+        #pleasestart {
+            color: #333;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 15px;
         }
     </style>
 </voice-navigation>
