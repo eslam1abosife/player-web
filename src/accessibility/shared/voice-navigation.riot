@@ -2,7 +2,7 @@
     <div id="voice-nav-modal">
         <div class="voice-nav-header d-flex align-items-center justify-content-between">
             <div class=" d-flex justify-content-between" style="gap: 15px;">
-                <button id="openlisten" onclick="{start}">
+                <button id="openlisten" onclick="{initRec}">
                     <img src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
                 <p id="titleModal" class="titleModal mt-2">
@@ -52,8 +52,9 @@
                 text: "",
                 listening: false,
                 showDetails: false,
-                commands: []
-
+                commands: [],
+                recognition: new webkitSpeechRecognition(),
+                paused: false
             },
             onMounted(state, props) {
                 this.getCommands();
@@ -61,32 +62,39 @@
 
 
             initRec() {
-                this.showNumbers();
-
-                const recognition = new webkitSpeechRecognition();
                 this.state.listening = !this.state.listening;
                 this.update();
-                if (this.state.listening) {
-                    // recognition.lang = "ar-EG";
-                    recognition.lang = "en-US";
-                    recognition.interimResults = true;
+                console.log("listening", this.state.listening);
 
-                    recognition.onresult = (event) => {
+                if (this.state.listening) {
+
+                    this.showNumbers();
+
+                    this.state.recognition.lang = "en-US";
+                    this.state.recognition.interimResults = true;
+
+                    this.state.recognition.onresult = (event) => {
                         const transcript = event.results[event.results.length - 1][0].transcript;
                         this.state.text = transcript;
                     };
-                    recognition.onerror = (event) => {
+
+                    this.state.recognition.onerror = (event) => {
                         console.error("Error:", event.error);
                     };
-                    recognition.onend = () => {
+
+
+
+                    this.state.recognition.onend = () => {
                         console.log("test", this.state.text);
-                        if (this.state.text) {
-                            document.getElementById("titleModal").innerText = this.state.text
+                        console.log("this.state.listening", this.state.listening);
+                        if (this.state.listening) {
+                            if (this.state.text) {
+                                document.getElementById("titleModal").innerText = this.state.text;
+                                this.handleCommand(this.state.text);
+                            }
+                            this.state.recognition.start();
                         }
-                        this.handleCommand(this.state.text)
                     };
-                    $("#openlisten").addClass("active");
-                    recognition.start();
 
                     const speech = new SpeechSynthesisUtterance('listening');
                     speech.lang = `en-US`;
@@ -98,16 +106,16 @@
                         window.speechSynthesis.cancel();
                     };
 
+                    if (!this.state.paused) {
+                        this.state.recognition.start();
+                    }
+                    $("#openlisten").addClass("active");
                 } else {
-                    recognition.stop();
+                    this.state.recognition.stop();
                     $("#openlisten").removeClass("active");
                 }
-
-
             },
-            start() {
-                this.initRec();
-            },
+
 
 
             // startListen() {
@@ -247,7 +255,7 @@
                         behavior: 'smooth'
                     });
                 } else if (command === 'stop voice navigation' || command === 'stop') {
-                    this.closeVoiceNavigation();
+                    this.stopVoiceNavigation();
                 } else if (command === 'hide widget' || command === 'close widget') {
                     $("#tp-accessibility-sidebar").removeClass("active")
                 } else if (command === 'move up' || command === 'up') {
@@ -276,20 +284,98 @@
                     this.showNumbers()
                 } else if (command === 'hide numbers') {
                     this.hideNumnbers()
-                } else if (command.toLowerCase().startsWith('click') || command.toLowerCase().startsWith('open') ||
-                    command.toLowerCase().startsWith('press') || command.toLowerCase().startsWith('go')
-                ) {
-                    const number = parseInt(command.split(' ')[1]);
+                } else if (command.startsWith('click') || command.startsWith('go') && /\d/.test(command)) {
+                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *)');
+                    links.forEach((link, index) => {
+                        link.setAttribute('data-index', index + 1);
+                    });
+
+                    const number = parseInt(command.split(" ")[1], 10);
 
                     if (!isNaN(number)) {
-                        $('a:not(#tamkinPlayerApp *)').eq(number - 1).click();
+                        const element = document.querySelector(`[data-index="${number}"]`);
+
+                        if (element) {
+                            element.click();
+                        } else {
+                            console.log(`No element found with index ${number}`);
+                        }
+                    }
+                }
+                else if (/\d/.test(command)) {
+                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *)');
+                    links.forEach((link, index) => {
+                        link.setAttribute('data-index', index + 1);
+                    });
+
+                    const number = parseInt(command.split(" ")[1], 10);
+
+                    if (!isNaN(number)) {
+                        const element = document.querySelector(`[data-index="${number}"]`);
+
+                        if (element) {
+                            element.click();
+                        } else {
+                            console.log(`No element found with index ${number}`);
+                        }
+                    }
+                } else if (command === 'tab' || command === 'next') {
+                    const focusableElements = 'a:not(#tamkinPlayerApp *), button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+                    const elements = Array.from(document.querySelectorAll(focusableElements));
+                    const currentIndex = elements.indexOf(document.activeElement);
+
+                    let nextIndex = currentIndex + 1;
+                    if (nextIndex >= elements.length) {
+                        nextIndex = 0;
+                    }
+
+                    elements[nextIndex].focus();
+                } else if (command === 'tab back' || command === 'back' || command === 'previous') {
+                    const focusableElements = 'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+                    const elements = Array.from(document.querySelectorAll(focusableElements));
+                    const currentIndex = elements.indexOf(document.activeElement);
+
+                    let previousIndex = currentIndex - 1;
+                    if (previousIndex < 0) {
+                        previousIndex = elements.length - 1;
+                    }
+
+                    elements[previousIndex].focus();
+                } else if (command === 'enter') {
+                    const activeElement = document.activeElement;
+                    if (activeElement) {
+                        const enterEvent = new KeyboardEvent('keydown', {
+                            key: 'Enter',
+                            keyCode: 13,
+                            code: 'Enter',
+                            which: 13,
+                            bubbles: true,
+                        });
+                        activeElement.dispatchEvent(enterEvent);
+                        const clickEvent = new MouseEvent('click', {
+                            bubbles: true,
+                            cancelable: true,
+                            view: window
+                        });
+
+                        activeElement.dispatchEvent(clickEvent);
                     }
                 }
             },
             closeVoiceNavigation() {
                 $("#voice-nav-modal").removeClass("active");
-                const recognition = new webkitSpeechRecognition();
-                recognition.stop();
+                this.state.recognition.stop();
+                this.hideNumnbers();
+                this.state.listening = false;
+                this.state.paused = false;
+                this.update();
+                $("#openlisten").removeClass("active");
+            },
+            stopVoiceNavigation() {
+                this.state.recognition.stop();
+                this.state.listening = false;
+                this.state.paused = false;
+                this.update();
                 $("#openlisten").removeClass("active");
             },
             updateShowDetails(payload) {
@@ -300,12 +386,11 @@
                 this.state.showDetails = false;
                 this.update();
             },
+
             showNumbers() {
                 $('a:not(#tamkinPlayerApp *)').each(function (index) {
                     $(this).css('position', 'relative')
                     $(this).css('display', 'inline-block')
-                    // var element = document.getElementById("elementId");
-                    // element.focus();
 
                     $(this).append(`<span class="num_tooltip">${index + 1}</span>`)
                     $('<style>')
