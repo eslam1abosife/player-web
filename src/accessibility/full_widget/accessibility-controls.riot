@@ -374,6 +374,8 @@
             },
 
             onMounted(props, state) {
+                console.log("props", props);
+
                 this.state.currentLang = props.activeLang.toLowerCase()
                 this.update()
 

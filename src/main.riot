@@ -218,6 +218,7 @@
         <accessibility-minuscule-widget if="{state.accessibility_type == 'minuscule'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-minuscule-widget>
+
         <accessibility-round-widget if="{state.accessibility_type == 'round'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
@@ -276,7 +277,9 @@
                 loading: loading,
                 twohand: twohand,
                 accessibility_type: 'full',
-                showLang: true,
+                showLang: false,
+                languageFeatures: {},
+                enabledFeatures: []
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -291,6 +294,10 @@
                 return url;
             },
 
+            isFeatureActive(featureName) {
+                const matchingFeature = this.state.enabledFeatures.find(feature => feature.name === featureName);
+                return matchingFeature?.active;
+            },
             onMounted() {
                 let player_settings;
                 const componentElement = document.querySelector('tamkin-player-sdk');
@@ -299,11 +306,35 @@
                     lang = componentElement.getAttribute('lang');
                 }
 
-                console.log(lang);
                 window.tmk_trans_slow = ("Slow");
                 window.tmk_trans_normal = ("Normal");
                 window.tmk_trans_fast = ("Fast");
                 window.tmk_trans_access_link = ("Access Link");
+
+
+                fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        this.update({
+                            enabledFeatures: data.data.features,
+                            languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
+                        });
+                        if (this.state.languageFeatures.length) {
+                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above')?.value
+                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout == '1')
+                                this.update({
+                                    showLang: this.isFeatureActive("acc-customize-translations-button")
+                                });
+                        }
+                    })
+                    .catch(error => {
+                    });
+
 
 
                 // fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
