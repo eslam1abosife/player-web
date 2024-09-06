@@ -64,7 +64,12 @@
                                     <div class="rounded-circle tp-icon text-center">
                                         <span>{lang.language_code_display}</span>
                                     </div>
-                                    <!-- <div class="rounded-circle text-center"><img style="width: 30px; border-radius: 8px;" src="{loadFile(lang.image)}" alt="{lang.language_name}" /></div> -->
+
+                                    <!-- <div class="rounded-circle text-center">
+                                        <img style="width: 30px; border-radius: 8px;" src="{loadFile(lang.image)}"
+                                            alt="{lang.language_name}" />
+                                    </div> -->
+
                                     <span
                                         class="px-2 font-16 font-w400 mb-0 align-content-center">{lang.language_name}</span>
                                 </div>
@@ -72,7 +77,8 @@
                         </div>
                     </div>
                     <!-- profiles -->
-                    <accessibility-profiles if='{accessibilityProfilesActive()}'></accessibility-profiles>
+                    <accessibility-profiles accessabilityProfiles="{state.accessabilityProfiles}"
+                        if='{accessibilityProfilesActive()}'></accessibility-profiles>
                 </div>
                 <!-- XL -->
                 <div if='{oversizedWidgetActive()}' class="bg-white rounded-4 mb-3">
@@ -99,7 +105,7 @@
                 <div if="{widgetPositionActive()}">
                     <div id="tp-accordion-position">
                         <div class="bg-white rounded-4 mb-2">
-                            <a onclick="{(e) => HidePostion(e)}"
+                            <a id="hideshow" onclick="{(e) => HidePostion(e)}"
                                 class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between"
                                 data-bs-toggle="collapse" href="#collapsePosition">
                                 <div class="d-flex">
@@ -252,7 +258,8 @@
                 filteredLanguages: [],
                 accessabilityFeatures: [],
                 languageFeature: {},
-                activeLanguageIcon: ''
+                activeLanguageIcon: '',
+                accessabilityProfiles: []
             },
             widgetPositionActive() {
                 return this.isFeatureActive('acc-addons-main-menu')
@@ -268,20 +275,21 @@
                 if (this.state.languageFeature.length) {
                     const inOrout = this.state.languageFeature.find((feature) => feature.name === 'acc-customize-translations-button-translation-button-as-default-button');
 
-                    const icon = inOrout.tamkin_option_item_values
-                        .find(el => el.is_default == 1).icon;
-                    this.state.activeLanguageIcon = icon
-                    this.update()
+                    // const icon = inOrout.tamkin_option_item_values
+                    //     .find(el => el.is_default == 1).icon;
+                    // this.state.activeLanguageIcon = icon
+                    // this.update()
 
                     if (this.isFeatureActive("acc-customize-translations-button") && inOrout?.value == '1') {
-                        return this.isFeatureActive("acc-customize-translations-button")
+                        return true
                     }
 
                 }
             },
             isFeatureActive(featureName) {
                 const matchingFeature = this.state.enabledFeatures.find(feature => feature.name === featureName);
-                return matchingFeature?.active;
+                const val = matchingFeature?.active == 1 ? true : false;
+                return val
             },
             activeLang() {
                 let activeLang = this.state.filteredLanguages.find(lang => lang.active);
@@ -304,7 +312,12 @@
                             accessabilityFeatures: data.data.features.find(feature => feature.name === 'acc-addons-main-menu')?.features,
                             enabledFeaturesNames: data.data.features.find(feature => feature.name === 'acc-addons-main-menu')?.features.map(feature => feature.name),
                             languageFeature: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
+                            sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.tamkin_option_item_values?.filter(el => el.is_default == 1)[0].value,
+                            accessabilityProfiles: data.data.features.find(feature => feature.name === "acc-addons-accessibility-profiles").features
+
                         });
+
+                        this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
 
                     })
                     .catch(error => { });
@@ -322,13 +335,13 @@
 
                 // set sidebar saved position
                 this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
-
                 // google trans
                 var selectBoxContainer = document.querySelector("#google_translate_element");
                 if (selectBoxContainer) {
                     var $this = this;
                     selectBoxContainer.addEventListener('elementLoaded', () => {
                         var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+
                         let secondsPassed = 0;
                         let langInterval = setInterval(() => {
                             if (selectBox.value) {
@@ -358,7 +371,7 @@
                 this.update()
 
                 // clone the active language html to inside #g-lang-active (accordion btn)
-                let activeLangHTML = $("#g-lang-" + activeLanguage.name + " .g-lang-inside").html()
+                let activeLangHTML = $("#g-lang-" + activeLanguage.language_code + " .g-lang-inside").html()
                 $("#g-lang-active .g-lang-inside").html(activeLangHTML);
 
                 // close the language accordion
@@ -377,21 +390,6 @@
                 }, 500);
             },
             onUpdated(props, state) {
-                /**
-                 * 
-                 * ?note that if you are using props directly in the dom, the dom will update itself, unlike using the state
-                 * so im commenting the code below because has no effect
-                 * also in the dom I used support_email directly from the props
-                 * also learn to pass props to child components if they are coming from a parent, don't assign them to state then pass them
-                */
-                /*
-                if (!state.accessibility_settings && props.accessibility_settings?.accessibility_settings?.support_email) {
-                    state.accessibility_settings = props.accessibility_settings?.accessibility_settings;
-                    // this.update({accessibility_settings: props.accessibility_settings?.accessibility_settings});
-                    console.log('no state and yes props',props.accessibility_settings?.accessibility_settings, state.accessibility_settings?.support_email);
-
-                }
-                */
             },
             searchLanguages(e) {
                 let search = $(e.target).val();
@@ -403,9 +401,9 @@
             },
             changeLanguage(e, lang) {
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
-                if (selectBox && selectBox.value != lang.name) {
+                if (selectBox && selectBox.value != lang.language_code) {
                     // trigger google change translate the website
-                    selectBox.value = lang.name;
+                    selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
 

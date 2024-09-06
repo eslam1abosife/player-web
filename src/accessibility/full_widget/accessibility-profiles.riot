@@ -19,8 +19,8 @@
             <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}"
                 id="profile-{profile.name}" onclick="{() => activateProfile(profile)}">
                 <div class="rounded-4 p-2 d-flex align-items-center">
-                    <div class="rounded-circle tp-icon bg-white">
-                        <img class="imggray" src="{window.tamkin_src_base+profile.image}" alt="{profile.title}">
+                    <div class="rounded-circle bg-white"> <!-- tp-icon -->
+                        <img class="imggray" width="40" src="{loadFile(profile.image)}" alt="{profile.title}">
                     </div>
                     <span class="px-2 font-14 font-w400 mb-0 align-content-center">{profile.title}</span>
                 </div>
@@ -33,9 +33,27 @@
                 window.EventBus.dispatch(event, data);
             },
             state: {
-                profiles: [
+                profiles: [],
+                features: [
+                    { id: 'acc-addons-main-menu-tooltip', activeStatesCount: 1 },
+                    { id: 'acc-addons-main-menu-page-structure', activeStatesCount: 1 },
+                    { id: 'acc-addons-main-menu-pause-animation', activeStatesCount: 1 },
+                    { id: 'acc-addons-main-menu-dyslexia', activeStatesCount: 2 },
+                    { id: 'acc-addons-main-menu-cursor', activeStatesCount: 4 },
+                    { id: 'acc-addons-main-menu-saturation', activeStatesCount: 3 },
+                    { id: 'acc-addons-main-menu-contrast', activeStatesCount: 3 },
+                    { id: 'acc-addons-main-menu-text-spacing', activeStatesCount: 3 },
+                    { id: 'acc-addons-main-menu-line-height', activeStatesCount: 3 },
+                    { id: 'acc-addons-main-menu-text-align', activeStatesCount: 4 },
+                    { id: 'acc-addons-main-menu-bigger-text', activeStatesCount: 4 },
+                    { id: 'acc-addons-main-menu-highlight-links', activeStatesCount: 1 },
+                    { id: 'acc-addons-main-menu-hide-images', activeStatesCount: 1 },
+                ],
+            },
+            onBeforeMount(props, state) {
+                window.accProfiles = [
                     {
-                        name: 'adhd',
+                        name: 'acc-addons-accessibility-profiles-adhd',
                         title: 'ADHD',
                         image: './images/profile-adhd.svg',
                         active: false,
@@ -46,7 +64,7 @@
                         ]
                     },
                     {
-                        name: 'blind',
+                        name: 'acc-addons-accessibility-profiles-blind',
                         title: 'Blind',
                         image: './images/profile-blind.svg',
                         active: false,
@@ -55,7 +73,7 @@
                         ]
                     },
                     {
-                        name: 'color-blind',
+                        name: 'acc-addons-accessibility-profiles-color-blind',
                         title: 'Color Blind',
                         image: './images/profile-color-blind.svg',
                         active: false,
@@ -65,7 +83,7 @@
                         ]
                     },
                     {
-                        name: 'dyslexia',
+                        name: 'acc-addons-accessibility-profiles-dyslexia-profile',
                         title: 'Dyslexia',
                         image: './images/profile-df.svg',
                         active: false,
@@ -75,7 +93,7 @@
                         ]
                     },
                     {
-                        name: 'visually-impaired',
+                        name: 'acc-addons-accessibility-profiles-visually-impaired',
                         title: 'Visually Impaired',
                         image: './images/profile-visually-impaired.svg',
                         active: false,
@@ -89,7 +107,7 @@
                         ]
                     },
                     {
-                        name: 'cognitive',
+                        name: 'acc-addons-accessibility-profiles-cognitive-and-learning',
                         title: 'Cognitive & Learning',
                         image: './images/profile-cognitive.svg',
                         active: false,
@@ -102,7 +120,7 @@
                         ]
                     },
                     {
-                        name: 'seizure',
+                        name: 'acc-addons-accessibility-profiles-seizure-and-epileptic',
                         title: 'Seizure & Epileptic',
                         image: './images/profile-seizure.svg',
                         active: false,
@@ -112,7 +130,7 @@
                         ]
                     },
                     {
-                        name: 'motor-impaired',
+                        name: 'acc-addons-accessibility-profiles-motor-impaired',
                         title: 'Motor Impaired',
                         image: './images/profile-motor-impaired.svg',
                         active: false,
@@ -121,25 +139,29 @@
                             { id: 'tp-feature-tooltip', activeState: 1 },
                         ]
                     },
-                ],
-                features: [
-                    { id: 'tp-feature-tooltip', activeStatesCount: 1 },
-                    { id: 'tp-feature-page-structure', activeStatesCount: 1 },
-                    { id: 'tp-feature-pause-animation', activeStatesCount: 1 },
-                    { id: 'tp-feature-dyslexia-friendly', activeStatesCount: 2 },
-                    { id: 'tp-feature-cursor', activeStatesCount: 4 },
-                    { id: 'tp-feature-saturation', activeStatesCount: 3 },
-                    { id: 'tp-feature-contrast', activeStatesCount: 3 },
-                    { id: 'tp-feature-text-spacing', activeStatesCount: 3 },
-                    { id: 'tp-feature-line-height', activeStatesCount: 3 },
-                    { id: 'tp-feature-text-align', activeStatesCount: 4 },
-                    { id: 'tp-feature-bigger-text', activeStatesCount: 4 },
-                    { id: 'tp-feature-highlight-links', activeStatesCount: 1 },
-                    { id: 'tp-feature-hide-images', activeStatesCount: 1 },
-                ],
+                ];
+
+                if (props.accessabilityProfiles) {
+                    let profilesToEnable = [];
+                    for (let i = 0; i < window.accProfiles.length; i++) {
+                        let profile = window.accProfiles[i];
+
+                        let enabledProfile = props.accessabilityProfiles.find(f => f.name == profile.name);
+
+                        if (enabledProfile) {
+                            profile.title = enabledProfile.label;
+                            profile.image = enabledProfile.icon;
+                            profilesToEnable.push(profile);
+                        }
+                    }
+                    this.state.profiles = profilesToEnable
+                }
             },
             activeProfile() {
                 return this.state.profiles.find(profile => profile.active)
+            },
+            loadFile(path) {
+                return 'https://tamkin.app' + path;
             },
             activateProfile(selectedProfile) {
                 // deactivate others first if clicking a not active profile

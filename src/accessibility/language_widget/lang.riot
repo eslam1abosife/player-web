@@ -51,9 +51,10 @@
                     </div>
                     <hr class="mb-2">
                     <div class="list-group list-group-flush notranslate">
-                        <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.name}" key="{lang.name}"
-                            href="javascript:void(0)" onclick="{(e) => changeLanguage(e, lang)}" class="{(activeLang())?.name && lang.name==(activeLang()).name?'active':''} px-4 list-group-item 
-                            list-group-item-action d-flex justify-content-between align-items-center">
+                        <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.language_code}"
+                            key="{lang.language_code}" href="javascript:void(0)"
+                            onclick="{(e) => changeLanguage(e, lang)}"
+                            class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                             <div class="d-flex g-lang-inside">
                                 <div class="rounded-circle tp-icon text-center">
                                     <span>{lang.language_code_display}</span>
@@ -89,7 +90,7 @@
             components: {
             },
             state: {
-                defaultLang: { 'name': 'en', 'language_name': 'English (USA)', 'language_code': 'en', 'language_code_display': 'EN', 'image': `${window.tamkin_src_base}/files/us.svg` },
+                defaultLang: { 'language_name': 'English (USA)', 'language_code': 'en', 'language_code_display': 'EN', 'image': `${window.tamkin_src_base}/files/us.svg` },
                 languages: [],
                 filteredLanguages: [],
             },
@@ -149,7 +150,7 @@
                 // check lang_name is string or object
                 let activeLanguage;
                 if (typeof active_lang == 'string') {
-                    activeLanguage = this.state.languages.find(l => l.name == active_lang);
+                    activeLanguage = this.state.languages.find(l => l.language_code == active_lang);
                 } else {
                     activeLanguage = active_lang
                 }
@@ -160,7 +161,7 @@
                 this.update()
 
                 // clone the active language html to inside #g-lang-active (accordion btn)
-                let activeLangHTML = $("#g-lang-" + activeLanguage.name + " .g-lang-inside").html()
+                let activeLangHTML = $("#g-lang-" + activeLanguage.language_code + " .g-lang-inside").html()
                 $("#g-lang-active .g-lang-inside").html(activeLangHTML);
 
                 // close the language accordion
@@ -191,9 +192,9 @@
             },
             changeLanguage(e, lang) {
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
-                if (selectBox && selectBox.value != lang.name) {
+                if (selectBox && selectBox.value != lang.language_code) {
                     // trigger google change translate the website
-                    selectBox.value = lang.name;
+                    selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
 

@@ -68,64 +68,64 @@
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
                 switch (feature.id) {
-                    case 'tp-feature-dyslexia-friendly':
+                    case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
                         break;
-                    case 'tp-feature-pause-animation':
+                    case 'acc-addons-main-menu-pause-animation':
                         this.pauseAnimation(e, feature)
                         break;
-                    case 'tp-feature-bigger-text':
+                    case 'acc-addons-main-menu-bigger-text':
                         this.biggerText(e, feature)
                         break;
-                    case 'tp-feature-highlight-links':
+                    case 'acc-addons-main-menu-highlight-links':
                         this.highlightLinks(e, feature)
                         break;
-                    case 'tp-feature-hide-images':
+                    case 'acc-addons-main-menu-hide-images':
                         this.hideImages(e, feature)
                         break;
-                    case 'tp-feature-text-align':
+                    case 'acc-addons-main-menu-text-align':
                         this.textAlign(e, feature)
                         break;
-                    case 'tp-feature-text-spacing':
+                    case 'acc-addons-main-menu-text-spacing':
                         this.textSpacing(e, feature)
                         break;
-                    case 'tp-feature-line-height':
+                    case 'acc-addons-main-menu-line-height':
                         this.lineHeight(e, feature)
                         break;
-                    case 'tp-feature-page-structure':
+                    case 'acc-addons-main-menu-page-structure':
                         this.pageStructure(e, feature)
                         break;
-                    case 'tp-feature-saturation':
+                    case 'acc-addons-main-menu-saturation':
                         this.saturation(e, feature)
                         break;
-                    case 'tp-feature-cursor':
+                    case 'acc-addons-main-menu-cursor':
                         this.cursor(e, feature)
                         break;
-                    case 'tp-feature-contrast':
+                    case 'acc-addons-main-menu-contrast':
                         this.contrast(e, feature)
                         break;
-                    case 'tp-feature-smart-contrast':
+                    case 'acc-addons-main-menu-smart-contrast':
                         this.smartContrast(e, feature)
                         break;
-                    case 'tp-feature-tooltip':
+                    case 'acc-addons-main-menu-tooltip':
                         this.tooltip(e, feature)
                         break;
-                    case 'tp-feature-voice-navigation':
+                    case 'acc-addons-main-menu-voice-navigation':
                         this.voiceNavigation(e, feature)
                         break;
-                    case 'tp-feature-screen-reader':
+                    case 'acc-addons-main-menu-screen-reader':
                         this.screenReader(e, feature)
                         break;
-                    case 'tp-feature-dictionary':
+                    case 'acc-addons-main-menu-dictionary':
                         this.dictionary(e, feature)
                         break;
-                    case 'tp-feature-reading-mode':
+                    case 'acc-addons-main-menu-reading-mode':
                         this.readingMode(e, feature)
                         break;
-                    case 'tp-feature-tamkin-player':
+                    case 'acc-addons-main-menu-tamkin-player':
                         this.tamkinPlayer(e, feature)
                         break;
-                    case 'tp-feature-media-player':
+                    case 'acc-addons-main-menu-media-player':
                         this.mediaPlayer(e, feature)
                         break;
                     default:
@@ -191,19 +191,19 @@
             onBeforeMount(props, state) {
                 window.accFeatures = [
                     {
-                        id: 'tp-feature-tamkin-player', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-tamkin-player', activeState: 0, states: [
                             { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
                             { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-media-player', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-media-player', activeState: 0, states: [
                             { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
                             { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-screen-reader', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-screen-reader', activeState: 0, states: [
                             { title: 'Screen Reader', image: '/images/screen-reader-0.svg', addedClass: '', },
                             { title: 'Read Normal', image: '/images/screen-reader-1.svg', addedClass: '', },
                             { title: 'Read Fast', image: '/images/screen-reader-2.svg', addedClass: '', },
@@ -211,19 +211,19 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-voice-navigation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-voice-navigation', activeState: 0, states: [
                             { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
                             { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-dictionary', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-dictionary', activeState: 0, states: [
                             { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
                             { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-contrast', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-contrast', activeState: 0, states: [
                             { title: 'Contrast +', image: '/images/contrast-0.svg', addedClass: '', },
                             { title: 'Invert Colors', image: '/images/contrast-1.svg', addedClass: 'tp-contrast-1', },
                             { title: 'Dark Contrast', image: '/images/contrast-2.svg', addedClass: 'tp-contrast-2', },
@@ -231,38 +231,38 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-smart-contrast', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-smart-contrast', activeState: 0, states: [
                             { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
                             { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-tooltip', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-tooltip', activeState: 0, states: [
                             { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
                             { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-page-structure', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-page-structure', activeState: 0, states: [
                             { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
                             { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-pause-animation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-pause-animation', activeState: 0, states: [
                             { title: 'Pause Animation', image: '/images/pause-animation-0.svg', addedClass: '', },
                             { title: 'Play Animation', image: '/images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-dyslexia-friendly', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-dyslexia', activeState: 0, states: [
                             { title: 'Dyslexia Friendly', image: '/images/df-0.svg', addedClass: '', },
                             { title: 'Dyslexia Friendly', image: '/images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
                             { title: 'Legible Fonts', image: '/images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
                         ]
                     },
                     {
-                        id: 'tp-feature-cursor', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-cursor', activeState: 0, states: [
                             { title: 'Cursor', image: '/images/cursor-0.svg', addedClass: '', },
                             { title: 'White Big Cursor', image: '/images/cursor-1.svg', addedClass: 'tp-cursor-1', },
                             { title: 'Black Big Cursor', image: '/images/cursor-2.svg', addedClass: 'tp-cursor-2', },
@@ -271,7 +271,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-saturation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-saturation', activeState: 0, states: [
                             { title: 'Saturation', image: '/images/saturation-0.svg', addedClass: '', },
                             { title: 'Low Saturation', image: '/images/saturation-1.svg', addedClass: 'tp-saturation-1', },
                             { title: 'High Saturation', image: '/images/saturation-2.svg', addedClass: 'tp-saturation-2', },
@@ -279,7 +279,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-text-spacing', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-text-spacing', activeState: 0, states: [
                             { title: 'Text Spacing', image: '/images/text-spacing-0.svg', addedClass: '', },
                             { title: 'Light Spacing', image: '/images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
                             { title: 'Moderate Spacing', image: '/images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
@@ -287,7 +287,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-line-height', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-line-height', activeState: 0, states: [
                             { title: 'Line Height', image: '/images/line-height-0.svg', addedClass: '', },
                             { title: 'Line Height(1.5x)', image: '/images/line-height-1.svg', addedClass: 'tp-line-height-1', },
                             { title: 'Line Height(1.75x)', image: '/images/line-height-2.svg', addedClass: 'tp-line-height-2', },
@@ -295,7 +295,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-text-align', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-text-align', activeState: 0, states: [
                             { title: 'Text Align', image: '/images/text-align-0.svg', addedClass: '', },
                             { title: 'Left Align', image: '/images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
                             { title: 'Right Align', image: '/images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
@@ -304,7 +304,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-bigger-text', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-bigger-text', activeState: 0, states: [
                             { title: 'Bigger Text', image: '/images/bigger-text-0.svg', addedClass: '', },
                             { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
                             { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
@@ -313,19 +313,19 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-highlight-links', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-highlight-links', activeState: 0, states: [
                             { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: '', },
                             { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-hide-images', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-hide-images', activeState: 0, states: [
                             { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: '', },
                             { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-reading-mode', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-reading-mode', activeState: 0, states: [
                             { title: 'Reading Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
                             { title: 'Light Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
                             { title: 'Dark Mode', image: '/images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
@@ -338,14 +338,13 @@
                     for (let i = 0; i < window.accFeatures.length; i++) {
                         let feature = window.accFeatures[i];
                         // get enabled features where name = feature.id
-                        // console.log(feature)
                         let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
+
                         if (enabledFeature) {
-                            feature.states[0].title = enabledFeature.title;
+                            feature.states[0].title = enabledFeature.label;
                             featuresToEnable.push(feature);
                         }
                     }
-                    // this.update({features: featuresToEnable});
                     this.state.features = featuresToEnable
                 }
 
@@ -374,7 +373,6 @@
             },
 
             onMounted(props, state) {
-                console.log("props", props);
 
                 this.state.currentLang = props.activeLang.toLowerCase()
                 this.update()

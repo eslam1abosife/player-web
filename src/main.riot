@@ -208,7 +208,7 @@
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
 
-        <accessibility-full-widget if="{state.accessibility_type == 'full'}"
+        <accessibility-full-widget sidebarPosition="{ state.sidebarPosition }" if="{state.accessibility_type == 'full'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-full-widget>
         <accessibility-mini-widget if="{state.accessibility_type == 'mini'}"
@@ -223,7 +223,7 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget if="{state.showLang== true}" accessibility_settings="{ state.player_settings }">
+        <language-widget accessibility_settings="{ state.player_settings }">
         </language-widget>
 
 
@@ -279,7 +279,8 @@
                 accessibility_type: 'full',
                 showLang: false,
                 languageFeatures: {},
-                enabledFeatures: []
+                enabledFeatures: [],
+                sidebarPosition: ''
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -298,6 +299,33 @@
                 const matchingFeature = this.state.enabledFeatures.find(feature => feature.name === featureName);
                 return matchingFeature?.active;
             },
+            onBeforeMount(props, state) {
+                fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        this.update({
+                            sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.tamkin_option_item_values?.filter(el => el.is_default == 1)[0].value,
+                            enabledFeatures: data.data.features,
+                            languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
+                        });
+
+                        if (this.state.languageFeatures.length) {
+                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above')?.value
+                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout == '1')
+                                this.update({
+                                    showLang: this.isFeatureActive("acc-customize-translations-button")
+                                });
+                        }
+
+                    })
+                    .catch(error => {
+                    });
+            },
             onMounted() {
                 let player_settings;
                 const componentElement = document.querySelector('tamkin-player-sdk');
@@ -310,30 +338,6 @@
                 window.tmk_trans_normal = ("Normal");
                 window.tmk_trans_fast = ("Fast");
                 window.tmk_trans_access_link = ("Access Link");
-
-
-                fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! Status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        this.update({
-                            enabledFeatures: data.data.features,
-                            languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
-                        });
-                        if (this.state.languageFeatures.length) {
-                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above')?.value
-                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout == '1')
-                                this.update({
-                                    showLang: this.isFeatureActive("acc-customize-translations-button")
-                                });
-                        }
-                    })
-                    .catch(error => {
-                    });
 
 
 
