@@ -223,7 +223,8 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget accessibility_settings="{ state.player_settings }">
+        <language-widget langModeIcon="{state.langModeIcon}" if="{state.showLang}"
+            accessibility_settings="{ state.player_settings }">
         </language-widget>
 
 
@@ -280,7 +281,8 @@
                 showLang: false,
                 languageFeatures: {},
                 enabledFeatures: [],
-                sidebarPosition: ''
+                sidebarPosition: '',
+                langModeIcon: 'Accessibility+code'
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -297,7 +299,8 @@
 
             isFeatureActive(featureName) {
                 const matchingFeature = this.state.enabledFeatures.find(feature => feature.name === featureName);
-                return matchingFeature?.active;
+                const val = matchingFeature?.active == 1 ? true : false;
+                return val
             },
             onBeforeMount(props, state) {
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
@@ -315,11 +318,16 @@
                         });
 
                         if (this.state.languageFeatures.length) {
-                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above')?.value
-                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout == '1')
+                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
+                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout?.is_selected == '1') {
                                 this.update({
-                                    showLang: this.isFeatureActive("acc-customize-translations-button")
+                                    showLang: true,
+                                    langModeIcon: inOrout?.tamkin_option_item_values.filter(el => el.is_default == 1)[0]?.title
                                 });
+                            }
+
+
+
                         }
 
                     })

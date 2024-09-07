@@ -58,9 +58,9 @@
                         image: './images/profile-adhd.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-saturation', activeState: 1 },
-                            { id: 'tp-feature-cursor', activeState: 3 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-saturation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-cursor', activeState: 3 },
                         ]
                     },
                     {
@@ -69,7 +69,7 @@
                         image: './images/profile-blind.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-screen-reader', activeState: 1 },
+                            { id: 'acc-addons-main-menu-screen-reader', activeState: 1 },
                         ]
                     },
                     {
@@ -78,8 +78,8 @@
                         image: './images/profile-color-blind.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-smart-contrast', activeState: 1 },
-                            { id: 'tp-feature-saturation', activeState: 2 },
+                            { id: 'acc-addons-main-menu-smart-contrast', activeState: 1 },
+                            { id: 'acc-addons-main-menu-saturation', activeState: 2 },
                         ]
                     },
                     {
@@ -88,8 +88,8 @@
                         image: './images/profile-df.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-dyslexia-friendly', activeState: 1 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-dyslexia', activeState: 1 },
                         ]
                     },
                     {
@@ -98,12 +98,12 @@
                         image: './images/profile-visually-impaired.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-bigger-text', activeState: 1 },
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-dyslexia-friendly', activeState: 2 },
-                            { id: 'tp-feature-cursor', activeState: 1 },
-                            { id: 'tp-feature-tooltip', activeState: 1 },
-                            { id: 'tp-feature-saturation', activeState: 2 },
+                            { id: 'acc-addons-main-menu-bigger-text', activeState: 1 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-dyslexia', activeState: 2 },
+                            { id: 'acc-addons-main-menu-cursor', activeState: 1 },
+                            { id: 'acc-addons-main-menu-tooltip', activeState: 1 },
+                            { id: 'acc-addons-main-menu-saturation', activeState: 2 },
                         ]
                     },
                     {
@@ -112,11 +112,11 @@
                         image: './images/profile-cognitive.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-smart-contrast', activeState: 1 },
-                            { id: 'tp-feature-bigger-text', activeState: 1 },
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-cursor', activeState: 4 },
-                            { id: 'tp-feature-tooltip', activeState: 1 },
+                            { id: 'acc-addons-main-menu-smart-contrast', activeState: 1 },
+                            { id: 'acc-addons-main-menu-bigger-text', activeState: 1 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-cursor', activeState: 4 },
+                            { id: 'acc-addons-main-menu-tooltip', activeState: 1 },
                         ]
                     },
                     {
@@ -125,8 +125,8 @@
                         image: './images/profile-seizure.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-saturation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-saturation', activeState: 1 },
                         ]
                     },
                     {
@@ -135,8 +135,8 @@
                         image: './images/profile-motor-impaired.svg',
                         active: false,
                         features: [
-                            { id: 'tp-feature-pause-animation', activeState: 1 },
-                            { id: 'tp-feature-tooltip', activeState: 1 },
+                            { id: 'acc-addons-main-menu-pause-animation', activeState: 1 },
+                            { id: 'acc-addons-main-menu-tooltip', activeState: 1 },
                         ]
                     },
                 ];
@@ -157,6 +157,7 @@
                     this.state.profiles = profilesToEnable
                 }
             },
+
             activeProfile() {
                 return this.state.profiles.find(profile => profile.active)
             },
@@ -175,6 +176,8 @@
 
                 // the same function of accessibility-controls.riot of reset
                 if (selectedProfile.active) {
+                    console.log("selectedProfile", selectedProfile);
+
                     selectedProfile.features.forEach(feature => {
                         // trigger click feature.actiedState times
                         for (let i = 1; i <= feature.activeState; i++) {
