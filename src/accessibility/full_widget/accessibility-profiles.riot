@@ -151,10 +151,11 @@
                         if (enabledProfile) {
                             profile.title = enabledProfile.label;
                             profile.image = enabledProfile.icon;
+                            profile.sort = enabledProfile.sort;
                             profilesToEnable.push(profile);
                         }
                     }
-                    this.state.profiles = profilesToEnable
+                    this.state.profiles = profilesToEnable?.sort((a, b) => a.sort - b.sort);
                 }
             },
 

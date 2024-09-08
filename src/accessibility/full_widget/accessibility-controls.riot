@@ -342,10 +342,12 @@
 
                         if (enabledFeature) {
                             feature.states[0].title = enabledFeature.label;
+                            feature.sort = enabledFeature.sort;
                             featuresToEnable.push(feature);
                         }
+
                     }
-                    this.state.features = featuresToEnable
+                    this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort);
                 }
 
                 // Event bus
@@ -402,7 +404,8 @@
                 var $this = this
                 document.addEventListener('tamkinPlayerStateChanged', function (e) {
                     let open = e.detail.state;
-                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tamkin-player');
+                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tamkin-player');
+
                     if (open) {
                         tamkinPlayerAccFeature.activeState = 1;
                     } else {

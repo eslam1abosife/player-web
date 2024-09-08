@@ -208,7 +208,8 @@
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
 
-        <accessibility-full-widget sidebarPosition="{ state.sidebarPosition }" if="{state.accessibility_type == 'full'}"
+        <accessibility-full-widget accessibility_icon="{state.accessibility_icon}"
+            sidebarPosition="{ state.sidebarPosition }" if="{state.accessibility_type == 'full'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-full-widget>
         <accessibility-mini-widget if="{state.accessibility_type == 'mini'}"
@@ -282,7 +283,8 @@
                 languageFeatures: {},
                 enabledFeatures: [],
                 sidebarPosition: '',
-                langModeIcon: 'Accessibility+code'
+                langModeIcon: 'Accessibility+code',
+                accessibility_icon: `${window.tamkin_src_base}/images/accessibility.svg`,
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -303,6 +305,8 @@
                 return val
             },
             onBeforeMount(props, state) {
+                const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
+
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
                         if (!response.ok) {
@@ -315,19 +319,29 @@
                             sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.tamkin_option_item_values?.filter(el => el.is_default == 1)[0].value,
                             enabledFeatures: data.data.features,
                             languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
+                            accessibility_icon: this.loadFile(data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
+                                find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
+                                .find(el => el.is_default == 1).icon),
+
                         });
+                        const color1 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].tamkin_option_item_values.find(el => el.is_default == 1).value.split(',')[0];
+                        const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].tamkin_option_item_values.find(el => el.is_default == 1).value.split(',')[1];
+                        tamkinPlayerApp.style.setProperty('--tp-primary', color1);
+                        if (color2) {
+                            tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
+                        }
+
 
                         if (this.state.languageFeatures.length) {
                             const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
-                            if (this.isFeatureActive("acc-customize-translations-button") && inOrout?.is_selected == '1') {
-                                this.update({
-                                    showLang: true,
-                                    langModeIcon: inOrout?.tamkin_option_item_values.filter(el => el.is_default == 1)[0]?.title
-                                });
+                            const activeor = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
+                            if (activeor.value == 1 && activeor.active == 1 && inOrout?.is_selected == '1') {
+
                             }
-
-
-
+                            this.update({
+                                showLang: true,
+                                langModeIcon: inOrout?.tamkin_option_item_values.filter(el => el.is_default == 1)[0]?.title
+                            });
                         }
 
                     })

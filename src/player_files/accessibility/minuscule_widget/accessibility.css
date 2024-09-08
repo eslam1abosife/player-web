@@ -41,6 +41,7 @@
   );
   --tp-accessibility3-right: calc(var(--tp-accessibility3-icon-width) + 1rem);
   --tp-primary: #35c0b4;
+  --tp-primary-grad: #71dad2;
   --tp-primary-border: #3cd8cb;
   --tp-primary-light: #f2fbf9;
   --tp-secondary: #f2f2f2;
@@ -373,7 +374,11 @@
   position: fixed;
   right: 0;
   top: var(--tp-accessibility3-top2);
-  background-image: url("https://tamkin.app/assets/tamkin_website/img/player/bg-icon-hero.png");
+  background: linear-gradient(
+    180deg,
+    var(--tp-primary) 0%,
+    var(--tp-primary-grad) 100%
+  );
   background-size: 100% 100%;
   border-radius: 12px;
   width: var(--tp-accessibility3-icon-width);
@@ -393,7 +398,11 @@
   position: fixed;
   right: -1000px;
   top: var(--tp-accessibility3-top2);
-  background-image: url("https://tamkin.app/assets/tamkin_website/img/player/bg-icon-text.png");
+  background: linear-gradient(
+    180deg,
+    var(--tp-primary) 0%,
+    var(--tp-primary-grad) 100%
+  );
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
@@ -568,10 +577,12 @@
   border-radius: 2px;
 }
 #tamkinPlayerApp .tp-accessibility3-sidebar-close:hover {
-  background: linear-gradient(180deg, #2dada3 0%, #71dad2 100%);
-  /* border: 3px solid;
-  border-image-source: linear-gradient(180deg, #2dada3 0%, #71dad2 100%); */
-  box-shadow: 1px 0px 10.6px 0px #71dad2;
+  background: linear-gradient(
+    180deg,
+    var(--tp-primary) 0%,
+    var(--tp-primary-grad) 100%
+  );
+  box-shadow: 1px 0px 10.6px 0px var(--tp-primary-grad);
 }
 #tamkinPlayerApp .tp-accessibility3-sidebar-close svg {
   display: none;
@@ -831,7 +842,7 @@ a.tp-contrast-3 {
 }
 .tp-reading-mask#bottom-mask {
   bottom: 0;
-  border-top: 10px solid #35c0b4;
+  border-top: 10px solid var(--tp-primary);
 }
 /* reading guide */
 .tp-reading-guide {

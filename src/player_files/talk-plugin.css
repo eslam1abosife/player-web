@@ -1,4 +1,9 @@
 /* main.css code required for player */
+#tamkinPlayerApp {
+  --tp-primary: #35c0b4;
+  --tp-primary-grad: #71dad2;
+}
+
 a,
 button {
   color: inherit;
@@ -170,7 +175,11 @@ button:focus {
   position: fixed;
   right: 0;
   top: 40%;
-  background-image: url("https://tamkin.app/assets/tamkin_website/img/player/bg-icon-hero.png");
+  background: linear-gradient(
+    180deg,
+    var(--tp-primary) 0%,
+    var(--tp-primary-grad) 100%
+  );
   background-size: 100% 100%;
   width: 48px;
   height: 48px;
@@ -185,14 +194,18 @@ button:focus {
 }
 
 .tp-hero-talk-text {
-  background-image: url("https://tamkin.app/assets/tamkin_website/img/player/bg-icon-text.png");
+  background: linear-gradient(
+    180deg,
+    var(--tp-primary) 0%,
+    var(--tp-primary-grad) 100%
+  );
   font-size: 16px;
   color: #fff;
   text-transform: uppercase;
   /* position: absolute; */
   position: fixed;
   right: -1000px;
-  top: 50%;
+  top: 40%;
   height: 48px;
   background-repeat: no-repeat;
   background-position: center;
@@ -405,14 +418,14 @@ button:focus {
 }
 
 #player-card .about-card .btns-about-bottom .btn.btn-bg {
-  background-color: #2db9b0;
+  background-color: var(--tp-primary);
   color: #fff;
 }
 
 #player-card .about-card .btns-about-bottom .btn.btn-border {
   background-color: transparent;
-  color: #2db9b0;
-  border: 1px solid #2db9b0;
+  color: var(--tp-primary);
+  border: 1px solid var(--tp-primary);
 }
 
 #player-card .about-card h3 {
@@ -719,7 +732,7 @@ button:focus {
 
 #player-card #finish-rate p {
   margin-bottom: 0;
-  color: #2db9b0;
+  color: var(--tp-primary);
   font-size: 24px;
   font-weight: 600;
   line-height: 29px;
@@ -760,7 +773,7 @@ button:focus {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  background-color: #2db9b0;
+  background-color: var(--tp-primary);
   color: #fff;
   /* font-family: Lato; */
   font-size: 16px;

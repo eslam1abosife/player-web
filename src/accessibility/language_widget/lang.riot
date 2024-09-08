@@ -5,7 +5,7 @@
             <div class="accessibility-icon-container">
                 <div class="tp-lang-modal-icon" onclick="{showSideLang}">
                     <div class="iconCode" if="{props.langModeIcon == 'Accessibility+code'}">
-                        {activeLang()?.language_code_display}
+                        {activeLang()?.language_code}
                     </div>
                     <div>
                         <img width="48" height="48" if="{props.langModeIcon == 'Accessibility+flag'}"
@@ -62,9 +62,9 @@
                                 onclick="{(e) => changeLanguage(e, lang)}"
                                 class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex g-lang-inside">
-                                    <div class="rounded-circle tp-icon text-center"
+                                    <div style="text-transform: capitalize;" class="rounded-circle tp-icon text-center"
                                         if="{props.langModeIcon == 'Accessibility+code'}">
-                                        <span>{lang.language_code_display}</span>
+                                        <span>{lang.language_code}</span>
                                     </div>
                                     <div class="rounded-circle text-center"
                                         if="{props.langModeIcon == 'Accessibility+flag'}">
