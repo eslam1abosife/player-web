@@ -324,24 +324,32 @@
                                 .find(el => el.is_default == 1).icon),
 
                         });
-                        const color1 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].tamkin_option_item_values.find(el => el.is_default == 1).value.split(',')[0];
-                        const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].tamkin_option_item_values.find(el => el.is_default == 1).value.split(',')[1];
+                        const color1 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[0];
+                        const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[1];
                         tamkinPlayerApp.style.setProperty('--tp-primary', color1);
+
                         if (color2) {
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
+                            tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
                         }
+
+                        const size = data.data.features.find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size').value;
+
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility-icon-width', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility-icon-height', `${size}px`);
 
 
                         if (this.state.languageFeatures.length) {
                             const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
                             const activeor = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
                             if (activeor.value == 1 && activeor.active == 1 && inOrout?.is_selected == '1') {
-
+                                this.update({
+                                    showLang: true,
+                                    langModeIcon: inOrout?.value
+                                });
                             }
-                            this.update({
-                                showLang: true,
-                                langModeIcon: inOrout?.tamkin_option_item_values.filter(el => el.is_default == 1)[0]?.title
-                            });
+
+
                         }
 
                     })

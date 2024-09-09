@@ -2,6 +2,8 @@
 #tamkinPlayerApp {
   --tp-primary: #35c0b4;
   --tp-primary-grad: #71dad2;
+  --tp-accessibility-icon-width: 48px;
+  --tp-accessibility-icon-height: 48px;
 }
 
 a,
@@ -40,7 +42,7 @@ button:focus {
   color: #35c0b4 !important;
 }
 .text-main svg {
-  fill: #35c0b4;
+  fill: var(--tp-primary);
 }
 /* keyboard.ui-widget */
 .ui-widget .ui-widget {
@@ -174,15 +176,15 @@ button:focus {
   /* position: absolute; */
   position: fixed;
   right: 0;
-  top: 40%;
+  top: 34%;
   background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
     var(--tp-primary-grad) 100%
   );
   background-size: 100% 100%;
-  width: 48px;
-  height: 48px;
+  width: var(--tp-accessibility-icon-width);
+  height: var(--tp-accessibility-icon-height);
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
@@ -205,8 +207,8 @@ button:focus {
   /* position: absolute; */
   position: fixed;
   right: -1000px;
-  top: 40%;
-  height: 48px;
+  top: 34%;
+  height: var(--tp-accessibility-icon-height);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
@@ -219,7 +221,7 @@ button:focus {
   border-radius: 4px;
 }
 .tp-hero-talk-text.active {
-  right: 50px;
+  right: calc(var(--tp-accessibility-icon-width) + 2px);
 }
 
 #player-card1 {
@@ -627,7 +629,7 @@ button:focus {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #35c0b4;
+  color: var(--tp-primary);
 }
 
 #player-card .talk-content .btns-action span.active,
@@ -815,7 +817,7 @@ button:focus {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #35c0b4;
+  color: var(--tp-primary);
 }
 
 .btns-config span.active,
@@ -953,7 +955,7 @@ button:focus {
 #player-card .menu-link:hover,
 #player-card .settings-item .icon:hover,
 #player-card .translate-item .icon:hover {
-  border: 1px solid #2abaae;
+  border: 1px solid var(--tp-primary);
 }
 
 /* side menu card */

@@ -381,7 +381,7 @@
     var(--tp-primary-grad) 100%
   );
   background-size: 100% 100%;
-  border-radius: 12px;
+  border-radius: 4px;
   width: var(--tp-accessibility4-icon-width);
   height: var(--tp-accessibility4-icon-height);
   background-position: center;

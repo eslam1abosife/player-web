@@ -21,15 +21,13 @@
                             data-bs-toggle="collapse" id="g-lang-active" href="#collapseLang">
                             <div class="notranslate d-flex g-lang-inside">
 
-                                <div class="rounded-circle tp-icon text-center"
-                                    if="{state.langModeIcon == 'Accessibility+code'}">
+                                <div class="rounded-circle tp-icon text-center" if="{state.langModeIcon == 'option2'}">
                                     <span>{(activeLang()).language_code_display}</span>
                                 </div>
-                                <div class="rounded-circle text-center"
-                                    if="{state.langModeIcon == 'Accessibility+flag'}">
+                                <div class="rounded-circle text-center" if="{state.langModeIcon == 'option1'}">
                                     <img width="30" height="26" src="{loadFile(activeLang()?.image)}" alt="">
                                 </div>
-                                <div if="{state.langModeIcon == 'Accessibility+world'}"
+                                <div if="{state.langModeIcon == 'option3'}"
                                     class="rounded-circle tp-icon text-center d-flex align-items-center justify-content-center"
                                     style="width: 36px;height: 36px;border-radius: 50%;background: linear-gradient(180deg, #2dada3 0%, #71dad2 100%);">
                                     <img width="26" height="26" src="{window.tamkin_src_base+'/images/ground.svg'}"
@@ -73,14 +71,13 @@
                                 class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex g-lang-inside">
                                     <div class="rounded-circle tp-icon text-center"
-                                        if="{state.langModeIcon == 'Accessibility+code'}">
+                                        if="{state.langModeIcon == 'option2'}">
                                         <span>{lang.language_code_display}</span>
                                     </div>
-                                    <div class="rounded-circle text-center"
-                                        if="{state.langModeIcon == 'Accessibility+flag'}">
+                                    <div class="rounded-circle text-center" if="{state.langModeIcon == 'option1'}">
                                         <img width="30" height="26" src="{loadFile(lang.image)}" alt="">
                                     </div>
-                                    <div if="{state.langModeIcon == 'Accessibility+world'}"
+                                    <div if="{state.langModeIcon == 'option3'}"
                                         class="rounded-circle tp-icon text-center d-flex align-items-center justify-content-center"
                                         style="width: 36px;height: 36px;border-radius: 50%;background: linear-gradient(180deg, #2dada3 0%, #71dad2 100%);">
                                         <img width="26" height="26" src="{window.tamkin_src_base+'/images/ground.svg'}"
@@ -143,7 +140,7 @@
                         <div id="collapsePosition" class="mb-3 collapse rounded-4 bg-white py-3"
                             data-bs-parent="#tp-accordion-position">
                             <div class="list-group list-group-flush">
-                                <label for="rightCheck"
+                                <label if="{hideItemFromeMoveHide('Right-Side')}" for="rightCheck"
                                     class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                     <div class="d-flex">
                                         <span class="px-2 font-16 font-w400 mb-0 align-content-center">Right Side</span>
@@ -154,7 +151,7 @@
                                             class="form-check-input" type="radio" value="right" id="rightCheck">
                                     </div>
                                 </label>
-                                <label for="leftCheck"
+                                <label if="{hideItemFromeMoveHide('Left-Side')}" for="leftCheck"
                                     class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                     <div class="d-flex">
                                         <span class="px-2 font-16 font-w400 mb-0 align-content-center">Left Side</span>
@@ -165,7 +162,7 @@
                                             class="form-check-input" type="radio" value="left" id="leftCheck">
                                     </div>
                                 </label>
-                                <label for="hideCheck"
+                                <label if="{hideItemFromeMoveHide('Hide')}" for="hideCheck"
                                     class="d-block px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                     <div class="d-flex">
                                         <span class="px-2 font-16 font-w400 mb-0 align-content-center">Hide</span>
@@ -280,11 +277,35 @@
                 langModeIcon: 'Accessibility+code'
             },
             widgetPositionActive() {
-                return this.isFeatureActive('acc-addons-main-menu')
+                const activeOr = this.state.enabledFeatures.
+                    find(feature => feature.name === "acc-customize-accessibility-mode")
+                    ?.features.find(el => el.name == "acc-customize-accessibility-mode-move-/-hide-accessibility");
+
+                if (activeOr?.active == 1) {
+                    return true
+                }
+            },
+            hideItemFromeMoveHide(title) {
+                const activeOr = this.state.enabledFeatures.
+                    find(feature => feature.name === "acc-customize-accessibility-mode")
+                    ?.features.find(el => el.name == "acc-customize-accessibility-mode-move-/-hide-accessibility")
+                    ?.tamkin_option_item_values.find(el => el.title === title);
+
+                if (activeOr?.active == 1) {
+                    return true
+                }
             },
 
+
             accessibilityProfilesActive() {
-                return this.isFeatureActive('acc-addons-accessibility-profiles')
+                const activeOr = this.state.enabledFeatures.
+                    find(feature => feature.name === "acc-customize-widget-customization-")
+                    ?.features.find(el => el.name == "acc-customize-widget-customization--accessibility-profiles");
+                if (this.isFeatureActive('acc-addons-accessibility-profiles') && activeOr?.active == 1 && activeOr?.value == 1) {
+                    return true
+                } else {
+                    return false
+                }
             },
             oversizedWidgetActive() {
                 return this.isFeatureActive('acc-customize-widget-customization-')
@@ -294,7 +315,7 @@
                     const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
 
                     const activeor = this.state.languageFeature.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
-                    if (activeor.value == 1 && activeor.active == 1 && inOrout?.is_selected == 1) {
+                    if (activeor?.value == 1 && activeor?.active == 1 && inOrout?.is_selected == 1) {
                         return true
                     }
                 }
@@ -345,8 +366,23 @@
 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
                         this.update({
-                            langModeIcon: inOrout?.tamkin_option_item_values.filter(el => el.is_default == 1)[0]?.title
+                            langModeIcon: inOrout?.value
                         });
+
+                        const oversized = this.state.enabledFeatures.
+                            find(feature => feature.name === "acc-customize-widget-customization-")
+                            ?.features.find(el => el.name == "acc-customize-widget-customization--oversized-widget")
+
+                        if (oversized.active == 1 && oversized.value == 1) {
+                            $('.nav-link[href="#yes"]').addClass('active')
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
+                            $('.nav-link[href="#no"]').removeClass('active')
+                        } else {
+                            $('.nav-link[href="#no"]').addClass('active')
+                            $('.nav-link[href="#yes"]').removeClass('active')
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
+                        }
+
 
                     })
                     .catch(error => { });
