@@ -113,7 +113,8 @@
 
                 <accessibility-controls activeLang="{(activeLang()).language_code}" widget_type="full_widget"
                     if='{state.accessabilityFeatures.length}' enabledFeatures="{state.accessabilityFeatures}"
-                    enabledFeaturesNames="{state.enabledFeaturesNames}">
+                    enabledFeaturesNames="{state.enabledFeaturesNames}" sidebarPosition="{state.sidebarPosition}"
+                    cols="{state.gridColumns}">
                 </accessibility-controls>
 
                 <div if="{widgetPositionActive()}">
@@ -274,7 +275,8 @@
                 languageFeature: {},
                 activeLanguageIcon: '',
                 accessabilityProfiles: [],
-                langModeIcon: 'Accessibility+code'
+                langModeIcon: 'Accessibility+code',
+                gridColumns: 'col-6'
             },
             widgetPositionActive() {
                 const activeOr = this.state.enabledFeatures.
@@ -359,20 +361,22 @@
                                 }
                             }),
 
+
                         });
 
-                        this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+                        // this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+                        this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
 
-
+                        // lang mode icon 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
                         this.update({
                             langModeIcon: inOrout?.value
                         });
 
+                        // oversized
                         const oversized = this.state.enabledFeatures.
                             find(feature => feature.name === "acc-customize-widget-customization-")
                             ?.features.find(el => el.name == "acc-customize-widget-customization--oversized-widget")
-
                         if (oversized.active == 1 && oversized.value == 1) {
                             $('.nav-link[href="#yes"]').addClass('active')
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
@@ -382,6 +386,83 @@
                             $('.nav-link[href="#yes"]').removeClass('active')
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
                         }
+
+                        // 3 colmns
+                        const columns = this.state.enabledFeatures.
+                            find(feature => feature.name === "acc-customize-widget-customization-")
+                            ?.features.find(el => el.name == "acc-customize-widget-customization--3-column-layout-widget")
+                        if (columns.active == 1 && columns.value == 1) {
+                            this.state.gridColumns = 'col-4'
+                            this.update();
+                        }
+
+                        // widget location 
+                        if (window.visualViewport.width > 500) {
+                            const obj = this.state.enabledFeatures.
+                                find(feature => feature.name === "acc-customize-button-location")
+                                ?.features.find(el => el.name == "acc-customize-button-location-button-location-desktop");
+                            const desktopLocation = obj.value
+
+                            const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
+                            if (obj.active == 1) {
+                                if (desktopLocation === 'postion1') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '5%');
+                                } else if (desktopLocation === 'postion2') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
+                                } else if (desktopLocation === 'postion3') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
+                                } else if (desktopLocation === 'postion4') {
+                                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility").css('right', '48%')
+                                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text").css('display', 'none')
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '5%');
+                                } else if (desktopLocation === 'postion5') {
+                                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility").css('right', '48%')
+                                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text").css('display', 'none')
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
+                                } else if (desktopLocation === 'postion6') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '5%');
+                                } else if (desktopLocation === 'postion7') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
+                                } else if (desktopLocation === 'postion8') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
+                                }
+                            }
+
+                        } else {
+                            const obj = this.state.enabledFeatures.
+                                find(feature => feature.name === "acc-customize-button-location")
+                                ?.features.find(el => el.name == "acc-customize-button-location-button-location-mobile");
+                            const mobileLocation = obj.value;
+                            const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
+                            if (obj.active == 1) {
+                                if (mobileLocation === 'postion1') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '5%');
+                                } else if (mobileLocation === 'postion2') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
+                                } else if (mobileLocation === 'postion3') {
+                                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
+                                } else if (mobileLocation === 'postion4') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '5%');
+                                } else if (mobileLocation === 'postion5') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
+                                } else if (mobileLocation === 'postion6') {
+                                    tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
+                                }
+                            }
+                        }
+
 
 
                     })
@@ -399,7 +480,7 @@
                 });
 
                 // set sidebar saved position
-                this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+                this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
                 // google trans
                 var selectBoxContainer = document.querySelector("#google_translate_element");
                 if (selectBoxContainer) {
@@ -488,12 +569,7 @@
                         this.activateLanguage(lang);
                     }, 1500);
 
-                    // reset language
-                    // setTimeout(() => {
-                    //     let reset_button = document.querySelector('[id*=":1.restore"]');
-                    //     console.log(reset_button);
-                    //     reset_button.click();
-                    // }, 4000);
+
 
                 }
             },

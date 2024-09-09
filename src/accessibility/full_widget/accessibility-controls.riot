@@ -1,12 +1,10 @@
 <accessibility-controls>
     <div class="rounded-4 mb-3">
-        <!-- <h2 class="section-title" aria-label="Latest Accessories" role="presentation" data-uw-rm-ae="">Latest
-            Accessories</h2> -->
-
         <div class="d-flex flex-wrap">
+
             <!-- dynamic -->
             <div each="{feature in state.features}"
-                class="{props.cols ? props.cols : 'col-4'} accessibility-item {feature.activeState ? 'active' : ''}"
+                class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
                 key="{feature.id}" id="{feature.id}" onclick="{(e) => handleFeature(e, feature)}">
                 <div class="inner-item rounded-4 d-flex flex-column align-items-center">
                     <div class="rounded-circle tp-icon lg">
@@ -30,8 +28,8 @@
     <voice-navigation currentLang="{state.currentLang}"></voice-navigation>
 
 
-
-    <div class="mb-3" if="{props.widget_type && props.widget_type == 'full_widget'}">
+    <!-- if="{props.widget_type && props.widget_type == 'full_widget'}" -->
+    <div class="mb-3">
         <button onclick="{resetAccessibilitySettings}"
             class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-15 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
@@ -164,6 +162,17 @@
             resetAccessibilitySettings() {
                 // this.update({features: window.accFeatures});
                 // or
+                localStorage.removeItem('tpSidebarPosition');
+                console.log("sidebarPosition", this.props.sidebarPosition);
+
+                if (this.props.sidebarPosition === 'left' && localStorage.getItem('tpSidebarPosition') == 'left') {
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                } else {
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
+                }
+
                 this.state.features.map(feature => feature.activeState = 0)
                 this.update();
                 // remove all classes from the dom
@@ -1165,7 +1174,8 @@
             margin-bottom: 4px;
         }
 
-        .accessibility-item.col-4 {
+        .accessibility-item.col-4,
+        .accessibility-item.col-6 {
             padding: 0px 2px;
         }
 
