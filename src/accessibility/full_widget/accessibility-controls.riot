@@ -160,10 +160,8 @@
                 }
             },
             resetAccessibilitySettings() {
-                // this.update({features: window.accFeatures});
-                // or
+
                 localStorage.removeItem('tpSidebarPosition');
-                console.log("sidebarPosition", this.props.sidebarPosition);
 
                 if (this.props.sidebarPosition === 'left' && localStorage.getItem('tpSidebarPosition') == 'left') {
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');

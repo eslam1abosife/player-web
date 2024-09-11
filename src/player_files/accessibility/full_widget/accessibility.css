@@ -444,6 +444,11 @@
 }
 
 /* sidebar accessibility */
+@media only screen and (max-width: 460px) {
+  #tamkinPlayerApp .tp-accessibility-sidebar {
+    width: 100% !important;
+  }
+}
 #tamkinPlayerApp .tp-accessibility-sidebar {
   position: fixed;
   top: 0;

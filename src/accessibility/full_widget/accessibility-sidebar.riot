@@ -275,8 +275,9 @@
                 languageFeature: {},
                 activeLanguageIcon: '',
                 accessabilityProfiles: [],
-                langModeIcon: 'Accessibility+code',
-                gridColumns: 'col-6'
+                langModeIcon: 'option2',
+                gridColumns: 'col-6',
+                makeHighlight: true
             },
             widgetPositionActive() {
                 const activeOr = this.state.enabledFeatures.
@@ -463,13 +464,73 @@
                             }
                         }
 
+                        // handle detect lang 
+                        const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                            .find(el => el.name === 'acc-customize-language-list-of-languages');
+                        if (detectLang.active == 1 && detectLang.value == "auto detect language") {
+                            fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    text: document.title.split(" ")[0]
+                                })
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! Status: ${response.status}`);
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.data) {
+                                        localStorage.setItem("lang", data.data)
+                                        // handle auto detect 
+                                        this.state.defaultLang = this.state.languages.find(el => el.language_code == localStorage.getItem('lang'))
+                                        this.autoDetectLang(this.state.defaultLang)
+                                        this.update()
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Fetch error:', error);
+                                });
+                        }
+                        else if (detectLang.active == 1) {
+                            // handle auto detect 
+                            this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value)
+                            this.autoDetectLang(this.state.defaultLang);
+                            this.update();
+                        }
 
+                        const checkHighlight = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                            .find(el => el.name === 'acc-customize-language-show-language-selector-on-the-widget');
+
+                        if (checkHighlight?.active == 1 && checkHighlight?.value == 1) {
+                            this.update({ makeHighlight: true })
+                        } else {
+                            this.update({ makeHighlight: false })
+                        }
 
                     })
                     .catch(error => { });
 
             },
+
+            autoDetectLang(lang) {
+                var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+                if (selectBox && selectBox.value != lang.language_code) {
+                    // trigger google change translate the website
+                    selectBox.value = lang.language_code;
+                    var event = new Event('change', { 'bubbles': true, 'cancelable': true });
+                    selectBox.dispatchEvent(event);
+                    setTimeout(() => {
+                        this.activateLanguage(lang);
+                    }, 1500);
+                }
+            },
             onMounted(props, state) {
+
                 // fix: when opening the last accordion collapse in the sidebar it doesn't trigger scrolling to see its contents
                 $('#tamkinPlayerApp #tp-accessibility-sidebar .collapse-position-btn').on('click', function (e) {
                     let $sidebarBody = $('#tamkinPlayerApp #tp-accessibility-sidebar .tp-accessibility-sidebar-body');
@@ -552,12 +613,15 @@
                     selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
+                    if (this.state.makeHighlight) {
+                        $('body *:not(div.notranslate *)').each(function () {
+                            if ($(this).children().length === 0 && $(this).text().trim() !== '') {
 
-                    $('body *:not(div.notranslate *)').each(function () {
-                        if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-                            $(this).addClass('highlight');
-                        }
-                    });
+                                $(this).addClass('highlight');
+
+                            }
+                        });
+                    }
 
                     // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                     setTimeout(() => {
