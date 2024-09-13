@@ -25,7 +25,7 @@
         </div>
     </div>
 
-    <voice-navigation currentLang="{state.currentLang}"></voice-navigation>
+    <voice-navigation></voice-navigation>
 
 
     <!-- if="{props.widget_type && props.widget_type == 'full_widget'}" -->
@@ -59,7 +59,6 @@
             },
             state: {
                 features: [],
-                currentLang: ""
             },
             handleFeature(e, feature) {
                 // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
@@ -382,8 +381,6 @@
             },
 
             onMounted(props, state) {
-
-                this.state.currentLang = props.activeLang.toLowerCase()
                 this.update()
 
                 const targetNode = this.$('#voice-nav-modal');
@@ -558,7 +555,7 @@
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                 const speech = new SpeechSynthesisUtterance(text);
-                speech.lang = `${this.state.currentLang}-US`;
+                speech.lang = `${localStorage.getItem("lang")}-EG`;
                 speech.rate = validRate;
 
                 if (element) {
@@ -586,7 +583,7 @@
 
                     const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                     const speech = new SpeechSynthesisUtterance(text);
-                    speech.lang = `${this.state.currentLang}-US`;
+                    speech.lang = `${localStorage.getItem("lang")}-EG`;
                     speech.rate = validRate;
 
                     if (element) {
@@ -612,7 +609,7 @@
                     });
 
                     window.speechSynthesis.cancel();
-                    this.speak("Tamkeen Screen reader  mode disabled", 1.0);
+                    this.speak(localStorage.getItem("lang") == 'ar' ? 'تم تعطيل وضع قارئ الشاشة في تمكين' : "Tamkeen Screen reader  mode disabled", 1.0);
 
                 }
                 else if (feature.activeState == 1) {
@@ -750,7 +747,7 @@
                                                 'Content-Type': 'application/json',
                                             },
                                             body: JSON.stringify({
-                                                lang: this.state.currentLang,
+                                                lang: localStorage.getItem("lang"),
                                                 text: selectedText
                                             })
                                         })

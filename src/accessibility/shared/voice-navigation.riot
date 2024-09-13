@@ -76,7 +76,7 @@
                     this.state.getstart = 1;
                     this.showNumbers();
 
-                    this.state.recognition.lang = "en-US";
+                    this.state.recognition.lang = `${localStorage.getItem("lang")}-EG`;
                     this.state.recognition.interimResults = true;
 
                     this.state.recognition.onresult = (event) => {
@@ -112,7 +112,7 @@
                     };
 
                     const speech = new SpeechSynthesisUtterance('listening');
-                    speech.lang = `en-US`;
+                    speech.lang = `${localStorage.getItem("lang")}-EG`;
                     speech.rate = 1.0;
 
                     window.speechSynthesis.speak(speech);

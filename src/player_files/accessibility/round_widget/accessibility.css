@@ -375,11 +375,12 @@
   position: fixed;
   left: 15px;
   top: var(--tp-accessibility4-top2);
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
     var(--tp-primary-grad) 100%
-  );
+  ); */
+  background-color: var(--tp-primary);
   background-size: 100% 100%;
   border-radius: 4px;
   width: var(--tp-accessibility4-icon-width);
@@ -399,11 +400,12 @@
   position: fixed;
   left: -1000px;
   top: var(--tp-accessibility4-top2);
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
     var(--tp-primary-grad) 100%
-  );
+  ); */
+  background-color: var(--tp-primary);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
@@ -585,11 +587,12 @@
 }
 
 #tamkinPlayerApp .tp-accessibility4-sidebar-close:hover {
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
     var(--tp-primary-grad) 100%
-  );
+  ); */
+  background-color: var(--tp-primary);
   box-shadow: 1px 0px 10.6px 0px var(--tp-primary-grad);
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar-close .hovered {

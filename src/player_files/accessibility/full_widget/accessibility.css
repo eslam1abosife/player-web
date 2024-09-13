@@ -934,11 +934,12 @@ a.tp-contrast-3 {
 }
 
 .iconCode {
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
     var(--tp-primary-grad) 100%
-  );
+  ); */
+  background-color: var(--tp-primary);
   width: calc(var(--tp-accessibility-icon-width) + 8px);
   height: calc(var(--tp-accessibility-icon-height) + 8px);
   border-radius: 4px;
@@ -971,4 +972,11 @@ a.tp-contrast-3 {
 .iconFlag {
   width: calc(var(--tp-accessibility-icon-width) + 8px);
   height: calc(var(--tp-accessibility-icon-height) + 8px);
+}
+.iconcodelang {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  /* background: linear-gradient(180deg, #2dada3 0%, #71dad2 100%); */
+  background-color: var(--tp-primary);
 }

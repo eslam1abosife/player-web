@@ -86,7 +86,6 @@
             components: {
             },
             state: {
-                currentLang: "",
                 loader: false
             },
             speak(text, rate) {
@@ -96,7 +95,7 @@
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                 const speech = new SpeechSynthesisUtterance(text);
-                speech.lang = `${this.state.currentLang}-US`;
+                speech.lang = `${localStorage.getItem("lang")}-EG`;
                 speech.rate = validRate;
 
 
@@ -126,7 +125,7 @@
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify({
-                        lang: this.state.currentLang,
+                        lang: localStorage.getItem("lang"),
                         text: selectedText
                     })
                 })
@@ -255,7 +254,7 @@
                     if (index >= letters.length) return;
                     const utterance = new SpeechSynthesisUtterance(letters[index]);
                     utterance.rate = rate;
-                    utterance.lang = `${self.state.currentLang}-US`
+                    utterance.lang = `${localStorage.getItem("lang")}-EG`
                     synth.speak(utterance);
                     utterance.onend = () => speakLetter(index + 1);
                 }
@@ -264,32 +263,7 @@
 
 
             onMounted(props, state) {
-                this.state.loader = true
-                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        text: document.title.split(" ")[1]
-                    })
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! Status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
-                        this.state.loader = false
-                        if (data.data) {
-                            this.state.currentLang = data.data
-                        }
-                    })
 
-                    .catch(error => {
-                        console.error('Fetch error:', error);
-                    });
             },
             onUpdated(props, state) {
 
@@ -457,7 +431,8 @@
 
         .pagination button.active {
             font-weight: bold;
-            background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%) !important;
+            /* background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%) !important; */
+            background-color: var(--tp-primary);
             color: white !important;
             border-radius: 4px !important;
         }

@@ -10,12 +10,12 @@ export default {
   output: {
     path: path.resolve("./dist"),
     //filename: "widget.js",
-    filename:'[name].js', 
+    filename: "[name].js",
     // filename: "[name].[contenthash].bundle.js",
     //publicPath: "/assets/",
-    library: 'MyLibrary',
+    library: "MyLibrary",
     clean: true,
-    libraryTarget: 'umd',
+    libraryTarget: "umd",
   },
   devtool: "source-map",
   optimization: {
@@ -48,7 +48,7 @@ export default {
     hot: true,
     open: true,
     historyApiFallback: {
-      index: "index.html", 
+      index: "index.html",
     },
   },
   module: {
@@ -71,63 +71,75 @@ export default {
       },
       {
         test: /\.json$/,
-        use: 'json-loader',
-        type: 'javascript/auto'
+        use: "json-loader",
+        type: "javascript/auto",
       },
       {
         test: /\.fbx$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.glb$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.png$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.svg$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'images/'
-            }
-          }
-        ]
-      }
+              name: "[name].[ext]",
+              outputPath: "images/",
+            },
+          },
+        ],
+      },
+      {
+        test: /\.(mp3|wav)$/,
+        use: [
+          {
+            loader: "file-loader",
+            options: {
+              name: "[name].[ext]",
+              outputPath: "audio/",
+            },
+          },
+        ],
+      },
     ],
   },
   plugins: [
     new webpack.ProvidePlugin({
-        $: 'jquery',
-        jQuery: 'jquery',
+      $: "jquery",
+      jQuery: "jquery",
     }),
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
@@ -139,12 +151,11 @@ export default {
     //   chunks: ['main']
     // }),
     new HtmlWebpackPlugin({
-      filename: 'publish.html',
-      template: 'publish.html',
-      chunks: ['publish']
+      filename: "publish.html",
+      template: "publish.html",
+      chunks: ["publish"],
     }),
 
-    new webpack.HotModuleReplacementPlugin()
-   
+    new webpack.HotModuleReplacementPlugin(),
   ],
 };
