@@ -11,6 +11,8 @@
 
                 </p>
             </div>
+            <p id="lisetning_text" style="display: none;">listening</p>
+
 
             <div class=" d-flex justify-content-between align-items-center" style="gap: 15px;">
                 <p if="{state.text === 'Tamkin is paused'}" class="" id="pleasestart">Say
@@ -111,7 +113,8 @@
                         this.state.recognition.start();
                     };
 
-                    const speech = new SpeechSynthesisUtterance('listening');
+                    const textSpeech = $("#lisetning_text").text();
+                    const speech = new SpeechSynthesisUtterance(textSpeech);
                     speech.lang = `${localStorage.getItem("lang")}-EG`;
                     speech.rate = 1.0;
 

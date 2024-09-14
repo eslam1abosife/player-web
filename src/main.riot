@@ -209,19 +209,26 @@
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
 
-        <accessibility-full-widget accessibility_icon="{state.accessibility_icon}"
-            sidebarPosition="{ state.sidebarPosition }" if="{ state.accessibility_type == 'full-widget'}"
+        <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
+            sidebarPosition="{ state.sidebarPosition }"
+            if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-full-widget>
-        <accessibility-mini-widget if="{state.accessibility_type == 'mini-widget'}"
+        <accessibility-mini-widget accessibility_icon="{state.accessibility_icon}"
+            sidebarPosition="{ state.sidebarPosition }"
+            if="{state.enableWidegt && state.accessibility_type == 'mini-widget'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-mini-widget>
 
-        <accessibility-minuscule-widget if="{state.accessibility_type == 'minuscule-widget'}"
+        <accessibility-minuscule-widget accessibility_icon="{state.accessibility_icon}"
+            sidebarPosition="{ state.sidebarPosition }"
+            if="{state.enableWidegt && state.accessibility_type == 'minuscule-widget'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-minuscule-widget>
 
-        <accessibility-round-widget if="{state.accessibility_type == 'round-widget'}"
+        <accessibility-round-widget accessibility_icon="{state.accessibility_icon}"
+            sidebarPosition="{ state.sidebarPosition }"
+            if="{state.enableWidegt && state.accessibility_type == 'round-widget'}"
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
@@ -280,15 +287,15 @@
                 hearts: hearts,
                 loading: loading,
                 twohand: twohand,
-                accessibility_type: 'mini-widget',
+                accessibility_type: 'full-widget',
                 showLang: false,
                 languageFeatures: {},
                 enabledFeatures: [],
                 sidebarPosition: '',
                 langModeIcon: 'option2',
-                accessibility_icon: `/player_files/accessibility/img/accessibility.svg`,
+                accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
-                observer2: ""
+                observer2: "",
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -315,6 +322,9 @@
             },
 
             onBeforeMount(props, state) {
+
+            },
+            onMounted(props, state) {
                 const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
@@ -331,9 +341,8 @@
                             accessibility_icon: this.loadFile(data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                 find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
                                 .find(el => el.is_default == 1).icon),
-                            // accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type').features.
-                            //     find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
-
+                            accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
+                                find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
 
                         // set colors 
@@ -350,6 +359,12 @@
                         const size = data.data.features.find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size').value;
                         tamkinPlayerApp.style.setProperty('--tp-accessibility-icon-width', `${size}px`);
                         tamkinPlayerApp.style.setProperty('--tp-accessibility-icon-height', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility2-icon-width', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility2-icon-height', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility3-icon-width', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility3-icon-height', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-width', `${size}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-height', `${size}px`);
 
                         // hadle lang icon 
                         if (this.state.languageFeatures.length) {
@@ -373,43 +388,52 @@
                             localStorage.removeItem("enableSoundEffect")
                         }
 
+
+                        if (window.visualViewport.width > 500) {
+                            const desktopSetting = this.state.enabledFeatures.find(feature => feature.name === 'acc-setting-general-settings')?.features
+                                .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-this-site');
+
+                            if (desktopSetting?.active == 1 && desktopSetting?.value == 1) {
+                                this.update({ enableWidegt: true })
+                            }
+                        } else {
+                            const mobileSetting = this.state.enabledFeatures.find(feature => feature.name === 'acc-setting-general-settings')?.features
+                                .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-mobile');
+                            if (mobileSetting?.active == 1 && mobileSetting?.value == 1) {
+                                this.update({ enableWidegt: true })
+                            }
+                        }
+
+
                     })
                     .catch(error => {
                     });
-            },
-            onMounted() {
-                const soundeffect = localStorage.getItem("enableSoundEffect");
-                const targetNode = this.$('.tp-accessibility-sidebar');
-                const audio = new Audio(sound);
-                let previousState = targetNode.classList.contains('active');
-                const observer = new MutationObserver((mutationsList) => {
-                    for (const mutation of mutationsList) {
-                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                            const currentState = mutation.target.classList.contains('active');
-                            if (!previousState && currentState) {
-                                if (soundeffect == 1) {
-                                    audio.play();
-                                }
-                            }
-                            previousState = currentState;
-                        }
-                    }
-                });
-                observer.observe(targetNode, { attributes: true });
-                this.observer2 = observer;
 
-                if (window.visualViewport.width > 500) {
-                    const desktopSetting = this.state.enabledFeatures.find(feature => feature.name === 'acc-setting-general-settings')?.features
-                        .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-this-site');
-                    if (desktopSetting?.active == 1 && desktopSetting?.value == 1) {
-                        this.update({ enableWidegt: true })
-                    }
-                } else {
-                    const mobileSetting = this.state.enabledFeatures.find(feature => feature.name === 'acc-setting-general-settings')?.features
-                        .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-mobile');
-                    if (mobileSetting?.active == 1 && mobileSetting?.value == 1) {
-                        this.update({ enableWidegt: true })
-                    }
+
+
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const targetNode = this.$('.tp-accessibility-sidebar') || this.$('.tp-accessibility2-sidebar')
+                    || this.$('.tp-accessibility3-sidebar') || this.$('.tp-accessibility4-sidebar');
+
+                if (targetNode) {
+                    const audio = new Audio(sound);
+                    let previousState = targetNode?.classList?.contains('active');
+                    const observer = new MutationObserver((mutationsList) => {
+                        for (const mutation of mutationsList) {
+                            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                                const currentState = mutation.target.classList.contains('active');
+                                if (!previousState && currentState) {
+                                    if (soundeffect == 1) {
+                                        audio.play();
+                                    }
+                                }
+                                previousState = currentState;
+                            }
+                        }
+                    });
+                    observer.observe(targetNode, { attributes: true });
+                    this.observer2 = observer;
+
                 }
 
                 let player_settings;
@@ -450,12 +474,8 @@
                     return 'https://tamkin.app' + path;
                 }
             },
+
             onUpdated() {
-                const targetNode = this.$('.tp-accessibility');
-                const audio = new Audio(sound);
-                if (targetNode.classList.contains('active')) {
-                    console.log('Class "active" was added.');
-                }
 
             },
 
@@ -476,6 +496,9 @@
                 document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
                 document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
                 document.querySelector("#tamkinPlayerApp .tp-accessibility3-sidebar-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
+                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
+                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
+                document.querySelector("#tamkinPlayerApp .tp-accessibility4-sidebar-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
             },
             alert(e) {
                 alert(1)

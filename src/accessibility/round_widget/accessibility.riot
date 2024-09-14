@@ -1,10 +1,10 @@
 <accessibility>
 
-    <div if="{!sidebarIsHidden()}">
+    <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
                 <div class="tp-accessibility4">
-                    <img src="{window.tamkin_src_base+'/images/accessibility.svg'}">
+                    <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility4-text">
                     Accessibility
@@ -80,6 +80,8 @@
 
         <!-- end page structure modal -->
 
+        <!-- dictionary modal  -->
+        <dictionary-modal></dictionary-modal>
 
     </div>
 
@@ -102,6 +104,7 @@
 
         import TaminSDK from '/src/tamkin-sdk-only-player.riot';
         import AccessibilitySidebar from '/src/accessibility/round_widget/accessibility-sidebar.riot';
+        import DictionaryModal from '/src/accessibility/shared/dictionary-modal.riot';
         import Translation from '/src/accessibility/translation.riot';
 
         export default {
@@ -109,6 +112,7 @@
                 'tamkin-sdk-only-player': TaminSDK,
                 'round-widget-accessibility-sidebar': AccessibilitySidebar,
                 'translation': Translation,
+                'dictionary-modal': DictionaryModal,
             },
             state: {
                 // accessibility_settings: {},

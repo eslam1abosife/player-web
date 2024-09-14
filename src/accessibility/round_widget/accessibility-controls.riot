@@ -37,6 +37,13 @@
     </div>
 
     <voice-navigation></voice-navigation>
+
+    <p id="readerDisabled" style="display: none;">Tamkeen screen reader mode is disabled.</p>
+    <p id="slowMode" style="display: none;">Tamkeen screen reader slow mode is enabled.</p>
+    <p id="speedMode" style="display: none;">Tamkeen screen reader speed mode is enabled.</p>
+    <p id="normalMode" style="display: none;">Tamkeen screen reader normal mode is enabled.</p>
+
+
     <div class="modal fade " id="DictionaryModal" tabindex="0" aria-labelledby="DictionaryModalLabel"
         aria-hidden="false">
         <div class="modal-dialog modal-dialog-centered rounded-2">
@@ -80,6 +87,7 @@
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
 
+        import tinycolor from "tinycolor2";
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
 
         export default {
@@ -100,64 +108,64 @@
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
                 switch (feature.id) {
-                    case 'tp-feature-dyslexia-friendly':
+                    case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
                         break;
-                    case 'tp-feature-pause-animation':
+                    case 'acc-addons-main-menu-pause-animation':
                         this.pauseAnimation(e, feature)
                         break;
-                    case 'tp-feature-bigger-text':
+                    case 'acc-addons-main-menu-bigger-text':
                         this.biggerText(e, feature)
                         break;
-                    case 'tp-feature-highlight-links':
+                    case 'acc-addons-main-menu-highlight-links':
                         this.highlightLinks(e, feature)
                         break;
-                    case 'tp-feature-hide-images':
+                    case 'acc-addons-main-menu-hide-images':
                         this.hideImages(e, feature)
                         break;
-                    case 'tp-feature-text-align':
+                    case 'acc-addons-main-menu-text-align':
                         this.textAlign(e, feature)
                         break;
-                    case 'tp-feature-text-spacing':
+                    case 'acc-addons-main-menu-text-spacing':
                         this.textSpacing(e, feature)
                         break;
-                    case 'tp-feature-line-height':
+                    case 'acc-addons-main-menu-line-height':
                         this.lineHeight(e, feature)
                         break;
-                    case 'tp-feature-page-structure':
+                    case 'acc-addons-main-menu-page-structure':
                         this.pageStructure(e, feature)
                         break;
-                    case 'tp-feature-saturation':
+                    case 'acc-addons-main-menu-saturation':
                         this.saturation(e, feature)
                         break;
-                    case 'tp-feature-cursor':
+                    case 'acc-addons-main-menu-cursor':
                         this.cursor(e, feature)
                         break;
-                    case 'tp-feature-contrast':
+                    case 'acc-addons-main-menu-contrast':
                         this.contrast(e, feature)
                         break;
-                    case 'tp-feature-smart-contrast':
+                    case 'acc-addons-main-menu-smart-contrast':
                         this.smartContrast(e, feature)
                         break;
-                    case 'tp-feature-tooltip':
+                    case 'acc-addons-main-menu-tooltip':
                         this.tooltip(e, feature)
                         break;
-                    case 'tp-feature-voice-navigation':
+                    case 'acc-addons-main-menu-voice-navigation':
                         this.voiceNavigation(e, feature)
                         break;
-                    case 'tp-feature-screen-reader':
+                    case 'acc-addons-main-menu-screen-reader':
                         this.screenReader(e, feature)
                         break;
-                    case 'tp-feature-dictionary':
+                    case 'acc-addons-main-menu-dictionary':
                         this.dictionary(e, feature)
                         break;
-                    case 'tp-feature-reading-mode':
+                    case 'acc-addons-main-menu-reading-mode':
                         this.readingMode(e, feature)
                         break;
-                    case 'tp-feature-tamkin-player':
+                    case 'acc-addons-main-menu-tamkin-player':
                         this.tamkinPlayer(e, feature)
                         break;
-                    case 'tp-feature-media-player':
+                    case 'acc-addons-main-menu-media-player':
                         this.mediaPlayer(e, feature)
                         break;
                     default:
@@ -234,19 +242,19 @@
             onBeforeMount(props, state) {
                 window.accFeatures = [
                     {
-                        id: 'tp-feature-tamkin-player', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-tamkin-player', activeState: 0, states: [
                             { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
                             { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-media-player', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-media-player', activeState: 0, states: [
                             { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
                             { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-screen-reader', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-screen-reader', activeState: 0, states: [
                             { title: 'Screen Reader', image: '/images/screen-reader-0.svg', addedClass: '', },
                             { title: 'Read Normal', image: '/images/screen-reader-1.svg', addedClass: '', },
                             { title: 'Read Fast', image: '/images/screen-reader-2.svg', addedClass: '', },
@@ -254,19 +262,19 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-voice-navigation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-voice-navigation', activeState: 0, states: [
                             { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
                             { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-dictionary', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-dictionary', activeState: 0, states: [
                             { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
                             { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-contrast', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-contrast', activeState: 0, states: [
                             { title: 'Contrast +', image: '/images/contrast-0.svg', addedClass: '', },
                             { title: 'Invert Colors', image: '/images/contrast-1.svg', addedClass: 'tp-contrast-1', },
                             { title: 'Dark Contrast', image: '/images/contrast-2.svg', addedClass: 'tp-contrast-2', },
@@ -274,38 +282,38 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-smart-contrast', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-smart-contrast', activeState: 0, states: [
                             { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
                             { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-tooltip', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-tooltip', activeState: 0, states: [
                             { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
                             { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-page-structure', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-page-structure', activeState: 0, states: [
                             { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
                             { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
                         ]
                     },
                     {
-                        id: 'tp-feature-pause-animation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-pause-animation', activeState: 0, states: [
                             { title: 'Pause Animation', image: '/images/pause-animation-0.svg', addedClass: '', },
                             { title: 'Play Animation', image: '/images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-dyslexia-friendly', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-dyslexia', activeState: 0, states: [
                             { title: 'Dyslexia Friendly', image: '/images/df-0.svg', addedClass: '', },
                             { title: 'Dyslexia Friendly', image: '/images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
                             { title: 'Legible Fonts', image: '/images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
                         ]
                     },
                     {
-                        id: 'tp-feature-cursor', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-cursor', activeState: 0, states: [
                             { title: 'Cursor', image: '/images/cursor-0.svg', addedClass: '', },
                             { title: 'White Big Cursor', image: '/images/cursor-1.svg', addedClass: 'tp-cursor-1', },
                             { title: 'Black Big Cursor', image: '/images/cursor-2.svg', addedClass: 'tp-cursor-2', },
@@ -314,7 +322,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-saturation', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-saturation', activeState: 0, states: [
                             { title: 'Saturation', image: '/images/saturation-0.svg', addedClass: '', },
                             { title: 'Low Saturation', image: '/images/saturation-1.svg', addedClass: 'tp-saturation-1', },
                             { title: 'High Saturation', image: '/images/saturation-2.svg', addedClass: 'tp-saturation-2', },
@@ -322,7 +330,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-text-spacing', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-text-spacing', activeState: 0, states: [
                             { title: 'Text Spacing', image: '/images/text-spacing-0.svg', addedClass: '', },
                             { title: 'Light Spacing', image: '/images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
                             { title: 'Moderate Spacing', image: '/images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
@@ -330,7 +338,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-line-height', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-line-height', activeState: 0, states: [
                             { title: 'Line Height', image: '/images/line-height-0.svg', addedClass: '', },
                             { title: 'Line Height(1.5x)', image: '/images/line-height-1.svg', addedClass: 'tp-line-height-1', },
                             { title: 'Line Height(1.75x)', image: '/images/line-height-2.svg', addedClass: 'tp-line-height-2', },
@@ -338,7 +346,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-text-align', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-text-align', activeState: 0, states: [
                             { title: 'Text Align', image: '/images/text-align-0.svg', addedClass: '', },
                             { title: 'Left Align', image: '/images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
                             { title: 'Right Align', image: '/images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
@@ -347,7 +355,7 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-bigger-text', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-bigger-text', activeState: 0, states: [
                             { title: 'Bigger Text', image: '/images/bigger-text-0.svg', addedClass: '', },
                             { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
                             { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
@@ -356,19 +364,19 @@
                         ]
                     },
                     {
-                        id: 'tp-feature-highlight-links', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-highlight-links', activeState: 0, states: [
                             { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: '', },
                             { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-hide-images', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-hide-images', activeState: 0, states: [
                             { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: '', },
                             { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
                         ]
                     },
                     {
-                        id: 'tp-feature-reading-mode', activeState: 0, states: [
+                        id: 'acc-addons-main-menu-reading-mode', activeState: 0, states: [
                             { title: 'Reading Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
                             { title: 'Light Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
                             { title: 'Dark Mode', image: '/images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
@@ -381,15 +389,17 @@
                     for (let i = 0; i < window.accFeatures.length; i++) {
                         let feature = window.accFeatures[i];
                         // get enabled features where name = feature.id
-                        // console.log(feature)
                         let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
+
                         if (enabledFeature) {
-                            feature.states[0].title = enabledFeature.title;
+                            feature.states[0].title = enabledFeature.label;
+                            feature.sort = enabledFeature.sort;
                             featuresToEnable.push(feature);
                         }
+
                     }
-                    // this.update({features: featuresToEnable});
-                    this.state.features = featuresToEnable.slice(0, 6)
+
+                    this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 5);
                 }
 
                 // Event bus
@@ -424,7 +434,7 @@
                                 console.log('Class "active" added or present on #divid');
                             } else {
                                 const feature = this.state.features.filter((el) => {
-                                    return el.id === "tp-feature-voice-navigation";
+                                    return el.id === "acc-addons-main-menu-voice-navigation";
                                 })[0];
 
                                 if (feature) {
@@ -442,7 +452,7 @@
                 var $this = this
                 document.addEventListener('tamkinPlayerStateChanged', function (e) {
                     let open = e.detail.state;
-                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tamkin-player');
+                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tamkin-player');
                     if (open) {
                         tamkinPlayerAccFeature.activeState = 1;
                     } else {
@@ -522,7 +532,7 @@
                             'top': y + 20 + 'px'
                         }).show();
                     }
-                    var tooltipFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tooltip');
+                    var tooltipFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tooltip');
                     if (tooltipFeature) {
                         $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function (event) {
                             if (!tooltipFeature.activeState) return;
@@ -570,40 +580,356 @@
 
                 return addedClasses;
             },
-            screenReader(e, feature) {
+            speak(text, rate, element = '') {
+                document.querySelectorAll("*").forEach((el) => {
+                    el.classList.remove("highlight")
+                })
+                window.speechSynthesis.cancel();
+                const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
+                const speech = new SpeechSynthesisUtterance(text);
+                speech.lang = `${localStorage.getItem("lang")}-EG`;
+                speech.rate = validRate;
+
+                if (element) {
+                    element.classList.add("highlight")
+                }
+
+                window.speechSynthesis.speak(speech);
+
+                speech.onend = () => {
+                    if (element) {
+                        element.classList.remove("highlight")
+                    }
+                };
+
+            },
+            handleFocus(event, rate) {
+                document.querySelectorAll("*").forEach((el) => {
+                    el.classList.remove("highlight")
+                })
+                const text = event.target.textContent || event.target.value || event.target.alt;
+                const element = event.target;
+                if (text) {
+                    // this.speak(text, rate, event.target);
+                    window.speechSynthesis.cancel();
+
+                    const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
+                    const speech = new SpeechSynthesisUtterance(text);
+                    speech.lang = `${localStorage.getItem("lang")}-EG`;
+                    speech.rate = validRate;
+
+                    if (element) {
+                        console.log("class", element);
+                        element.classList.add("highlight")
+                    }
+
+                    window.speechSynthesis.speak(speech);
+                    speech.onend = () => {
+                        if (element) {
+                            element.classList.remove("highlight")
+                        }
+                    };
+
+                }
+            },
+            screenReader(n, feature) {
+                if (feature.activeState == 0) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.removeEventListener('click', this.handleFocus.bind(this));
+                    });
+
+                    window.speechSynthesis.cancel();
+                    this.speak($("#readerDisabled").text(), 1.0);
+
+                }
+                else if (feature.activeState == 1) {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target && feature.activeState == 1) {
+                                this.handleFocus(e, 1.0);
+                            } else {
+                                if (feature.activeState == 1) {
+
+                                    this.speak($("#normalMode").text(), 1.0);
+                                }
+                            }
+                        });
+                    });
+                } else if (feature.activeState == 2) {
+
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target && feature.activeState == 2) {
+                                this.handleFocus(e, 2.0);
+                            } else {
+                                if (feature.activeState == 2) {
+                                    this.speak($("#speedMode").text(), 2.0);
+                                }
+                            }
+                        });
+                    });
+
+                } else if (feature.activeState == 3) {
+                    console.log("false");
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('click', (e) => {
+                            if (e.target != n.target && feature.activeState == 3) {
+                                this.handleFocus(e, 0.5);
+                            }
+                            if (e.target == n.target && feature.activeState == 3) {
+                                this.speak($("#slowMode").text(), 0.5);
+                            }
+                        });
+                    });
+
+                } else {
+                    document.querySelectorAll('*').forEach(element => {
+                        element.removeEventListener('click', this.handleFocus.bind(this));
+                    });
+                    window.speechSynthesis.cancel();
+                    this.speak($("#readerDisabled").text(), 1.0);
+                }
+
 
             },
             voiceNavigation(e, feature) {
-                $("#voice-nav-modal").addClass("active")
+                $("#voice-nav-modal").addClass("active");
+                let hasTriggered = false;
+
+                if (!hasTriggered) {
+                    $("#openlisten").trigger('click');
+                    hasTriggered = true;
+                }
+                $('#tamkinPlayerApp #circle-container').removeClass('active');
+                this.update()
             },
             closeDictionaryModal() {
-                var modalElement = document.getElementById('DictionaryModal');
-                var DictionaryModal = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
-                // Hide the modal
-                DictionaryModal.hide();
-
-                const feature = this.state.features.filter((el) => {
-                    return el.id === "tp-feature-dictionary";
-                })[0];
-
-                if (feature) {
-                    feature.activeState = 0;
-                }
+                window.DictionaryModalBs.hide();
+                window.speechSynthesis.cancel();
+                $('#DictionaryModal #dictionarybody').empty();
                 this.update();
             },
             dictionary(e, feature) {
-                var DictionaryModal = new bootstrap.Modal(document.getElementById('DictionaryModal'), {
-                    backdrop: false // Disables the backdrop
-                });
+                window.DictionaryModal = document.getElementById('DictionaryModal');
+                window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
+
+
+                function getSelectedWords(event) {
+                    const range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    if (!range || !range.startContainer || range.startContainer.nodeType !== Node.TEXT_NODE) {
+                        return null;
+                    }
+
+                    const text = range.startContainer.textContent;
+                    const offset = range.startOffset;
+
+                    let start = offset;
+                    let end = offset;
+
+                    while (start > 0 && !/\s/.test(text[start - 1])) {
+                        start--;
+                    }
+
+                    while (end < text.length && !/\s/.test(text[end])) {
+                        end++;
+                    }
+
+                    const selectedWords = text.substring(start, end).trim();
+
+                    return selectedWords;
+                }
+
                 if (feature.activeState) {
-                    window.closeAccessibility();
-                    DictionaryModal.show();
+                    document.querySelectorAll('*').forEach(element => {
+                        element.addEventListener('dblclick', (e) => {
+                            const specificElement = document.querySelector('#dictionarybody');
+                            const stop1 = document.querySelector(".readBtn");
+                            const stop2 = document.querySelector(".spillBtn");
+                            const noDatah3 = document.querySelector("#loading h3");
+                            const noDatap = document.querySelector("#loading p");
+                            const loaderh3 = document.querySelector("#no_data h3");
+                            const loaderp = document.querySelector("#no_data p");
+
+                            if (feature.activeState) {
+                                if (e.target === specificElement || e.target === stop1 ||
+                                    e.target === stop2 || e.target === noDatah3 || e.target === noDatap ||
+                                    e.target === loaderh3 || e.target === loaderp) {
+                                    console.log("true");
+
+                                    return false;
+                                } else {
+                                    $('#DictionaryModal #dictionarybody').empty();
+
+                                    $('#DictionaryModal #dictionarybody').hide();
+                                    $('#DictionaryModal #no_data').hide();
+                                    $('#DictionaryModal #loading').show();
+
+                                    const selectedText = getSelectedWords(e);
+                                    if (selectedText) {
+                                        document.getElementById("dictionaryInput").value = selectedText;
+
+                                        fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/json',
+                                            },
+                                            body: JSON.stringify({
+                                                lang: localStorage.getItem("lang"),
+                                                text: selectedText
+                                            })
+                                        })
+                                            .then(response => {
+                                                if (!response.ok) {
+                                                    throw new Error(`HTTP error! Status: ${response.status}`);
+                                                }
+                                                return response.json();
+                                            })
+                                            .then(data => {
+
+                                                if (data?.data) {
+                                                    $('#DictionaryModal #dictionarybody').show();
+                                                    $('#DictionaryModal #loading').hide();
+                                                    // $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
+                                                    $(".readBtn").on('click', () => {
+                                                        this.speak(data?.data, 1.0);
+                                                    });
+
+                                                    const text = data.data;
+                                                    const pageSize = 320;
+                                                    let currentPage = 1;
+
+                                                    const pages = Math.ceil(text.length / pageSize);
+                                                    const textContainer = document.getElementById('dictionarybody');
+                                                    const pageNumbers = document.getElementById('page-numbers');
+                                                    const prevButton = document.getElementById('prev');
+                                                    const nextButton = document.getElementById('next');
+
+                                                    if (!textContainer || !pageNumbers || !prevButton || !nextButton) {
+                                                        return;
+                                                    }
+
+                                                    function createPage(pageNumber) {
+                                                        const start = (pageNumber - 1) * pageSize;
+                                                        const end = Math.min(start + pageSize, text.length);
+                                                        return text.slice(start, end);
+                                                    }
+
+                                                    function showPage(pageNumber) {
+                                                        if (pageNumber < 1 || pageNumber > pages) return;
+                                                        textContainer.textContent = createPage(pageNumber);
+                                                        currentPage = pageNumber;
+                                                        updatePagination();
+                                                    }
+
+                                                    function updatePagination() {
+                                                        pageNumbers.innerHTML = '';
+
+                                                        const maxVisiblePages = 5;
+                                                        const startPage = Math.max(1, currentPage - 2);
+                                                        const endPage = Math.min(pages, currentPage + 2);
+
+                                                        if (startPage > 1) {
+                                                            addPageButton(1);
+                                                            if (startPage > 2) {
+                                                                addEllipsis();
+                                                            }
+                                                        }
+
+                                                        for (let i = startPage; i <= endPage; i++) {
+                                                            addPageButton(i);
+                                                        }
+
+                                                        if (endPage < pages) {
+                                                            if (endPage < pages - 1) {
+                                                                addEllipsis();
+                                                            }
+                                                            addPageButton(pages);
+                                                        }
+
+                                                        prevButton.disabled = currentPage === 1;
+                                                        nextButton.disabled = currentPage === pages;
+                                                    }
+
+                                                    function addPageButton(pageNumber) {
+                                                        const button = document.createElement('button');
+                                                        button.textContent = pageNumber;
+                                                        button.onclick = () => showPage(pageNumber);
+                                                        if (pageNumber === currentPage) {
+                                                            button.classList.add("active")
+                                                        }
+                                                        pageNumbers.appendChild(button);
+                                                    }
+
+                                                    function addEllipsis() {
+                                                        const ellipsis = document.createElement('span');
+                                                        ellipsis.textContent = '...';
+                                                        pageNumbers.appendChild(ellipsis);
+                                                    }
+
+                                                    prevButton.onclick = () => showPage(currentPage - 1);
+                                                    nextButton.onclick = () => showPage(currentPage + 1);
+
+                                                    showPage(currentPage);
+
+                                                    this.update()
+                                                } else {
+                                                    $(".readBtn").off('click', this.speak(data?.data, 1.0));
+                                                    $('#DictionaryModal #dictionarybody').hide();
+                                                    $('#DictionaryModal #loading').hide();
+                                                    $('#DictionaryModal #no_data').show();
+                                                }
+
+                                            })
+
+                                            .catch(error => {
+                                                console.error('Fetch error:', error);
+                                            });
+
+                                        window.speechSynthesis.cancel();
+                                        window.closeAccessibility();
+                                        window.DictionaryModalBs.show();
+                                    }
+
+                                }
+                            }
+                        })
+                    })
                 } else {
-                    window.DictionaryModal.find('[data-bs-dismiss="modal"]').trigger('click');
+                    this.closeDictionaryModal()
                 }
             },
             smartContrast(e, feature) {
+                function suggestNewColor(element, activeState) {
+                    const style = getComputedStyle(element);
+                    const color = tinycolor(style.color);
+                    let bgcolor = tinycolor(style.backgroundColor);
+                    const oldcolor = element.dataset.originalColor || style.color;
 
+                    if (!bgcolor.isValid() || bgcolor.getAlpha() === 0) {
+                        bgcolor = tinycolor('#ffffff');
+                    }
+
+                    const readable = tinycolor.isReadable(color, bgcolor, {
+                        level: 'AA',
+                    });
+
+                    if (activeState === 1 && !readable) {
+                        if (!element.dataset.originalColor) {
+                            element.dataset.originalColor = oldcolor;
+                        }
+                        element.style.color = tinycolor(color).darken(60).toString();
+                    } else if (activeState === 0 && element.dataset.originalColor) {
+                        element.style.color = element.dataset.originalColor;
+                        delete element.dataset.originalColor;
+                    }
+                }
+
+                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
+                elements.forEach((element) => {
+                    if (element.offsetParent !== null) { // Check if the element is visible
+                        suggestNewColor(element, feature.activeState);
+                    }
+                });
             },
             tooltip(e, feature) {
             },

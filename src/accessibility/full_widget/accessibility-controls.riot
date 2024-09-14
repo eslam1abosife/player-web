@@ -27,9 +27,12 @@
 
     <voice-navigation></voice-navigation>
 
+    <p id="readerDisabled" style="display: none;">Tamkeen screen reader mode is disabled.</p>
+    <p id="slowMode" style="display: none;">Tamkeen screen reader slow mode is enabled.</p>
+    <p id="speedMode" style="display: none;">Tamkeen screen reader speed mode is enabled.</p>
+    <p id="normalMode" style="display: none;">Tamkeen screen reader normal mode is enabled.</p>
 
-    <!-- if="{props.widget_type && props.widget_type == 'full_widget'}" -->
-    <div class="mb-3">
+    <div class="mb-3" if="{props.widget_type == 'full_widget'}">
         <button onclick="{resetAccessibilitySettings}"
             class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-15 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
@@ -353,7 +356,13 @@
                         }
 
                     }
-                    this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort);
+                    if (props.widget_type === 'full_widget') {
+                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort);
+                    } else if (props.widget_type == 'mini_widget') {
+                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 5);
+                    } else if (props.widget_type == 'minuscule_widget') {
+                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 5);
+                    }
                 }
 
                 // Event bus
@@ -390,7 +399,7 @@
                             if (mutation.target.classList.contains('active')) {
                             } else {
                                 const feature = this.state.features.filter((el) => {
-                                    return el.id === "tp-feature-voice-navigation";
+                                    return el.id === "acc-addons-main-menu-voice-navigation";
                                 })[0];
 
                                 if (feature) {
@@ -499,7 +508,7 @@
                             'top': y + 20 + 'px'
                         }).show();
                     }
-                    var tooltipFeature = $this.state.features.find(feature => feature.id === 'tp-feature-tooltip');
+                    var tooltipFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tooltip');
                     if (tooltipFeature) {
                         $('[aria-label], [aria-labelledby], [aria-describedby], [alt], [title]').hover(function (event) {
                             if (!tooltipFeature.activeState) return;
@@ -609,7 +618,7 @@
                     });
 
                     window.speechSynthesis.cancel();
-                    this.speak(localStorage.getItem("lang") == 'ar' ? 'تم تعطيل وضع قارئ الشاشة في تمكين' : "Tamkeen Screen reader  mode disabled", 1.0);
+                    this.speak($("#readerDisabled").text(), 1.0);
 
                 }
                 else if (feature.activeState == 1) {
@@ -620,7 +629,7 @@
                             } else {
                                 if (feature.activeState == 1) {
 
-                                    this.speak("Tamkeen Screen reader normal mode is enabled", 1.0);
+                                    this.speak($("#normalMode").text(), 1.0);
                                 }
                             }
                         });
@@ -633,7 +642,7 @@
                                 this.handleFocus(e, 2.0);
                             } else {
                                 if (feature.activeState == 2) {
-                                    this.speak("Tamkeen Screen reader speed mode enabled", 2.0);
+                                    this.speak($("#speedMode").text(), 2.0);
                                 }
                             }
                         });
@@ -647,7 +656,7 @@
                                 this.handleFocus(e, 0.5);
                             }
                             if (e.target == n.target && feature.activeState == 3) {
-                                this.speak("Tamkeen Screen reader slow mode enabled", 0.5);
+                                this.speak($("#slowMode").text(), 0.5);
                             }
                         });
                     });
@@ -657,7 +666,7 @@
                         element.removeEventListener('click', this.handleFocus.bind(this));
                     });
                     window.speechSynthesis.cancel();
-                    this.speak("Tamkeen Screen reader  mode disabled", 1.0);
+                    this.speak($("#readerDisabled").text(), 1.0);
                 }
 
 

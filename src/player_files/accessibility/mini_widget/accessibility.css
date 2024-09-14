@@ -36,7 +36,7 @@
   --tp-accessibility2-icon-width: 48px;
   --tp-accessibility2-icon-height: 48px;
 
-  --tp-accessibility2-top2: calc(
+  --tp-accessibility2-top: calc(
     50% + var(--tp-accessibility2-icon-height) + 1rem
   );
   --tp-accessibility2-right: calc(var(--tp-accessibility2-icon-width) + 1rem);
@@ -353,7 +353,7 @@
   display: none;
   position: fixed;
   right: var(--tp-accessibility2-right);
-  top: var(--tp-accessibility2-top2);
+  top: var(--tp-accessibility2-top);
 }
 #tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility2-actions {
   left: var(--tp-accessibility2-right);
@@ -370,10 +370,15 @@
   img {
   cursor: pointer;
 }
+#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2 img {
+  width: var(--tp-accessibility2-icon-width);
+  height: var(--tp-accessibility2-icon-height);
+}
+
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility2 {
   position: fixed;
   right: 0;
-  top: var(--tp-accessibility2-top2);
+  top: var(--tp-accessibility2-top);
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -382,12 +387,11 @@
   background-color: var(--tp-primary);
   background-size: 100% 100%;
   border-radius: 4px;
-  width: var(--tp-accessibility2-icon-width);
-  height: var(--tp-accessibility2-icon-height);
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
   cursor: pointer;
+  padding: 4px;
   align-items: center;
   justify-content: center;
 }
@@ -398,7 +402,7 @@
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text {
   position: fixed;
   right: -1000px;
-  top: var(--tp-accessibility2-top2);
+  top: var(--tp-accessibility2-top);
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -411,7 +415,7 @@
   font-size: 16px;
   color: #fff;
   text-transform: uppercase;
-  height: var(--tp-accessibility2-icon-height);
+  height: calc(var(--tp-accessibility2-icon-height) + 8px);
   transition: right 0.5s ease-in-out;
   display: flex;
   align-items: center;
@@ -426,12 +430,12 @@
 }
 
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text.active {
-  right: calc(var(--tp-accessibility2-icon-width) + 2px);
+  right: calc(var(--tp-accessibility2-icon-width) + 12px);
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility2-text.active {
-  left: calc(var(--tp-accessibility2-icon-width) + 2px);
+  left: calc(var(--tp-accessibility2-icon-width) + 12px);
   right: auto;
 }
 

@@ -3,8 +3,8 @@
         <!-- body -->
         <div class="tp-accessibility4-sidebar-body tp-style-scroll">
             <div class="">
-                <accessibility-controls if='{state.enabledFeatures.length}' enabledFeatures="{state.enabledFeatures}"
-                    enabledFeaturesNames="{state.enabledFeaturesNames}">
+                <accessibility-controls if='{state.enabledFeatures.length}'
+                    enabledFeatures="{state.accessabilityFeatures}" enabledFeaturesNames="{state.enabledFeaturesNames}">
                 </accessibility-controls>
             </div>
         </div>
@@ -14,57 +14,128 @@
 
     <script>
         import AccessibilityControls from '/src/accessibility/round_widget/accessibility-controls.riot';
-        import AccessibilityProfiles from '/src/accessibility/full_widget/accessibility-profiles.riot';
         export default {
             components: {
                 'accessibility-controls': AccessibilityControls,
-                'accessibility-profiles': AccessibilityProfiles
             },
             state: {
                 sidebarPosition: 'right',
                 enabledFeatures: [],
                 enabledFeaturesNames: [],
-                defaultLang: { 'name': 'en', 'language_name': 'English (USA)', 'language_code': 'en', 'language_code_display': 'EN', 'image': `${window.tamkin_src_base}/files/us.svg` },
+                defaultLang: { 'language_name': 'English (English)', 'language_code': 'en', 'language_code_display': 'EN', 'image': `/files/us0d2edf.svg` },
                 languages: [],
                 filteredLanguages: [],
+                accessabilityFeatures: [],
+                languageFeature: {},
+                activeLanguageIcon: '',
+                accessabilityProfiles: [],
+                makeHighlight: true
             },
-            widgetPositionActive() {
-                return this.isFeatureActive('widget-position')
-            },
-            accessibilityProfilesActive() {
-                return this.isFeatureActive('accessibility-profiles')
-            },
-            oversizedWidgetActive() {
-                return this.isFeatureActive('oversized-widget')
-            },
-            languageTranslationActive() {
-                return this.isFeatureActive('language-translation')
-            },
-            isFeatureActive(featureName) {
-                return this.state.enabledFeaturesNames.includes(featureName)
-            },
+
+
             activeLang() {
                 let activeLang = this.state.filteredLanguages.find(lang => lang.active);
                 return activeLang ?? this.state.defaultLang
             },
             onBeforeMount(props, state) {
+
                 // fetch('https://tamkin.app/api/resource/Google Language?fields=["name","language_name","language_code","image"]&filters=[["enabled","=","1"]]')
-                fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
+                // fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
+                fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
                         if (!response.ok)
                             throw new Error(`HTTP error! Status: ${response.status}`);
                         return response.json();
                     })
                     .then(data => {
+
                         this.update({
-                            languages: data.message.languages,
-                            filteredLanguages: data.message.languages,
-                            enabledFeatures: data.message.features,
-                            enabledFeaturesNames: data.message.features.map(feature => feature.name),
+                            languages: data.data.languages,
+                            filteredLanguages: data.data.languages,
+                            enabledFeatures: data.data.features,
+                            enabledFeaturesNames: data.data.features.find(feature => feature.name === 'acc-addons-main-menu')?.features.map(feature => feature.name),
+                            languageFeature: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
+                            sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value,
+                            accessabilityProfiles: data.data.features.find(feature => feature.name === "acc-addons-accessibility-profiles").features?.filter(el => {
+                                if (el.value == 1 && el.active == 1) {
+                                    return el
+                                }
+                            }),
+                            accessabilityFeatures: data.data.features.find(feature => feature.name === 'acc-addons-main-menu')?.features?.filter(el => {
+                                if (el.value == 1 && el.active == 1) {
+                                    return el
+                                }
+                            }),
+
                         });
+
+                        // this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+                        this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
+
+                        // handle detect lang 
+                        const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                            .find(el => el.name === 'acc-customize-language-list-of-languages');
+                        if (detectLang.active == 1 && detectLang.value == "auto detect language") {
+                            fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    text: document.title
+                                })
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! Status: ${response.status}`);
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.data) {
+                                        // handle auto detect 
+                                        this.state.defaultLang = this.state.languages.find(el => el.language_code == localStorage.getItem('lang'))
+                                        this.autoDetectLang(this.state.defaultLang)
+                                        this.update()
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Fetch error:', error);
+                                });
+                        }
+                        else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
+                            // handle auto detect 
+                            this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value)
+                            this.autoDetectLang(this.state.defaultLang);
+                            this.update();
+                        }
+
+                        const checkHighlight = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                            .find(el => el.name === 'acc-customize-language-show-language-selector-on-the-widget');
+
+                        if (checkHighlight?.active == 1 && checkHighlight?.value == 1) {
+                            this.update({ makeHighlight: true })
+                        } else {
+                            this.update({ makeHighlight: false })
+                        }
+
                     })
                     .catch(error => { });
 
+            },
+            autoDetectLang(lang) {
+                var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+                if (selectBox && selectBox.value != lang.language_code) {
+                    // trigger google change translate the website
+                    selectBox.value = lang.language_code;
+
+                    localStorage.setItem("lang", lang.language_code)
+                    var event = new Event('change', { 'bubbles': true, 'cancelable': true });
+                    selectBox.dispatchEvent(event);
+                    setTimeout(() => {
+                        this.activateLanguage(lang);
+                    }, 1500);
+                }
             },
             onMounted(props, state) {
                 // fix: when opening the last accordion collapse in the sidebar it doesn't trigger scrolling to see its contents
@@ -77,33 +148,15 @@
                 });
 
                 // set sidebar saved position
-                this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
+                this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
 
-                // google trans
-                var selectBoxContainer = document.querySelector("#google_translate_element");
-                if (selectBoxContainer) {
-                    var $this = this;
-                    selectBoxContainer.addEventListener('elementLoaded', () => {
-                        var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
-                        let secondsPassed = 0;
-                        let langInterval = setInterval(() => {
-                            if (selectBox.value) {
-                                $this.activateLanguage(selectBox.value);
-                                clearInterval(langInterval);
-                            }
-                            if (secondsPassed > 5) {
-                                clearInterval(langInterval);
-                            }
-                            secondsPassed++;
-                        }, 1000);
-                    })
-                }
+
             },
             activateLanguage(active_lang) {
                 // check lang_name is string or object
                 let activeLanguage;
                 if (typeof active_lang == 'string') {
-                    activeLanguage = this.state.languages.find(l => l.name == active_lang);
+                    activeLanguage = this.state.languages.find(l => l.language_code == active_lang);
                 } else {
                     activeLanguage = active_lang
                 }
@@ -114,7 +167,7 @@
                 this.update()
 
                 // clone the active language html to inside #g-lang-active (accordion btn)
-                let activeLangHTML = $("#g-lang-" + activeLanguage.name + " .g-lang-inside").html()
+                let activeLangHTML = $("#g-lang-" + activeLanguage.language_code + " .g-lang-inside").html()
                 $("#g-lang-active .g-lang-inside").html(activeLangHTML);
 
                 // close the language accordion
@@ -133,21 +186,7 @@
                 }, 500);
             },
             onUpdated(props, state) {
-                /**
-                 * 
-                 * ?note that if you are using props directly in the dom, the dom will update itself, unlike using the state
-                 * so im commenting the code below because has no effect
-                 * also in the dom I used support_email directly from the props
-                 * also learn to pass props to child components if they are coming from a parent, don't assign them to state then pass them
-                */
-                /*
-                if (!state.accessibility_settings && props.accessibility_settings?.accessibility_settings?.support_email) {
-                    state.accessibility_settings = props.accessibility_settings?.accessibility_settings;
-                    // this.update({accessibility_settings: props.accessibility_settings?.accessibility_settings});
-                    console.log('no state and yes props',props.accessibility_settings?.accessibility_settings, state.accessibility_settings?.support_email);
 
-                }
-                */
             },
             searchLanguages(e) {
                 let search = $(e.target).val();
@@ -159,18 +198,19 @@
             },
             changeLanguage(e, lang) {
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
-                if (selectBox && selectBox.value != lang.name) {
+                if (selectBox && selectBox.value != lang.language_code) {
                     // trigger google change translate the website
-                    selectBox.value = lang.name;
+                    selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
 
-                    $('body *:not(div.notranslate *)').each(function () {
-                        if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-                            $(this).addClass('highlight');
-                        }
-                    });
-
+                    if (this.state.makeHighlight) {
+                        $('body *:not(div.notranslate *)').each(function () {
+                            if ($(this).children().length === 0 && $(this).text().trim() !== '') {
+                                $(this).addClass('highlight');
+                            }
+                        });
+                    }
                     // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                     setTimeout(() => {
                         $('.highlight').removeClass('highlight');
@@ -181,25 +221,15 @@
                         this.activateLanguage(lang);
                     }, 1500);
 
-                    // reset language
-                    // setTimeout(() => {
-                    //     let reset_button = document.querySelector('[id*=":1.restore"]');
-                    //     console.log(reset_button);
-                    //     reset_button.click();
-                    // }, 4000);
+                    localStorage.setItem("lang", lang.language_code)
+
 
                 }
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
             },
-            oversized(e) {
-                if ($('.nav-link[href="#yes"]').hasClass('active')) {
-                    $('#tamkinPlayerApp #tp-accessibility4-sidebar').addClass('oversized');
-                } else if ($('.nav-link[href="#no"]').hasClass('active')) {
-                    $('#tamkinPlayerApp #tp-accessibility4-sidebar').removeClass('oversized');
-                }
-            },
+
             sidebarPosition(e) {
                 if ($(e.target).attr('value') == 'left') {
                     this.update({ sidebarPosition: 'left' })
@@ -231,7 +261,8 @@
                     let tpAccHideUntil = new Date();
                     switch (duration) {
                         case 'session':
-                            tpAccHideUntil.setTime(now.getTime() + 20 * 1000); // 3600000 ms = 1 hour
+                            tpAccHideUntil.setTime(now.getTime() + 30 * 60 * 1000); // 3600000 ms = 1 hour
+                            window.location.reload();
                             break;
                         case 'day':
                             tpAccHideUntil.setDate(now.getDate() + 1);

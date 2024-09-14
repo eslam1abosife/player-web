@@ -109,10 +109,9 @@
                     </div>
                 </div>
 
-                <accessibility-controls activeLang="{(activeLang()).language_code}" widget_type="full_widget"
-                    if='{state.accessabilityFeatures.length}' enabledFeatures="{state.accessabilityFeatures}"
-                    enabledFeaturesNames="{state.enabledFeaturesNames}" sidebarPosition="{state.sidebarPosition}"
-                    cols="{state.gridColumns}">
+                <accessibility-controls widget_type="full_widget" if='{state.accessabilityFeatures.length}'
+                    enabledFeatures="{state.accessabilityFeatures}" enabledFeaturesNames="{state.enabledFeaturesNames}"
+                    sidebarPosition="{state.sidebarPosition}" cols="{state.gridColumns}">
                 </accessibility-controls>
 
                 <div if="{widgetPositionActive()}">
@@ -520,7 +519,7 @@
                     // trigger google change translate the website
                     selectBox.value = lang.language_code;
 
-                    // localStorage.setItem("lang", lang.language_code)
+                    localStorage.setItem("lang", lang.language_code)
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
                     setTimeout(() => {
@@ -563,19 +562,23 @@
                 // }
             },
             activateLanguage(active_lang) {
-
                 // check lang_name is string or object
                 let activeLanguage;
                 if (typeof active_lang == 'string') {
                     activeLanguage = this.state.languages.find(l => l.language_code == active_lang);
                 } else {
-                    activeLanguage = active_lang
+                    activeLanguage = active_lang;
                 }
+
 
 
                 // set lang as active and deactivate others
                 this.state.filteredLanguages.forEach(function (l) { if (l.active) { l.active = false } });
-                activeLanguage.active = true;
+                if (activeLanguage) {
+                    activeLanguage.active = true;
+                }
+
+
                 this.update()
 
                 // clone the active language html to inside #g-lang-active (accordion btn)

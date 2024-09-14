@@ -1,10 +1,10 @@
 <accessibility>
 
-    <div if="{!sidebarIsHidden()}">
+    <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
                 <div class="tp-accessibility2">
-                    <img src="{window.tamkin_src_base+'/images/accessibility.svg'}">
+                    <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility2-text">
                     Accessibility
