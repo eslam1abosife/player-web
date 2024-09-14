@@ -426,6 +426,12 @@
                 }
             },
             onMounted(props, state) {
+
+                document.querySelectorAll("body > *:not(#tamkinPlayerApp):not(tamkin-player-sdk):not(#tamkinPlayerApp *):not(tamkin-player-sdk *)")
+                    .forEach(element => {
+                        element.addEventListener("click", this.closeWidget.bind(this));
+                    });
+
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
                     for (const mutation of mutationsList) {

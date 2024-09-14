@@ -15,7 +15,7 @@
 
 
             <div class=" d-flex justify-content-between align-items-center" style="gap: 15px;">
-                <p if="{state.text === 'Tamkin is paused'}" class="" id="pleasestart">Say
+                <p if="{state.text === 'Tamkin is paused' && state.paused == 1}" class="" id="pleasestart">Say
                     <bclass="">"Start"</b>
                         or click on microphone
                         to continue!
@@ -127,9 +127,10 @@
 
                     $("#openlisten").addClass("active");
                 } else {
-                    $("#openlisten").removeClass("active");
-                    this.state.text = 'Tamkin is paused';
-                    document.getElementById("titleModal").innerText = 'Tamkin is paused';
+                    this.stopVoiceNavigation();
+                    // $("#openlisten").removeClass("active");
+                    // this.state.text = 'Tamkin is paused';
+                    // document.getElementById("titleModal").innerText = 'Tamkin is paused';
                 }
             },
 

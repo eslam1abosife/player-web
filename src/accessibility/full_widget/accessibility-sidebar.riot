@@ -537,6 +537,10 @@
                 }
             },
             onMounted(props, state) {
+                document.querySelectorAll("body > *:not(#tamkinPlayerApp):not(tamkin-player-sdk):not(#tamkinPlayerApp *):not(tamkin-player-sdk *)")
+                    .forEach(element => {
+                        element.addEventListener("click", this.closeAcc.bind(this));
+                    });
 
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const targetNode = this.$('.tp-accessibility-sidebar') || this.$('.tp-accessibility2-sidebar')
