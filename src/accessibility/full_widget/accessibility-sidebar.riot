@@ -410,6 +410,7 @@
                                 ?.features.find(el => el.name == "acc-customize-button-location-button-location-desktop");
                             const desktopLocation = obj.value
 
+
                             const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
                             if (obj.active == 1) {
                                 if (desktopLocation === 'postion1') {
@@ -446,6 +447,7 @@
                                 find(feature => feature.name === "acc-customize-button-location")
                                 ?.features.find(el => el.name == "acc-customize-button-location-button-location-mobile");
                             const mobileLocation = obj.value;
+
                             const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
                             if (obj.active == 1) {
                                 if (mobileLocation === 'postion1') {
@@ -469,6 +471,8 @@
                                 }
                             }
                         }
+
+                        this.update();
 
                         // handle detect lang 
                         const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
