@@ -21,7 +21,8 @@
             </div>
         </div>
 
-        <accessibility-sidebar accessibility_settings="{ props.accessibility_settings }"></accessibility-sidebar>
+        <accessibility-sidebar accessibility_settings="{ props.accessibility_settings }">
+        </accessibility-sidebar>
         <div id="sidebody"></div>
 
         <translation></translation>
@@ -88,6 +89,7 @@
     </div>
 
     <script>
+
         // this puts svg images inside file3D/images. see webpack.config.js 
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));

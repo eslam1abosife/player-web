@@ -210,9 +210,7 @@
         </div>
 
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
-            sidebarPosition="{ state.sidebarPosition }"
-            if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
-            accessibility_settings="{ state.player_settings }">
+            sidebarPosition="{ state.sidebarPosition }" accessibility_settings="{ state.player_settings }">
         </accessibility-full-widget>
         <accessibility-mini-widget accessibility_icon="{state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
@@ -287,7 +285,7 @@
                 hearts: hearts,
                 loading: loading,
                 twohand: twohand,
-                accessibility_type: 'full-widget',
+                accessibility_type: null,
                 showLang: false,
                 languageFeatures: {},
                 enabledFeatures: [],
@@ -321,10 +319,8 @@
                 }
             },
 
-            onBeforeMount(props, state) {
 
-            },
-            onMounted(props, state) {
+            onBeforeMount(props, state) {
                 const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
@@ -404,13 +400,13 @@
                             }
                         }
 
+                        this.update();
 
                     })
                     .catch(error => {
                     });
-
-
-
+            },
+            onMounted(props, state) {
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const targetNode = this.$('.tp-accessibility-sidebar') || this.$('.tp-accessibility2-sidebar')
                     || this.$('.tp-accessibility3-sidebar') || this.$('.tp-accessibility4-sidebar');
