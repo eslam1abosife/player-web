@@ -333,7 +333,8 @@
                             accessibility_icon: this.loadFile(data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                 find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
                                 .find(el => el.is_default == 1).icon),
-                            accessibility_type: 'round-widget',
+                            accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
+                                find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
 
                         // set colors 
