@@ -122,6 +122,15 @@
 
 
             onMounted(props, state) {
+                document.querySelector("#tamkinPlayerApp .tp-accessibility").addEventListener("mouseenter", function () {
+                    if (!window.accessibility_actions_opened) {
+                        document.querySelector("#tamkinPlayerApp .tp-accessibility-text").classList.add("active");
+                    }
+                });
+
+                document.querySelector("#tamkinPlayerApp .tp-accessibility").addEventListener("mouseleave", function () {
+                    document.querySelector("#tamkinPlayerApp .tp-accessibility-text").classList.remove("active");
+                });
             },
             onUpdated(props, state) {
 

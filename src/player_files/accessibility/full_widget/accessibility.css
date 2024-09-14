@@ -389,8 +389,6 @@
   background-color: var(--tp-primary);
   background-size: 100% 100%;
   border-radius: 4px;
-  /* width: var(--tp-accessibility-icon-width);
-  height: var(--tp-accessibility-icon-height); */
   background-position: center;
   background-repeat: no-repeat;
   display: flex;

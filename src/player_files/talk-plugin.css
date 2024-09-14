@@ -1,9 +1,9 @@
 /* main.css code required for player */
 #tamkinPlayerApp {
-  --tp-primary: #35c0b4;
-  --tp-primary-grad: #71dad2;
-  --tp-accessibility-icon-width: 48px;
-  --tp-accessibility-icon-height: 48px;
+  --tp-player-primary: #35c0b4;
+  --tp-player-primary-grad: #71dad2;
+  --tp-player-icon-width: 48px;
+  --tp-player-icon-height: 48px;
 }
 
 a,
@@ -42,7 +42,7 @@ button:focus {
   color: #35c0b4 !important;
 }
 .text-main svg {
-  fill: var(--tp-primary);
+  fill: var(--tp-player-primary);
 }
 /* keyboard.ui-widget */
 .ui-widget .ui-widget {
@@ -172,35 +172,42 @@ button:focus {
   margin: 0 3px;
 }
 
+.tp-hero-talk img {
+  width: var(--tp-player-icon-width);
+  height: var(--tp-player-icon-height);
+}
 .tp-hero-talk {
   /* position: absolute; */
   position: fixed;
   right: 0;
   top: 34%;
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
-    var(--tp-primary) 0%,
-    var(--tp-primary-grad) 100%
-  );
+    var(--tp-player-primary) 0%,
+    var(--tp-player-primary-grad) 100%
+  ); */
+  background-color: var(--tp-player-primary);
   background-size: 100% 100%;
-  width: var(--tp-accessibility-icon-width);
-  height: var(--tp-accessibility-icon-height);
+
   background-position: center;
   background-repeat: no-repeat;
   display: flex;
   cursor: pointer;
+  padding: 4px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 10;
+  border-radius: 4px;
 }
 
 .tp-hero-talk-text {
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
-    var(--tp-primary) 0%,
-    var(--tp-primary-grad) 100%
-  );
+    var(--tp-player-primary) 0%,
+    var(--tp-player-primary-grad) 100%
+  ); */
+  background-color: var(--tp-player-primary);
   font-size: 16px;
   color: #fff;
   text-transform: uppercase;
@@ -208,7 +215,7 @@ button:focus {
   position: fixed;
   right: -1000px;
   top: 34%;
-  height: var(--tp-accessibility-icon-height);
+  height: calc(var(--tp-player-icon-height) + 8px);
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
@@ -221,13 +228,11 @@ button:focus {
   border-radius: 4px;
 }
 .tp-hero-talk-text.active {
-  right: calc(var(--tp-accessibility-icon-width) + 2px);
+  right: calc(var(--tp-player-icon-width) + 10px);
 }
 
 #player-card1 {
   right: -1000px;
-  /* width: 357px; */
-  /* height: 488px; */
   width: 250px;
   height: 400px;
   transition: right 0.7s ease-out;
@@ -235,13 +240,10 @@ button:focus {
   background-color: #f6f6f6;
   top: 20%;
   z-index: 9999;
-  /* display: none; */
 }
 #player-card {
   position: fixed;
   right: -1000px;
-  /* width: 357px; */
-  /* height: 488px; */
   width: 250px;
   height: 400px;
   transition: right 0.7s ease-out;
@@ -420,14 +422,14 @@ button:focus {
 }
 
 #player-card .about-card .btns-about-bottom .btn.btn-bg {
-  background-color: var(--tp-primary);
+  background-color: var(--tp-player-primary);
   color: #fff;
 }
 
 #player-card .about-card .btns-about-bottom .btn.btn-border {
   background-color: transparent;
-  color: var(--tp-primary);
-  border: 1px solid var(--tp-primary);
+  color: var(--tp-player-primary);
+  border: 1px solid var(--tp-player-primary);
 }
 
 #player-card .about-card h3 {
@@ -629,7 +631,7 @@ button:focus {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--tp-primary);
+  color: var(--tp-player-primary);
 }
 
 #player-card .talk-content .btns-action span.active,
@@ -734,7 +736,7 @@ button:focus {
 
 #player-card #finish-rate p {
   margin-bottom: 0;
-  color: var(--tp-primary);
+  color: var(--tp-player-primary);
   font-size: 24px;
   font-weight: 600;
   line-height: 29px;
@@ -775,7 +777,7 @@ button:focus {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  background-color: var(--tp-primary);
+  background-color: var(--tp-player-primary);
   color: #fff;
   /* font-family: Lato; */
   font-size: 16px;
@@ -817,7 +819,7 @@ button:focus {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--tp-primary);
+  color: var(--tp-player-primary);
 }
 
 .btns-config span.active,
@@ -955,7 +957,7 @@ button:focus {
 #player-card .menu-link:hover,
 #player-card .settings-item .icon:hover,
 #player-card .translate-item .icon:hover {
-  border: 1px solid var(--tp-primary);
+  border: 1px solid var(--tp-player-primary);
 }
 
 /* side menu card */

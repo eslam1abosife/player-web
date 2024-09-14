@@ -1,26 +1,20 @@
 <main-component>
 
     <div>
-        <!-- <h5>text</h5> -->
-
         <div class="player-icon-container">
             <div class="tp-hero-talk">
-                <!--  <img src={loadFile(state.player_settings.icon_image)}>  -->
                 <img src={loader} id="image_pricipal">
             </div>
             <div class="tp-hero-talk-text">
-                <!-- accessible in asl -->
                 { (state.player_settings?.icon_text) }
             </div>
         </div>
 
 
         <div class="tp-talk-card" id="player-card">
-
             <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-main">
 
             <div class="talk-content">
-
                 <div id="loader" class="when-empty-card">
                     <lottie-player src={createBlob(state.handload)} background="transparent" speed="1" direction="1"
                         mode="normal" loop autoplay></lottie-player>
@@ -35,9 +29,6 @@
                 </div>
                 <div class="man-container">
                     <tamkin-sdk></tamkin-sdk>
-
-                    <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
-
                 </div>
                 <div class="btns-action" id="links-container">
                     <div id="loader-get-translation" class="">
@@ -245,8 +236,6 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
 
-
-
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
 
@@ -294,6 +283,7 @@
                 langModeIcon: 'option2',
                 accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
+
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -398,6 +388,13 @@
 
                         this.update();
 
+
+                        // handle tamkin player 
+                        document.getElementById('image_pricipal').src = this.loadFile(data.data.features.find(feature => feature.name === 'deaf-customize-button-type').features.
+                            find(feature => feature.name === "deaf-customize-button-type-sign-language-button-shape").tamkin_option_item_values
+                            .find(el => el.is_default == 1).icon)
+                        this.update({})
+
                     })
                     .catch(error => {
                     });
@@ -417,9 +414,6 @@
                 window.tmk_trans_fast = ("Fast");
                 window.tmk_trans_access_link = ("Access Link");
 
-
-
-                // fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                 fetch('https://tamkin.app/api/method/tamkin_website.api.playerSettings?_lang=' + lang)
                     .then(response => {
                         if (!response.ok) {
@@ -429,14 +423,11 @@
                     })
                     .then(data => {
                         this.state.player_settings = data.message;
-                        // this.update();
+
                         this.update({ player_settings: data.message });
                         document.getElementById('image_pricipal').src = loadFile(data.message.icon_image);
-
-                        //console.log(this.player_settings)
                     })
                     .catch(error => {
-                        // console.error('Fetch error:', error);
                     });
 
                 function loadFile(path) {
