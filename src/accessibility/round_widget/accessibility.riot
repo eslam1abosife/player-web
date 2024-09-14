@@ -3,7 +3,7 @@
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
-                <div class="tp-accessibility4">
+                <div class="tp-accessibility4" onclick="{openACC}">
                     <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility4-text">
@@ -99,7 +99,7 @@
         import twohand from '/src/player_files/json/twohand.json';
 
         import "/src/player_files/accessibility/bootstrap.min.js";
-        import "/src/player_files/accessibility/round_widget/accessibility.js";
+        // import "/src/player_files/accessibility/round_widget/accessibility.js";
         import "/src/player_files/accessibility/round_widget/accessibility.css";
 
         import TaminSDK from '/src/tamkin-sdk-only-player.riot';
@@ -117,26 +117,11 @@
             state: {
                 // accessibility_settings: {},
             },
-            /*
-            add(e) {
-                e.preventDefault()
-        
-                if (this.state.text) {
-                  this.update({
-                    items: [
-                      ...this.state.items,
-                      // add a new item
-                      {title: this.state.text}
-                    ],
-                    text: ''
-                  })
-                }
+            openACC() {
+                document.querySelector("#tamkinPlayerApp .tp-accessibility4-sidebar").classList.add("active");
+                document.querySelector("#tamkinPlayerApp #circle-container").classList.add("active");
+                document.querySelector("#tamkinPlayerApp .tp-accessibility4").classList.toggle("active");
             },
-            toggle(item) {
-                item.done = !item.done
-                // trigger a component update
-                this.update()
-            },*/
 
             onMounted(props, state) {
             },

@@ -3,7 +3,7 @@
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
-                <div class="tp-accessibility3">
+                <div class="tp-accessibility3" onclick="{openACC}">
                     <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility3-text">
@@ -117,26 +117,10 @@
             state: {
                 // accessibility_settings: {},
             },
-            /*
-            add(e) {
-                e.preventDefault()
-        
-                if (this.state.text) {
-                  this.update({
-                    items: [
-                      ...this.state.items,
-                      // add a new item
-                      {title: this.state.text}
-                    ],
-                    text: ''
-                  })
-                }
+
+            openACC() {
+                document.querySelector("#tamkinPlayerApp #tp-accessibility3-sidebar").classList.add("active");
             },
-            toggle(item) {
-                item.done = !item.done
-                // trigger a component update
-                this.update()
-            },*/
 
             onMounted(props, state) {
             },

@@ -208,9 +208,10 @@
             </div>
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
-
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
-            sidebarPosition="{ state.sidebarPosition }" accessibility_settings="{ state.player_settings }">
+            sidebarPosition="{ state.sidebarPosition }"
+            if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
+            accessibility_settings="{ state.player_settings }">
         </accessibility-full-widget>
         <accessibility-mini-widget accessibility_icon="{state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
@@ -234,7 +235,6 @@
             accessibility_settings="{ state.player_settings }">
         </language-widget>
 
-
     </div>
 
 
@@ -245,9 +245,10 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
 
+
+
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
-        import sound from "./player_files/audio/open_audio.mp3"
 
         import SideMenu from './Side-Menu.riot'
         import handload from './player_files/json/handload.json';
@@ -293,7 +294,6 @@
                 langModeIcon: 'option2',
                 accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
-                observer2: "",
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -313,11 +313,7 @@
                 const val = matchingFeature?.active == 1 ? true : false;
                 return val
             },
-            onBeforeUnmount() {
-                if (this.observer2) {
-                    this.observer2.disconnect();
-                }
-            },
+
 
 
             onBeforeMount(props, state) {
@@ -407,30 +403,7 @@
                     });
             },
             onMounted(props, state) {
-                const soundeffect = localStorage.getItem("enableSoundEffect");
-                const targetNode = this.$('.tp-accessibility-sidebar') || this.$('.tp-accessibility2-sidebar')
-                    || this.$('.tp-accessibility3-sidebar') || this.$('.tp-accessibility4-sidebar');
 
-                if (targetNode) {
-                    const audio = new Audio(sound);
-                    let previousState = targetNode?.classList?.contains('active');
-                    const observer = new MutationObserver((mutationsList) => {
-                        for (const mutation of mutationsList) {
-                            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                                const currentState = mutation.target.classList.contains('active');
-                                if (!previousState && currentState) {
-                                    if (soundeffect == 1) {
-                                        audio.play();
-                                    }
-                                }
-                                previousState = currentState;
-                            }
-                        }
-                    });
-                    observer.observe(targetNode, { attributes: true });
-                    this.observer2 = observer;
-
-                }
 
                 let player_settings;
                 const componentElement = document.querySelector('tamkin-player-sdk');

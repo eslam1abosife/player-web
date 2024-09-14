@@ -6,7 +6,8 @@
             <p class="font-18 font-w600 mb-0">
                 Accessibility Menu (CTRL+U)
             </p>
-            <a class="tp-accessibility-sidebar-close rounded-circle d-block" href="javascript:void(0)">
+            <a class="tp-accessibility-sidebar-close rounded-circle d-block" href="javascript:void(0)"
+                onclick="{closeAcc}">
                 <img src="{window.tamkin_src_base+'/images/icon-close-sidebar.svg'}" alt="">
             </a>
         </div>
@@ -254,6 +255,7 @@
     </div>
 
     <script>
+        import sound from "/src/player_files/audio/open_audio.mp3"
         import AccessibilityControls from '/src/accessibility/full_widget/accessibility-controls.riot';
         import AccessibilityProfiles from '/src/accessibility/full_widget/accessibility-profiles.riot';
         export default {
@@ -274,7 +276,11 @@
                 accessabilityProfiles: [],
                 langModeIcon: 'option2',
                 gridColumns: 'col-6',
-                makeHighlight: true
+                makeHighlight: true,
+                observer2: ""
+            },
+            closeAcc() {
+                document.querySelector('#tamkinPlayerApp #tp-accessibility-sidebar').classList.remove('active')
             },
             widgetPositionActive() {
                 const activeOr = this.state.enabledFeatures.
@@ -329,6 +335,12 @@
                 let activeLang = this.state.filteredLanguages.find(lang => lang.active);
                 return activeLang ?? this.state.defaultLang
             },
+            onBeforeUnmount() {
+                if (this.observer2) {
+                    this.observer2.disconnect();
+                }
+            },
+
             onBeforeMount(props, state) {
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
@@ -525,6 +537,34 @@
                 }
             },
             onMounted(props, state) {
+
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const targetNode = this.$('.tp-accessibility-sidebar') || this.$('.tp-accessibility2-sidebar')
+                    || this.$('.tp-accessibility3-sidebar') || this.$('.tp-accessibility4-sidebar');
+
+                if (targetNode) {
+                    console.log("gggg");
+
+                    const audio = new Audio(sound);
+                    let previousState = targetNode?.classList?.contains('active');
+                    const observer = new MutationObserver((mutationsList) => {
+                        for (const mutation of mutationsList) {
+                            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                                const currentState = mutation.target.classList.contains('active');
+                                if (!previousState && currentState) {
+                                    if (soundeffect == 1) {
+                                        audio.play();
+                                    }
+                                }
+                                previousState = currentState;
+                            }
+                        }
+                    });
+                    observer.observe(targetNode, { attributes: true });
+                    this.observer2 = observer;
+
+                }
+
 
                 // fix: when opening the last accordion collapse in the sidebar it doesn't trigger scrolling to see its contents
                 $('#tamkinPlayerApp #tp-accessibility-sidebar .collapse-position-btn').on('click', function (e) {

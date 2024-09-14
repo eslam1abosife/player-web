@@ -475,11 +475,11 @@
   bottom: 220px;
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar.active {
-  left: 0;
+  left: 15px;
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar.ltr.active {
   left: auto;
-  right: 0;
+  right: 15px;
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar.oversized {
   /*--tp-accessibility4-sidebar-width: 440px;*/
