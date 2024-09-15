@@ -73,8 +73,6 @@
 
             onBeforeMount(props, state) {
 
-                // fetch('https://tamkin.app/api/resource/Google Language?fields=["name","language_name","language_code","image"]&filters=[["enabled","=","1"]]')
-                // fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
                         if (!response.ok)

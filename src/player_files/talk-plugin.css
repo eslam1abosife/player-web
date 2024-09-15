@@ -228,7 +228,7 @@ button:focus {
   border-radius: 4px;
 }
 .tp-hero-talk-text.active {
-  right: calc(var(--tp-player-icon-width) + 10px);
+  right: calc(var(--tp-player-icon-width) + 12px);
 }
 
 #player-card1 {
