@@ -121,7 +121,7 @@
             openACC() {
                 document.querySelector("#tamkinPlayerApp .tp-accessibility4-sidebar").classList.add("active");
                 document.querySelector("#tamkinPlayerApp #circle-container").classList.add("active");
-                document.querySelector("#tamkinPlayerApp .tp-accessibility4").classList.toggle("active");
+                $(".tp-accessibility4").css("display", 'none')
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const audio = new Audio(sound);
                 if (soundeffect == 1) {

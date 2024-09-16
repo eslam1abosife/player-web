@@ -99,7 +99,7 @@
         import twohand from '/src/player_files/json/twohand.json';
 
         import "/src/player_files/accessibility/bootstrap.min.js";
-        import "/src/player_files/accessibility/mini_widget/accessibility.js";
+        // import "/src/player_files/accessibility/mini_widget/accessibility.js";
         import "/src/player_files/accessibility/mini_widget/accessibility.css";
 
         import DictionaryModal from '/src/accessibility/shared/dictionary-modal.riot';
@@ -120,6 +120,7 @@
             },
 
             openACC() {
+                $(".tp-accessibility2").css("display", 'none')
                 document.querySelector("#tamkinPlayerApp #tp-accessibility2-sidebar").classList.add("active");
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const audio = new Audio(sound);

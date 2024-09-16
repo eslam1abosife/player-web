@@ -987,3 +987,7 @@ a.tp-contrast-3 {
 .reading-mode-d-none {
   display: none !important;
 }
+
+.tp-accessibility2-sidebar.ltr .resetACC {
+  margin-left: 10px;
+}

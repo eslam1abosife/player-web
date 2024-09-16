@@ -59,10 +59,10 @@
                 languageFeature: {},
                 langModeIcon: 'option2',
                 makeHighlight: true,
-                observer2: ''
             },
 
             closeAcc() {
+                $(".tp-accessibility2").css("display", 'block')
                 document.querySelector('#tamkinPlayerApp #tp-accessibility2-sidebar').classList.remove('active');
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const audio = new Audio(sound);
@@ -70,11 +70,7 @@
                     audio.play();
                 }
             },
-            onBeforeUnmount() {
-                if (this.observer2) {
-                    this.observer2.disconnect();
-                }
-            },
+
 
             onBeforeMount(props, state) {
 
@@ -301,6 +297,7 @@
                     .forEach(element => {
                         element.addEventListener("click", () => {
                             const sidebar = document.getElementById("tp-accessibility2-sidebar");
+
                             if (sidebar && sidebar.classList.contains("active")) {
                                 this.closeAcc(); // Execute the closeAcc method
                             }

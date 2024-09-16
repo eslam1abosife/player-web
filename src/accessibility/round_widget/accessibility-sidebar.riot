@@ -387,13 +387,13 @@
                 }
             },
             setSidebarPositionDom(position = 'right') {
-                // if (position === 'left') {
-                //     $('#tamkinPlayerApp #tp-accessibility4-sidebar').addClass('ltr');
-                //     $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
-                // } else {
-                //     $('#tamkinPlayerApp #tp-accessibility4-sidebar').removeClass('ltr');
-                //     $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
-                // }
+                if (position === 'left') {
+                    $('#tamkinPlayerApp #tp-accessibility4-sidebar').addClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                } else {
+                    $('#tamkinPlayerApp #tp-accessibility4-sidebar').removeClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
+                }
             },
             sidebarHide(e) {
                 let duration = $(e.target).val();

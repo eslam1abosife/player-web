@@ -52,6 +52,7 @@
             },
 
             closeAcc() {
+                $(".tp-accessibility3").css("display", 'block')
                 document.querySelector('#tamkinPlayerApp #tp-accessibility3-sidebar').classList.remove('active');
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const audio = new Audio(sound);

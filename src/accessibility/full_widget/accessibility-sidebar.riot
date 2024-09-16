@@ -1,5 +1,6 @@
 <accessibility-sidebar>
     <div class="tp-accessibility-sidebar no-style-scroll" id="tp-accessibility-sidebar">
+
         <!-- header -->
         <div
             class="tp-accessibility-sidebar-header text-white tp-bg-primary border-bottom p-4 d-flex align-items-center justify-content-between">
@@ -14,6 +15,7 @@
 
         <!-- body -->
         <div class="tp-accessibility-sidebar-body tp-style-scroll">
+
             <div class="mx-3 mt-3">
                 <div id="tp-accordion">
                     <!-- languages -->
@@ -277,7 +279,6 @@
                 langModeIcon: 'option2',
                 gridColumns: 'col-6',
                 makeHighlight: true,
-                observer2: ""
             },
             closeAcc() {
                 document.querySelector('#tamkinPlayerApp #tp-accessibility-sidebar').classList.remove('active');
@@ -340,11 +341,7 @@
                 let activeLang = this.state.filteredLanguages.find(lang => lang.active);
                 return activeLang ?? this.state.defaultLang
             },
-            onBeforeUnmount() {
-                if (this.observer2) {
-                    this.observer2.disconnect();
-                }
-            },
+
 
             onBeforeMount(props, state) {
                 fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
@@ -588,7 +585,7 @@
                                 .then(data => {
                                     if (data.data) {
                                         // handle auto detect 
-                                        this.state.defaultLang = this.state.languages.find(el => el.language_code == localStorage.getItem('lang'))
+                                        this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
                                         this.autoDetectLang(this.state.defaultLang)
                                         this.update()
                                     }
@@ -599,7 +596,9 @@
                         }
                         else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
                             // handle auto detect 
-                            this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value)
+                            this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value);
+                            console.log("defaultLang", defaultLang);
+
                             this.autoDetectLang(this.state.defaultLang);
                             this.update();
                         }
@@ -708,6 +707,15 @@
                 this.update({ filteredLanguages: this.state.languages })
             },
             changeLanguage(e, lang) {
+                $(".tp-accessibility-sidebar-body").append(`
+                    <div class="overlay">
+                        <div class="spinner"></div>
+                    </div>
+                `);
+
+                setTimeout(() => {
+                    $(".tp-accessibility-sidebar-body .overlay").remove();
+                }, 2000);
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
                 if (selectBox && selectBox.value != lang.language_code) {
                     // trigger google change translate the website
@@ -717,7 +725,6 @@
                     if (this.state.makeHighlight) {
                         $('body *:not(div.notranslate *)').each(function () {
                             if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-
                                 $(this).addClass('highlight');
 
                             }

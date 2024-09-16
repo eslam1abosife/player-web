@@ -282,7 +282,7 @@
                 languageFeatures: {},
                 enabledFeatures: [],
                 sidebarPosition: '',
-                langModeIcon: 'option2',
+                langModeIcon: null,
                 accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
                 enablePlayer: false,
@@ -333,7 +333,9 @@
                                 find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
 
-                        localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
+                        if (!localStorage.getItem("tpSidebarPosition")) {
+                            localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
+                        }
 
 
                         // set colors 
@@ -537,7 +539,6 @@
                     ".tp-accessibility-lang-header",
                     ".worldbg",
                     ".tp-accessibility-lang-close:hover",
-                    ".dictionfooter .spillBtn",
                     ".pagination button.active",
                     "#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility",
                     "#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text",

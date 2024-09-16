@@ -101,8 +101,7 @@
             closeWidget() {
                 $("#tamkinPlayerApp .tp-accessibility4-sidebar").removeClass("active");
                 $("#tamkinPlayerApp #circle-container").removeClass("active");
-                document.querySelector('.tp-accessibility4').style.display = "block";
-
+                $(".tp-accessibility4").css("display", 'block')
                 const soundeffect = localStorage.getItem("enableSoundEffect");
                 const audio = new Audio(sound);
                 if (soundeffect == 1) {
@@ -438,7 +437,7 @@
                         element.addEventListener("click", () => {
                             const sidebar = document.getElementById("tp-accessibility4-sidebar");
                             if (sidebar && sidebar.classList.contains("active")) {
-                                this.closeAcc(); // Execute the closeAcc method
+                                this.closeWidget(); // Execute the closeAcc method
                             }
                         });
 
@@ -760,6 +759,7 @@
                 if (feature.activeState) {
                     document.querySelectorAll('*').forEach(element => {
                         element.addEventListener('dblclick', (e) => {
+
                             const specificElement = document.querySelector('#dictionarybody');
                             const stop1 = document.querySelector(".readBtn");
                             const stop2 = document.querySelector(".spillBtn");
@@ -769,10 +769,12 @@
                             const loaderp = document.querySelector("#no_data p");
 
                             if (feature.activeState) {
+                                if (e.target.closest('#DictionaryModal')) {
+                                    return false
+                                }
                                 if (e.target === specificElement || e.target === stop1 ||
                                     e.target === stop2 || e.target === noDatah3 || e.target === noDatap ||
                                     e.target === loaderh3 || e.target === loaderp) {
-                                    console.log("true");
 
                                     return false;
                                 } else {
@@ -1237,6 +1239,7 @@
         .accessibility-item.active>div:before {
             content: "✓";
             position: absolute;
+            z-index: 4000;
             top: 0;
             right: 14px;
             background-color: var(--tp-primary);

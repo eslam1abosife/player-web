@@ -32,9 +32,9 @@
     <p id="speedMode" style="display: none;">Tamkeen screen reader speed mode is enabled.</p>
     <p id="normalMode" style="display: none;">Tamkeen screen reader normal mode is enabled.</p>
 
-    <div class="mb-3 mx-2" if="{props.widget_type == 'full_widget' || props.widget_type == 'mini_widget'}">
+    <div class="mb-3 resetACC" if="{props.widget_type == 'full_widget' || props.widget_type == 'mini_widget'}">
         <button onclick="{resetAccessibilitySettings}"
-            class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 font-15 font-w500 w-100 h-40px">
+            class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 d-flex align-items-center font-14 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
                 <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84">
                     <path
@@ -45,13 +45,14 @@
                     </path>
                 </g>
             </svg>
-            Reset All Accessibility Settings
+            <span>Reset All Accessibility Settings</span>
         </button>
     </div>
 
     <script>
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+        import sound from "/src/player_files/audio/open_audio.mp3"
 
 
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
@@ -153,9 +154,17 @@
             tamkinPlayerOpen() {
                 return localStorage.getItem('tamkinPlayerOpen')
             },
+            closeAccessibility() {
+                document.querySelector('#tamkinPlayerApp #tp-accessibility-sidebar').classList.remove('active');
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const audio = new Audio(sound);
+                if (soundeffect == 1) {
+                    audio.play();
+                }
+            },
             tamkinPlayer(e, feature) {
                 if (feature.activeState) {
-                    window.closeAccessibility();
+                    this.closeAccessibility()
                     window.initiatePlayer();
                 } else {
                     window.closePlayer();
@@ -359,9 +368,9 @@
                     if (props.widget_type === 'full_widget') {
                         this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort);
                     } else if (props.widget_type == 'mini_widget') {
-                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 5);
+                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 6);
                     } else if (props.widget_type == 'minuscule_widget') {
-                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 5);
+                        this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort).slice(0, 6);
                     }
                 }
 
@@ -743,10 +752,12 @@
                             const loaderp = document.querySelector("#no_data p");
 
                             if (feature.activeState) {
+                                if (e.target.closest('#DictionaryModal')) {
+                                    return false
+                                }
                                 if (e.target === specificElement || e.target === stop1 ||
                                     e.target === stop2 || e.target === noDatah3 || e.target === noDatap ||
                                     e.target === loaderh3 || e.target === loaderp) {
-                                    console.log("true");
 
                                     return false;
                                 } else {
@@ -878,7 +889,7 @@
                                             });
 
                                         window.speechSynthesis.cancel();
-                                        window.closeAccessibility();
+                                        this.closeAccessibility();
                                         window.DictionaryModalBs.show();
                                     }
 
