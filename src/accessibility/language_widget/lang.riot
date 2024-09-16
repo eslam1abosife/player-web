@@ -2,8 +2,8 @@
 
     <div>
         <div>
-            <div class="accessibility-icon-container">
-                <div class="tp-lang-modal-icon" onclick="{showSideLang}">
+            <div class="accessibility-icon-container-lang" if="{props.langModeIcon}">
+                <div class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}" onclick="{showSideLang}">
                     <div class="iconCode" if="{props.langModeIcon == 'option2'}">
                         {activeLang()?.language_code}
                     </div>
@@ -56,11 +56,12 @@
                             </span>
                         </div>
                         <hr class="mb-2">
-                        <div class="list-group list-group-flush notranslate">
+                        <div if="{ state.filteredLanguages.length}" class=" list-group list-group-flush notranslate">
                             <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.language_code}"
                                 key="{lang.language_code}" href="javascript:void(0)"
                                 onclick="{(e) => changeLanguage(e, lang)}"
-                                class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 
+                                list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex g-lang-inside">
                                     <div style="text-transform: capitalize;" class="rounded-circle tp-icon text-center"
                                         if="{props.langModeIcon == 'option2'}">
@@ -78,6 +79,14 @@
                                         class="px-2 font-16 font-w400 mb-0 align-content-center">{lang.language_name}</span>
                                 </div>
                             </a>
+                        </div>
+
+                        <div class=" list-group" if="{ state.filteredLanguages.length == 0}">
+                            <div class="noDataFound" id="noDataFound">
+                                <img class="nodata" src="{window.tamkin_src_base+'/images/noData.svg'}" alt="noData">
+                                <h3>No Results Found </h3>
+                                <p>Please check your spelling and try again.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -114,6 +123,17 @@
                     $("#tp-accessibility-lang").toggleClass("active")
                 },
 
+                getTopVar(type) {
+                    if (type === 'full-widget') {
+                        return `top: calc(var(--tp-accessibility-top) - 100px);`;
+                    } else if (type === 'mini-widget') {
+                        return `top: calc(var(--tp-accessibility2-top) - 100px);`;
+                    } else if (type === 'minuscule-widget') {
+                        return `top: calc(var(--tp-accessibility3-top) - 100px);`;
+                    } else {
+                        return `top: calc(var(--tp-accessibility4-top) - 100px);`;
+                    }
+                },
 
                 activeLang() {
                     let activeLang = this.state.filteredLanguages.find(lang => lang.active);
@@ -236,17 +256,20 @@
                 },
 
 
-
-
             }
         </script>
 
         <style>
             .tp-lang-modal-icon {
                 position: fixed;
-                top: 50%;
                 right: 0;
                 cursor: pointer;
+                z-index: 1041;
+            }
+
+            .accessibility-icon-container-lang.ltr .tp-lang-modal-icon {
+                left: 0;
+                right: auto;
             }
 
             .tp-accessibility-lang {
@@ -257,17 +280,28 @@
                 z-index: 1042;
                 height: 100vh;
                 background-color: #FFF;
-                transition: 0.7s;
+                transition: all 0.7s;
                 border-radius: 8px;
+            }
+
+            @media only screen and (max-width: 460px) {
+                .tp-accessibility-lang {
+                    width: 100% !important;
+                }
             }
 
             .tp-accessibility-lang.active {
                 right: 0px;
             }
 
+            .tp-accessibility-lang.ltr {
+                transition: all 0.7s;
+            }
+
             .tp-accessibility-lang.ltr.active {
-                left: 20px;
+                left: 0px;
                 right: auto;
+                transition: all 0.7s;
             }
 
             .tp-accessibility-lang-header {
@@ -293,10 +327,9 @@
                 background-color: var(--tp-primary);
             }
 
-            .tp-accessibility-lang.ltr .tp-accessibility-lang-header {
-                margin-left: 10px;
+            /* .tp-accessibility-lang.ltr .tp-accessibility-lang-header {
                 margin-right: auto;
-            }
+            } */
 
 
             .tp-accessibility-lang-close {
@@ -388,7 +421,7 @@
             }
 
             #languages-box .list-group {
-                max-height: 61vh;
+                height: calc(100vh - 56px - 181px);
                 overflow-y: auto;
                 scrollbar-width: thin;
                 scrollbar-color: var(--tp-primary) #f1f1f1;
@@ -408,6 +441,31 @@
             .rtl #languages-box .list-group-item.active::before {
                 right: auto;
                 left: 24px;
+            }
+
+            .noDataFound {
+                margin-top: 20px;
+                display: flex;
+                flex-direction: column;
+                justify-content: start;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .noDataFound h3 {
+                font-size: 13px;
+                font-weight: 600;
+                line-height: 19.5px;
+                letter-spacing: 0.30000001192092896px;
+                text-align: center;
+            }
+
+            .noDataFound p {
+                font-size: 10px;
+                font-weight: 400;
+                line-height: 15px;
+                letter-spacing: 0.30000001192092896px;
+                text-align: center;
             }
         </style>
 </language-widget>

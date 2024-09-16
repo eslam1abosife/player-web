@@ -94,6 +94,11 @@
 #tamkinPlayerApp .imggray {
   filter: grayscale(1);
 }
+@media only screen and (max-width: 460px) {
+  #tamkinPlayerApp .tp-accessibility2-sidebar {
+    width: 100% !important;
+  }
+}
 #tamkinPlayerApp .form-check-input:is(:checked, :focus) {
   background: var(--tp-primary);
   border: 3px solid white;
@@ -500,6 +505,9 @@
   align-items: center;
   padding: 0.3rem 1rem;
   background-color: var(--tp-primary);
+}
+#tamkinPlayerApp .tp-accessibility2-sidebar.ltr .cards-container {
+  margin-left: 10px;
 }
 
 #tamkinPlayerApp

@@ -3,8 +3,8 @@
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
 
-            <div class="accessibility-icon-container">
-                <div class="tp-accessibility" onclick="{openACC}">
+            <div class="accessibility-icon-container-widget1">
+                <div class="tp-accessibility" if="{props.accessibility_icon}" onclick="{openACC}">
                     <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility-text">
@@ -89,7 +89,7 @@
     </div>
 
     <script>
-
+        import sound from "/src/player_files/audio/open_audio.mp3"
         // this puts svg images inside file3D/images. see webpack.config.js 
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
@@ -137,6 +137,11 @@
             },
             openACC() {
                 document.querySelector("#tamkinPlayerApp #tp-accessibility-sidebar").classList.add("active");
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const audio = new Audio(sound);
+                if (soundeffect == 1) {
+                    audio.play();
+                }
             },
             sidebarIsHidden() {
                 const hideUntil = localStorage.getItem('tpAccHideUntil');

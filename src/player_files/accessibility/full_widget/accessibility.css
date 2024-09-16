@@ -331,10 +331,10 @@
   align-items: center;
 }
 /* outside icons */
-.accessibility-icon-container * {
+.accessibility-icon-container-widget1 * {
   z-index: 1001;
 }
-.accessibility-icon-container .tp-accessibility.active:before {
+.accessibility-icon-container-widget1 .tp-accessibility.active:before {
   content: "";
   background-image: url("https://p.tamkin.app/accessibility/assets/check_on.svg");
   background-size: cover;
@@ -348,36 +348,40 @@
   top: -2px;
   left: -5px;
 }
-.accessibility-icon-container.ltr .tp-accessibility.active:before {
+.accessibility-icon-container-widget1.ltr .tp-accessibility.active:before {
   right: -5px;
   left: auto;
 }
-#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-actions {
+#tamkinPlayerApp
+  .accessibility-icon-container-widget1
+  .tp-accessibility-actions {
   display: none;
   position: fixed;
   right: var(--tp-accessibility-right);
   top: var(--tp-accessibility-top);
 }
-#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility-actions {
+#tamkinPlayerApp
+  .accessibility-icon-container-widget1.ltr
+  .tp-accessibility-actions {
   left: var(--tp-accessibility-right);
   right: auto;
 }
 #tamkinPlayerApp
-  .accessibility-icon-container
+  .accessibility-icon-container-widget1
   .tp-accessibility-actions.active {
   display: flex;
 }
 #tamkinPlayerApp
-  .accessibility-icon-container
+  .accessibility-icon-container-widget1
   .tp-accessibility-actions.active
   img {
   cursor: pointer;
 }
-#tamkinPlayerApp .accessibility-icon-container .tp-accessibility img {
+#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility img {
   width: var(--tp-accessibility-icon-width);
   height: var(--tp-accessibility-icon-height);
 }
-#tamkinPlayerApp .accessibility-icon-container .tp-accessibility {
+#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility {
   position: fixed;
   right: 0;
   top: var(--tp-accessibility-top);
@@ -397,11 +401,11 @@
   align-items: center;
   justify-content: center;
 }
-#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility {
+#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility {
   left: 0;
   right: auto;
 }
-#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text {
+#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text {
   position: fixed;
   right: -1000px;
   top: var(--tp-accessibility-top);
@@ -426,16 +430,20 @@
   padding: 0 9px;
   border-radius: 4px;
 }
-#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility-text {
+#tamkinPlayerApp
+  .accessibility-icon-container-widget1.ltr
+  .tp-accessibility-text {
   left: -1000px;
   right: auto;
 }
 
-#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text.active {
+#tamkinPlayerApp
+  .accessibility-icon-container-widget1
+  .tp-accessibility-text.active {
   right: calc(var(--tp-accessibility-icon-width) + 12px);
 }
 #tamkinPlayerApp
-  .accessibility-icon-container.ltr
+  .accessibility-icon-container-widget1.ltr
   .tp-accessibility-text.active {
   left: calc(var(--tp-accessibility-icon-width) + 12px);
   right: auto;

@@ -480,13 +480,13 @@
   zoom: 120%;
 }
 /* sidebar header */
-#tamkinPlayerApp .tp-accessibility2-sidebar-header {
+#tamkinPlayerApp .tp-accessibility3-sidebar-header {
   height: 56px;
   margin-right: 10px;
 }
 #tamkinPlayerApp
-  .tp-accessibility2-sidebar.ltr
-  .tp-accessibility2-sidebar-header {
+  .tp-accessibility3-sidebar.ltr
+  .tp-accessibility3-sidebar-header {
   margin-left: 10px;
   margin-right: auto;
 }
@@ -544,6 +544,11 @@
   display: block;
   align-content: center;
   text-decoration: none !important;
+}
+@media only screen and (max-width: 460px) {
+  #tamkinPlayerApp .tp-accessibility3-sidebar {
+    width: 100% !important;
+  }
 }
 #tamkinPlayerApp #pageStructureModal .heading-link-container:hover {
   background-color: #ebebeb;

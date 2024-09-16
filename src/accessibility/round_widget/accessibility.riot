@@ -3,7 +3,7 @@
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
-                <div class="tp-accessibility4" onclick="{openACC}">
+                <div class="tp-accessibility4" if="{props.accessibility_icon}" onclick="{openACC}">
                     <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility4-text">
@@ -106,6 +106,7 @@
         import AccessibilitySidebar from '/src/accessibility/round_widget/accessibility-sidebar.riot';
         import DictionaryModal from '/src/accessibility/shared/dictionary-modal.riot';
         import Translation from '/src/accessibility/translation.riot';
+        import sound from "/src/player_files/audio/open_audio.mp3"
 
         export default {
             components: {
@@ -121,6 +122,11 @@
                 document.querySelector("#tamkinPlayerApp .tp-accessibility4-sidebar").classList.add("active");
                 document.querySelector("#tamkinPlayerApp #circle-container").classList.add("active");
                 document.querySelector("#tamkinPlayerApp .tp-accessibility4").classList.toggle("active");
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const audio = new Audio(sound);
+                if (soundeffect == 1) {
+                    audio.play();
+                }
             },
 
             onMounted(props, state) {

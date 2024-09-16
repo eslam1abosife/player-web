@@ -88,7 +88,8 @@
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
 
         import tinycolor from "tinycolor2";
-        import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
+        import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot';
+        import sound from "/src/player_files/audio/open_audio.mp3";
 
         export default {
             components: {
@@ -98,10 +99,15 @@
                 features: [],
             },
             closeWidget() {
-                // document.querySelector('#circle-container').classList.remove("active");
                 $("#tamkinPlayerApp .tp-accessibility4-sidebar").removeClass("active");
                 $("#tamkinPlayerApp #circle-container").removeClass("active");
-                document.querySelector('.tp-accessibility4').style.display = "block"
+                document.querySelector('.tp-accessibility4').style.display = "block";
+
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const audio = new Audio(sound);
+                if (soundeffect == 1) {
+                    audio.play();
+                }
             },
             handleFeature(e, feature) {
                 // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
@@ -195,7 +201,7 @@
 
                 let translateModalBs = new bootstrap.Modal(modal, {});
                 if (feature.activeState) {
-                    window.closeAccessibility();
+                    this.closeWidget();
                     translateModalBs.show();
                 } else {
                     window.translateModal.find('[data-bs-dismiss="modal"]').trigger('click');
@@ -206,7 +212,7 @@
             },
             tamkinPlayer(e, feature) {
                 if (feature.activeState) {
-                    window.closeAccessibility();
+                    this.closeWidget();
                     window.initiatePlayer();
                 } else {
                     window.closePlayer();
@@ -429,7 +435,13 @@
 
                 document.querySelectorAll("body > *:not(#tamkinPlayerApp):not(tamkin-player-sdk):not(#tamkinPlayerApp *):not(tamkin-player-sdk *)")
                     .forEach(element => {
-                        element.addEventListener("click", this.closeWidget.bind(this));
+                        element.addEventListener("click", () => {
+                            const sidebar = document.getElementById("tp-accessibility4-sidebar");
+                            if (sidebar && sidebar.classList.contains("active")) {
+                                this.closeAcc(); // Execute the closeAcc method
+                            }
+                        });
+
                     });
 
                 const targetNode = this.$('#voice-nav-modal');
@@ -892,7 +904,7 @@
                                             });
 
                                         window.speechSynthesis.cancel();
-                                        window.closeAccessibility();
+                                        this.closeWidget();
                                         window.DictionaryModalBs.show();
                                     }
 

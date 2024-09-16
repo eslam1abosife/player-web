@@ -223,8 +223,8 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget langModeIcon="{state.langModeIcon}" if="{state.showLang}"
-            accessibility_settings="{ state.player_settings }">
+        <language-widget widgetType="{state.accessibility_type}" langModeIcon="{state.langModeIcon}"
+            if="{state.showLang}" accessibility_settings="{ state.player_settings }">
         </language-widget>
 
     </div>
@@ -286,6 +286,8 @@
                 accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
                 enablePlayer: false,
+                enableColor2: false,
+                enablePlayerColor2: false
 
             },
             loadFile(path) {
@@ -325,20 +327,26 @@
                             languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
                             accessibility_icon: this.loadFile(data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                 find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
-                                .find(el => el.is_default == 1).icon),
+                                .find(el => el.value == data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
+                                    find(feature => feature.name === "acc-customize-button-type-button-shape").value).icon),
                             accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
                                 find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
+
+                        localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
+
 
                         // set colors 
                         const color1 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[0];
                         const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[1];
                         tamkinPlayerApp.style.setProperty('--tp-primary', color1);
 
+
                         if (color2) {
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
                             tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
-                            this.makeGradiant();
+                            this.update({ enableColor2: true })
+
                         }
                         // hadle size of widget 
                         const size = data.data.features.find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size').value;
@@ -420,9 +428,9 @@
                         tamkinPlayerApp.style.setProperty('--tp-player-primary', playercolor1);
 
                         if (playercolor2) {
+                            this.update({ enablePlayerColor2: true })
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
-                            document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
-                            document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
+
 
                         }
                         // hadle size of img icon player 
@@ -456,7 +464,6 @@
                 }
             },
             onMounted(props, state) {
-
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                 const targetNode = this.$('.tp-talk-card');
 
@@ -515,29 +522,44 @@
             },
 
             onUpdated() {
-
+                if (this.state.enableColor2) {
+                    this.makeGradiant();
+                }
+                if (this.state.enablePlayerColor2) {
+                    document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
+                    document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
+                }
             },
 
             makeGradiant() {
-                document.querySelector(".iconcodelang").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".tp-accessibility-lang-header").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".worldbg").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".tp-accessibility-lang-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".dictionfooter .spillBtn").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".pagination button.active").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".iconCode").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector(".iconWorld").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .tp-accessibility2-sidebar-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .tp-accessibility3-sidebar-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4-text").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
-                document.querySelector("#tamkinPlayerApp .tp-accessibility4-sidebar-close:hover").style.background = "linear-gradient(180deg,var(--tp-primary) 0%,var(--tp-primary-grad) 100%)"
+                const selectors = [
+                    ".iconcodelang",
+                    ".tp-accessibility-lang-header",
+                    ".worldbg",
+                    ".tp-accessibility-lang-close:hover",
+                    ".dictionfooter .spillBtn",
+                    ".pagination button.active",
+                    "#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility",
+                    "#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text",
+                    ".iconCode",
+                    ".iconWorld",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text",
+                    "#tamkinPlayerApp .tp-accessibility2-sidebar-close:hover",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3-text",
+                    "#tamkinPlayerApp .tp-accessibility3-sidebar-close:hover",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4",
+                    "#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4-text",
+                    "#tamkinPlayerApp .tp-accessibility4-sidebar-close:hover"
+                ];
+
+                selectors.forEach(selector => {
+                    const element = document.querySelector(selector);
+                    if (element) {
+                        element.style.background = "linear-gradient(180deg, var(--tp-primary) 0%, var(--tp-primary-grad) 100%) !important";
+                    }
+                });
             },
             alert(e) {
                 alert(1)

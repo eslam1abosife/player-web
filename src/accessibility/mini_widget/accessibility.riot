@@ -3,7 +3,7 @@
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
             <div class="accessibility-icon-container">
-                <div class="tp-accessibility2" onclick="{openACC}">
+                <div class="tp-accessibility2" if="{props.accessibility_icon}" onclick="{openACC}">
                     <img src="{props.accessibility_icon}">
                 </div>
                 <div class="tp-accessibility2-text">
@@ -106,6 +106,7 @@
         import TaminSDK from '/src/tamkin-sdk-only-player.riot';
         import AccessibilitySidebar from '/src/accessibility/mini_widget/accessibility-sidebar.riot';
         import Translation from '/src/accessibility/translation.riot';
+        import sound from "/src/player_files/audio/open_audio.mp3"
 
         export default {
             components: {
@@ -120,6 +121,11 @@
 
             openACC() {
                 document.querySelector("#tamkinPlayerApp #tp-accessibility2-sidebar").classList.add("active");
+                const soundeffect = localStorage.getItem("enableSoundEffect");
+                const audio = new Audio(sound);
+                if (soundeffect == 1) {
+                    audio.play();
+                }
             },
 
             onMounted(props, state) {
