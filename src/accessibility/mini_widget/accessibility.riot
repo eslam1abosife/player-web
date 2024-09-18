@@ -145,6 +145,11 @@
             },
             sidebarIsHidden() {
                 const hideUntil = localStorage.getItem('tpAccHideUntil');
+                const hide = localStorage.getItem('tpSidebarPosition')
+                if (hide === 'hide') {
+                    return true
+                }
+
                 if (!hideUntil) {
                     return false;
                 } else {

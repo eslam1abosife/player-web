@@ -223,8 +223,9 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget widgetType="{state.accessibility_type}" langModeIcon="{state.langModeIcon}"
-            if="{state.showLang}" accessibility_settings="{ state.player_settings }">
+        <language-widget widgetType="{state.accessibility_type}" sidebarPosition="{ state.sidebarPosition }"
+            langModeIcon="{state.langModeIcon}" if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
+            accessibility_settings="{ state.player_settings }">
         </language-widget>
 
     </div>
@@ -277,17 +278,17 @@
                 hearts: hearts,
                 loading: loading,
                 twohand: twohand,
-                accessibility_type: null,
+                accessibility_type: 'full-widget',
                 showLang: false,
                 languageFeatures: {},
                 enabledFeatures: [],
                 sidebarPosition: '',
-                langModeIcon: null,
+                langModeIcon: '',
                 accessibility_icon: `./player_files/accessibility/img/accessibility.svg`,
                 enableWidegt: false,
                 enablePlayer: false,
                 enableColor2: false,
-                enablePlayerColor2: false
+                enablePlayerColor2: false,
 
             },
             loadFile(path) {
@@ -297,7 +298,6 @@
             createBlob(json) {
 
                 const blob = new Blob([JSON.stringify(json)], { type: 'application/json' });
-
                 // Create a URL object from the Blob
                 const url = URL.createObjectURL(blob);
                 return url;
@@ -321,21 +321,40 @@
                         return response.json();
                     })
                     .then(data => {
+                        // setTimeout(() => {
                         this.update({
-                            sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.tamkin_option_item_values?.filter(el => el.is_default == 1)[0].value,
+                            sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value,
                             enabledFeatures: data.data.features,
                             languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
                             accessibility_icon: this.loadFile(data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                 find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
                                 .find(el => el.value == data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                     find(feature => feature.name === "acc-customize-button-type-button-shape").value).icon),
-                            accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
-                                find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
+                            // accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
+                            //     find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
 
+
+                        // hadle lang icon 
+                        if (this.state.languageFeatures.length) {
+                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
+                            const activeor = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
+                            if (activeor.value == 1 && activeor.active == 1 && inOrout?.is_selected == '1') {
+                                this.update({
+                                    showLang: true,
+                                    langModeIcon: inOrout?.value
+                                });
+                            }
+                        }
+                        // }, 4000);
+                        this.update();
+
                         if (!localStorage.getItem("tpSidebarPosition")) {
+                            // if (!localStorage.getItem("tpSidebarPosition")) {|| data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value !== 'hide'
+
                             localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
                         }
+
 
 
                         // set colors 
@@ -361,17 +380,7 @@
                         tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-width', `${size}px`);
                         tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-height', `${size}px`);
 
-                        // hadle lang icon 
-                        if (this.state.languageFeatures.length) {
-                            const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
-                            const activeor = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
-                            if (activeor.value == 1 && activeor.active == 1 && inOrout?.is_selected == '1') {
-                                this.update({
-                                    showLang: true,
-                                    langModeIcon: inOrout?.value
-                                });
-                            }
-                        }
+
 
                         // sound effect 
                         const enableSoundEffect = data.data.features.find(feature => feature.name === 'acc-setting-general-settings')?.features
@@ -466,6 +475,7 @@
                 }
             },
             onMounted(props, state) {
+
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                 const targetNode = this.$('.tp-talk-card');
 
@@ -524,6 +534,11 @@
             },
 
             onUpdated() {
+                // if (document) {
+                //     document.querySelector(".tp-lang-modal-icon").style.display = 'none';
+                //     document.querySelector(".tp-accessibility").style.display = 'none';
+                // }
+
                 if (this.state.enableColor2) {
                     this.makeGradiant();
                 }

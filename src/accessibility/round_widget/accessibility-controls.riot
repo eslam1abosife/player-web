@@ -7,8 +7,8 @@
                     class="accessibility-item {feature.activeState ? 'active' : ''}" key="{feature.id}"
                     id="{feature.id}" onclick="{(e) => handleFeature(e, feature)}" style="{getStyle(index)}">
                     <div class="inner-item rounded-4 d-flex flex-column align-items-center">
-                        <div class="tp-wrapper-icon">
-                            <img class="feature-img" style="{getImageStyle(index)}"
+                        <div class="tp-wrapper-icon" style="{getImageStyle(index)}">
+                            <img class="feature-img" style="{feature.states[feature.activeState].imgStyle}"
                                 src="{window.tamkin_src_base+feature.states[feature.activeState].image}" alt="">
                         </div>
                     </div>
@@ -86,6 +86,7 @@
     <script>
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
+        import { Color, Solver } from '/src/player_files/accessibility/image_color.js';
 
         import tinycolor from "tinycolor2";
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot';
@@ -244,38 +245,66 @@
                 let addedClassesJoined = classes.join(' ');
                 $(addedClassesSelector).removeClass(addedClassesJoined);
             },
+            hexToRgb(hex) {
+                const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+                hex = hex.replace(shorthandRegex, (m, r, g, b) => {
+                    return r + r + g + g + b + b;
+                });
+
+                const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result
+                    ? [
+                        parseInt(result[1], 16),
+                        parseInt(result[2], 16),
+                        parseInt(result[3], 16),
+                    ]
+                    : null;
+            },
+            applyFilters() {
+                const hex = document.getElementById('tamkinPlayerApp').style.getPropertyValue('--tp-primary');
+                const rgb = this.hexToRgb(hex);
+                let fin;
+                if (rgb && rgb.length === 3) {
+                    const color = new Color(rgb[0], rgb[1], rgb[2]);
+                    const solver = new Solver(color);
+                    const result = solver.solve();
+
+                    fin = result.filter;
+                }
+                return fin;
+            },
             onBeforeMount(props, state) {
                 window.accFeatures = [
                     {
                         id: 'acc-addons-main-menu-tamkin-player', activeState: 0, states: [
                             { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
-                            { title: 'Tamkin Player', image: '/images/tamkin-player-0.svg', addedClass: '', },
+                            { title: 'Tamkin Player', imgStyle: this.applyFilters(), image: '/images/tamkin-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-media-player', activeState: 0, states: [
                             { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
-                            { title: 'Media Player', image: '/images/media-player-0.svg', addedClass: '', },
+                            { title: 'Media Player', imgStyle: this.applyFilters(), image: '/images/media-player-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-screen-reader', activeState: 0, states: [
                             { title: 'Screen Reader', image: '/images/screen-reader-0.svg', addedClass: '', },
-                            { title: 'Read Normal', image: '/images/screen-reader-1.svg', addedClass: '', },
-                            { title: 'Read Fast', image: '/images/screen-reader-2.svg', addedClass: '', },
-                            { title: 'Read Slow', image: '/images/screen-reader-3.svg', addedClass: '', },
+                            { title: 'Read Normal', imgStyle: this.applyFilters(), image: '/images/screen-reader-1.svg', addedClass: '', },
+                            { title: 'Read Fast', imgStyle: this.applyFilters(), image: '/images/screen-reader-2.svg', addedClass: '', },
+                            { title: 'Read Slow', imgStyle: this.applyFilters(), image: '/images/screen-reader-3.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-voice-navigation', activeState: 0, states: [
                             { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
-                            { title: 'Voice Navigation', image: '/images/voice-navigation-0.svg', addedClass: '', },
+                            { title: 'Voice Navigation', imgStyle: this.applyFilters(), image: '/images/voice-navigation-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-dictionary', activeState: 0, states: [
                             { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
-                            { title: 'Dictionary', image: '/images/dictionary-0.svg', addedClass: '', },
+                            { title: 'Dictionary', imgStyle: this.applyFilters(), image: '/images/dictionary-0.svg', addedClass: '', },
                         ]
                     },
                     {
@@ -289,41 +318,41 @@
                     {
                         id: 'acc-addons-main-menu-smart-contrast', activeState: 0, states: [
                             { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
-                            { title: 'Smart Contrast', image: '/images/smart-contrast-0.svg', addedClass: '', },
+                            { title: 'Smart Contrast', imgStyle: this.applyFilters(), image: '/images/smart-contrast-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-tooltip', activeState: 0, states: [
                             { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
-                            { title: 'Tooltip', image: '/images/tooltip-0.svg', addedClass: '', },
+                            { title: 'Tooltip', imgStyle: this.applyFilters(), image: '/images/tooltip-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-page-structure', activeState: 0, states: [
                             { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
-                            { title: 'Page Structure', image: '/images/page-structure-0.svg', addedClass: '', },
+                            { title: 'Page Structure', imgStyle: this.applyFilters(), image: '/images/page-structure-0.svg', addedClass: '', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-pause-animation', activeState: 0, states: [
                             { title: 'Pause Animation', image: '/images/pause-animation-0.svg', addedClass: '', },
-                            { title: 'Play Animation', image: '/images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
+                            { title: 'Play Animation', imgStyle: this.applyFilters(), image: '/images/pause-animation-1.svg', addedClass: 'tp-pause-animation-1', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-dyslexia', activeState: 0, states: [
                             { title: 'Dyslexia Friendly', image: '/images/df-0.svg', addedClass: '', },
-                            { title: 'Dyslexia Friendly', image: '/images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
-                            { title: 'Legible Fonts', image: '/images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
+                            { title: 'Dyslexia Friendly', imgStyle: this.applyFilters(), image: '/images/df-1.svg', addedClass: 'tp-dyslexia-friendly-1', },
+                            { title: 'Legible Fonts', imgStyle: this.applyFilters(), image: '/images/df-2.svg', addedClass: 'tp-dyslexia-friendly-2', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-cursor', activeState: 0, states: [
                             { title: 'Cursor', image: '/images/cursor-0.svg', addedClass: '', },
-                            { title: 'White Big Cursor', image: '/images/cursor-1.svg', addedClass: 'tp-cursor-1', },
-                            { title: 'Black Big Cursor', image: '/images/cursor-2.svg', addedClass: 'tp-cursor-2', },
-                            { title: 'Reading Mask', image: '/images/cursor-3.svg', addedClass: '', },
-                            { title: 'Reading Guide', image: '/images/cursor-4.svg', addedClass: '', },
+                            { title: 'White Big Cursor', imgStyle: this.applyFilters(), image: '/images/cursor-1.svg', addedClass: 'tp-cursor-1', },
+                            { title: 'Black Big Cursor', imgStyle: this.applyFilters(), image: '/images/cursor-2.svg', addedClass: 'tp-cursor-2', },
+                            { title: 'Reading Mask', imgStyle: this.applyFilters(), image: '/images/cursor-3.svg', addedClass: '', },
+                            { title: 'Reading Guide', imgStyle: this.applyFilters(), image: '/images/cursor-4.svg', addedClass: '', },
                         ]
                     },
                     {
@@ -337,54 +366,54 @@
                     {
                         id: 'acc-addons-main-menu-text-spacing', activeState: 0, states: [
                             { title: 'Text Spacing', image: '/images/text-spacing-0.svg', addedClass: '', },
-                            { title: 'Light Spacing', image: '/images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
-                            { title: 'Moderate Spacing', image: '/images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
-                            { title: 'Heavy Spacing', image: '/images/text-spacing-3.svg', addedClass: 'tp-spacing-3', },
+                            { title: 'Light Spacing', imgStyle: this.applyFilters(), image: '/images/text-spacing-1.svg', addedClass: 'tp-spacing-1', },
+                            { title: 'Moderate Spacing', imgStyle: this.applyFilters(), image: '/images/text-spacing-2.svg', addedClass: 'tp-spacing-2', },
+                            { title: 'Heavy Spacing', imgStyle: this.applyFilters(), image: '/images/text-spacing-3.svg', addedClass: 'tp-spacing-3', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-line-height', activeState: 0, states: [
                             { title: 'Line Height', image: '/images/line-height-0.svg', addedClass: '', },
-                            { title: 'Line Height(1.5x)', image: '/images/line-height-1.svg', addedClass: 'tp-line-height-1', },
-                            { title: 'Line Height(1.75x)', image: '/images/line-height-2.svg', addedClass: 'tp-line-height-2', },
-                            { title: 'Line Height(2x)', image: '/images/line-height-3.svg', addedClass: 'tp-line-height-3', },
+                            { title: 'Line Height(1.5x)', imgStyle: this.applyFilters(), image: '/images/line-height-1.svg', addedClass: 'tp-line-height-1', },
+                            { title: 'Line Height(1.75x)', imgStyle: this.applyFilters(), image: '/images/line-height-2.svg', addedClass: 'tp-line-height-2', },
+                            { title: 'Line Height(2x)', imgStyle: this.applyFilters(), image: '/images/line-height-3.svg', addedClass: 'tp-line-height-3', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-text-align', activeState: 0, states: [
                             { title: 'Text Align', image: '/images/text-align-0.svg', addedClass: '', },
-                            { title: 'Left Align', image: '/images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
-                            { title: 'Right Align', image: '/images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
-                            { title: 'Center Align', image: '/images/text-align-3.svg', addedClass: 'tp-class-added tp-text-align-3', },
-                            { title: 'Justify Align', image: '/images/text-align-4.svg', addedClass: 'tp-class-added tp-text-align-4', },
+                            { title: 'Left Align', imgStyle: this.applyFilters(), image: '/images/text-align-1.svg', addedClass: 'tp-class-added tp-text-align-1', },
+                            { title: 'Right Align', imgStyle: this.applyFilters(), image: '/images/text-align-2.svg', addedClass: 'tp-class-added tp-text-align-2', },
+                            { title: 'Center Align', imgStyle: this.applyFilters(), image: '/images/text-align-3.svg', addedClass: 'tp-class-added tp-text-align-3', },
+                            { title: 'Justify Align', imgStyle: this.applyFilters(), image: '/images/text-align-4.svg', addedClass: 'tp-class-added tp-text-align-4', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-bigger-text', activeState: 0, states: [
                             { title: 'Bigger Text', image: '/images/bigger-text-0.svg', addedClass: '', },
-                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
-                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
-                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
-                            { title: 'Bigger Text', image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-highlight-links', activeState: 0, states: [
                             { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: '', },
-                            { title: 'Highlight Links', image: '/images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
+                            { title: 'Highlight Links', imgStyle: this.applyFilters(), image: '/images/highlight-links-0.svg', addedClass: 'tp-highlight-links-1', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-hide-images', activeState: 0, states: [
                             { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: '', },
-                            { title: 'Hide Images', image: '/images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
+                            { title: 'Hide Images', imgStyle: this.applyFilters(), image: '/images/hide-images-0.svg', addedClass: 'tp-hide-images-1', },
                         ]
                     },
                     {
                         id: 'acc-addons-main-menu-reading-mode', activeState: 0, states: [
                             { title: 'Reading Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
-                            { title: 'Light Mode', image: '/images/reading-mode-0.svg', addedClass: '', },
-                            { title: 'Dark Mode', image: '/images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
+                            { title: 'Light Mode', imgStyle: this.applyFilters(), image: '/images/reading-mode-0.svg', addedClass: '', },
+                            { title: 'Dark Mode', imgStyle: this.applyFilters(), image: '/images/reading-mode-0.svg', addedClass: 'tp-dark-reading-mode', },
                         ]
                     },
                 ];
@@ -468,13 +497,15 @@
                 // activate and deactivate tamkinPlayer feature if player is opened or closed without using acc sidebar
                 var $this = this
                 document.addEventListener('tamkinPlayerStateChanged', function (e) {
-                    let open = e.detail.state;
-                    let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tamkin-player');
-                    if (open) {
-                        tamkinPlayerAccFeature.activeState = 1;
-                    } else {
-                        tamkinPlayerAccFeature.activeState = 0;
-                    }
+
+                    // let open = e.detail.state;
+                    // let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tamkin-player');
+
+                    // if (open) {
+                    //     tamkinPlayerAccFeature.activeState = 1;
+                    // } else {
+                    //     tamkinPlayerAccFeature.activeState = 0;
+                    // }
                     $this.update();
                 });
                 // event subscription

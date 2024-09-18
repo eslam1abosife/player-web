@@ -22,8 +22,7 @@
 }
 
 .highlight {
-  background-color: var(--tp-primary-grad) !important;
-  color: #fff;
+  background-color: #d0f0fd !important;
 }
 
 .high-contrast * {
@@ -31,37 +30,41 @@
   color: #fff !important;
 }
 
-.overlay {
+.skeleton {
+  display: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder {
+  position: relative;
+  background-color: #fff;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+.placeholder::before {
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 5000;
-}
-
-.spinner {
-  width: 33px;
-  height: 33px;
-  border: 3.91px solid transparent;
-  border-top-color: var(--tp-primary);
-  border-right-color: var(--tp-primary);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  background-origin: border-box;
-  background-clip: border-box;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
 }

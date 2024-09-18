@@ -1,9 +1,11 @@
 <language-widget>
 
-    <div>
+    <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
-            <div class="accessibility-icon-container-lang" if="{props.langModeIcon}">
-                <div class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}" onclick="{showSideLang}">
+            <div class="accessibility-icon-container-lang">
+
+                <div if="{props.langModeIcon}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}"
+                    onclick="{showSideLang}">
                     <div class="iconCode" if="{props.langModeIcon == 'option2'}">
                         {activeLang()?.language_code}
                     </div>
@@ -83,7 +85,28 @@
 
                         <div class=" list-group" if="{ state.filteredLanguages.length == 0}">
                             <div class="noDataFound" id="noDataFound">
-                                <img class="nodata" src="{window.tamkin_src_base+'/images/noData.svg'}" alt="noData">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="31" height="33" viewBox="0 0 31 33"
+                                    fill="none">
+                                    <g clip-path="url(#clip0_5_16)">
+                                        <path
+                                            d="M0.29352 30.7591L8.29738 22.6292C6.20142 20.2786 4.9136 17.1699 4.9136 13.7491C4.91461 6.43136 10.7538 0.5 17.9573 0.5C25.1608 0.5 31 6.43136 31 13.7491C31 21.0668 25.1608 26.9982 17.9573 26.9982C14.8449 26.9982 11.9902 25.887 9.74795 24.0395L1.71304 32.2014C1.32154 32.5995 0.685934 32.5995 0.294432 32.2014C0.201311 32.1075 0.127296 31.9954 0.0767347 31.8716C0.0261747 31.7478 8.60338e-05 31.6148 2.03136e-07 31.4804C-8.37202e-05 31.3461 0.0258371 31.2131 0.0762407 31.0892C0.126644 30.9653 0.200516 30.8531 0.29352 30.7591ZM17.9573 24.9598C24.0523 24.9598 28.9932 19.9406 28.9932 13.7491C28.9932 7.55762 24.0523 2.53845 17.9573 2.53845C11.8623 2.53845 6.92142 7.55762 6.92142 13.7491C6.92142 19.9406 11.8623 24.9598 17.9573 24.9598Z"
+                                            fill="#5E6175" />
+                                        <path
+                                            d="M26.5 14C26.5 9.30558 22.6944 5.5 18 5.5C13.3056 5.5 9.5 9.30558 9.5 14C9.5 18.6944 13.3056 22.5 18 22.5C22.6944 22.5 26.5 18.6944 26.5 14Z"
+                                            fill="white" />
+                                        <path
+                                            d="M26.5 14C26.5 9.30558 22.6944 5.5 18 5.5C13.3056 5.5 9.5 9.30558 9.5 14C9.5 18.6944 13.3056 22.5 18 22.5C22.6944 22.5 26.5 18.6944 26.5 14Z"
+                                            stroke="#5E6175" />
+                                        <path
+                                            d="M22.2405 10.0038C22.0811 9.8444 21.8649 9.75488 21.6396 9.75488C21.4142 9.75488 21.198 9.8444 21.0386 10.0038L18.2396 12.8028L15.4405 10.0038C15.2802 9.84892 15.0655 9.76324 14.8426 9.76518C14.6197 9.76711 14.4066 9.85651 14.249 10.0141C14.0914 10.1717 14.002 10.3849 14 10.6078C13.9981 10.8306 14.0838 11.0453 14.2386 11.2057L17.0377 14.0047L14.2386 16.8038C14.0838 16.9641 13.9981 17.1788 14 17.4016C14.002 17.6245 14.0914 17.8377 14.249 17.9953C14.4066 18.1529 14.6197 18.2423 14.8426 18.2442C15.0655 18.2462 15.2802 18.1605 15.4405 18.0057L18.2396 15.2066L21.0386 18.0057C21.1989 18.1605 21.4136 18.2462 21.6365 18.2442C21.8594 18.2423 22.0726 18.1529 22.2302 17.9953C22.3877 17.8377 22.4771 17.6245 22.4791 17.4016C22.481 17.1788 22.3953 16.9641 22.2405 16.8038L19.4415 14.0047L22.2405 11.2057C22.3999 11.0463 22.4894 10.8301 22.4894 10.6047C22.4894 10.3793 22.3999 10.1631 22.2405 10.0038Z"
+                                            fill="var(--tp-primary)" />
+                                    </g>
+                                    <defs>
+                                        <clipPath id="clip0_5_16">
+                                            <rect width="31" height="33" fill="white" />
+                                        </clipPath>
+                                    </defs>
+                                </svg>
                                 <h3>No Results Found </h3>
                                 <p>Please check your spelling and try again.</p>
                             </div>
@@ -125,13 +148,13 @@
 
                 getTopVar(type) {
                     if (type === 'full-widget') {
-                        return `top: calc(var(--tp-accessibility-top) - 100px);`;
+                        return `top: calc(var(--tp-accessibility-top) - var(--tp-accessibility-icon-height) - 24px);`;
                     } else if (type === 'mini-widget') {
-                        return `top: calc(var(--tp-accessibility2-top) - 100px);`;
+                        return `top: calc(var(--tp-accessibility2-top) - var(--tp-accessibility-icon-height) - 24px);`;
                     } else if (type === 'minuscule-widget') {
-                        return `top: calc(var(--tp-accessibility3-top) - 100px);`;
+                        return `top: calc(var(--tp-accessibility3-top) - var(--tp-accessibility-icon-height) - 24px);`;
                     } else {
-                        return `top: calc(var(--tp-accessibility4-top) - 100px);`;
+                        return `top: calc(var(--tp-accessibility4-top) - var(--tp-accessibility-icon-height) - 24px);`;
                     }
                 },
 
@@ -254,6 +277,24 @@
 
                     }
                 },
+                sidebarIsHidden() {
+                    const hideUntil = localStorage.getItem('tpAccHideUntil');
+                    const hide = localStorage.getItem('tpSidebarPosition')
+                    if (hide === 'hide') {
+                        return true
+                    }
+
+                    if (!hideUntil) {
+                        return false;
+                    } else {
+                        if (new Date() < new Date(hideUntil)) {
+                            return true;
+                        } else {
+                            localStorage.removeItem('tpAccHideUntil');
+                            return false;
+                        }
+                    }
+                },
 
 
             }
@@ -262,25 +303,27 @@
         <style>
             .tp-lang-modal-icon {
                 position: fixed;
-                right: 0;
+                right: -100%;
+                transition: right 0.7s;
                 cursor: pointer;
-                z-index: 1041;
+                z-index: 1045;
             }
 
             .accessibility-icon-container-lang.ltr .tp-lang-modal-icon {
-                left: 0;
+                left: -100%;
                 right: auto;
+                transition: left 0.7s;
             }
 
             .tp-accessibility-lang {
                 position: fixed;
-                top: 0%;
+                top: 0;
                 right: -100%;
                 width: 350px;
-                z-index: 1042;
+                z-index: 4000;
                 height: 100vh;
                 background-color: #FFF;
-                transition: all 0.7s;
+                transition: right 0.7s;
                 border-radius: 8px;
             }
 
@@ -291,17 +334,17 @@
             }
 
             .tp-accessibility-lang.active {
-                right: 0px;
+                right: 0;
             }
 
             .tp-accessibility-lang.ltr {
-                transition: all 0.7s;
+                left: -100%;
+                right: auto;
+                transition: left 0.7s;
             }
 
             .tp-accessibility-lang.ltr.active {
                 left: 0px;
-                right: auto;
-                transition: all 0.7s;
             }
 
             .tp-accessibility-lang-header {
@@ -428,11 +471,12 @@
             }
 
             #languages-box .list-group-item.active::before {
-                content: "";
+                content: "✓";
                 position: absolute;
                 right: 24px;
                 top: 14px;
                 width: 24px;
+                color: var(--tp-primary);
                 height: 24px;
                 background-size: contain;
                 background-repeat: no-repeat;

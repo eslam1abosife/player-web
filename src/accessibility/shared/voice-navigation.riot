@@ -20,10 +20,43 @@
                         or click on microphone
                         to continue!
                 </p>
-                <img src="{window.tamkin_src_base+'/images/addvoice.svg'}" onclick="{updateShowDetails}"
-                    if="{state.showDetails==false}" alt="add">
-                <img src="{window.tamkin_src_base+'/images/minvoice.svg'}" onclick="{updateHideDetails}"
-                    if="{state.showDetails==true}" alt="min">
+
+                <svg if="{state.showDetails==false}" onclick="{updateShowDetails}" xmlns="http://www.w3.org/2000/svg"
+                    width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <g clip-path="url(#clip0_3_9)">
+                        <path
+                            d="M31.5 16C31.5 7.43959 24.5604 0.5 16 0.5C7.43959 0.5 0.5 7.43959 0.5 16C0.5 24.5604 7.43959 31.5 16 31.5C24.5604 31.5 31.5 24.5604 31.5 16Z"
+                            fill="var(--tp-primary)" stroke="#E0E5F3" />
+                        <path
+                            d="M14.8359 8.85434C14.8359 8.3825 15.2184 8 15.6903 8C16.1621 8 16.5446 8.3825 16.5446 8.85434V23.1457C16.5446 23.6175 16.1621 24 15.6903 24C15.2184 24 14.8359 23.6175 14.8359 23.1457V8.85434Z"
+                            fill="white" />
+                        <path
+                            d="M8 16.0002C8 15.5093 8.39797 15.1113 8.88889 15.1113H22.4892C22.9801 15.1113 23.3781 15.5093 23.3781 16.0002C23.3781 16.4911 22.9801 16.8891 22.4892 16.8891H8.88889C8.39797 16.8891 8 16.4911 8 16.0002Z"
+                            fill="white" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_3_9">
+                            <rect width="32" height="32" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+                <svg onclick="{updateHideDetails}" if="{state.showDetails==true}" xmlns="http://www.w3.org/2000/svg"
+                    width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <g clip-path="url(#clip0_4_13)">
+                        <path
+                            d="M31.5 16C31.5 7.43959 24.5604 0.5 16 0.5C7.43959 0.5 0.5 7.43959 0.5 16C0.5 24.5604 7.43959 31.5 16 31.5C24.5604 31.5 31.5 24.5604 31.5 16Z"
+                            fill="var(--tp-primary)" stroke="#E0E5F3" />
+                        <path
+                            d="M8 16.0002C8 15.5093 8.39797 15.1113 8.88889 15.1113H22.4892C22.9801 15.1113 23.3781 15.5093 23.3781 16.0002C23.3781 16.4911 22.9801 16.8891 22.4892 16.8891H8.88889C8.39797 16.8891 8 16.4911 8 16.0002Z"
+                            fill="white" />
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_4_13">
+                            <rect width="32" height="32" fill="white" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
                 <img src="{window.tamkin_src_base+'/images/closebtn.svg'}" onclick="{closeVoiceNavigation}" alt="Close">
             </div>
         </div>
@@ -541,7 +574,8 @@
             bottom: 35px;
         }
 
-        #voice-nav-modal img {
+        #voice-nav-modal img,
+        #voice-nav-modal svg {
             cursor: pointer;
         }
 
@@ -598,7 +632,7 @@
             }
 
             50% {
-                box-shadow: 0 0 10px 7px rgba(53, 192, 180, 0.8);
+                box-shadow: 0 0 10px 7px rgba(var(--tp-primary), 0.8);
             }
 
             100% {
