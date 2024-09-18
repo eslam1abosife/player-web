@@ -278,7 +278,7 @@
                 hearts: hearts,
                 loading: loading,
                 twohand: twohand,
-                accessibility_type: 'full-widget',
+                accessibility_type: '',
                 showLang: false,
                 languageFeatures: {},
                 enabledFeatures: [],
@@ -330,8 +330,8 @@
                                 find(feature => feature.name === "acc-customize-button-type-button-shape").tamkin_option_item_values
                                 .find(el => el.value == data.data.features.find(feature => feature.name === 'acc-customize-button-type').features.
                                     find(feature => feature.name === "acc-customize-button-type-button-shape").value).icon),
-                            // accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
-                            //     find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
+                            accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
+                                find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
 
 
