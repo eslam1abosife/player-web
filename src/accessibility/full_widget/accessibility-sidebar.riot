@@ -4,8 +4,8 @@
 
         <!-- header -->
         <div
-            class="tp-accessibility-sidebar-header text-white tp-bg-primary border-bottom p-4 d-flex align-items-center justify-content-between">
-            <p class="font-18 font-w600 mb-0">
+            class="tp-accessibility-sidebar-header text-white border-bottom p-4 d-flex align-items-center justify-content-between">
+            <p class="font-16 font-w600 mb-0">
                 Accessibility Menu (CTRL+U)
             </p>
             <a class="tp-accessibility-sidebar-close rounded-circle d-block" href="javascript:void(0)"
@@ -36,6 +36,54 @@
                 <div class="col-6 px-1">
                     <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
                 </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="placeholder rounded-2 w-100 mt-3" style="height: 100px;"></div>
+                </div>
             </div>
 
         </div>
@@ -45,10 +93,10 @@
         <!-- body -->
         <div class="tp-accessibility-sidebar-body tp-style-scroll">
 
-            <div class="mx-3 mt-3">
+            <div class=" mt-2">
                 <div id="tp-accordion">
-                    <!-- languages -->
-                    <div if='{languageTranslationActive()}' class="bg-white rounded-4 mb-2">
+                    <!-- languages    -->
+                    <div if='{languageTranslationActive()}' class="bg-white mx-2 rounded-4">
                         <a class="btn px-3 py-2 d-flex align-items-center justify-content-between"
                             data-bs-toggle="collapse" id="g-lang-active" href="#collapseLang">
                             <div class="notranslate d-flex g-lang-inside">
@@ -76,7 +124,8 @@
                     </div>
                     <div if='{languageTranslationActive()}' id="collapseLang"
                         style="max-height: 350px;overflow-y: auto;"
-                        class="no-style-scroll collapse rounded-4 bg-white py-3 mb-4" data-bs-parent="#tp-accordion">
+                        class="no-style-scroll collapse rounded-4 bg-white py-3 mt-2 mx-2"
+                        data-bs-parent="#tp-accordion">
 
                         <div class="form-group mb-3 px-3" id="tp-search-gp">
                             <label for="tp-search"><img class="h-25px"
@@ -99,7 +148,8 @@
                             <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.language_code}"
                                 key="{lang.language_code}" href="javascript:void(0)"
                                 onclick="{(e) => changeLanguage(e, lang)}"
-                                class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                class="{(activeLang())?.language_code && lang.language_code==(activeLang()).language_code?'active':''} px-4 
+                                list-group-item list-group-item-action d-flex justify-content-between align-items-center">
                                 <div class="d-flex g-lang-inside">
                                     <div class="rounded-circle tp-icon text-center"
                                         if="{state.langModeIcon == 'option2'}">
@@ -125,7 +175,7 @@
                         if='{accessibilityProfilesActive()}'></accessibility-profiles>
                 </div>
                 <!-- XL -->
-                <div if='{oversizedWidgetActive()}' class="bg-white rounded-4 mb-3">
+                <div if='{oversizedWidgetActive()}' class="bg-white rounded-4 mx-2 mt-2">
                     <div class="px-3 py-2 d-flex align-items-center justify-content-between">
                         <span class="px-2 font-16 font-w400 mb-0 align-content-center">XL oversized widget</span>
                         <ul class="nav nav-pills" id="xlTabs" style="flex-wrap: nowrap" role="tablist">
@@ -146,9 +196,9 @@
                     sidebarPosition="{state.sidebarPosition}" cols="{state.gridColumns}">
                 </accessibility-controls>
 
-                <div if="{widgetPositionActive()}">
+                <div if="{widgetPositionActive()}" class="mt-2 mx-2">
                     <div id="tp-accordion-position">
-                        <div class="bg-white rounded-4 mb-2">
+                        <div class="bg-white rounded-4">
                             <a id="hideshow" onclick="{(e) => HidePostion(e)}"
                                 class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between"
                                 data-bs-toggle="collapse" href="#collapsePosition">
@@ -205,7 +255,7 @@
                             </div>
                         </div>
                     </div>
-                    <div if="{state.sidebarPosition === 'hide'}" id="tp-accordion-hide">
+                    <div if="{state.sidebarPosition === 'hide'}" id="tp-accordion-hide mt-2">
                         <div id="collapseHide" class="collapse show rounded-4 bg-white py-3"
                             data-bs-parent="#tp-accordion-hide">
                             <div class="list-group list-group-flush">
@@ -270,7 +320,8 @@
             </div>
         </div>
         <!-- footer -->
-        <div class="tp-accessibility-sidebar-footer" style="background-image: url('./images/acc-side-footer-bg.svg')">
+        <div class="tp-accessibility-sidebar-footer mt-2"
+            style="background-image: url('./images/acc-side-footer-bg.svg')">
             <div class="d-flex align-items-center justify-content-between py-2 px-3">
                 <a class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
                     target="_blank">
@@ -714,6 +765,7 @@
                     setTimeout(() => {
                         this.activateLanguage(lang);
                     }, 1500);
+
                 }
             },
             onMounted(props, state) {
@@ -750,8 +802,6 @@
                     activeLanguage = active_lang;
                 }
 
-
-
                 // set lang as active and deactivate others
                 this.state.filteredLanguages.forEach(function (l) { if (l.active) { l.active = false } });
                 if (activeLanguage) {
@@ -779,6 +829,7 @@
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                     }
                 }, 500);
+
             },
             onUpdated(props, state) {
 
@@ -820,7 +871,6 @@
                         if (!$('html').hasClass('translated-rtl') && !$('html').hasClass('translated-ltr')) {
                             $(e.target).trigger('click');
                         }
-
                         this.activateLanguage(lang);
                     }, 1500);
 

@@ -1,7 +1,6 @@
 <accessibility-controls>
     <div class="rounded-4 cards-container">
-        <div class="d-flex flex-wrap">
-
+        <div class="d-flex flex-wrap mx-1">
             <!-- dynamic -->
             <div each="{feature in state.features}"
                 class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
@@ -14,7 +13,7 @@
                     </div>
                     <span
                         class="feature-title font-12 font-w500 mt-1 align-content-center text-center">{feature.states[feature.activeState].title}</span>
-                    <div class="feature-levels">
+                    <div class="feature-levels mt-1">
                         <div>
                             <span each="{(state, index) in feature.states}" key="{index}"
                                 if="{index && feature.activeState && feature.states.length > 2}"
@@ -33,9 +32,9 @@
     <p id="speedMode" style="display: none;">Tamkeen screen reader speed mode is enabled.</p>
     <p id="normalMode" style="display: none;">Tamkeen screen reader normal mode is enabled.</p>
 
-    <div class=" resetACC" if="{props.widget_type == 'full_widget' || props.widget_type == 'mini_widget'}">
-        <button onclick="{resetAccessibilitySettings}"
-            class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 d-flex align-items-center font-14 font-w500 w-100 h-40px">
+    <div class="mt-2 mx-2 resetACC" if="{props.widget_type == 'full_widget' || props.widget_type == 'mini_widget'}">
+        <button onclick="{resetAccessibilitySettingsandlocalStorage}"
+            class="btn btn-primary tp-bg-primary border-0 btn-sm rounded-4 d-flex align-items-center justify-content-center font-14 font-w500 w-100 h-40px">
             <svg class="h-20px me-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
                 <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84">
                     <path
@@ -170,16 +169,27 @@
                     window.closePlayer();
                 }
             },
+            resetAccessibilitySettingsandlocalStorage() {
+                localStorage.removeItem('tpSidebarPosition');
+                this.resetAccessibilitySettings();
+            },
             resetAccessibilitySettings() {
 
-                localStorage.removeItem('tpSidebarPosition');
-
-                if (this.props.sidebarPosition === 'left' && localStorage.getItem('tpSidebarPosition') == 'left') {
+                if (localStorage.getItem('tpSidebarPosition') == 'left') {
+                    // $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
+                    // $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
+                    $('#tamkinPlayerApp #tp-accessibility2-sidebar').addClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+
                 } else {
+                    // $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
+                    // $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
+                    $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('ltr');
                 }
 
                 this.state.features.map(feature => feature.activeState = 0)
@@ -352,10 +362,10 @@
                     {
                         id: 'acc-addons-main-menu-bigger-text', activeState: 0, states: [
                             { title: 'Bigger Text', image: '/images/bigger-text-0.svg', addedClass: '', },
-                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-1', },
-                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-2', },
-                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-3', },
-                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-1.svg', addedClass: 'tp-bigger-text-4', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-0.svg', addedClass: 'tp-bigger-text-1', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-0.svg', addedClass: 'tp-bigger-text-2', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-0.svg', addedClass: 'tp-bigger-text-3', },
+                            { title: 'Bigger Text', imgStyle: this.applyFilters(), image: '/images/bigger-text-0.svg', addedClass: 'tp-bigger-text-4', },
                         ]
                     },
                     {
@@ -473,7 +483,7 @@
                     window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
                     // deactivate page structure feature on modal hide
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
-                        $('#tp-feature-page-structure').trigger('click');
+                        $('#acc-addons-main-menu-page-structure').trigger('click');
                     })
 
 
@@ -573,10 +583,11 @@
             },
             onUpdated(props, state) {
                 let hasActiveFeature = state.features.some(feature => feature.activeState);
-                if (hasActiveFeature)
-                    $('.accessibility-icon-container .tp-accessibility').addClass('active');
-                else
-                    $('.accessibility-icon-container .tp-accessibility').removeClass('active');
+                if (hasActiveFeature) {
+
+                    $('.accessibility-icon-container-widget1 .tp-accessibility').addClass('active');
+                } else
+                    $('.accessibility-icon-container-widget1 .tp-accessibility').removeClass('active');
             },
             resetAndAddNewClasses($affectedEl, feature) {
                 // remove all classes (reset)
@@ -954,25 +965,29 @@
                         level: 'AA',
                     });
 
-                    if (activeState === 1 && !readable) {
-                        if (!element.dataset.originalColor) {
-                            element.dataset.originalColor = oldcolor;
-                        }
-                        element.style.color = tinycolor(color).darken(60).toString();
-                    } else if (activeState === 0 && element.dataset.originalColor) {
+                    // Save original color once, if not already saved
+                    if (!element.dataset.originalColor) {
+                        element.dataset.originalColor = oldcolor;
+                    }
+
+                    if (activeState === 0 && element.dataset.originalColor) {
+                        console.log("eleme", element, element.dataset.originalColor);
+
                         element.style.color = element.dataset.originalColor;
                         delete element.dataset.originalColor;
+                    } else if (activeState === 1 && !readable) {
+                        element.style.color = tinycolor(color).darken(60).toString();
                     }
                 }
 
-                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
+                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"]), .active:not([hidden]):not([type="hidden"])');
                 elements.forEach((element) => {
-                    if (element.offsetParent !== null) { // Check if the element is visible
+                    if (element.offsetParent !== null) {
                         suggestNewColor(element, feature.activeState);
                     }
                 });
-            }
-            ,
+            },
+
 
             tooltip(e, feature) {
             },
@@ -1056,7 +1071,7 @@
                 window.pageStructureModalBs.show();
             },
             pageStructure(e, feature) {
-                let $el = $('#tamkinPlayerApp #tp-feature-page-structure');
+                let $el = $('#tamkinPlayerApp #acc-addons-main-menu-page-structure');
                 if (feature.activeState) {
                     this.pageStructureHandler();
                 }
@@ -1223,22 +1238,14 @@
     </script>
 
     <style>
-        /* .accessibility-item:nth-child(even) {
-            padding-inline-start: 4px;
-        }
-
-        .accessibility-item:nth-child(odd) {
-            padding-inline-end: 4px;
-        } */
-
         .accessibility-item {
             cursor: pointer;
-            margin-bottom: 4px;
+            margin-top: 8px;
         }
 
         .accessibility-item.col-4,
         .accessibility-item.col-6 {
-            padding: 0px 2px;
+            padding: 0px 4px;
         }
 
         .accessibility-item .inner-item {
@@ -1290,7 +1297,7 @@
 
         .accessibility-item .feature-levels {
             position: absolute;
-            bottom: 8px;
+            bottom: 3px;
         }
 
         .accessibility-item .feature-levels>div {
@@ -1298,9 +1305,8 @@
         }
 
         .accessibility-item.active .feature-levels>div {
-            /* padding-top: 12px;*/
             display: flex;
-            justify-content: space-between;
+            justify-content: space-evenly;
             align-items: center;
             width: 80px;
         }

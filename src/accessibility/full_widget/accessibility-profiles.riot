@@ -1,5 +1,5 @@
 <accessibility-profiles>
-    <div class="bg-white rounded-4 mb-2">
+    <div class="bg-white rounded-4 mx-2 mt-2">
         <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse"
             href="#collapseProfile">
             <div class="d-flex">
@@ -14,7 +14,7 @@
             </div>
         </a>
     </div>
-    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mb-4" data-bs-parent="#tp-accordion">
+    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mx-2 mt-2" data-bs-parent="#tp-accordion">
         <div class="d-flex flex-wrap">
             <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}"
                 id="profile-{profile.name}" onclick="{() => activateProfile(profile)}">
@@ -175,9 +175,8 @@
                 // reset all first
                 this.triggerEvent('resetAccessibility');
 
-                // the same function of accessibility-controls.riot of reset
+                // // the same function of accessibility-controls.riot of reset
                 if (selectedProfile.active) {
-                    console.log("selectedProfile", selectedProfile);
 
                     selectedProfile.features.forEach(feature => {
                         // trigger click feature.actiedState times

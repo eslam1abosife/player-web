@@ -237,15 +237,14 @@
   color: var(--tp-dark);
 }
 #tamkinPlayerApp #collapseLang .list-group-item.active::before {
-  content: "";
+  content: "✓";
   position: absolute;
+  font-weight: bold;
   right: 24px;
   top: 14px;
   width: 24px;
+  color: var(--tp-primary);
   height: 24px;
-  /* background-image: url('/images/check.svg'); */
-  /* background-image: url('../../files3D/images/check.svg'); */
-  /* background-image: url(./img/check.svg); */
   background-size: contain;
   background-repeat: no-repeat;
 }
@@ -379,7 +378,7 @@
   right: -100%;
   transition: all 0.5s;
   top: var(--tp-accessibility3-top);
-  z-index: 3000;
+  z-index: 1041;
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -448,7 +447,7 @@
   width: var(--tp-accessibility3-sidebar-width);
   /* height: 100vh; */
   height: 100%;
-  z-index: 4000;
+  z-index: 1042;
   /* border-radius: 12px 0 0 12px; */
   background-color: transparent;
   transition: 0.7s;

@@ -2,7 +2,7 @@
 
     <div if="{!sidebarIsHidden() && props.sidebarPosition !== 'hide'}">
         <div>
-            <div class="accessibility-icon-container-lang">
+            <div class="accessibility-icon-container-lang notranslate">
 
                 <div if="{props.langModeIcon}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}"
                     onclick="{showSideLang}">
@@ -58,7 +58,7 @@
                             </span>
                         </div>
                         <hr class="mb-2">
-                        <div if="{ state.filteredLanguages.length}" class=" list-group list-group-flush notranslate">
+                        <div if="{ state.filteredLanguages.length}" class="list-group list-group-flush notranslate">
                             <a each="{(lang, index) in state.filteredLanguages}" id="g-lang-{lang.language_code}"
                                 key="{lang.language_code}" href="javascript:void(0)"
                                 onclick="{(e) => changeLanguage(e, lang)}"
@@ -83,7 +83,7 @@
                             </a>
                         </div>
 
-                        <div class=" list-group" if="{ state.filteredLanguages.length == 0}">
+                        <div class="list-group" if="{ state.filteredLanguages.length == 0}">
                             <div class="noDataFound" id="noDataFound">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="31" height="33" viewBox="0 0 31 33"
                                     fill="none">
@@ -133,6 +133,8 @@
         </div>
         <script>
             import "/src/player_files/accessibility/bootstrap.min.js";
+            import sound from "/src/player_files/audio/open_audio.mp3"
+
             export default {
                 components: {
                 },
@@ -143,7 +145,12 @@
                 },
 
                 showSideLang() {
-                    $("#tp-accessibility-lang").toggleClass("active")
+                    $("#tp-accessibility-lang").toggleClass("active");
+                    const soundeffect = localStorage.getItem("enableSoundEffect");
+                    const audio = new Audio(sound);
+                    if (soundeffect == 1) {
+                        audio.play();
+                    }
                 },
 
                 getTopVar(type) {
@@ -181,7 +188,15 @@
                 onMounted(props, state) {
 
                     $('body > *:not(#tamkinPlayerApp,tamkin-player-sdk, #tamkinPlayerApp *,tamkin-player-sdk *)').on('click', () => {
-                        $("#tp-accessibility-lang").removeClass("active")
+                        if ($("#tp-accessibility-lang").hasClass("active")) {
+
+                            $("#tp-accessibility-lang").removeClass("active")
+                            const soundeffect = localStorage.getItem("enableSoundEffect");
+                            const audio = new Audio(sound);
+                            if (soundeffect == 1) {
+                                audio.play();
+                            }
+                        }
                     });
 
                     // google trans
@@ -236,6 +251,9 @@
                             $(' #tp-accessibility-sidebar').removeClass('rtl');
                         }
                     }, 500);
+
+
+                    localStorage.setItem("lang", activeLanguage.language_code)
                 },
                 onUpdated(props, state) {
 
@@ -243,10 +261,21 @@
                 searchLanguages(e) {
                     let search = $(e.target).val();
                     this.update({ filteredLanguages: this.state.languages.filter(lang => lang.language_name.toLowerCase().includes(search.toLowerCase())) });
+                    this.update();
                 },
                 removeSearchLanguageTrim(e) {
                     $("#tp-search").val('')
                     this.update({ filteredLanguages: this.state.languages })
+
+                    if (this.state.filteredLanguages.length == 0) {
+                        var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
+                        if (selectBox && selectBox.value != localStorage.getItem("lang")) {
+                            // trigger google change translate the website
+                            selectBox.value = localStorage.getItem("lang");
+                            var event = new Event('change', { 'bubbles': true, 'cancelable': true });
+                            selectBox.dispatchEvent(event);
+                        }
+                    }
                 },
                 loadFile(path) {
                     return 'https://tamkin.app' + path;
@@ -304,15 +333,14 @@
             .tp-lang-modal-icon {
                 position: fixed;
                 right: -100%;
-                transition: right 0.7s;
+                transition: 0.4s;
                 cursor: pointer;
-                z-index: 1045;
+                z-index: 1041;
             }
 
             .accessibility-icon-container-lang.ltr .tp-lang-modal-icon {
                 left: -100%;
                 right: auto;
-                transition: left 0.7s;
             }
 
             .tp-accessibility-lang {
@@ -320,10 +348,10 @@
                 top: 0;
                 right: -100%;
                 width: 350px;
-                z-index: 4000;
+                z-index: 1042;
                 height: 100vh;
                 background-color: #FFF;
-                transition: right 0.7s;
+                transition: 0.7s;
                 border-radius: 8px;
             }
 
@@ -335,16 +363,16 @@
 
             .tp-accessibility-lang.active {
                 right: 0;
+                left: auto;
             }
 
             .tp-accessibility-lang.ltr {
                 left: -100%;
-                right: auto;
-                transition: left 0.7s;
             }
 
             .tp-accessibility-lang.ltr.active {
                 left: 0px;
+                right: auto;
             }
 
             .tp-accessibility-lang-header {

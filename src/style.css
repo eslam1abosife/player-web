@@ -68,3 +68,7 @@
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
+
+#tamkinPlayerApp .form-control:focus {
+  border-color: var(--tp-primary) !important;
+}

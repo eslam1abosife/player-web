@@ -516,7 +516,7 @@
                     window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
                     // deactivate page structure feature on modal hide
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
-                        $('#tp-feature-page-structure').trigger('click');
+                        $('#acc-addons-main-menu-page-structure').trigger('click');
                     })
 
                     // Function to handle scrolling to clicked item
@@ -1064,7 +1064,7 @@
                 window.pageStructureModalBs.show();
             },
             pageStructure(e, feature) {
-                let $el = $('#tamkinPlayerApp #tp-feature-page-structure');
+                let $el = $('#tamkinPlayerApp #acc-addons-main-menu-page-structure');
                 if (feature.activeState) {
                     this.pageStructureHandler();
                 }
@@ -1285,7 +1285,7 @@
 
         .accessibility-item .feature-levels {
             position: absolute;
-            bottom: 8px;
+            bottom: 3px;
         }
 
         .accessibility-item .feature-levels>div {

@@ -252,7 +252,7 @@
         import AccessibilityMinusculeWidget from '/src/accessibility/minuscule_widget/accessibility.riot';
         import AccessibilityRoundWidget from '/src/accessibility/round_widget/accessibility.riot';
         import LanguageWidget from '/src/accessibility/language_widget/lang.riot';
-
+        import tinycolor from "tinycolor2";
 
         import TaminSDK from './tamkin-sdk.riot';
         const componentElement = document.querySelector('tamkin-player-sdk');
@@ -366,8 +366,13 @@
                         if (color2) {
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
                             tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
+                            $(".highlight").css("backgroundColor", color2)
                             this.update({ enableColor2: true })
-
+                        } else {
+                            let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                            tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
+                            tamkinPlayerApp.style.setProperty('--tp-primary-light', lighterColor);
+                            $(".highlight").css("backgroundColor", lighterColor)
                         }
                         // hadle size of widget 
                         const size = data.data.features.find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size').value;
@@ -379,6 +384,7 @@
                         tamkinPlayerApp.style.setProperty('--tp-accessibility3-icon-height', `${size}px`);
                         tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-width', `${size}px`);
                         tamkinPlayerApp.style.setProperty('--tp-accessibility4-icon-height', `${size}px`);
+                        $(".iconCode").css("fontSize", `${size / 2}px`)
 
 
 
@@ -441,7 +447,6 @@
                         if (playercolor2) {
                             this.update({ enablePlayerColor2: true })
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
-
 
                         }
                         // hadle size of img icon player 
@@ -552,6 +557,7 @@
                 const selectors = [
                     ".iconcodelang",
                     ".tp-accessibility-lang-header",
+                    "tp-accessibility-sidebar-header",
                     ".worldbg",
                     ".tp-accessibility-lang-close:hover",
                     ".pagination button.active",
@@ -584,9 +590,9 @@
     </script>
     <style>
         /* accessibility */
-        :host #collapseLang .list-group-item.active::before {
+        /* :host #collapseLang .list-group-item.active::before {
             background-image: url('./images/check.svg');
-        }
+        } */
     </style>
 
 </main-component>
