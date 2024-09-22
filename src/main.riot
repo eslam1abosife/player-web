@@ -1,8 +1,7 @@
 <main-component>
 
     <div>
-
-        <div class="player-icon-container">
+        <div class="player-icon-container" if="{state.enablePlayer == true}">
             <div class="tp-hero-talk">
                 <img src={loader} id="image_pricipal">
             </div>
@@ -223,8 +222,9 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget widgetType="{state.accessibility_type}" sidebarPosition="{ state.sidebarPosition }"
-            langModeIcon="{state.langModeIcon}" if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
+        <language-widget mainlanguages="{state.languages}" widgetType="{state.accessibility_type}"
+            sidebarPosition="{ state.sidebarPosition }" langModeIcon="{state.langModeIcon}"
+            if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
             accessibility_settings="{ state.player_settings }">
         </language-widget>
 
@@ -238,6 +238,7 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
         import sound from "/src/player_files/audio/open_audio.mp3"
+
 
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
@@ -270,7 +271,6 @@
         export default {
             components: {
                 'tamkin-sdk': TaminSDK,
-                'tamkin-sdk1': TaminSDK,
                 'Side-Menu': SideMenu,
                 'accessibility-full-widget': AccessibilityFullWidget,
                 'accessibility-mini-widget': AccessibilityMiniWidget,
@@ -296,6 +296,7 @@
                 enablePlayer: false,
                 enableColor2: false,
                 enablePlayerColor2: false,
+                languages: [],
 
             },
             loadFile(path) {
@@ -328,8 +329,8 @@
                         return response.json();
                     })
                     .then(data => {
-                        // setTimeout(() => {
                         this.update({
+                            languages: data.data.languages,
                             sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value,
                             enabledFeatures: data.data.features,
                             languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
@@ -369,12 +370,18 @@
                         const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[1];
                         tamkinPlayerApp.style.setProperty('--tp-primary', color1);
 
-
                         if (color2) {
-                            tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
-                            tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
-                            $(".highlight").css("backgroundColor", color2)
-                            this.update({ enableColor2: true })
+                            if (color1 === color2) {
+                                let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                                tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
+                                tamkinPlayerApp.style.setProperty('--tp-primary-light', lighterColor);
+                                $(".highlight").css("backgroundColor", lighterColor)
+                            } else {
+                                tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
+                                tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
+                                $(".highlight").css("backgroundColor", color2)
+                                this.update({ enableColor2: true })
+                            }
                         } else {
                             let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
@@ -458,11 +465,17 @@
                         tamkinPlayerApp.style.setProperty('--tp-player-primary', playercolor1);
 
                         if (playercolor2) {
-                            this.update({ enablePlayerColor2: true })
-                            tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
+                            if (playercolor1 === playercolor2) {
+                                this.update({ enablePlayerColor2: true })
+                                let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
+                                tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
+                            } else {
+                                this.update({ enablePlayerColor2: true })
+                                tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
+                            }
                         } else {
                             this.update({ enablePlayerColor2: true })
-                            let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                            let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
                         }
                         // hadle size of img icon player 
@@ -481,6 +494,13 @@
                         } else {
                             localStorage.removeItem("enableSoundEffectInPlayer")
                         }
+
+                        import('/src/player_files/talk-plugin2.js')
+                            .then((module) => {
+                            })
+                            .catch((error) => {
+                            });
+
 
 
                         this.update({})
@@ -507,9 +527,9 @@
                             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                                 const currentState = mutation.target.classList.contains('player-active');
                                 if (!previousState && currentState) {
-                                    if (soundeffectinplayer == 1) {
-                                        audio.play();
-                                    }
+                                    // if (soundeffectinplayer == 1) {
+                                    //     audio.play();
+                                    // }
                                 }
                                 previousState = currentState;
                             }
@@ -554,6 +574,7 @@
             },
 
             onUpdated() {
+
                 // if (document) {
                 //     document.querySelector(".tp-lang-modal-icon").style.display = 'none';
                 //     document.querySelector(".tp-accessibility").style.display = 'none';
