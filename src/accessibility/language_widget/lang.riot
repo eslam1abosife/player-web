@@ -25,7 +25,7 @@
                     <p class="font-16 font-w500 mb-0">
                         Live Translator
                     </p>
-                    <a onclick="{showSideLang}" class="tp-accessibility-lang-close rounded-circle"
+                    <a onclick="{closeSideLang}" class="tp-accessibility-lang-close rounded-circle"
                         href="javascript:void(0)">
                         <div></div>
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -145,7 +145,15 @@
                 },
 
                 showSideLang() {
-                    $("#tp-accessibility-lang").toggleClass("active");
+                    document.getElementById("tp-accessibility-lang").classList.add("active")
+                    const soundeffect = localStorage.getItem("enableSoundEffect");
+                    const audio = new Audio(sound);
+                    if (soundeffect == 1) {
+                        audio.play();
+                    }
+                },
+                closeSideLang() {
+                    document.getElementById("tp-accessibility-lang").classList.remove("active")
                     const soundeffect = localStorage.getItem("enableSoundEffect");
                     const audio = new Audio(sound);
                     if (soundeffect == 1) {
@@ -349,7 +357,7 @@
                 z-index: 1042;
                 height: 100vh;
                 background-color: #FFF;
-                transition: 0.7s;
+                transition: 2s;
                 border-radius: 8px;
             }
 

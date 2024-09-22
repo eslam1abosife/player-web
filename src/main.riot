@@ -406,6 +406,7 @@
                         }
 
 
+
                         if (window.visualViewport.width > 500) {
                             const desktopSetting = data.data.features.find(feature => feature.name === 'acc-setting-general-settings')?.features
                                 .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-this-site');
@@ -414,11 +415,13 @@
                                 this.update({ enableWidegt: true })
                             }
 
+                            // enable player or not
                             const desktopPlayerSetting = data.data.features.find(feature => feature.name === 'deaf-setting-general-settings')?.features
                                 .find(el => el.name === 'deaf-setting-general-settings-player-enabled-on-this-site');
                             if (desktopPlayerSetting?.active == 1 && desktopPlayerSetting?.value == 1) {
                                 this.update({ enablePlayer: true })
                             }
+
                             this.update();
 
 
@@ -429,6 +432,7 @@
                                 this.update({ enableWidegt: true })
                             }
 
+                            // enable player or not
                             const mobilePlayerSetting = data.data.features.find(feature => feature.name === 'deaf-setting-general-settings')?.features
                                 .find(el => el.name === 'deaf-setting-general-settings-player-enabled-on-this-mobile');
                             if (mobilePlayerSetting?.active == 1 && mobilePlayerSetting?.value == 1) {
@@ -439,7 +443,9 @@
                         this.update();
 
 
+
                         // handle tamkin player 
+                        // button shape 
                         document.getElementById('image_pricipal').src = this.loadFile(data.data.features.find(feature => feature.name === 'deaf-customize-button-type').features.
                             find(feature => feature.name === "deaf-customize-button-type-sign-language-button-shape").tamkin_option_item_values
                             .find(el => el.is_default == 1).icon);
@@ -454,7 +460,10 @@
                         if (playercolor2) {
                             this.update({ enablePlayerColor2: true })
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
-
+                        } else {
+                            this.update({ enablePlayerColor2: true })
+                            let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                            tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
                         }
                         // hadle size of img icon player 
                         const playersize = data.data.features.find(feature => feature.name === 'deaf-customize-button-type')?.features
@@ -472,7 +481,6 @@
                         } else {
                             localStorage.removeItem("enableSoundEffectInPlayer")
                         }
-
 
 
                         this.update({})
@@ -564,7 +572,7 @@
                 const selectors = [
                     ".iconcodelang",
                     ".tp-accessibility-lang-header",
-                    "tp-accessibility-sidebar-header",
+                    ".tp-accessibility-sidebar-header",
                     ".worldbg",
                     ".tp-accessibility-lang-close:hover",
                     ".pagination button.active",
