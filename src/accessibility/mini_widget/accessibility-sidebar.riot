@@ -102,7 +102,6 @@
 
                         });
 
-                        // this.setSidebarPositionDom(this.sidebarIsLeft() ? 'left' : 'right');
                         this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
 
                         // lang mode icon 
@@ -407,7 +406,7 @@
                 });
 
                 // set sidebar saved position
-                this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
+                // this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
 
 
             },
@@ -513,11 +512,21 @@
             },
             setSidebarPositionDom(position = 'right') {
                 if (position === 'left') {
+                    $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
+                    $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility2-sidebar').addClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility2').css('left', 0);
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility2').css('right', 'auto');
                 } else {
                     $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('right', 0);
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('left', 'auto');
                 }
             },
             sidebarHide(e) {

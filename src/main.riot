@@ -358,6 +358,7 @@
                         this.update();
 
                         if (!localStorage.getItem("tpSidebarPosition")) {
+
                             // if (!localStorage.getItem("tpSidebarPosition")) {|| data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value !== 'hide'
 
                             localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
@@ -594,6 +595,8 @@
                     ".iconcodelang",
                     ".tp-accessibility-lang-header",
                     ".tp-accessibility-sidebar-header",
+                    ".tp-accessibility2-sidebar-header",
+                    ".tp-accessibility3-sidebar-header",
                     ".worldbg",
                     ".tp-accessibility-lang-close:hover",
                     ".pagination button.active",
