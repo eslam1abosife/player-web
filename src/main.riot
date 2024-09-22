@@ -260,6 +260,13 @@
         if (componentElement) {
             version = componentElement.getAttribute('with-player');
         }
+
+
+        window.onload = function () {
+            localStorage.removeItem("lang")
+        };
+
+
         export default {
             components: {
                 'tamkin-sdk': TaminSDK,

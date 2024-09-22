@@ -953,7 +953,7 @@
             smartContrast(e, feature) {
                 function suggestNewColor(element, activeState) {
                     const style = getComputedStyle(element);
-                    const color = tinycolor(style.color);
+                    const color = tinycolor(element.style.color || style.color);
                     let bgcolor = tinycolor(style.backgroundColor);
                     const oldcolor = element.dataset.originalColor || style.color;
 
@@ -965,28 +965,33 @@
                         level: 'AA',
                     });
 
-                    // Save original color once, if not already saved
+                    // Save the original color if not already saved
                     if (!element.dataset.originalColor) {
                         element.dataset.originalColor = oldcolor;
                     }
 
-                    if (activeState === 0 && element.dataset.originalColor) {
-                        console.log("eleme", element, element.dataset.originalColor);
-
-                        element.style.color = element.dataset.originalColor;
-                        delete element.dataset.originalColor;
+                    if (activeState === 0) {
+                        // Reset to original color, remove inline styles to let CSS handle the color
+                        if (element.dataset.originalColor) {
+                            element.style.color = '';
+                            delete element.dataset.originalColor; // Remove the stored original color
+                        }
                     } else if (activeState === 1 && !readable) {
+                        // Apply contrast adjustment
                         element.style.color = tinycolor(color).darken(60).toString();
                     }
                 }
 
-                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"]), .active:not([hidden]):not([type="hidden"])');
+                // Apply contrast logic to all visible elements
+                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
                 elements.forEach((element) => {
                     if (element.offsetParent !== null) {
                         suggestNewColor(element, feature.activeState);
                     }
                 });
             },
+
+
 
 
             tooltip(e, feature) {
