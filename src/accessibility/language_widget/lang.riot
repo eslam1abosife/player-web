@@ -4,16 +4,15 @@
         <div>
             <div class="accessibility-icon-container-lang notranslate">
 
-                <div if="{props.langModeIcon}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}"
-                    onclick="{showSideLang}">
-                    <div class="iconCode" if="{props.langModeIcon == 'option2'}">
+                <div if="{props.langModeIcon}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}">
+                    <div class="iconCode" onclick="{showSideLang}" if="{props.langModeIcon == 'option2'}">
                         {activeLang()?.language_code}
                     </div>
-                    <div>
+                    <div onclick="{showSideLang}">
                         <img class="iconFlag" width="48" height="48" if="{props.langModeIcon == 'option1'}"
                             src="{loadFile(activeLang()?.image)}" alt="">
                     </div>
-                    <div class="iconWorld" if="{props.langModeIcon == 'option3'}">
+                    <div onclick="{showSideLang}" class="iconWorld" if="{props.langModeIcon == 'option3'}">
                         <img width="36" height="36" src="{window.tamkin_src_base+'/images/ground.svg'}" alt="">
                     </div>
                 </div>
@@ -134,6 +133,7 @@
         <script>
             import "/src/player_files/accessibility/bootstrap.min.js";
             import sound from "/src/player_files/audio/open_audio.mp3"
+            const audio = new Audio(sound);
 
             export default {
                 components: {
@@ -147,7 +147,6 @@
                 showSideLang() {
                     document.getElementById("tp-accessibility-lang").classList.add("active")
                     const soundeffect = localStorage.getItem("enableSoundEffect");
-                    const audio = new Audio(sound);
                     if (soundeffect == 1) {
                         audio.play();
                     }
@@ -352,13 +351,13 @@
             .tp-accessibility-lang {
                 position: fixed;
                 top: 0;
-                right: -100%;
+                right: -350px;
                 width: 350px;
                 z-index: 1042;
                 height: 100vh;
                 background-color: #FFF;
-                transition: 2s;
                 border-radius: 8px;
+                transition: right 0.7s, left 0.7s;
             }
 
             @media only screen and (max-width: 460px) {
@@ -373,7 +372,7 @@
             }
 
             .tp-accessibility-lang.ltr {
-                left: -100%;
+                left: -350px;
             }
 
             .tp-accessibility-lang.ltr.active {
