@@ -600,9 +600,9 @@
             onUpdated(props, state) {
                 let hasActiveFeature = state.features.some(feature => feature.activeState);
                 if (hasActiveFeature)
-                    $('.accessibility-icon-container .tp-accessibility').addClass('active');
+                    $('.accessibility-icon-container .tp-accessibility4').addClass('active');
                 else
-                    $('.accessibility-icon-container .tp-accessibility').removeClass('active');
+                    $('.accessibility-icon-container .tp-accessibility4').removeClass('active');
             },
             resetAndAddNewClasses($affectedEl, feature) {
                 // remove all classes (reset)
@@ -1268,19 +1268,17 @@
 
 
         .accessibility-item.active>div:before {
-            content: "✓";
+            content: "";
             position: absolute;
             z-index: 4000;
             top: 0;
             right: 14px;
             background-color: var(--tp-primary);
-            /* background-image: url('/images/feature-check.svg'); */
-            width: 24px;
-            height: 24px;
+            width: 8px;
+            height: 8px;
             text-align: center;
             color: #fff;
-            border-bottom-left-radius: 4px;
-            border-bottom-right-radius: 4px;
+            border-radius: 50%;
         }
 
         .accessibility-item .feature-levels {

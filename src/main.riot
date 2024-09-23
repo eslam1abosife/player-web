@@ -1,8 +1,7 @@
 <main-component>
 
     <div>
-
-        <div class="player-icon-container">
+        <div class="player-icon-container" if="{state.enablePlayer == true}">
             <div class="tp-hero-talk">
                 <img src={loader} id="image_pricipal">
             </div>
@@ -11,7 +10,7 @@
             </div>
         </div>
 
-        <div class="tp-talk-card" id="player-card">
+        <div if="{state.enablePlayer == true}" class="tp-talk-card" id="player-card">
             <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-main">
 
             <div class="talk-content">
@@ -197,6 +196,7 @@
                     <p>{ (state.player_settings?.rating_thanks_text) }</p>
                 </div>
             </div>
+
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
 
@@ -223,8 +223,9 @@
             accessibility_settings="{ state.player_settings }">
         </accessibility-round-widget>
 
-        <language-widget widgetType="{state.accessibility_type}" sidebarPosition="{ state.sidebarPosition }"
-            langModeIcon="{state.langModeIcon}" if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
+        <language-widget mainlanguages="{state.languages}" widgetType="{state.accessibility_type}"
+            sidebarPosition="{ state.sidebarPosition }" langModeIcon="{state.langModeIcon}"
+            if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
             accessibility_settings="{ state.player_settings }">
         </language-widget>
 
@@ -238,7 +239,6 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
         import sound from "/src/player_files/audio/open_audio.mp3"
-
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
 
@@ -270,7 +270,6 @@
         export default {
             components: {
                 'tamkin-sdk': TaminSDK,
-                'tamkin-sdk1': TaminSDK,
                 'Side-Menu': SideMenu,
                 'accessibility-full-widget': AccessibilityFullWidget,
                 'accessibility-mini-widget': AccessibilityMiniWidget,
@@ -296,6 +295,8 @@
                 enablePlayer: false,
                 enableColor2: false,
                 enablePlayerColor2: false,
+                languages: [],
+
 
             },
             loadFile(path) {
@@ -328,8 +329,8 @@
                         return response.json();
                     })
                     .then(data => {
-                        // setTimeout(() => {
                         this.update({
+                            languages: data.data.languages,
                             sidebarPosition: data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value,
                             enabledFeatures: data.data.features,
                             languageFeatures: data.data.features.find(feature => feature.name === 'acc-customize-translations-button')?.features,
@@ -357,6 +358,7 @@
                         this.update();
 
                         if (!localStorage.getItem("tpSidebarPosition")) {
+
                             // if (!localStorage.getItem("tpSidebarPosition")) {|| data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value !== 'hide'
 
                             localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
@@ -369,12 +371,18 @@
                         const color2 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[1];
                         tamkinPlayerApp.style.setProperty('--tp-primary', color1);
 
-
                         if (color2) {
-                            tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
-                            tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
-                            $(".highlight").css("backgroundColor", color2)
-                            this.update({ enableColor2: true })
+                            if (color1 === color2) {
+                                let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                                tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
+                                tamkinPlayerApp.style.setProperty('--tp-primary-light', lighterColor);
+                                $(".highlight").css("backgroundColor", lighterColor)
+                            } else {
+                                tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
+                                tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
+                                $(".highlight").css("backgroundColor", color2)
+                                this.update({ enableColor2: true })
+                            }
                         } else {
                             let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
@@ -440,6 +448,7 @@
                             }
                         }
 
+                        this.makePlayerOn();
                         this.update();
 
 
@@ -458,11 +467,17 @@
                         tamkinPlayerApp.style.setProperty('--tp-player-primary', playercolor1);
 
                         if (playercolor2) {
-                            this.update({ enablePlayerColor2: true })
-                            tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
+                            if (playercolor1 === playercolor2) {
+                                this.update({ enablePlayerColor2: true })
+                                let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
+                                tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
+                            } else {
+                                this.update({ enablePlayerColor2: true })
+                                tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
+                            }
                         } else {
                             this.update({ enablePlayerColor2: true })
-                            let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
+                            let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
                         }
                         // hadle size of img icon player 
@@ -480,6 +495,18 @@
                             localStorage.setItem('enableSoundEffectInPlayer', 1)
                         } else {
                             localStorage.removeItem("enableSoundEffectInPlayer")
+                        }
+
+
+                        // handle mode 
+                        const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
+
+
+                        if (playerMode === 'left') {
+                            $("#player-card").addClass("left");
+                            $(".tp-hero-talk").addClass("left");
+                            $(".tp-hero-talk-text").addClass("left");
                         }
 
 
@@ -507,9 +534,9 @@
                             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
                                 const currentState = mutation.target.classList.contains('player-active');
                                 if (!previousState && currentState) {
-                                    if (soundeffectinplayer == 1) {
-                                        audio.play();
-                                    }
+                                    // if (soundeffectinplayer == 1) {
+                                    //     audio.play();
+                                    // }
                                 }
                                 previousState = currentState;
                             }
@@ -551,9 +578,13 @@
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
                 }
+
+
+
             },
 
             onUpdated() {
+
                 // if (document) {
                 //     document.querySelector(".tp-lang-modal-icon").style.display = 'none';
                 //     document.querySelector(".tp-accessibility").style.display = 'none';
@@ -566,6 +597,7 @@
                     document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                     document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                 }
+
             },
 
             makeGradiant() {
@@ -573,6 +605,8 @@
                     ".iconcodelang",
                     ".tp-accessibility-lang-header",
                     ".tp-accessibility-sidebar-header",
+                    ".tp-accessibility2-sidebar-header",
+                    ".tp-accessibility3-sidebar-header",
                     ".worldbg",
                     ".tp-accessibility-lang-close:hover",
                     ".pagination button.active",
@@ -600,6 +634,22 @@
             },
             alert(e) {
                 alert(1)
+            },
+
+
+            makePlayerOn() {
+                $(".tp-hero-talk").on("click", window.initiatePlayer);
+                $(".tp-hero-talk").hover(
+                    function () {
+                        $(".tp-hero-talk-text").addClass('active');
+                    }, function () {
+                        $(".tp-hero-talk-text").removeClass('active');
+                    }
+                );
+
+                if (localStorage.getItem('tamkinPlayerOpen')) {
+                    $(".tp-hero-talk").trigger("click"); // or initiatePlayer()ك
+                }
             }
         }
     </script>

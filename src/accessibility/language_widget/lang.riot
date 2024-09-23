@@ -38,7 +38,7 @@
                 </div>
 
                 <!-- body -->
-                <div class="tp-lang-sidebar-body">
+                <div class="tp-lang-sidebar-body" if="{state.languages.length}">
                     <div class="mx-3 mt-3" id="languages-box">
                         <div class="form-group mb-3 px-1" id="tp-search-gp">
                             <label for="tp-search"><img class="h-25px"
@@ -164,11 +164,11 @@
                     if (type === 'full-widget') {
                         return `top: calc(var(--tp-accessibility-top) - var(--tp-accessibility-icon-height) - 24px);`;
                     } else if (type === 'mini-widget') {
-                        return `top: calc(var(--tp-accessibility2-top) - var(--tp-accessibility-icon-height) - 24px);`;
+                        return `top: calc(var(--tp-accessibility2-top) - var(--tp-accessibility2-icon-height) - 24px);`;
                     } else if (type === 'minuscule-widget') {
-                        return `top: calc(var(--tp-accessibility3-top) - var(--tp-accessibility-icon-height) - 24px);`;
+                        return `top: calc(var(--tp-accessibility3-top) - var(--tp-accessibility3-icon-height) - 24px);`;
                     } else {
-                        return `top: calc(var(--tp-accessibility4-top) - var(--tp-accessibility-icon-height) - 24px);`;
+                        return `top: calc(var(--tp-accessibility4-top) - var(--tp-accessibility4-icon-height) - 24px);`;
                     }
                 },
 
@@ -177,22 +177,30 @@
                     return activeLang ?? this.state.defaultLang
                 },
                 onBeforeMount(props, state) {
-                    fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
-                        .then(response => {
-                            if (!response.ok)
-                                throw new Error(`HTTP error! Status: ${response.status}`);
-                            return response.json();
-                        })
-                        .then(data => {
-                            this.update({
-                                languages: data.message.languages,
-                                filteredLanguages: data.message.languages,
-                            });
-                        })
-                        .catch(error => { });
+                    // console.log(" props.mainlanguages", props.mainlanguages);
+
+
+                    // console.log("props", props.languages);
+
+                    // fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
+                    //     .then(response => {
+                    //         if (!response.ok)
+                    //             throw new Error(`HTTP error! Status: ${response.status}`);
+                    //         return response.json();
+                    //     })
+                    //     .then(data => {
+                    // this.update({
+                    //     languages: props.mainlanguages,
+                    //     filteredLanguages: props.mainlanguages,
+                    // });
+                    // })
+                    // .catch(error => { });
 
                 },
                 onMounted(props, state) {
+                    this.state.languages = this.props.mainlanguages
+                    this.state.filteredLanguages = this.props.mainlanguages
+                    this.update();
 
                     $('body > *:not(#tamkinPlayerApp,tamkin-player-sdk, #tamkinPlayerApp *,tamkin-player-sdk *)').on('click', () => {
                         if ($("#tp-accessibility-lang").hasClass("active")) {

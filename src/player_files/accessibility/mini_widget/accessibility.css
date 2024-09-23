@@ -490,12 +490,12 @@
 /* sidebar header */
 #tamkinPlayerApp .tp-accessibility2-sidebar-header {
   height: 56px;
-  margin-right: 10px;
+  margin-right: 0px;
 }
 #tamkinPlayerApp
   .tp-accessibility2-sidebar.ltr
   .tp-accessibility2-sidebar-header {
-  margin-left: 10px;
+  margin-left: 0px;
   margin-right: auto;
 }
 #tamkinPlayerApp .tp-modal-header {
@@ -509,17 +509,17 @@
   background-color: var(--tp-primary);
 }
 #tamkinPlayerApp .tp-accessibility2-sidebar.ltr .cards-container {
-  margin-left: 10px;
+  margin-left: 0px;
 }
 
 #tamkinPlayerApp
   .tp-accessibility2-sidebar.ltr
   .tp-accessibility2-sidebar-footer {
-  margin-left: 10px;
+  margin-left: 0px;
   margin-right: auto;
 }
 #tamkinPlayerApp .tp-accessibility2-sidebar-footer {
-  margin-right: 10px;
+  margin-right: 0px;
   height: 85px;
   background-size: cover;
   background-color: white;
@@ -990,6 +990,9 @@ a.tp-contrast-3 {
   display: none !important;
 }
 
-.tp-accessibility2-sidebar.ltr .resetACC {
-  margin-left: 10px;
+.tp-accessibility2-sidebar.ltr .resetACC,
+.tp-accessibility2-sidebar.resetACC,
+.cards-container > div {
+  margin-left: 0px !important;
+  margin-right: 0px !important;
 }

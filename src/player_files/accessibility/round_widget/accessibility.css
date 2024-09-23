@@ -417,7 +417,7 @@
   color: #fff;
   text-transform: uppercase;
   height: calc(var(--tp-accessibility4-icon-height) + 8px);
-  transition: right 0.5s ease-in-out;
+  transition: all 0.5s ease-in-out;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -431,13 +431,13 @@
 }
 
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility4-text.active {
-  right: calc(var(--tp-accessibility4-icon-width) + 26px);
+  right: calc(var(--tp-accessibility4-icon-width) + 12px);
   left: auto;
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility4-text.active {
-  left: calc(var(--tp-accessibility4-icon-width) + 26px);
+  left: calc(var(--tp-accessibility4-icon-width) + 12px);
   right: auto;
 }
 

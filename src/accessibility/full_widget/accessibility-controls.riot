@@ -584,10 +584,14 @@
             onUpdated(props, state) {
                 let hasActiveFeature = state.features.some(feature => feature.activeState);
                 if (hasActiveFeature) {
-
                     $('.accessibility-icon-container-widget1 .tp-accessibility').addClass('active');
-                } else
+                    $('.accessibility-icon-container .tp-accessibility2').addClass('active');
+                    $('.accessibility-icon-container .tp-accessibility3').addClass('active');
+                } else {
                     $('.accessibility-icon-container-widget1 .tp-accessibility').removeClass('active');
+                    $('.accessibility-icon-container .tp-accessibility2').removeClass('active');
+                    $('.accessibility-icon-container .tp-accessibility3').removeClass('active');
+                }
             },
             resetAndAddNewClasses($affectedEl, feature) {
                 // remove all classes (reset)
@@ -735,12 +739,12 @@
                 if (feature.activeState == 1) {
                     $("#voice-nav-modal").addClass("active");
                     let hasTriggered = false;
-
                     if (!hasTriggered) {
                         $("#openlisten").trigger('click');
                         hasTriggered = true;
                     }
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
+                    // $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('active');
                 } else {
                     $('a:not(#tamkinPlayerApp *)').each(function () {
                         $(this).find('.num_tooltip').remove();
