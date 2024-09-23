@@ -10,7 +10,7 @@
             </div>
         </div>
 
-        <div class="tp-talk-card" id="player-card">
+        <div if="{state.enablePlayer == true}" class="tp-talk-card" id="player-card">
             <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-main">
 
             <div class="talk-content">
@@ -196,6 +196,7 @@
                     <p>{ (state.player_settings?.rating_thanks_text) }</p>
                 </div>
             </div>
+
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
 
@@ -238,8 +239,6 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
         import sound from "/src/player_files/audio/open_audio.mp3"
-
-
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
 
@@ -297,6 +296,7 @@
                 enableColor2: false,
                 enablePlayerColor2: false,
                 languages: [],
+
 
             },
             loadFile(path) {
@@ -448,6 +448,7 @@
                             }
                         }
 
+                        this.makePlayerOn();
                         this.update();
 
 
@@ -496,12 +497,17 @@
                             localStorage.removeItem("enableSoundEffectInPlayer")
                         }
 
-                        import('/src/player_files/talk-plugin2.js')
-                            .then((module) => {
-                            })
-                            .catch((error) => {
-                            });
 
+                        // handle mode 
+                        const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
+
+
+                        if (playerMode === 'left') {
+                            $("#player-card").addClass("left");
+                            $(".tp-hero-talk").addClass("left");
+                            $(".tp-hero-talk-text").addClass("left");
+                        }
 
 
                         this.update({})
@@ -572,6 +578,9 @@
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
                 }
+
+
+
             },
 
             onUpdated() {
@@ -588,6 +597,7 @@
                     document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                     document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                 }
+
             },
 
             makeGradiant() {
@@ -624,6 +634,22 @@
             },
             alert(e) {
                 alert(1)
+            },
+
+
+            makePlayerOn() {
+                $(".tp-hero-talk").on("click", window.initiatePlayer);
+                $(".tp-hero-talk").hover(
+                    function () {
+                        $(".tp-hero-talk-text").addClass('active');
+                    }, function () {
+                        $(".tp-hero-talk-text").removeClass('active');
+                    }
+                );
+
+                if (localStorage.getItem('tamkinPlayerOpen')) {
+                    $(".tp-hero-talk").trigger("click"); // or initiatePlayer()ك
+                }
             }
         }
     </script>

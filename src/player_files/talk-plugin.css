@@ -39,7 +39,7 @@ button:focus {
 }
 
 .text-main {
-  color: #35c0b4 !important;
+  color: var(--tp-player-primary) !important;
 }
 .text-main svg {
   fill: var(--tp-player-primary);
@@ -176,6 +176,7 @@ button:focus {
   width: var(--tp-player-icon-width);
   height: var(--tp-player-icon-height);
 }
+
 .tp-hero-talk {
   /* position: absolute; */
   position: fixed;
@@ -199,6 +200,11 @@ button:focus {
   cursor: pointer;
   z-index: 10;
   border-radius: 4px;
+}
+
+.tp-hero-talk.left {
+  left: 0;
+  right: auto;
 }
 
 .tp-hero-talk-text {
@@ -229,6 +235,10 @@ button:focus {
 }
 .tp-hero-talk-text.active {
   right: calc(var(--tp-player-icon-width) + 12px);
+}
+.tp-hero-talk-text.left.active {
+  right: auto;
+  left: calc(var(--tp-player-icon-width) + 12px);
 }
 
 #player-card1 {
