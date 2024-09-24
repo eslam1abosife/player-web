@@ -60,7 +60,7 @@
                     // Generate a unique ID for each component instance before it mounts
                     this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
                 },
-                onMounted() {
+                onMounted(state, props) {
                     play = true;
                     var $this = this;
                     let dynamicId = this.state.dynamicId;
@@ -193,7 +193,7 @@
 
                     // Show the tutorial card at the given index
                     const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
-
+                    const propsLang = this.props.getPlayerLang;
                     function getAdAnimate(text) {
                         let arr;
                         console.log(lang)
@@ -208,7 +208,7 @@
                             },
                             body: JSON.stringify({
                                 "text": text,
-                                "lang": lang
+                                "lang": propsLang === 'auto detect language' ? lang : propsLang
                             })
                         }
 
@@ -285,14 +285,6 @@
                     }
 
 
-
-
-
-
-
-
-
-
                     $("#icon-close-rate").on("click", function () {
                         $(this).closest('#rate-translate-content').hide();
                     });
@@ -300,6 +292,9 @@
                         $(this).closest('#tutorial-content').hide();
                         $('#tutorial-menu').removeClass('active');
                     });
+
+
+
 
                     // start button background 
                     var clickCountBackground = 1;
@@ -314,12 +309,15 @@
                         if (clickCountBackground === 1) {
                             console.log("ok")
                             backgroundText = window.tmk_trans_background_100;
+                            initialBackgroundText = window.tmk_trans_background_100;
                             trans = 1;
                         } else if (clickCountBackground === 2) {
                             backgroundText = window.tmk_trans_background_50;
+                            initialBackgroundText = window.tmk_trans_background_50;
                             trans = 0.5;
                         } else if (clickCountBackground === 3) {
                             backgroundText = window.tmk_trans_transparent;
+                            initialBackgroundText = window.tmk_trans_transparent;
                             trans = 0;
                         }
                         $('.change-background-card').text(backgroundText);
@@ -335,21 +333,53 @@
                         $('.change-background-card').css('visibility', 'hidden');
                         // $('.change-background-card').text("");
                     });
+
+                    if (this.props.playerBackground) {
+                        if (this.props.playerBackground === 'option1') {
+                            clickCountBackground = 2;
+                            $('#set-background').trigger('click')
+                        } else if (this.props.playerBackground === 'option2') {
+                            clickCountBackground = 1;
+                            $('#set-background').trigger('click')
+                        } else if (this.props.playerBackground === 'option3') {
+                            clickCountBackground = 0;
+                            $('#set-background').trigger('click')
+                        }
+                    }
+
+
                     // end button background 
-                    var contrastImageSrc = { initial: "", new: "" };
+                    var contrastImageSrc = { initial: `https://tamkin.app${this.props.playerContrastIconInit}`, new: `https://tamkin.app${this.props.playerContrastIconReplaced}` };
                     $("#set-contrast").on("click", function () {
                         $("#player-card").toggleClass("contrast-style");
                         var image = $('#set-contrast img');
-                        if (!contrastImageSrc.initial.length)
-                            contrastImageSrc.initial = image.attr("src"); // night.svg
-                        contrastImageSrc.new = (contrastImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/day.svg" : contrastImageSrc.initial;
-                        image.attr("src", contrastImageSrc.new);
-                        // remove background color set by the set-background btn for the contrast change to take effect
+                        var currentSrc = image.attr("src");
+                        if (currentSrc === contrastImageSrc.initial) {
+                            image.attr("src", contrastImageSrc.new);
+                        } else {
+                            image.attr("src", contrastImageSrc.initial);
+                        }
+
                         $("#player-card").css('background-color', '');
                         $('.change-background-card').text(initialBackgroundText);
                         clickCountBackground = 1
                     });
+
+
+
+                    if (this.props.playerContrast === 'dark') {
+                        $("#player-card").toggleClass("contrast-style");
+                        $("#player-card").css('background-color', '');
+                        $('.change-background-card').text(initialBackgroundText);
+                        clickCountBackground = 1
+                    }
+
                     $("#set-position").on("click", function () {
+                        if ($("#player-card").hasClass("left")) {
+                            localStorage.setItem("player_position", 'right');
+                        } else {
+                            localStorage.setItem("player_position", 'left');
+                        }
                         $("#player-card").toggleClass("left");
                         $(".tp-hero-talk").toggleClass("left");
                         $(".tp-hero-talk-text").toggleClass("left");

@@ -27,7 +27,12 @@
                         mode="normal" loop autoplay></lottie-player>
                 </div>
                 <div class="man-container">
-                    <tamkin-sdk></tamkin-sdk>
+                    <tamkin-sdk if="{state.playerBackground && state.playerContrast && state.playerContrastIconInit
+                             && state.playerContrastIconReplaced }" playerBackground="{state.playerBackground}"
+                        playerContrast="{state.playerContrast}"
+                        playerContrastIconReplaced="{state.playerContrastIconReplaced}"
+                        playerContrastIconInit="{state.playerContrastIconInit}"
+                        getPlayerLang="{state.getPlayerLang}"></tamkin-sdk>
                 </div>
                 <div class="btns-action" id="links-container">
                     <div id="loader-get-translation" class="">
@@ -93,23 +98,24 @@
                         { (state.player_settings?.about_text) }
                     </div>
                 </div>
+
                 <div class="settings-card animated" id="settings-card-id" style="display: none;">
                     <div class="settings-item" id="set-contrast">
-                        <div class="icon"><img src={loadFile(state.player_settings.contrast_night_icon)}></div>
-                        { (state.player_settings?.contrast_text) }
+                        <div class="icon"><img src={loadFile(state.playerContrastIconInit)}></div>
+                        Contrast
                     </div>
                     <div class="settings-item" id="set-background">
-                        <div class="icon"><img src={loadFile(state.player_settings.view_icon)}></div>
-                        { (state.player_settings?.view_text) }
+                        <div class="icon"><img src={loadFile(state.playerBackgroundIcon)}></div>
+                        Background
                     </div>
                     <div class="settings-item" id="set-position">
-                        <div class="icon"><img src={loadFile(state.player_settings?.position_icon)}></div>
-                        { (state.player_settings?.position_text) }
+                        <div class="icon"><img src={loadFile(state.playerModeIconLeft)}></div>
+                        Position
                     </div>
                     <div class="settings-item" id="set-keyboard">
                         <input type="text" style="display: none;" id="tamkinInitialKb">
                         <div class="icon"><img src={loadFile(state.player_settings?.keyboard_icon)}></div>
-                        { (state.player_settings?.keyboard_text) }
+                        Keyboard
                     </div>
 
                 </div>
@@ -296,6 +302,14 @@
                 enableColor2: false,
                 enablePlayerColor2: false,
                 languages: [],
+                playerModeIconRight: '',
+                playerModeIconLeft: '',
+                playerBackground: '',
+                playerBackgroundIcon: '',
+                playerContrastIconInit: '',
+                playerContrastIconReplaced: '',
+                playerContrast: '',
+                getPlayerLang: ''
 
 
             },
@@ -468,7 +482,6 @@
 
                         if (playercolor2) {
                             if (playercolor1 === playercolor2) {
-                                this.update({ enablePlayerColor2: true })
                                 let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                                 tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
                             } else {
@@ -476,7 +489,6 @@
                                 tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
                             }
                         } else {
-                            this.update({ enablePlayerColor2: true })
                             let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
                         }
@@ -501,16 +513,60 @@
                         // handle mode 
                         const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
+                        this.update({
+                            playerModeIconRight: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'right').icon
+                        });
+                        this.update({
+                            playerModeIconLeft: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'left').icon
+                        });
 
-
-                        if (playerMode === 'left') {
-                            $("#player-card").addClass("left");
-                            $(".tp-hero-talk").addClass("left");
-                            $(".tp-hero-talk-text").addClass("left");
+                        if (playerMode === 'hide') {
+                            this.update({ enablePlayer: false })
+                        } else {
+                            if (localStorage.getItem("player_position")) {
+                                if (localStorage.getItem("player_position") === 'left') {
+                                    $("#player-card").addClass("left");
+                                    $(".tp-hero-talk").addClass("left");
+                                    $(".tp-hero-talk-text").addClass("left");
+                                } else {
+                                    $("#player-card").removeClass("left");
+                                    $(".tp-hero-talk").removeClass("left");
+                                    $(".tp-hero-talk-text").removeClass("left");
+                                }
+                            } else {
+                                if (playerMode === 'left') {
+                                    $("#player-card").addClass("left");
+                                    $(".tp-hero-talk").addClass("left");
+                                    $(".tp-hero-talk-text").addClass("left");
+                                }
+                            }
                         }
 
+                        // set player Background 
+                        this.update({
+                            playerBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').value,
+                            playerBackgroundIcon: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').icon
+                        })
 
-                        this.update({})
+                        // set player contrast 
+
+                        this.state.playerContrast = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').value;
+                        this.state.playerContrastIconInit = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value === this.state.playerContrast).icon;
+                        this.state.playerContrastIconReplaced = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value !== this.state.playerContrast).icon;
+
+
+                        this.state.getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-list-list-sign-language').value;
+
+
+                        this.update()
 
                     })
                     .catch(error => {
@@ -593,6 +649,7 @@
                 if (this.state.enableColor2) {
                     this.makeGradiant();
                 }
+
                 if (this.state.enablePlayerColor2) {
                     document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                     document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
