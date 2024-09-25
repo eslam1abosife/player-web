@@ -666,7 +666,7 @@
                         }
                     }
                     function removeHoverClasses() {
-                        $('.translatable-tamkin,.non-translatable-tamkin').removeClass('translatable-tamkin non-translatable-tamkin')
+                        $('.translatable-tamkin,.non-translatable-tamkin').removeClass('translatable-tamkin non-translatable-tamkin selector_highlight')
                     }
                     function backupHref($el) {
                         if ($el.attr('href')) {
@@ -707,6 +707,9 @@
                             $el.attr('data-bs-toggle', $el.data('data_bs_toggletamkin'));
                         }
                     }
+
+                    var checkHighlight = this.props.playerHighlight;
+
                     function attachPlayerListeners() {
                         window.attachedPlayerListeners = true;
                         var textElemSelector = "a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,lable,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
@@ -721,6 +724,9 @@
                                 e.stopPropagation();
                                 removeHoverClasses();
                                 if ($el.text().trim() != '') {
+                                    if (checkHighlight) {
+                                        $el.addClass('selector_highlight');
+                                    }
                                     $el.addClass('translatable-tamkin');
                                     // extra action for mtp dialog
                                     if ($el.is('a, button') || $el.closest('a, button').length) {
@@ -744,6 +750,9 @@
                                 e.stopPropagation();
                                 if ($el.hasClass('translatable-tamkin')) {
                                     $el.removeClass('translatable-tamkin');
+                                    if ($el.hasClass('selector_highlight')) {
+                                        $el.removeClass('selector_highlight');
+                                    }
                                     // Check if the mouse is moving to the parent not outside the parent
                                     // to fix issue of (when the mouse was moving from child to its parent, the parent.mouseenter was not being triggered)
                                     if ($(e.relatedTarget).closest($el.parent()).length) {

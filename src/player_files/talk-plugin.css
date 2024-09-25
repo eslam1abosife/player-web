@@ -4,6 +4,7 @@
   --tp-player-primary-grad: #71dad2;
   --tp-player-icon-width: 48px;
   --tp-player-icon-height: 48px;
+  --tp-player-icon-top: 30%;
 }
 
 a,
@@ -181,7 +182,7 @@ button:focus {
   /* position: absolute; */
   position: fixed;
   right: 0;
-  top: 34%;
+  top: var(--tp-player-icon-top);
   /* background: linear-gradient(
     180deg,
     var(--tp-player-primary) 0%,
@@ -220,7 +221,7 @@ button:focus {
   /* position: absolute; */
   position: fixed;
   right: -1000px;
-  top: 34%;
+  top: var(--tp-player-icon-top);
   height: calc(var(--tp-player-icon-height) + 8px);
   background-repeat: no-repeat;
   background-position: center;
@@ -1274,6 +1275,9 @@ body.player-actived .translatable-tamkin:not(#player-card *) {
 }
 body.player-actived .non-translatable-tamkin:not(#player-card *) {
   cursor: var(--cursor-non-text), auto !important;
+}
+body .selector_highlight {
+  background-color: #d0f0fd !important;
 }
 body.player-actived {
   cursor: var(--cursor-non-text), auto;

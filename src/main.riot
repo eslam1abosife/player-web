@@ -31,8 +31,8 @@
                              && state.playerContrastIconReplaced }" playerBackground="{state.playerBackground}"
                         playerContrast="{state.playerContrast}"
                         playerContrastIconReplaced="{state.playerContrastIconReplaced}"
-                        playerContrastIconInit="{state.playerContrastIconInit}"
-                        getPlayerLang="{state.getPlayerLang}"></tamkin-sdk>
+                        playerContrastIconInit="{state.playerContrastIconInit}" getPlayerLang="{state.getPlayerLang}"
+                        playerHighlight="{state.playerHighlight}"></tamkin-sdk>
                 </div>
                 <div class="btns-action" id="links-container">
                     <div id="loader-get-translation" class="">
@@ -106,7 +106,7 @@
                     </div>
                     <div class="settings-item" id="set-background">
                         <div class="icon"><img src={loadFile(state.playerBackgroundIcon)}></div>
-                        Background
+                        View
                     </div>
                     <div class="settings-item" id="set-position">
                         <div class="icon"><img src={loadFile(state.playerModeIconLeft)}></div>
@@ -309,7 +309,8 @@
                 playerContrastIconInit: '',
                 playerContrastIconReplaced: '',
                 playerContrast: '',
-                getPlayerLang: ''
+                getPlayerLang: '',
+                playerHighlight: false
 
 
             },
@@ -391,6 +392,7 @@
                                 tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
                                 tamkinPlayerApp.style.setProperty('--tp-primary-light', lighterColor);
                                 $(".highlight").css("backgroundColor", lighterColor)
+                                this.update({ enableColor2: true })
                             } else {
                                 tamkinPlayerApp.style.setProperty('--tp-primary-grad', color2);
                                 tamkinPlayerApp.style.setProperty('--tp-primary-light', color2);
@@ -401,7 +403,7 @@
                             let lighterColor = tinycolor(color1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-primary-grad', lighterColor);
                             tamkinPlayerApp.style.setProperty('--tp-primary-light', lighterColor);
-                            $(".highlight").css("backgroundColor", lighterColor)
+                            $(".highlight").css("backgroundColor", lighterColor);
                         }
                         // hadle size of widget 
                         const size = data.data.features.find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size').value;
@@ -463,7 +465,7 @@
                         }
 
                         this.makePlayerOn();
-                        this.update();
+
 
 
 
@@ -471,7 +473,8 @@
                         // button shape 
                         document.getElementById('image_pricipal').src = this.loadFile(data.data.features.find(feature => feature.name === 'deaf-customize-button-type').features.
                             find(feature => feature.name === "deaf-customize-button-type-sign-language-button-shape").tamkin_option_item_values
-                            .find(el => el.is_default == 1).icon);
+                            .find(el => el.value === data.data.features.find(feature => feature.name === 'deaf-customize-button-type').features.
+                                find(feature => feature.name === "deaf-customize-button-type-sign-language-button-shape").value).icon);
 
                         // set colors 
                         const playercolor1 = data.data.features.find(feature => feature.name === 'deaf-customize-button-color')?.features.
@@ -480,24 +483,34 @@
                             find(el => el.name === "deaf-customize-button-color-sign-language-button-color").value.split(',')[1];
                         tamkinPlayerApp.style.setProperty('--tp-player-primary', playercolor1);
 
+
                         if (playercolor2) {
+
                             if (playercolor1 === playercolor2) {
                                 let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                                 tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
-                            } else {
                                 this.update({ enablePlayerColor2: true })
+
+                            } else {
                                 tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', playercolor2);
+                                this.update({ enablePlayerColor2: true })
                             }
                         } else {
                             let lighterColor = tinycolor(playercolor1).setAlpha(0.2).toString();
                             tamkinPlayerApp.style.setProperty('--tp-player-primary-grad', lighterColor);
+
                         }
+
+                        this.update();
                         // hadle size of img icon player 
                         const playersize = data.data.features.find(feature => feature.name === 'deaf-customize-button-type')?.features
                             .find(el => el.name == 'deaf-customize-button-type-sign-language-player-button-size').value;
-                        tamkinPlayerApp.style.setProperty('--tp-player-icon-width', `${size}px`);
-                        tamkinPlayerApp.style.setProperty('--tp-player-icon-height', `${size}px`);
 
+
+                        tamkinPlayerApp.style.setProperty('--tp-player-icon-width', `${playersize}px`);
+                        tamkinPlayerApp.style.setProperty('--tp-player-icon-height', `${playersize}px`);
+
+                        this.update();
 
                         // sound effect in player 
                         const enableSoundEffectInPlayer = data.data.features.find(feature => feature.name === 'deaf-setting-general-settings')?.features
@@ -509,6 +522,13 @@
                             localStorage.removeItem("enableSoundEffectInPlayer")
                         }
 
+                        const checkplayerHighlight = data.data.features.find(feature => feature.name === "deaf-customize-sign-language-player-language")?.features
+                            .find(el => el.name === "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget");
+
+                        if (checkplayerHighlight.value == 1 && checkplayerHighlight.active == 1) {
+                            this.state.playerHighlight = true;
+                            this.update()
+                        }
 
                         // handle mode 
                         const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
@@ -540,6 +560,9 @@
                                     $("#player-card").addClass("left");
                                     $(".tp-hero-talk").addClass("left");
                                     $(".tp-hero-talk-text").addClass("left");
+                                    localStorage.setItem("player_position", "left");
+                                } else {
+                                    localStorage.setItem("player_position", "right");
                                 }
                             }
                         }
@@ -565,6 +588,178 @@
                         this.state.getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-list-list-sign-language').value;
 
+
+                        // widget location 
+                        if (window.visualViewport.width > 500) {
+
+                            const obj = data.data.features.
+                                find(feature => feature.name === "deaf-customize-button-location")
+                                ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-desktop");
+                            const desktopLocation = obj.value
+
+                            const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
+
+                            if (obj.active == 1) {
+                                if (desktopLocation === 'postion1') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '30%');
+                                } else if (desktopLocation === 'postion2') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '60%');
+                                } else if (desktopLocation === 'postion3') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '90%');
+                                } else if (desktopLocation === 'postion4') {
+                                    $("#player-card").removeClass("left");
+                                    $(".tp-hero-talk").removeClass("left");
+                                    $(".tp-hero-talk-text").removeClass("left");
+                                    $("#tamkinPlayerApp  .tp-hero-talk").css('right', '48%')
+                                    $("#tamkinPlayerApp .tp-hero-talk-text").css('display', 'none')
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '30%');
+                                } else if (desktopLocation === 'postion5') {
+                                    $("#player-card").removeClass("left");
+                                    $(".tp-hero-talk").removeClass("left");
+                                    $(".tp-hero-talk-text").removeClass("left");
+                                    $("#tamkinPlayerApp  .tp-hero-talk").css('right', '48%')
+                                    $("#tamkinPlayerApp .tp-hero-talk-text").css('display', 'none')
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '90%');
+                                } else if (desktopLocation === 'postion6') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '30%');
+                                } else if (desktopLocation === 'postion7') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '60%');
+                                } else if (desktopLocation === 'postion8') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '90%');
+                                }
+                            }
+
+                        } else {
+                            const obj = data.data.features.
+                                find(feature => feature.name === "deaf-customize-button-location")
+                                ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-mobile");
+                            const mobileLocation = obj.value;
+
+                            const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
+                            if (obj.active == 1) {
+                                if (mobileLocation === 'postion1') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '30%');
+                                } else if (mobileLocation === 'postion2') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '60%');
+                                } else if (mobileLocation === 'postion3') {
+                                    if (localStorage.getItem("player_position") === 'left') {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    } else {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '90%');
+                                } else if (mobileLocation === 'postion4') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '30%');
+                                } else if (mobileLocation === 'postion5') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '60%');
+                                } else if (mobileLocation === 'postion6') {
+                                    if (localStorage.getItem("player_position") === 'right') {
+                                        $("#player-card").removeClass("left");
+                                        $(".tp-hero-talk").removeClass("left");
+                                        $(".tp-hero-talk-text").removeClass("left");
+                                    } else {
+                                        $("#player-card").addClass("left");
+                                        $(".tp-hero-talk").addClass("left");
+                                        $(".tp-hero-talk-text").addClass("left");
+                                    }
+                                    tamkinPlayerApp.style.setProperty('--tp-player-icon-top', '90%');
+                                }
+                            }
+                        }
 
                         this.update()
 
@@ -615,7 +810,7 @@
                 window.tmk_trans_fast = ("Fast");
                 window.tmk_trans_access_link = ("Access Link");
 
-                fetch('https://tamkin.app/api/method/tamkin_website.api.playerSettings?_lang=' + lang)
+                fetch('https://api.tamkin.app/v1/api/Widget/playerSettings')
                     .then(response => {
                         if (!response.ok) {
                             throw new Error(`HTTP error! Status: ${response.status}`);
@@ -623,10 +818,11 @@
                         return response.json();
                     })
                     .then(data => {
-                        this.state.player_settings = data.message;
 
-                        this.update({ player_settings: data.message });
-                        document.getElementById('image_pricipal').src = loadFile(data.message.icon_image);
+                        this.state.player_settings = data.data;
+
+                        this.update({ player_settings: data.data });
+                        // document.getElementById('image_pricipal').src = loadFile(data.message.icon_image);
                     })
                     .catch(error => {
                     });
