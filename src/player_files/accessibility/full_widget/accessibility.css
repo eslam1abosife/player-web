@@ -458,11 +458,7 @@
 }
 
 /* sidebar accessibility */
-@media only screen and (max-width: 460px) {
-  #tamkinPlayerApp .tp-accessibility-sidebar {
-    width: 100% !important;
-  }
-}
+
 #tamkinPlayerApp .tp-accessibility-sidebar {
   position: fixed;
   top: 0;
@@ -479,6 +475,15 @@
   right: auto;
   left: calc(var(--tp-accessibility-sidebar-width) * -1);
   /* border-radius: 0 12px 12px 0; */
+}
+@media only screen and (max-width: 460px) {
+  #tamkinPlayerApp .tp-accessibility-sidebar {
+    width: 100% !important;
+    right: -100%;
+  }
+  #tamkinPlayerApp .tp-accessibility-sidebar.ltr {
+    left: -100%;
+  }
 }
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl {

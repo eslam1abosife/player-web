@@ -80,8 +80,7 @@ button:focus {
 /* keyboard */
 @font-face {
   font-family: "SignalFont"; /* Give your font a name */
-  src: url("https://tamkin.app/assets/tamkin_website/player/signal_font.TTF")
-    format("truetype"); /* Specify the path to your font file */
+  src: url("/src/player_files/signal_font.TTF") format("truetype"); /* Specify the path to your font file */
 }
 /* .ui-keyboard .draggable{ */
 .ui-keyboard {

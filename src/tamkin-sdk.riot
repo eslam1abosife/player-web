@@ -51,7 +51,6 @@
                 lang = componentElement.getAttribute('lang');
             }
             export default {
-
                 state: {
                     lang: lang,
                     with_player: version,
@@ -193,7 +192,6 @@
 
                     // Show the tutorial card at the given index
                     const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
-                    const propsLang = this.props.getPlayerLang;
                     function getAdAnimate(text) {
                         let arr;
                         console.log(lang)
@@ -208,7 +206,7 @@
                             },
                             body: JSON.stringify({
                                 "text": text,
-                                "lang": propsLang === 'auto detect language' ? lang : propsLang
+                                "lang": localStorage.getItem("player_lang")
                             })
                         }
 

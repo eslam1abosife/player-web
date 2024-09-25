@@ -31,7 +31,7 @@
                              && state.playerContrastIconReplaced }" playerBackground="{state.playerBackground}"
                         playerContrast="{state.playerContrast}"
                         playerContrastIconReplaced="{state.playerContrastIconReplaced}"
-                        playerContrastIconInit="{state.playerContrastIconInit}" getPlayerLang="{state.getPlayerLang}"
+                        playerContrastIconInit="{state.playerContrastIconInit}"
                         playerHighlight="{state.playerHighlight}"></tamkin-sdk>
                 </div>
                 <div class="btns-action" id="links-container">
@@ -259,6 +259,7 @@
         import AccessibilityRoundWidget from '/src/accessibility/round_widget/accessibility.riot';
         import LanguageWidget from '/src/accessibility/language_widget/lang.riot';
         import tinycolor from "tinycolor2";
+        import { Color, Solver } from '/src/player_files/accessibility/image_color.js';
 
         import TaminSDK from './tamkin-sdk.riot';
         const componentElement = document.querySelector('tamkin-player-sdk');
@@ -309,7 +310,6 @@
                 playerContrastIconInit: '',
                 playerContrastIconReplaced: '',
                 playerContrast: '',
-                getPlayerLang: '',
                 playerHighlight: false
 
 
@@ -331,8 +331,6 @@
                 const val = matchingFeature?.active == 1 ? true : false;
                 return val
             },
-
-
 
             onBeforeMount(props, state) {
                 const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
@@ -560,9 +558,14 @@
                                     $("#player-card").addClass("left");
                                     $(".tp-hero-talk").addClass("left");
                                     $(".tp-hero-talk-text").addClass("left");
-                                    localStorage.setItem("player_position", "left");
+
+                                    if (!localStorage.getItem("player_position")) {
+                                        localStorage.setItem("player_position", "left");
+                                    }
                                 } else {
-                                    localStorage.setItem("player_position", "right");
+                                    if (!localStorage.getItem("player_position")) {
+                                        localStorage.setItem("player_position", "right");
+                                    }
                                 }
                             }
                         }
@@ -585,20 +588,45 @@
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value !== this.state.playerContrast).icon;
 
 
-                        this.state.getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features
+                        const getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-list-list-sign-language').value;
 
-
+                        if (getPlayerLang === 'auto detect language') {
+                            fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                },
+                                body: JSON.stringify({
+                                    text: document.title
+                                })
+                            })
+                                .then(response => {
+                                    if (!response.ok) {
+                                        throw new Error(`HTTP error! Status: ${response.status}`);
+                                    }
+                                    return response.json();
+                                })
+                                .then(data => {
+                                    if (data.data) {
+                                        localStorage.setItem("player_lang", data.data || 'en')
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Fetch error:', error);
+                                });
+                        } else {
+                            localStorage.setItem("player_lang", getPlayerLang || 'en')
+                        }
                         // widget location 
                         if (window.visualViewport.width > 500) {
 
                             const obj = data.data.features.
                                 find(feature => feature.name === "deaf-customize-button-location")
                                 ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-desktop");
+
                             const desktopLocation = obj.value
-
                             const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
-
                             if (obj.active == 1) {
                                 if (desktopLocation === 'postion1') {
                                     if (localStorage.getItem("player_position") === 'left') {
@@ -810,7 +838,16 @@
                 window.tmk_trans_fast = ("Fast");
                 window.tmk_trans_access_link = ("Access Link");
 
-                fetch('https://api.tamkin.app/v1/api/Widget/playerSettings')
+
+                fetch('https://api.tamkin.app/v1/api/Widget/playerSettings', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        lang: localStorage.getItem('player_lang')
+                    })
+                })
                     .then(response => {
                         if (!response.ok) {
                             throw new Error(`HTTP error! Status: ${response.status}`);
@@ -851,6 +888,36 @@
                     document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                 }
 
+            },
+
+            hexToRgb(hex) {
+                const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+                hex = hex.replace(shorthandRegex, (m, r, g, b) => {
+                    return r + r + g + g + b + b;
+                });
+
+                const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result
+                    ? [
+                        parseInt(result[1], 16),
+                        parseInt(result[2], 16),
+                        parseInt(result[3], 16),
+                    ]
+                    : null;
+            },
+
+            applyFilters() {
+                const hex = document.getElementById('tamkinPlayerApp').style.getPropertyValue('--tp-player-primary');
+                const rgb = this.hexToRgb(hex);
+                let fin;
+                if (rgb && rgb.length === 3) {
+                    const color = new Color(rgb[0], rgb[1], rgb[2]);
+                    const solver = new Solver(color);
+                    const result = solver.solve();
+
+                    fin = result.filter;
+                }
+                return fin;
             },
 
             makeGradiant() {

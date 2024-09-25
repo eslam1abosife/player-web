@@ -457,6 +457,7 @@
   left: calc(var(--tp-accessibility3-sidebar-width) * -1);
   /* border-radius: 0 12px 12px 0; */
 }
+
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility3-sidebar.rtl {
   direction: rtl;
@@ -546,11 +547,7 @@
   align-content: center;
   text-decoration: none !important;
 }
-@media only screen and (max-width: 460px) {
-  #tamkinPlayerApp .tp-accessibility3-sidebar {
-    width: 100% !important;
-  }
-}
+
 #tamkinPlayerApp #pageStructureModal .heading-link-container:hover {
   background-color: #ebebeb;
 }

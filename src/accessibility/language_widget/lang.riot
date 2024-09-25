@@ -368,11 +368,7 @@
                 transition: right 0.7s, left 0.7s;
             }
 
-            @media only screen and (max-width: 460px) {
-                .tp-accessibility-lang {
-                    width: 100% !important;
-                }
-            }
+
 
             .tp-accessibility-lang.active {
                 right: 0;
@@ -381,6 +377,17 @@
 
             .tp-accessibility-lang.ltr {
                 left: -350px;
+            }
+
+            @media only screen and (max-width: 460px) {
+                .tp-accessibility-lang {
+                    width: 100% !important;
+                    right: -100%;
+                }
+
+                .tp-accessibility-lang.ltr {
+                    left: -100%;
+                }
             }
 
             .tp-accessibility-lang.ltr.active {

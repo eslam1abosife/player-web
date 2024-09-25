@@ -94,11 +94,7 @@
 #tamkinPlayerApp .imggray {
   filter: grayscale(1);
 }
-@media only screen and (max-width: 460px) {
-  #tamkinPlayerApp .tp-accessibility2-sidebar {
-    width: 100% !important;
-  }
-}
+
 #tamkinPlayerApp .form-check-input:is(:checked, :focus) {
   background: var(--tp-primary);
   border: 3px solid white;
@@ -463,6 +459,15 @@
   right: auto;
   left: calc(var(--tp-accessibility2-sidebar-width) * -1);
   /* border-radius: 0 12px 12px 0; */
+}
+@media only screen and (max-width: 460px) {
+  #tamkinPlayerApp .tp-accessibility2-sidebar {
+    width: 100% !important;
+    right: -100%;
+  }
+  #tamkinPlayerApp .tp-accessibility2-sidebar.ltr {
+    left: -100%;
+  }
 }
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility2-sidebar.rtl {
