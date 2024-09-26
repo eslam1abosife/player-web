@@ -971,7 +971,7 @@
             },
 
             getPlayerSettings() {
-                const lang = localStorage.getItem('player_lang');
+                const lang = localStorage.getItem("player_lang");
                 fetch(`https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${lang}`, {
                     method: 'GET',
                     headers: {
