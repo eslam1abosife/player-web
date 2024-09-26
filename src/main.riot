@@ -840,28 +840,28 @@
                 this.getPlayerSettings();
 
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
-                const targetNode = this.$('.tp-talk-card');
+                // const targetNode = this.$('.tp-talk-card');
 
-                if (targetNode) {
-                    const audio = new Audio(sound);
-                    let previousState = targetNode?.classList?.contains('player-active');
-                    const observer = new MutationObserver((mutationsList) => {
-                        for (const mutation of mutationsList) {
-                            if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                                const currentState = mutation.target.classList.contains('player-active');
-                                if (!previousState && currentState) {
-                                    // if (soundeffectinplayer == 1) {
-                                    //     audio.play();
-                                    // }
-                                }
-                                previousState = currentState;
-                            }
-                        }
-                    });
-                    observer.observe(targetNode, { attributes: true });
-                    this.observer = observer;
+                // if (targetNode) {
+                //     const audio = new Audio(sound);
+                //     let previousState = targetNode?.classList?.contains('player-active');
+                //     const observer = new MutationObserver((mutationsList) => {
+                //         for (const mutation of mutationsList) {
+                //             if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                //                 const currentState = mutation.target.classList.contains('player-active');
+                //                 if (!previousState && currentState) {
+                //                     if (soundeffectinplayer == 1) {
+                //                         audio.play();
+                //                     }
+                //                 }
+                //                 previousState = currentState;
+                //             }
+                //         }
+                //     });
+                //     observer.observe(targetNode, { attributes: true });
+                //     this.observer = observer;
 
-                }
+                // }
 
                 let player_settings;
                 const componentElement = document.querySelector('tamkin-player-sdk');

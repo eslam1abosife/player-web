@@ -33,7 +33,7 @@
 
 
             import Stats from 'three/addons/libs/stats.module.js';
-
+            import sound from "/src/player_files/audio/open_audio.mp3"
             import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 
@@ -64,6 +64,8 @@
                     var $this = this;
                     let dynamicId = this.state.dynamicId;
                     let withplayer = this.state.with_player;
+                    const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
+                    const audio = new Audio(sound);
                     function initiatePlayer() {
                         wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
                         if (!window.attachedPlayerListeners)
@@ -106,7 +108,15 @@
                         document.dispatchEvent(tamkinPlayerStateChangedEvent);
                     }
                     window.initiatePlayer = initiatePlayer;
-                    $(".tp-hero-talk").on("click", initiatePlayer);
+                    // $(".tp-hero-talk").on("click", initiatePlayer);
+                    $(".tp-hero-talk").on("click", function (event) {
+                        initiatePlayer();
+                        if (event.originalEvent) {
+                            if (soundeffectinplayer == 1) {
+                                audio.play();
+                            }
+                        }
+                    });
                     $(".tp-hero-talk").hover(
                         function () {
                             $(".tp-hero-talk-text").addClass('active');
@@ -501,6 +511,9 @@
                     }
 
                     function closePlayer() {
+                        if (soundeffectinplayer == 1) {
+                            audio.play();
+                        }
                         restoreJQHandlers();
                         var initialKB = $('.ui-keyboard').data('keyboard');
                         if (initialKB != undefined) {
@@ -796,7 +809,6 @@
 
                     $(function () {
                         // keep player open over pages
-                        console.log(localStorage.getItem('tamkinPlayerOpen'))
                         if (localStorage.getItem('tamkinPlayerOpen')) {
                             $(".tp-hero-talk").trigger("click"); // or initiatePlayer()ك
                         }
