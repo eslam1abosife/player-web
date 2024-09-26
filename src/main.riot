@@ -101,20 +101,23 @@
 
                 <div class="settings-card animated" id="settings-card-id" style="display: none;">
                     <div class="settings-item" id="set-contrast">
-                        <div class="icon"><img src={loadFile(state.playerContrastIconInit)}></div>
+                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerContrastIconInit)}>
+                        </div>
                         Contrast
                     </div>
                     <div class="settings-item" id="set-background">
-                        <div class="icon"><img src={loadFile(state.playerBackgroundIcon)}></div>
+                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerBackgroundIcon)}>
+                        </div>
                         View
                     </div>
                     <div class="settings-item" id="set-position">
-                        <div class="icon"><img src={loadFile(state.playerModeIconLeft)}></div>
+                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerModeIconLeft)}></div>
                         Position
                     </div>
                     <div class="settings-item" id="set-keyboard">
                         <input type="text" style="display: none;" id="tamkinInitialKb">
-                        <div class="icon"><img src={loadFile(state.player_settings?.keyboard_icon)}></div>
+                        <div class="icon"><img style="{applyFilters()}"
+                                src={loadFile(state.player_settings?.keyboard_icon)}></div>
                         Keyboard
                     </div>
 
@@ -801,6 +804,7 @@
                 }
             },
             onMounted(props, state) {
+                this.getPlayerSettings();
 
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                 const targetNode = this.$('.tp-talk-card');
@@ -839,30 +843,7 @@
                 window.tmk_trans_access_link = ("Access Link");
 
 
-                fetch('https://api.tamkin.app/v1/api/Widget/playerSettings', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        lang: localStorage.getItem('player_lang')
-                    })
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            throw new Error(`HTTP error! Status: ${response.status}`);
-                        }
-                        return response.json();
-                    })
-                    .then(data => {
 
-                        this.state.player_settings = data.data;
-
-                        this.update({ player_settings: data.data });
-                        // document.getElementById('image_pricipal').src = loadFile(data.message.icon_image);
-                    })
-                    .catch(error => {
-                    });
 
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
@@ -955,6 +936,30 @@
             alert(e) {
                 alert(1)
             },
+
+            getPlayerSettings() {
+                const lang = localStorage.getItem('player_lang');
+                fetch(`https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${lang}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        this.state.player_settings = data.data;
+                        this.update({ player_settings: data.data });
+                    })
+                    .catch(error => {
+                        console.error("Error fetching player settings:", error);
+                    });
+            },
+
 
 
             makePlayerOn() {
