@@ -11,7 +11,8 @@
         </div>
 
         <div if="{state.enablePlayer == true}" class="tp-talk-card" id="player-card">
-            <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-main">
+            <img style="{applyFilters()}" width="25" src="{window.tamkin_src_base+'/images/close.svg'}"
+                class="icon-close" id="icon-close-main">
 
             <div class="talk-content">
                 <div id="loader" class="when-empty-card">
@@ -53,35 +54,37 @@
                         <span>1.0</span>
                     </span>
                     <span class="menu-link btn-tutorial">
-                        <img src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo">
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.learn_icon)}
+                            class="tamkin-logo">
                     </span>
                     <span class="menu-link btn-settings">
-                        <img id="open-settings" src={loadFile(state.player_settings.settings_icon)}>
+                        <img style="{applyFilters()}" id="open-settings"
+                            src={loadFile(state.player_settings.settings_icon)}>
                     </span>
                 </div>
                 <div class="btns-config" id="config-btns-id" style="display: none;">
                     <span class="menu-link just-a-placeholder"></span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.contrast_day_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.contrast_day_icon)}>
                     </span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.view_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.view_icon)}>
                     </span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.position_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.position_icon)}>
                     </span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.keyboard_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.keyboard_icon)}>
                     </span>
                 </div>
 
                 <div class="btns-info" id="info-btns-id" style="display: none;">
                     <span class="menu-link just-a-placeholder"></span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.tutorial_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.tutorial_icon)}>
                     </span>
                     <span class="menu-link">
-                        <img src={loadFile(state.player_settings.about_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.about_icon)}>
                     </span>
                 </div>
 
@@ -90,31 +93,33 @@
                 </div>
                 <div class="tutorial-card animated" id="tutorial-card-id" style="display: none;">
                     <div class="translate-item" id="tutorial">
-                        <div class="icon"><img src={loadFile(state.player_settings.tutorial_icon)}></div>
+                        <div class="icon"><img style="{applyFilters()}"
+                                src={loadFile(state.player_settings.tutorial_icon)}></div>
                         { (state.player_settings?.tutorial_text) }
                     </div>
                     <div class="translate-item" id="about">
-                        <div class="icon"><img src={loadFile(state.player_settings.about_icon)}></div>
+                        <div class="icon"><img style="{applyFilters()}"
+                                src={loadFile(state.player_settings.about_icon)}></div>
                         { (state.player_settings?.about_text) }
                     </div>
                 </div>
 
                 <div class="settings-card animated" id="settings-card-id" style="display: none;">
-                    <div class="settings-item" id="set-contrast">
+                    <div class="settings-item" id="set-contrast" if="{state.enableContrast}">
                         <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerContrastIconInit)}>
                         </div>
                         Contrast
                     </div>
-                    <div class="settings-item" id="set-background">
+                    <div class="settings-item" id="set-background" if="{state.enableBackground}">
                         <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerBackgroundIcon)}>
                         </div>
                         View
                     </div>
-                    <div class="settings-item" id="set-position">
+                    <div class="settings-item" id="set-position" if="{state.enablePosition}">
                         <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerModeIconLeft)}></div>
                         Position
                     </div>
-                    <div class="settings-item" id="set-keyboard">
+                    <div class="settings-item" id="set-keyboard" if="{state.enableKeyboard}">
                         <input type="text" style="display: none;" id="tamkinInitialKb">
                         <div class="icon"><img style="{applyFilters()}"
                                 src={loadFile(state.player_settings?.keyboard_icon)}></div>
@@ -127,46 +132,52 @@
 
             </div>
             <div class="about-card animated" id="about-content" style="display: none;">
-                <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-about">
+                <img width="25" style="{applyFilters()}" src="{window.tamkin_src_base+'/images/close.svg'}"
+                    class="icon-close" id="icon-close-about">
                 <div class="icon">
-                    <img src={loadFile(state.player_settings.about_top_icon)} class="tamkin-logo">
+                    <img style="{applyFilters()}" src={loadFile(state.player_settings.about_top_icon)}
+                        class="tamkin-logo">
                 </div>
                 <h3 class="text-main">{ (state.player_settings?.about_title) }</h3>
                 <p>{ (state.player_settings?.about_description) }</p>
                 <div class="btns-about-bottom asl-link">
                     <button class="btn btn-bg btn-asl">
-                        <img src={loadFile(state.player_settings?.button_asl_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_asl_icon)}>
                         { (state.player_settings?.button_asl_text) }
                     </button>
                     <a target="_blank" href={state.player_settings.developed_by_url} class="btn btn-border btn-tamkin">
-                        <img src={loadFile(state.player_settings.button_tamkin_icon)}>
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings.button_tamkin_icon)}>
                         { (state.player_settings?.button_tamkin_text) }
                     </a>
                 </div>
             </div>
             <div class="about-card animated" id="tutorial-content" style="display: none;">
-                <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-tutorial">
+                <img style="{applyFilters()}" width="25" src="{window.tamkin_src_base+'/images/close.svg'}"
+                    class="icon-close" id="icon-close-tutorial">
                 <div class="icon">
-                    <img src={loadFile(state.player_settings?.tutorial_top_icon)} class="tamkin-logo">
+                    <img style="{applyFilters()}" src={loadFile(state.player_settings?.tutorial_top_icon)}
+                        class="tamkin-logo">
                 </div>
                 <h3>{ (state.player_settings?.tutorial_title) }</h3>
                 <p style="margin-bottom: 40px;">{ (state.player_settings?.tutorial_description) }</p>
                 <div class="btns-about-bottom menu-trans">
                     <button class="btn btn-bg" id="btn-tutorial-menu">
-                        <img src={loadFile(state.player_settings?.button_menu_icon)}> {
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_menu_icon)}> {
                         (state.player_settings?.button_menu_text) }
                     </button>
                     <button class="btn btn-bg" id="btn-tutorial-translation">
-                        <img src={loadFile(state.player_settings?.button_translation_icon)}> {
+                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_translation_icon)}> {
                         (state.player_settings?.button_translation_text) }
                     </button>
 
                 </div>
             </div>
             <div class="about-card animated" id="rate-translate-content" style="display: none;">
-                <img src={loadFile('/assets/tamkin_website/img/close.png')} class="icon-close" id="icon-close-rate">
+                <img style="{applyFilters()}" width="25" src="{window.tamkin_src_base+'/images/close.svg'}"
+                    class="icon-close" id="icon-close-rate">
                 <div class="icon">
-                    <img src={loadFile(state.player_settings?.rating_top_icon)} class="tamkin-logo">
+                    <img style="{applyFilters()}" src={loadFile(state.player_settings?.rating_top_icon)}
+                        class="tamkin-logo">
                 </div>
                 <h3>{ (state.player_settings?.rating_title) }</h3>
                 <p>{ (state.player_settings?.rating_description) }</p>
@@ -175,16 +186,20 @@
                         <div class="item">
                             <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off">
                             <label class="btn" for="option1">
-                                <img class="rate-un" src={loadFile(state.player_settings?.poor_grey_icon)}>
-                                <img class="rate-hover" src={loadFile(state.player_settings?.poor_icon)}>
+                                <img style="{applyFilters()}" class="rate-un"
+                                    src={loadFile(state.player_settings?.poor_grey_icon)}>
+                                <img style="{applyFilters()}" class="rate-hover"
+                                    src={loadFile(state.player_settings?.poor_icon)}>
                                 <p>{ (state.player_settings?.poor_text) }</p>
                             </label>
                         </div>
                         <div class="item">
                             <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
                             <label class="btn" for="option2">
-                                <img class="rate-un" src={loadFile(state.player_settings?.good_grey_icon)}>
-                                <img class="rate-hover" src={loadFile(state.player_settings?.good_icon)}>
+                                <img style="{applyFilters()}" class="rate-un"
+                                    src={loadFile(state.player_settings?.good_grey_icon)}>
+                                <img style="{applyFilters()}" class="rate-hover"
+                                    src={loadFile(state.player_settings?.good_icon)}>
                                 <p>{ (state.player_settings?.good_text) }</p>
                             </label>
                         </div>
@@ -247,6 +262,8 @@
         //import $ from 'jquery';
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
+        const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
+        const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
         import sound from "/src/player_files/audio/open_audio.mp3"
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
@@ -313,7 +330,11 @@
                 playerContrastIconInit: '',
                 playerContrastIconReplaced: '',
                 playerContrast: '',
-                playerHighlight: false
+                playerHighlight: false,
+                enableKeyboard: false,
+                enableBackground: false,
+                enableContrast: false,
+                enablePosition: false
 
 
             },
@@ -329,11 +350,7 @@
                 return url;
             },
 
-            isFeatureActive(featureName) {
-                const matchingFeature = this.state.enabledFeatures.find(feature => feature.name === featureName);
-                const val = matchingFeature?.active == 1 ? true : false;
-                return val
-            },
+
 
             onBeforeMount(props, state) {
                 const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
@@ -531,7 +548,11 @@
                             this.update()
                         }
 
-                        // handle mode 
+                        // handle mode
+                        this.update({
+                            enablePosition: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').active == 1 ? true : false
+                        })
                         const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
                         this.update({
@@ -575,6 +596,10 @@
 
                         // set player Background 
                         this.update({
+                            enableBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').active == 1 ? true : false
+                        })
+                        this.update({
                             playerBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
                                 .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').value,
                             playerBackgroundIcon: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
@@ -582,13 +607,21 @@
                         })
 
                         // set player contrast 
-
+                        this.update({
+                            enableContrast: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                                .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').active == 1 ? true : false
+                        })
                         this.state.playerContrast = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').value;
                         this.state.playerContrastIconInit = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value === this.state.playerContrast).icon;
                         this.state.playerContrastIconReplaced = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value !== this.state.playerContrast).icon;
+
+                        this.update({
+                            enableKeyboard: data.data.features.find(feature => feature.name === "deaf-customize-sign-language-player-keyboard")?.features
+                                .find(el => el.name == "deaf-customize-sign-language-player-keyboard-sign-language-keyboard").active == 1 ? true : false
+                        })
 
 
                         const getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features
