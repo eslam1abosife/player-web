@@ -44,22 +44,24 @@
                     <span class="menu-link just-a-placeholder"></span>
 
                     <span class="menu-link btn-play" id="playButt">
-                        <img src={loadFile(state.player_settings.play_grey_icon)}>
+                        <img src={loadFile(state.player_settings.play_grey_icon)} style="{applyFilters()}">
                     </span>
                     <span class="menu-link btn-rate-translate">
-                        <img id="icon-rate-before" src={loadFile(state.player_settings?.rate_grey_icon)}>
-                        <img id="icon-rate-after" src={loadFile(state.player_settings.rate_icon)}>
+                        <img id="icon-rate-before" src={loadFile(state.player_settings?.rate_grey_icon)}
+                            style="{applyFilters()}">
+                        <img id="icon-rate-after" src={loadFile(state.player_settings.rate_icon)}
+                            style="{applyFilters()}">
                     </span>
                     <span class="menu-link btn-change-speed">
                         <span>1.0</span>
                     </span>
                     <span class="menu-link btn-tutorial">
-                        <img style="{applyFilters()}" src={loadFile(state.player_settings.learn_icon)}
-                            class="tamkin-logo">
+                        <img src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo"
+                            style="{applyFilters()}">
                     </span>
                     <span class="menu-link btn-settings">
-                        <img style="{applyFilters()}" id="open-settings"
-                            src={loadFile(state.player_settings.settings_icon)}>
+                        <img id="open-settings" src={loadFile(state.player_settings.settings_icon)}
+                            style="{applyFilters()}">
                     </span>
                 </div>
                 <div class="btns-config" id="config-btns-id" style="display: none;">
@@ -142,7 +144,7 @@
                 <p>{ (state.player_settings?.about_description) }</p>
                 <div class="btns-about-bottom asl-link">
                     <button class="btn btn-bg btn-asl">
-                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_asl_icon)}>
+                        <img src={loadFile(state.player_settings?.button_asl_icon)}>
                         { (state.player_settings?.button_asl_text) }
                     </button>
                     <a target="_blank" href={state.player_settings.developed_by_url} class="btn btn-border btn-tamkin">
@@ -162,11 +164,11 @@
                 <p style="margin-bottom: 40px;">{ (state.player_settings?.tutorial_description) }</p>
                 <div class="btns-about-bottom menu-trans">
                     <button class="btn btn-bg" id="btn-tutorial-menu">
-                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_menu_icon)}> {
+                        <img src={loadFile(state.player_settings?.button_menu_icon)}> {
                         (state.player_settings?.button_menu_text) }
                     </button>
                     <button class="btn btn-bg" id="btn-tutorial-translation">
-                        <img style="{applyFilters()}" src={loadFile(state.player_settings?.button_translation_icon)}> {
+                        <img src={loadFile(state.player_settings?.button_translation_icon)}> {
                         (state.player_settings?.button_translation_text) }
                     </button>
 
@@ -205,8 +207,9 @@
                         </div>
 
                     </div>
-                    <button class="btn btn-bg" id="confirm-rate">{ (state.player_settings?.rating_button_text)
-                        }</button>
+                    <button class="btn btn-bg" id="confirm-rate">
+                        { (state.player_settings?.rating_button_text)}
+                    </button>
                 </div>
 
             </div>

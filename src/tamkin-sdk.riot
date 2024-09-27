@@ -67,6 +67,11 @@
                     const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                     const audio = new Audio(sound);
                     function initiatePlayer() {
+                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").hide();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").hide();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").hide();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").hide();
+                        $(".tp-lang-modal-icon").hide();
                         wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
                         if (!window.attachedPlayerListeners)
                             attachPlayerListeners();
@@ -273,6 +278,8 @@
 
                                                 changePlayIcon(false);
                                                 $("#loader-get-translation").fadeOut();
+                                                $("#player-card .talk-content .btns-action").css("padding", '12px')
+                                                $(".btns-action .menu-link").show()
 
                                             }, 500);
                                             action.reset().play().clampWhenFinished = true;
@@ -511,6 +518,11 @@
                     }
 
                     function closePlayer() {
+                        $(".tp-lang-modal-icon").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").show();
                         if (soundeffectinplayer == 1) {
                             audio.play();
                         }
@@ -560,6 +572,8 @@
                                 // var userTriggered = true;
                                 if (userTriggered) {
                                     window.clickedText = $el.text();
+                                    $(".btns-action .menu-link").hide()
+                                    $("#player-card .talk-content .btns-action").css("padding", '25px')
                                     // show loader while sending ajax to get translation animation
                                     $("#loader-get-translation").show();
                                     //   setTimeout(() => {
@@ -1103,8 +1117,8 @@
                                 mixer = new THREE.AnimationMixer(object1);
 
                                 scene.add(object1);
-                                console.log(scene.children);
-                                console.log(object1);
+                                // console.log(scene.children);
+                                // console.log(object1);
                                 scene.traverse(function (node) {
                                     if (node.material && node.material.map) {
                                         const texture = node.material.map;
@@ -1114,7 +1128,6 @@
                                 });
 
 
-                                console.log("finish");
 
                                 hideLoaders();
                                 firstanimation();

@@ -445,7 +445,7 @@ button:focus {
 #player-card .about-card h3 {
   font-size: 24px;
   font-weight: 600;
-  color: #1e1e1e;
+  color: var(--tp-player-primary);
   margin-bottom: 0.2em;
   line-height: 29px;
 }
@@ -928,7 +928,7 @@ button:focus {
 }
 
 #player-card #rate-translate-content .rate-translate .btn-bg {
-  background-color: #a6a6a6;
+  background-color: var(--tp-player-primary);
   /* height: 56px; */
   color: #fff;
   font-size: 18px;
@@ -943,7 +943,7 @@ button:focus {
 }
 
 #player-card #rate-translate-content .rate-translate .btn-bg.btn-confirm {
-  background-color: #32bab1;
+  background-color: var(--tp-player-primary);
 }
 /* #player-card .when-empty-card img {
     -webkit-animation: object_one 1.5s infinite;
@@ -1162,10 +1162,6 @@ button:focus {
 #player-card #links-container .tamkin-logo {
   max-height: 25px;
 }
-/* 
-#player-card .text-main {
-    color: #35C0B4 !important;
-} */
 
 @media (max-width: 550px) {
   #player-card {
