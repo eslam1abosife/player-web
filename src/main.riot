@@ -20,7 +20,9 @@
                         mode="normal" loop autoplay></lottie-player>
                     <div class="text-develop-container">
                         <a target="_blank" href={state.player_settings.developed_by_url} class="text-develop">{
-                            (state.player_settings?.developed_by_text) } <i class="fa fa-edit"></i></a>
+                            (state.player_settings?.developed_by_text) } <img style="{applyFilters()}"
+                                src={loadFile(state.player_settings.button_tamkin_icon)}>
+                        </a>
                     </div>
                 </div>
                 <div id="loader-hand">
@@ -148,7 +150,8 @@
                         { (state.player_settings?.button_asl_text) }
                     </button>
                     <a target="_blank" href={state.player_settings.developed_by_url} class="btn btn-border btn-tamkin">
-                        <img style="{applyFilters()}" src={loadFile(state.player_settings.button_tamkin_icon)}>
+                        <img width="40" style="{applyFilters()}"
+                            src={loadFile(state.player_settings.button_tamkin_icon)}>
                         { (state.player_settings?.button_tamkin_text) }
                     </a>
                 </div>

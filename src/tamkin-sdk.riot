@@ -97,7 +97,7 @@
                                 toggleClothesVisibility();
 
                             });
-                            console.log(c);
+                            // console.log(c);
 
 
 
@@ -209,7 +209,6 @@
                     const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
                     function getAdAnimate(text) {
                         let arr;
-                        console.log(lang)
                         const load = new GLTFLoader();
                         var loader = new FBXLoader();
 
@@ -518,14 +517,18 @@
                     }
 
                     function closePlayer() {
-                        $(".tp-lang-modal-icon").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").show();
-                        if (soundeffectinplayer == 1) {
-                            audio.play();
+                        if (action && action.isRunning()) {
+                            action.stop();
                         }
+
+                        if (mixer) {
+                            mixer.stopAllAction();
+                        }
+
+                        changePlayIcon(true);
+
+
+
                         restoreJQHandlers();
                         var initialKB = $('.ui-keyboard').data('keyboard');
                         if (initialKB != undefined) {
@@ -554,6 +557,15 @@
                             detail: { state: 0 }
                         });
                         document.dispatchEvent(tamkinPlayerStateChangedEvent);
+
+                        $(".tp-lang-modal-icon").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").show();
+                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").show();
+                        if (soundeffectinplayer == 1) {
+                            audio.play();
+                        }
                     }
                     window.closePlayer = closePlayer;
                     function playerCardActive() {
