@@ -176,20 +176,32 @@
             resetAccessibilitySettings() {
 
                 if (localStorage.getItem('tpSidebarPosition') == 'left') {
-                    // $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                    // $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
+                    $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility2-sidebar').addClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').addClass('ltr');
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container.ltr .tp-accessibility2').css('left', 0);
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('right', 'auto');
 
                 } else {
-                    // $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                    // $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
+                    $('#tamkinPlayerApp .accessibility-icon-container-lang').removeClass('ltr');
+                    $('#tamkinPlayerApp .tp-accessibility-lang').removeClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
                     $('#tamkinPlayerApp .accessibility-icon-container').removeClass('ltr');
                     $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('ltr');
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
+                    $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('right', 0);
+                    $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('left', 'auto');
+                    $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('left', 'auto');
                 }
 
                 this.state.features.map(feature => feature.activeState = 0)
@@ -673,83 +685,93 @@
 
 
             screenReader(n, feature) {
-                if (feature.activeState == 0) {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.removeEventListener('click', this.handleFocus.bind(this));
-                    });
+                const checkVoiceActive = this.state.features.find(el => el.id === "acc-addons-main-menu-voice-navigation")
 
-                    window.speechSynthesis.cancel();
-                    this.speak($("#readerDisabled").text(), 1.0);
+                if (checkVoiceActive.activeState == 0) {
+                    if (feature.activeState == 0) {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.removeEventListener('click', this.handleFocus.bind(this));
+                        });
 
-                }
-                else if (feature.activeState == 1) {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 1) {
-                                this.handleFocus(e, 1.0);
-                            } else {
-                                if (feature.activeState == 1) {
+                        window.speechSynthesis.cancel();
+                        this.speak($("#readerDisabled").text(), 1.0);
 
-                                    this.speak($("#normalMode").text(), 1.0);
+                    }
+                    else if (feature.activeState == 1) {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 1) {
+                                    this.handleFocus(e, 1.0);
+                                } else {
+                                    if (feature.activeState == 1) {
+
+                                        this.speak($("#normalMode").text(), 1.0);
+                                    }
                                 }
-                            }
+                            });
                         });
-                    });
-                } else if (feature.activeState == 2) {
+                    } else if (feature.activeState == 2) {
 
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 2) {
-                                this.handleFocus(e, 2.0);
-                            } else {
-                                if (feature.activeState == 2) {
-                                    this.speak($("#speedMode").text(), 2.0);
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 2) {
+                                    this.handleFocus(e, 2.0);
+                                } else {
+                                    if (feature.activeState == 2) {
+                                        this.speak($("#speedMode").text(), 2.0);
+                                    }
                                 }
-                            }
+                            });
                         });
-                    });
 
-                } else if (feature.activeState == 3) {
-                    console.log("false");
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 3) {
-                                this.handleFocus(e, 0.5);
-                            }
-                            if (e.target == n.target && feature.activeState == 3) {
-                                this.speak($("#slowMode").text(), 0.5);
-                            }
+                    } else if (feature.activeState == 3) {
+                        console.log("false");
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 3) {
+                                    this.handleFocus(e, 0.5);
+                                }
+                                if (e.target == n.target && feature.activeState == 3) {
+                                    this.speak($("#slowMode").text(), 0.5);
+                                }
+                            });
                         });
-                    });
 
+                    } else {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.removeEventListener('click', this.handleFocus.bind(this));
+                        });
+                        window.speechSynthesis.cancel();
+                        this.speak($("#readerDisabled").text(), 1.0);
+                    }
                 } else {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.removeEventListener('click', this.handleFocus.bind(this));
-                    });
-                    window.speechSynthesis.cancel();
-                    this.speak($("#readerDisabled").text(), 1.0);
+                    feature.activeState = 0;
+                    this.update();
                 }
-
 
             },
 
             voiceNavigation(e, feature) {
-                console.log("feature", feature);
-
-                if (feature.activeState == 1) {
-                    $("#voice-nav-modal").addClass("active");
-                    let hasTriggered = false;
-                    if (!hasTriggered) {
-                        $("#openlisten").trigger('click');
-                        hasTriggered = true;
+                const checkScreenReaderActive = this.state.features.find(el => el.id === "acc-addons-main-menu-screen-reader")
+                if (checkScreenReaderActive.activeState == 0) {
+                    if (feature.activeState == 1) {
+                        $("#voice-nav-modal").addClass("active");
+                        let hasTriggered = false;
+                        if (!hasTriggered) {
+                            $("#openlisten").trigger('click');
+                            hasTriggered = true;
+                        }
+                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
+                        // $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('active');
+                    } else {
+                        $('a:not(#tamkinPlayerApp *)').each(function () {
+                            $(this).find('.num_tooltip').remove();
+                        });
+                        $("#voice-nav-modal").removeClass("active");
                     }
-                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
-                    // $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('active');
                 } else {
-                    $('a:not(#tamkinPlayerApp *)').each(function () {
-                        $(this).find('.num_tooltip').remove();
-                    });
-                    $("#voice-nav-modal").removeClass("active");
+                    feature.activeState = 0;
+                    this.update();
                 }
 
                 this.update()

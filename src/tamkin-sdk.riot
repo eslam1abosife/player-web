@@ -338,6 +338,7 @@
                         var computedColor = $('#player-card').css('background-color');
                         var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
                         $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                        $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
                     });
                     $('#set-background').hover(function () {
                         if (!$('.change-background-card').text().trim());
