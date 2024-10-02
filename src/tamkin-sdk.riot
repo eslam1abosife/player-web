@@ -30,10 +30,14 @@
             }
             //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
 
-
+            window.tamkin_src_base = "";
+            if (process.env.NODE_ENV === "production") {
+                window.tamkin_src_base = "https://cdn.tamkin.app";
+            }
 
             import Stats from 'three/addons/libs/stats.module.js';
-            import sound from "/src/player_files/audio/open_audio.mp3"
+            import fileAudio from "/src/player_files/audio/open_audio.mp3";
+            const sound = window.tamkin_src_base + fileAudio;
             import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
             import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 

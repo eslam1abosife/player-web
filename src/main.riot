@@ -268,9 +268,14 @@
         //import $ from 'jquery';
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
+        window.tamkin_src_base = "";
+        if (process.env.NODE_ENV === "production") {
+            window.tamkin_src_base = "https://cdn.tamkin.app";
+        }
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
-        import sound from "/src/player_files/audio/open_audio.mp3"
+        import fileAudio from "/src/player_files/audio/open_audio.mp3";
+        const sound = window.tamkin_src_base + fileAudio;
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
 

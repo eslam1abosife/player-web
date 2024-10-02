@@ -52,7 +52,12 @@
     <script>
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
-        import sound from "/src/player_files/audio/open_audio.mp3"
+        window.tamkin_src_base = "";
+        if (process.env.NODE_ENV === "production") {
+            window.tamkin_src_base = "https://cdn.tamkin.app";
+        }
+        import fileAudio from "/src/player_files/audio/open_audio.mp3";
+        const sound = window.tamkin_src_base + fileAudio;
         import { Color, Solver } from '/src/player_files/accessibility/image_color.js';
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
         import tinycolor from "tinycolor2";

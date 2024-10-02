@@ -320,8 +320,8 @@
             </div>
         </div>
         <!-- footer -->
-        <div class="tp-accessibility-sidebar-footer mt-2"
-            style="background-image: url('./images/acc-side-footer-bg.svg')">
+        <div class="tp-accessibility-sidebar-footer mt-2" style={`background-image:
+            url(${window.tamkin_src_base}/images/acc-side-footer-bg.svg)`}>
             <div class="d-flex align-items-center justify-content-between py-2 px-3">
                 <a class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
                     target="_blank">
@@ -340,7 +340,12 @@
     </div>
 
     <script>
-        import sound from "/src/player_files/audio/open_audio.mp3"
+        window.tamkin_src_base = "";
+        if (process.env.NODE_ENV === "production") {
+            window.tamkin_src_base = "https://cdn.tamkin.app";
+        }
+        import fileAudio from "/src/player_files/audio/open_audio.mp3";
+        const sound = window.tamkin_src_base + fileAudio;
         import AccessibilityControls from '/src/accessibility/full_widget/accessibility-controls.riot';
         import AccessibilityProfiles from '/src/accessibility/full_widget/accessibility-profiles.riot';
         export default {

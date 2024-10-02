@@ -134,8 +134,13 @@
             </div>
         </div>
         <script>
+            window.tamkin_src_base = "";
+            if (process.env.NODE_ENV === "production") {
+                window.tamkin_src_base = "https://cdn.tamkin.app";
+            }
             import "/src/player_files/accessibility/bootstrap.min.js";
-            import sound from "/src/player_files/audio/open_audio.mp3"
+            import fileAudio from "/src/player_files/audio/open_audio.mp3";
+            const sound = window.tamkin_src_base + fileAudio;
             const audio = new Audio(sound);
 
             export default {

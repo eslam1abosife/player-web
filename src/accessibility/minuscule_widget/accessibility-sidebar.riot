@@ -29,7 +29,12 @@
     </div>
 
     <script>
-        import sound from "/src/player_files/audio/open_audio.mp3"
+        window.tamkin_src_base = "";
+        if (process.env.NODE_ENV === "production") {
+            window.tamkin_src_base = "https://cdn.tamkin.app";
+        }
+        import fileAudio from "/src/player_files/audio/open_audio.mp3";
+        const sound = window.tamkin_src_base + fileAudio;
 
         import AccessibilityControls from '/src/accessibility/full_widget/accessibility-controls.riot';
         export default {
