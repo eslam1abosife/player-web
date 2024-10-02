@@ -148,22 +148,27 @@
                         if ($(".settings-card").is(':visible'))
                             $(".btn-settings").trigger("click")
                         $(".tutorial-card").toggle();
-                        var image = $(".btn-tutorial img");
-                        if (!tutImageSrc.initial.length)
-                            tutImageSrc.initial = image.attr("src");
-                        tutImageSrc.new = (tutImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : tutImageSrc.initial;
-                        image.attr("src", tutImageSrc.new);
+                        $("#open-tutorial").toggle();
+                        $("#close-tutorial").toggle();
+                        // var image = $(".btn-tutorial img");
+                        // if (!tutImageSrc.initial.length)
+                        //     tutImageSrc.initial = image.attr("src");
+                        // tutImageSrc.new = (tutImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : tutImageSrc.initial;
+                        // image.attr("src", tutImageSrc.new);
                     }
                     var setImageSrc = { initial: "", new: "" };
                     function handleBtnSettings() {
                         if ($(".tutorial-card").is(':visible'))
                             $(".btn-tutorial").trigger("click")
                         $(".settings-card").toggle();
-                        var image = $(".btn-settings img");
-                        if (!setImageSrc.initial.length)
-                            setImageSrc.initial = image.attr("src");
-                        setImageSrc.new = (setImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : setImageSrc.initial;
-                        image.attr("src", setImageSrc.new);
+                        $("#open-settings").toggle();
+                        $("#close-settings").toggle();
+
+                        // var image = $(".btn-settings img");
+                        // if (!setImageSrc.initial.length)
+                        //     setImageSrc.initial = image.attr("src");
+                        // setImageSrc.new = (setImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : setImageSrc.initial;
+                        // image.attr("src", setImageSrc.new);
                     }
                     function closeOpenCards() {
                         if ($(".settings-card").is(':visible')) {
@@ -273,7 +278,7 @@
                                                     crossfade(action, Init_action, 0)
                                                     //Init_action.reset().play();
                                                     console.log("this anim finished")
-                                                    changePlayIcon(true);
+                                                    changePlayIcon(true, true);
                                                 }
                                             });
 
@@ -342,8 +347,14 @@
                         var computedColor = $('#player-card').css('background-color');
                         var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
                         $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+
                         if (clickCountBackground == 2 || clickCountBackground == 3) {
                             $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                        }
+                        if (clickCountBackground == 1) {
+                            $('.btns-action').each(function () {
+                                this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
+                            });
                         }
                     });
                     $('#set-background').hover(function () {
@@ -661,16 +672,25 @@
                         });
                     }
                     // pause and resume translation
-                    var playingImageSrc = { initial: "", new: "" };
+                    // var playingImageSrc = { initial: "", new: "" };
                     $(".btn-play").on('click', function () {
+
                         closeOpenCards();
-                        if ($(this).hasClass('translating')) {
-                            var image = $(".btn-play img");
-                            if (!playingImageSrc.initial.length)
-                                playingImageSrc.initial = image.attr("src");
-                            playingImageSrc.new = (playingImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/play.svg" : playingImageSrc.initial;
-                            image.attr("src", playingImageSrc.new);
-                        }
+
+                        // if ($(this).hasClass('translating')) {
+                        //     console.log("click play");
+
+                        //     $("#init_icon").css('display', 'none')
+                        //     $("#play_icon").toggle()
+                        //     $("#pause_icon").toggle()
+                        // $("#play_icon").css('display', 'block')
+
+                        // var image = $(".btn-play img");
+                        // if (!playingImageSrc.initial.length)
+                        //     playingImageSrc.initial = image.attr("src");
+                        // playingImageSrc.new = (playingImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/play.svg" : playingImageSrc.initial;
+                        // image.attr("src", playingImageSrc.new);
+                        // }
 
 
                     });
@@ -685,27 +705,41 @@
                         $('#warning-menu.side-menu-card').addClass('active');
                     }
                     var playImageSrc = { initial: "", new: "" };
-                    function changePlayIcon(play) {
-                        console.log("ok")
-                        $(".btn-play").addClass('translating');
-                        var image = $(".btn-play img");
-                        if (!playImageSrc.initial.length)
-                            playImageSrc.initial = image.attr("src");
-                        //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
-                        playImageSrc.new = "https://tamkin.app/assets/tamkin_website/img/player/pause.svg"
 
-                        image.attr("src", playImageSrc.new);
-                        console.log(playImageSrc)
+                    function changePlayIcon(play, finished = false) {
+
+
+
+                        $(".btn-play").addClass('translating');
+
+                        // var image = $(".btn-play img");
+                        // if (!playImageSrc.initial.length)
+
+                        // playImageSrc.initial = image.attr("src");
+                        //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
+                        // playImageSrc.new = "https://tamkin.app/assets/tamkin_website/img/player/pause.svg"
+
+                        // image.attr("src", playImageSrc.new);
+
                         // rate
                         rateable(false)
                         // simulate translation ended
                         if (play) {
-
                             $(".btn-play").removeClass('translating');
-                            image.attr("src", playImageSrc.initial);
+                            if (finished) {
+                                $("#init_icon").css('display', 'block')
+                                $("#play_icon").css('display', 'none')
+                            } else {
+                                $("#init_icon").css('display', 'none')
+                                $("#play_icon").css('display', 'block')
+                            }
+                            $("#pause_icon").css('display', 'none')
                             // show rate icon
                             rateable(true)
-
+                        } else {
+                            $("#init_icon").css('display', 'none')
+                            $("#play_icon").css('display', 'none')
+                            $("#pause_icon").css('display', 'block')
                         }
                     }
                     function rateable(canRate) {
@@ -971,7 +1005,6 @@
 
                     });
                     $(".btn-play").on('click', function () {
-                        console.log("ok");
                         if (mixer && action && action.isRunning()) {
                             if (play == true) {
 
@@ -1187,7 +1220,7 @@
                              loadCharacter('./files3D/newC/rig_new_outfit.fbx');
                         });
                         document.getElementById('buttons').appendChild(button);
- 
+         
                         var button = document.createElement('button');
                         button.textContent = "second character";
                         button.classList.add('btn');
@@ -1195,7 +1228,7 @@
                         loadCharacter('./files3D/newC/rig_new_outfit.fbx');
                         });                        
                         document.getElementById('buttons').appendChild(button);
- 
+         
                         var button = document.createElement('button');
                         button.textContent = "-Speed";
                         button.classList.add('btn');
@@ -1205,7 +1238,7 @@
                         }                       
                      });                        
                      document.getElementById('buttons').appendChild(button);
- 
+         
                         var button = document.createElement('button');
                         button.textContent = "+Speed";
                         button.classList.add('btn');
@@ -1237,12 +1270,12 @@
                         button.classList.add('btn');
                         button.addEventListener('click', function() {
                         const loader = new THREE.TextureLoader();
-const texture = loader.load('./files3D/back.jpg', () => {
-    renderer.render(scene, camera);
-});
- 
-// Add the background texture to the scene
-scene.background = texture;						               
+        const texture = loader.load('./files3D/back.jpg', () => {
+        renderer.render(scene, camera);
+        });
+         
+        // Add the background texture to the scene
+        scene.background = texture;						               
                      });                        
                      document.getElementById('buttons').appendChild(button);
                      */

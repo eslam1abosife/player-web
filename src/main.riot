@@ -47,11 +47,13 @@
                     <span class="menu-link just-a-placeholder"></span>
 
                     <span class="menu-link btn-play" id="playButt">
-                        <img src={loadFile(state.player_settings.play_grey_icon)} style="{applyFilters()}">
+                        <img id="init_icon" src={loadFile(state.player_settings.play_grey_icon)}>
+                        <img style="{applyFilters()}" id="play_icon"
+                            src={loadFile(state.player_settings.play_grey_icon)}>
+                        <img style="{applyFilters()}" id="pause_icon" src={loadFile(state.player_settings.pause_icon)}>
                     </span>
                     <span class="menu-link btn-rate-translate">
-                        <img id="icon-rate-before" src={loadFile(state.player_settings?.rate_grey_icon)}
-                            style="{applyFilters()}">
+                        <img id="icon-rate-before" src={loadFile(state.player_settings?.rate_grey_icon)}>
                         <img id="icon-rate-after" src={loadFile(state.player_settings.rate_icon)}
                             style="{applyFilters()}">
                     </span>
@@ -59,11 +61,15 @@
                         <span>1.0</span>
                     </span>
                     <span class="menu-link btn-tutorial">
-                        <img src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo"
+                        <img id="open-tutorial" src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo"
+                            style="{applyFilters()}">
+                        <img id="close-tutorial" src={loadFile(state.player_settings.close_icon)}
                             style="{applyFilters()}">
                     </span>
                     <span class="menu-link btn-settings">
                         <img id="open-settings" src={loadFile(state.player_settings.settings_icon)}
+                            style="{applyFilters()}">
+                        <img id="close-settings" src={loadFile(state.player_settings.close_icon)}
                             style="{applyFilters()}">
                     </span>
                 </div>
@@ -192,8 +198,7 @@
                         <div class="item">
                             <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off">
                             <label class="btn" for="option1">
-                                <img style="{applyFilters()}" class="rate-un"
-                                    src={loadFile(state.player_settings?.poor_grey_icon)}>
+                                <img class="rate-un" src={loadFile(state.player_settings?.poor_grey_icon)}>
                                 <img style="{applyFilters()}" class="rate-hover"
                                     src={loadFile(state.player_settings?.poor_icon)}>
                                 <p>{ (state.player_settings?.poor_text) }</p>
@@ -202,8 +207,7 @@
                         <div class="item">
                             <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
                             <label class="btn" for="option2">
-                                <img style="{applyFilters()}" class="rate-un"
-                                    src={loadFile(state.player_settings?.good_grey_icon)}>
+                                <img class="rate-un" src={loadFile(state.player_settings?.good_grey_icon)}>
                                 <img style="{applyFilters()}" class="rate-hover"
                                     src={loadFile(state.player_settings?.good_icon)}>
                                 <p>{ (state.player_settings?.good_text) }</p>
