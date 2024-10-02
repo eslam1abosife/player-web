@@ -20,7 +20,8 @@
                         mode="normal" loop autoplay></lottie-player>
                     <div class="text-develop-container">
                         <a target="_blank" href={state.player_settings.developed_by_url} class="text-develop">{
-                            (state.player_settings?.developed_by_text) } <img style="{applyFilters()}"
+                            (state.player_settings?.developed_by_text) } <img width="15" height="15"
+                                style="{applyFilters()} ;margin-top: 3px"
                                 src={loadFile(state.player_settings.button_tamkin_icon)}>
                         </a>
                     </div>
@@ -102,7 +103,7 @@
                         { (state.player_settings?.tutorial_text) }
                     </div>
                     <div class="translate-item" id="about">
-                        <div class="icon"><img style="{applyFilters()}"
+                        <div class="icon"><img height="25" style="{applyFilters()}"
                                 src={loadFile(state.player_settings.about_icon)}></div>
                         { (state.player_settings?.about_text) }
                     </div>
@@ -210,7 +211,7 @@
                         </div>
 
                     </div>
-                    <button class="btn btn-bg" id="confirm-rate">
+                    <button class="btn btn-bg mt-3" id="confirm-rate">
                         { (state.player_settings?.rating_button_text)}
                     </button>
                 </div>

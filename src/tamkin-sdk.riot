@@ -342,7 +342,9 @@
                         var computedColor = $('#player-card').css('background-color');
                         var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
                         $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
-                        $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                        if (clickCountBackground == 2 || clickCountBackground == 3) {
+                            $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                        }
                     });
                     $('#set-background').hover(function () {
                         if (!$('.change-background-card').text().trim());
@@ -409,34 +411,42 @@
                     var speed = '1.0';
                     var clickCountSpeed = 2;
                     $('.btn-change-speed').click(function () {
-                        if (action && action.isRunning()) {
-                            closeOpenCards();
-                            clickCountSpeed++;
-                            if (clickCountSpeed > 3) {
-                                clickCountSpeed = 1;
-                            }
-                            if (clickCountSpeed === 1) {
-                                speedText = window.tmk_trans_slow;
-                                speed = '0.5';
+                        // if (action && action.isRunning()) {
+                        closeOpenCards();
+                        clickCountSpeed++;
+                        if (clickCountSpeed > 3) {
+                            clickCountSpeed = 1;
+                        }
+                        if (clickCountSpeed === 1) {
+                            speedText = window.tmk_trans_slow;
+                            speed = '0.5';
+                            if (action && action.isRunning()) {
+
                                 action.timeScale = 0.4;
-                                speedCaracter = 0.4;
-                            } else if (clickCountSpeed === 2) {
-                                speedText = window.tmk_trans_normal;
-                                speed = '1.0';
-                                action.timeScale = 1;
-                                speedCaracter = 1;
-                            } else if (clickCountSpeed === 3) {
-                                speedText = window.tmk_trans_fast;
-                                speed = '1.5';
-                                action.timeScale = 2;
-                                speedCaracter = 2;
                             }
-                            $('.change-speed-card span').text(speedText);
-                            $('.btn-change-speed span').text(speed);
+                            speedCaracter = 0.4;
+                        } else if (clickCountSpeed === 2) {
+                            speedText = window.tmk_trans_normal;
+                            speed = '1.0';
+                            if (action && action.isRunning()) {
+
+                                action.timeScale = 1;
+                            }
+                            speedCaracter = 1;
+                        } else if (clickCountSpeed === 3) {
+                            speedText = window.tmk_trans_fast;
+                            speed = '1.5';
+                            if (action && action.isRunning()) {
+                                action.timeScale = 2;
+                            }
+                            speedCaracter = 2;
                         }
-                        else {
-                            console.log("animation not running")
-                        }
+                        $('.change-speed-card span').text(speedText);
+                        $('.btn-change-speed span').text(speed);
+                        // }
+                        // else {
+                        //     console.log("animation not running")
+                        // }
                     });
 
                     $(".btn-change-speed").hover(function () {
