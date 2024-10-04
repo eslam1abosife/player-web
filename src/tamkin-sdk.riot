@@ -215,7 +215,7 @@
                     });
 
                     // Show the tutorial card at the given index
-                    const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
+                    const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
                     function getAdAnimate(text) {
                         let arr;
                         const load = new GLTFLoader();
@@ -239,7 +239,7 @@
 
                                 arr = animationData.data;
                                 arr.map((animation) => {
-                                    load.load('https://aiapi.tamkin.app/' + animation, (gltf) => {
+                                    load.load('https://api.tamkin.app/' + animation, (gltf) => {
 
                                         // Animation setup
 
