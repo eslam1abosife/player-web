@@ -599,6 +599,7 @@
                         // return $('#player-card').hasClass('player-active');
                     }
                     function handleTextClick(e) {
+                        e.stopPropagation();
                         // e.stopImmediatePropagation();
                         var $el = $(e.target);
                         if (outsidePlayer($el) && playerCardActive()) {
@@ -827,8 +828,8 @@
                             }
                         });
 
-                        // $(textSelector).on('click.player', {priority: 1}, handleTextClick);
                         $('body').on('click.player', textSelector, handleTextClick);
+
 
                         $('body').on('mouseleave', '.translatable-tamkin', function (e) {
                             var $el = $(e.target);
