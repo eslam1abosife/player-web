@@ -332,7 +332,7 @@ function hideClothesVisibility(name) {
     return clothesNames;
 }
   
-   const animationJSONPath = 'https://aiapi.tamkin.app/v1/api/Ai/GetAnimation';
+   const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
 
   function getAdAnimate(text,speed=1)
@@ -361,7 +361,7 @@ function hideClothesVisibility(name) {
          
           arr = animationData.data;
           arr.map((animation) => {
-  load.load('https://aiapi.tamkin.app/'+animation, (gltf) => {
+  load.load('https://api.tamkin.app/'+animation, (gltf) => {
   
       // Animation setup
       
