@@ -119,7 +119,7 @@
           <h1>Better Solutions For Your Business</h1>
           <h2>We are team of talented designers making websites with Bootstrap</h2>
            
-            <div id="contener_html"></div>
+            <div id="contener_html" style="color:#fff;"></div>
         
           <div class="d-flex justify-content-center justify-content-lg-start">
             <a href="#about" class="btn-get-started scrollto">Get Started</a>
@@ -932,13 +932,23 @@
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     <!-- end google translate -->
-
-
-    <script>
-      $(function(){
-        
-      })
-    </script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script>
+  $(function () {
+    var settings = {
+      "url": "https://localhost:7096/v1/api/Article/Details/7c2b479o7a",
+      "method": "POST",
+      "timeout": 0,
+      "headers": { 
+      },
+    };
+    
+    $.ajax(settings).done(function (response) {
+      $('#contener_html').html(response.data.content)
+     // console.log(response);
+    });
+  })
+</script>
   </body>
   
 </html>
