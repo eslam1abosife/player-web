@@ -17,7 +17,9 @@ import * as riot from "riot";
 //import App from './app.riot'
 // import  './src/player_files/jquery-3.5.1.min.js'
 
-import * as sdk from "tamkin-sdk-web";
+import   {character}  from "tamkin-sdk-web";
+//sdk.printMsg();
+console.log(character)
 import prin from "./src/principalApp.riot";
 // import TaminSDK from './src/tamkin-sdk-only-player.riot'
 import SamplePage from "./src/sample-page.riot";
@@ -36,4 +38,3 @@ riot.mount("tamkin-sdk-only-player");
 riot.mount("Side-Menu");
 riot.mount("tamkin-player-sdk");
 
-sdk.printMsg();

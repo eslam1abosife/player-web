@@ -1,6 +1,9 @@
 <principle-component>
   
    <div id="tamkinPlayerApp">
+
+  
+<tamkin-sdk-web-character ></tamkin-sdk-web-character >
   
     <main-player > </main-player>
   
@@ -12,6 +15,10 @@
 
     import main from './main.riot';
     import TaminSDK from './tamkin-sdk.riot';
+
+        
+    import   {character}  from "tamkin-sdk-web";
+
     let version;
 
     const componentElement = document.querySelector('tamkin-player-sdk');
@@ -23,7 +30,8 @@
         
        components: {
         'main-player':main,
-        'tamkin-sdk': TaminSDK
+        'tamkin-sdk': TaminSDK,
+        'tamkin-sdk-web-character': character
         
       },
      state : {
