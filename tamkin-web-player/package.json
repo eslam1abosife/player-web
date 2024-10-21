@@ -16,6 +16,7 @@
     "license": "ISC",
     "type": "module",
     "devDependencies": {
+        "tamkin-sdk-web": "file:../tamkin-sdk-web",
         "@riotjs/compiler": "^9.0.6",
         "@riotjs/register": "^9.0.0",
         "@riotjs/webpack-loader": "^9.0.1",

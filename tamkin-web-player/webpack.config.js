@@ -7,6 +7,9 @@ export default {
   entry: {
     app: "./main.js",
   },
+  resolve: {
+    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+  },
   output: {
     path: path.resolve("./dist"),
     //filename: "widget.js",
