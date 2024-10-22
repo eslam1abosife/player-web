@@ -27,13 +27,11 @@
     "riot-cli": "^5.1.2"
   },
   "dependencies": {
-    "@lottiefiles/lottie-player": "^2.0.3",
     "@riotjs/hot-reload": "^9.0.1",
     "@riotjs/lazy": "^9.0.0",
     "@riotjs/route": "^9.1.2",
     "jquery": "^3.7.1",
     "jquery-ui": "^1.13.2",
-    "keyboard": "^0.0.1",
     "riot": "^9.1.1",
     "three": "^0.160.0"
   }
