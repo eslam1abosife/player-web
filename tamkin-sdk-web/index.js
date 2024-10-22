@@ -1,7 +1,5 @@
 
-
-import {character} from "./character";
-
  
 
-export   {character};
+export   *  from "./character";
+ 
