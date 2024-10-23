@@ -1,1151 +1,1145 @@
 <tamkin-sdk>
 
-
-    <div id="buttons">
-
-        <!-- <div id="{state.dynamicId}" style="margin-bottom:70px ;"></div> -->
+    <tamkin-sdk-web-character charWidth="0" charHeight="0"></tamkin-sdk-web-character>
 
 
-        <script>
-            // jQuery is now available in all project see webpack.config.js:126
-            // import $ from 'jquery';
-            import * as THREE from 'three';
-            let char;
-            let play;
-            let action;
-            let Init_action;
-            let speedCaracter = 1;
-            window.tmk_trans_background_100 = ("Background 100%");
-            window.tmk_trans_background_50 = ("Background 50%");
-            window.tmk_trans_transparent = ("Transparent");
-            import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
-            //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
-            import fares_rigging from "./player_files/files3D/tanslation_pose_body.fbx";
-            import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
-            // const componentElementVers = document.querySelector('tamkin-player-sdk');
-            // let version;
-            // if (componentElementVers) {
-            //     version = componentElementVers.getAttribute('with-player');
-            // }
-            //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
+    <script>
+        // window.adjustCameraBasedOnCharacter(position,zoom,x,y ,z)
+        // window.adjustCameraBasedOnCharacter(1, 2, 0, 1, 2)
+        // jQuery is now available in all project see webpack.config.js:126
+        // import $ from 'jquery';
+        import * as THREE from 'three';
+        import { character } from "tamkin-sdk-web";
 
-            window.tamkin_src_base = "";
-            if (process.env.NODE_ENV === "production") {
-                window.tamkin_src_base = "https://cdn.tamkin.app";
-            }
 
-            import Stats from 'three/addons/libs/stats.module.js';
-            import fileAudio from "/src/player_files/audio/open_audio.mp3";
-            const sound = window.tamkin_src_base + fileAudio;
-            import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-            import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+        let char;
+        let play;
+        let action;
+        let Init_action;
+        let speedCaracter = 1;
+        window.tmk_trans_background_100 = ("Background 100%");
+        window.tmk_trans_background_50 = ("Background 50%");
+        window.tmk_trans_transparent = ("Transparent");
+        import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
+        import fares_rigging from "./player_files/files3D/tanslation_pose_body.fbx";
+        import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
 
-            import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-            //import {Keyboard} from 'virtual-keyboard';
-            import { Keyboard } from './libs/jquery.keyboard.js';
-            import 'jquery-ui/ui/widgets/draggable';
-            import 'jquery-ui/ui/position';
-            //import './libs/jquery.ui.touch-punch.min.js';
-            import './libs/jquery.ui.touch-punch.js';
+        window.tamkin_src_base = "";
+        if (process.env.NODE_ENV === "production") {
+            window.tamkin_src_base = "https://cdn.tamkin.app";
+        }
 
-            const componentElement = document.querySelector('tamkin-player-sdk');
-            let lang;
-            if (componentElement) {
-                lang = componentElement.getAttribute('lang');
-            }
-            export default {
-                state: {
-                    lang: lang,
-                    with_player: version,
-                },
-                onBeforeMount() {
-                    // Generate a unique ID for each component instance before it mounts
-                    this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
-                },
-                onMounted(state, props) {
-                    play = true;
-                    var $this = this;
-                    let dynamicId = this.state.dynamicId;
-                    let withplayer = this.state.with_player;
-                    const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
-                    const audio = new Audio(sound);
-                    function initiatePlayer() {
-                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").hide();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").hide();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").hide();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").hide();
-                        $(".tp-lang-modal-icon").hide();
-                        wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
-                        if (!window.attachedPlayerListeners)
-                            attachPlayerListeners();
-                        backupJQHandlers();
-                        $("#loader").show();
-                        $("#loader-hand").show();
-                        var loadingTime = 6000;
-                        $(".tp-hero-talk").delay(300).fadeOut();
-                        $('#player-card').addClass('player-active');
-                        $("#loader-finish-rate").hide();
-                        $("#finish-rate").hide();
-                        $("#loader-get-translation").hide();
-                        $(".tp-hero-talk-text").removeClass('active');
+        import Stats from 'three/addons/libs/stats.module.js';
+        import fileAudio from "/src/player_files/audio/open_audio.mp3";
+        const sound = window.tamkin_src_base + fileAudio;
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 
-                        localStorage.setItem('tamkinPlayerOpen', 1)
-                        if (!window.characterInitialized) {
-                            window.characterInitialized = true
-                            let c;
-                            init(dynamicId, function (loadedCharacter) {
-                                animate();
-                                const allClothesNames = getClothesNames(loadedCharacter);
-                                console.log(allClothesNames);
-                                toggleClothesVisibility();
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { Keyboard } from './libs/jquery.keyboard.js';
+        import 'jquery-ui/ui/widgets/draggable';
+        import 'jquery-ui/ui/position';
+        //import './libs/jquery.ui.touch-punch.min.js';
+        import './libs/jquery.ui.touch-punch.js';
 
-                            });
-                            // console.log(c);
+        const componentElement = document.querySelector('tamkin-player-sdk');
+        let lang;
+        if (componentElement) {
+            lang = componentElement.getAttribute('lang');
+        }
+        export default {
+            components: {
+                'tamkin-sdk-web-character': character
+            },
+            state: {
+                lang: lang,
+                // with_player: version,
+            },
+            onBeforeMount() {
+                // Generate a unique ID for each component instance before it mounts
+                this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
+            },
+            onMounted(state, props) {
+                play = true;
+                var $this = this;
+                let dynamicId = this.state.dynamicId;
+                const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
+                const audio = new Audio(sound);
+                function initiatePlayer() {
+                    $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").hide();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").hide();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").hide();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").hide();
+                    $(".tp-lang-modal-icon").hide();
+                    wrapTextNodes($('div,header,aside,main,footer,nav,section,article'));
+                    if (!window.attachedPlayerListeners)
+                        attachPlayerListeners();
+                    backupJQHandlers();
+                    hideLoaders();
+                    // $("#loader").show();
+                    // $("#loader-hand").show();
+                    // var loadingTime = 6000;
+                    $(".tp-hero-talk").delay(300).fadeOut();
+                    $('#player-card').addClass('player-active');
+                    $("#loader-finish-rate").hide();
+                    $("#finish-rate").hide();
+                    $("#loader-get-translation").hide();
+                    $(".tp-hero-talk-text").removeClass('active');
+
+                    localStorage.setItem('tamkinPlayerOpen', 1)
+                    if (!window.characterInitialized) {
+                        window.characterInitialized = true
+                        let c;
+                        // init(dynamicId, function (loadedCharacter) {
+                        //     animate();
+                        //     const allClothesNames = getClothesNames(loadedCharacter);
+                        //     console.log(allClothesNames);
+                        //     toggleClothesVisibility();
+
+                        // });
+                        // console.log(c);
 
 
 
-                        } else {
-                            hideLoaders();
-
-                        }
-
-                        // fire event when player is opened
-                        const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
-                            detail: { state: 1 }
-                        });
-                        document.dispatchEvent(tamkinPlayerStateChangedEvent);
-                    }
-                    window.initiatePlayer = initiatePlayer;
-                    // $(".tp-hero-talk").on("click", initiatePlayer);
-                    $(".tp-hero-talk").on("click", function (event) {
-                        initiatePlayer();
-                        if (event.originalEvent) {
-                            if (soundeffectinplayer == 1) {
-                                audio.play();
-                            }
-                        }
-                    });
-                    $(".tp-hero-talk").hover(
-                        function () {
-                            $(".tp-hero-talk-text").addClass('active');
-                        }, function () {
-                            $(".tp-hero-talk-text").removeClass('active');
-                        }
-                    );
-
-                    function hideLoaders() {
-                        $("#loader").delay(1000).fadeOut();
-                        $("#loader-hand").delay(2000).fadeOut();
-                        $('body').delay(3000).addClass('player-actived');
-                    }
-                    $("#icon-close-main").on("click", closePlayer);
-
-                    $(".btn-tutorial").on("click", handleBtnTutorial);
-                    $(".btn-settings").on("click", handleBtnSettings);
-                    var tutImageSrc = { initial: "", new: "" };
-                    function handleBtnTutorial() {
-                        if ($(".settings-card").is(':visible'))
-                            $(".btn-settings").trigger("click")
-                        $(".tutorial-card").toggle();
-                        $("#open-tutorial").toggle();
-                        $("#close-tutorial").toggle();
-                        // var image = $(".btn-tutorial img");
-                        // if (!tutImageSrc.initial.length)
-                        //     tutImageSrc.initial = image.attr("src");
-                        // tutImageSrc.new = (tutImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : tutImageSrc.initial;
-                        // image.attr("src", tutImageSrc.new);
-                    }
-                    var setImageSrc = { initial: "", new: "" };
-                    function handleBtnSettings() {
-                        if ($(".tutorial-card").is(':visible'))
-                            $(".btn-tutorial").trigger("click")
-                        $(".settings-card").toggle();
-                        $("#open-settings").toggle();
-                        $("#close-settings").toggle();
-
-                        // var image = $(".btn-settings img");
-                        // if (!setImageSrc.initial.length)
-                        //     setImageSrc.initial = image.attr("src");
-                        // setImageSrc.new = (setImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : setImageSrc.initial;
-                        // image.attr("src", setImageSrc.new);
-                    }
-                    function closeOpenCards() {
-                        if ($(".settings-card").is(':visible')) {
-                            $(".btn-settings").trigger("click")
-                        }
-                        if ($(".tutorial-card").is(':visible')) {
-                            $(".btn-tutorial").trigger("click")
-                        }
-                    }
-                    $("#about").on("click", function () {
-                        // $(".talk-content").hide();
-                        $("#about-content").show();
-                    });
-
-                    $("#icon-close-about").on("click", function () {
-                        // $(".talk-content").show();
-                        $("#about-content").hide();
-                    });
-                    $("#tutorial").on("click", function () {
-                        // $(".talk-content").hide();
-                        $("#tutorial-content").show();
-                    });
-
-                    $(".check-rate .item").on("click", function () {
-                        $(".rate-translate .btn-bg").addClass("btn-confirm");
-                    });
-                    $("#confirm-rate").on("click", function () {
-                        $("#loader-finish-rate").show();
-                        $("#finish-rate").show();
-
-                        $("#loader-finish-rate").show().delay(3000).fadeOut();
-                        $("#finish-rate").show().delay(6000).fadeOut();
-
-                        $("#rate-translate-content").hide();
-                        // $("#finish-rate").toggle();
-                        // $(".talk-content").show();
-
-                    });
-
-
-                    $("#btn-tutorial-menu").on("click", function () {
-                        // $(".talk-content").toggle();
-                        $('#tutorial-menu').addClass('active');
-                    });
-
-                    // Show the tutorial card at the given index
-                    const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
-                    function getAdAnimate(text) {
-                        let arr;
-                        const load = new GLTFLoader();
-                        var loader = new FBXLoader();
-
-                        fetch(animationJSONPath, {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Accept': '*/*'
-                            },
-                            body: JSON.stringify({
-                                "text": text,
-                                "lang": localStorage.getItem("player_lang")
-                            })
-                        }
-
-                        )
-                            .then(response => response.json())
-                            .then(animationData => {
-
-                                arr = animationData.data;
-                                arr.map((animation) => {
-                                    load.load('https://api.tamkin.app/' + animation, (gltf) => {
-
-                                        // Animation setup
-
-                                        //if (gltf.animations && gltf.animations.length) {
-
-                                        gltf.animations.forEach((clip) => {
-
-                                            if (action && action.isRunning()) {
-
-                                                action.stop();
-
-                                                mixer.uncacheRoot(clip);
-
-                                            }
-
-                                            mixer.stopAllAction();
-
-                                            action = mixer.clipAction(clip);
-
-                                            //newAction.reset().fadeIn(duration).play();
-                                            action.timeScale = speedCaracter;
-                                            action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-                                            action.time = 0;
-                                            action.stop();
-
-
-                                            //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
-                                            mixer.addEventListener('finished', function onFinished(e) {
-                                                if (e.action === action) {
-                                                    // Remove the event listener to prevent it from being called multiple times
-                                                    //mixer.stopAllAction();
-
-                                                    mixer.removeEventListener('finished', onFinished);
-
-                                                    // When the animation finishes, possibly resume the principal animation
-                                                    crossfade(action, Init_action, 0)
-                                                    //Init_action.reset().play();
-                                                    console.log("this anim finished")
-                                                    changePlayIcon(true, true);
-                                                }
-                                            });
-
-                                            setTimeout(() => {
-
-                                                changePlayIcon(false);
-                                                $("#loader-get-translation").fadeOut();
-                                                $("#player-card .talk-content .btns-action").css("padding", '12px')
-                                                $(".btns-action .menu-link").show()
-
-                                            }, 500);
-                                            action.reset().play().clampWhenFinished = true;
-
-
-                                        });
-                                        //}
-                                    }, undefined, (error) => {
-                                        console.error('An error happened while loading the model:', error);
-                                    });
-                                });
-                                // Process the loaded animation data
-
-                            })
-
-
+                    } else {
+                        hideLoaders();
 
                     }
 
-
-                    $("#icon-close-rate").on("click", function () {
-                        $(this).closest('#rate-translate-content').hide();
+                    // fire event when player is opened
+                    const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
+                        detail: { state: 1 }
                     });
-                    $("#icon-close-tutorial").on("click", function () {
-                        $(this).closest('#tutorial-content').hide();
-                        $('#tutorial-menu').removeClass('active');
-                    });
+                    document.dispatchEvent(tamkinPlayerStateChangedEvent);
+                }
+                window.initiatePlayer = initiatePlayer;
 
-
-
-
-                    // start button background 
-                    var clickCountBackground = 1;
-                    var backgroundText, initialBackgroundText;
-                    var trans = 1;
-                    backgroundText = initialBackgroundText = window.tmk_trans_background_100;
-                    $('#set-background').click(function () {
-                        clickCountBackground++;
-                        if (clickCountBackground > 3) {
-                            clickCountBackground = 1;
-                        }
-                        if (clickCountBackground === 1) {
-                            console.log("ok")
-                            backgroundText = window.tmk_trans_background_100;
-                            initialBackgroundText = window.tmk_trans_background_100;
-                            trans = 1;
-                        } else if (clickCountBackground === 2) {
-                            backgroundText = window.tmk_trans_background_50;
-                            initialBackgroundText = window.tmk_trans_background_50;
-                            trans = 0.5;
-                        } else if (clickCountBackground === 3) {
-                            backgroundText = window.tmk_trans_transparent;
-                            initialBackgroundText = window.tmk_trans_transparent;
-                            trans = 0;
-                        }
-                        $('.change-background-card').text(backgroundText);
-                        var computedColor = $('#player-card').css('background-color');
-                        var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
-                        $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
-
-                        if (clickCountBackground == 2 || clickCountBackground == 3) {
-                            $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
-                        }
-                        if (clickCountBackground == 1) {
-                            $('.btns-action').each(function () {
-                                this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
-                            });
-                        }
-                    });
-                    $('#set-background').hover(function () {
-                        if (!$('.change-background-card').text().trim());
-                        $('.change-background-card').text(initialBackgroundText);
-                        $('.change-background-card').css('visibility', 'visible');
-                    }, function () {
-                        $('.change-background-card').css('visibility', 'hidden');
-                        // $('.change-background-card').text("");
-                    });
-
-                    if (this.props.playerBackground) {
-                        if (this.props.playerBackground === 'option1') {
-                            clickCountBackground = 2;
-                            $('#set-background').trigger('click')
-                        } else if (this.props.playerBackground === 'option2') {
-                            clickCountBackground = 1;
-                            $('#set-background').trigger('click')
-                        } else if (this.props.playerBackground === 'option3') {
-                            clickCountBackground = 0;
-                            $('#set-background').trigger('click')
-                        }
-                    }
-
-
-                    // end button background 
-                    var contrastImageSrc = { initial: `https://tamkin.app${this.props.playerContrastIconInit}`, new: `https://tamkin.app${this.props.playerContrastIconReplaced}` };
-                    $("#set-contrast").on("click", function () {
-                        $("#player-card").toggleClass("contrast-style");
-                        var image = $('#set-contrast img');
-                        var currentSrc = image.attr("src");
-                        if (currentSrc === contrastImageSrc.initial) {
-                            image.attr("src", contrastImageSrc.new);
-                        } else {
-                            image.attr("src", contrastImageSrc.initial);
-                        }
-
-                        $("#player-card").css('background-color', '');
-                        $('.change-background-card').text(initialBackgroundText);
-                        clickCountBackground = 1
-                    });
-
-
-
-                    if (this.props.playerContrast === 'dark') {
-                        $("#player-card").toggleClass("contrast-style");
-                        $("#player-card").css('background-color', '');
-                        $('.change-background-card').text(initialBackgroundText);
-                        clickCountBackground = 1
-                    }
-
-                    $("#set-position").on("click", function () {
-                        if ($("#player-card").hasClass("left")) {
-                            localStorage.setItem("player_position", 'right');
-                        } else {
-                            localStorage.setItem("player_position", 'left');
-                        }
-                        $("#player-card").toggleClass("left");
-                        $(".tp-hero-talk").toggleClass("left");
-                        $(".tp-hero-talk-text").toggleClass("left");
-                    });
-
-                    // start button speed 
-                    var speedText = window.tmk_trans_normal;
-                    var speed = '1.0';
-                    var clickCountSpeed = 2;
-                    $('.btn-change-speed').click(function () {
-                        // if (action && action.isRunning()) {
-                        closeOpenCards();
-                        clickCountSpeed++;
-                        if (clickCountSpeed > 3) {
-                            clickCountSpeed = 1;
-                        }
-                        if (clickCountSpeed === 1) {
-                            speedText = window.tmk_trans_slow;
-                            speed = '0.5';
-                            if (action && action.isRunning()) {
-
-                                action.timeScale = 0.4;
-                            }
-                            speedCaracter = 0.4;
-                        } else if (clickCountSpeed === 2) {
-                            speedText = window.tmk_trans_normal;
-                            speed = '1.0';
-                            if (action && action.isRunning()) {
-
-                                action.timeScale = 1;
-                            }
-                            speedCaracter = 1;
-                        } else if (clickCountSpeed === 3) {
-                            speedText = window.tmk_trans_fast;
-                            speed = '1.5';
-                            if (action && action.isRunning()) {
-                                action.timeScale = 2;
-                            }
-                            speedCaracter = 2;
-                        }
-                        $('.change-speed-card span').text(speedText);
-                        $('.btn-change-speed span').text(speed);
-                        // }
-                        // else {
-                        //     console.log("animation not running")
-                        // }
-                    });
-
-                    $(".btn-change-speed").hover(function () {
-                        $('.change-speed-card').css('visibility', 'visible');
-                        $(".change-speed-card span").text(speed);
-                    }, function () {
-                        $('.change-speed-card').css('visibility', 'hidden');
-                        $(".change-speed-card span").text("");
-                    });
-                    // end button speed 	
-
-                    // asl
-                    $('#about-content .btn-asl').on('click', function (e) {
-                        // show side menu
-                        $('#asl-translate-menu.side-menu-card').addClass('active');
-                        $('#about-content').hide();
-                        // hide (about, tutorial) menu
-                        $('.btn-tutorial').trigger('click');
-                        setTimeout(() => {
-                            changePlayIcon(true);
-                        }, 300);
-
-                    })
-                    $('#asl-translate-menu.side-menu-card .repeat').on('click', function (e) {
-                        changePlayIcon(true);
-                    })
-                    $('#asl-translate-menu.side-menu-card .icon-close-side').on('click', function (e) {
-                        $('#about-content').show()
-                    })
-
-                    // cursor events
-                    function wrapTextNodes(elem) {
-                        if (outsidePlayer(elem)) {
-                            elem.contents().each(function () {
-                                if (this.nodeType === 3 && this.nodeValue.trim() !== '') {
-                                    // Wrap the text node in a span with the text-hover class
-                                    $(this).wrap('<span class="transWrap"></span>');
-                                }
-                                //else if (this.nodeType === 1) {wrapTextNodes($(this));}
-                            });
-                        }
-                    }
-                    function outsidePlayer(elem) {
-                        var outside = !elem.closest('#player-card').length &&
-                            !elem.closest('.player-icon-container').length &&
-                            !elem.closest('.ui-keyboard').length &&
-                            !elem.closest('.action-tooltip').length &&
-                            elem.not('.action-tooltip').length &&
-                            elem.not('input,textarea').length &&
-                            elem.not('body,html').length;
-                        return outside;
-                    }
-                    function backupJQHandlers() {
-                        $('a, button').each(function () {
-                            var $el = $(this);
-                            if (outsidePlayer($el)) {
-                                var clickEvents = $._data(this, "events")?.click;
-                                var backedUpHandlers = [];
-                                $.each(clickEvents, function () {
-                                    if (!this.namespace) {
-                                        this.namespace = 'default';
-                                    }
-                                    if (this.handler) {
-                                        $("#back_to_top").off("click.default", this.handler);
-                                        backedUpHandlers.push(this.handler)
-                                    }
-                                });
-                                if (backedUpHandlers.length) {
-                                    $el.addClass('tamkin__backedup').data('handlertamkin', (backedUpHandlers));
-                                }
-                            }
-                        })
-                        // todo get event handlers sey by vanilla js
-                    }
-                    function restoreJQHandlers() {
-                        $('.tamkin__backedup').each(function () {
-                            var $elem = $(this);
-                            var origHandlers = ($elem.data('handlertamkin'));
-                            $.each(origHandlers, function () {
-                                $elem.on('click.default', this)
-                            });
-                        });
-                    }
-
-                    function closePlayer() {
-                        if (action && action.isRunning()) {
-                            action.stop();
-                        }
-
-                        if (mixer) {
-                            mixer.stopAllAction();
-                        }
-
-                        changePlayIcon(true);
-
-
-
-                        restoreJQHandlers();
-                        var initialKB = $('.ui-keyboard').data('keyboard');
-                        if (initialKB != undefined) {
-                            initialKB.close(initialKB.options.autoAccept);
-                        }
-                        window.keyboardable = false;
-
-
-                        $(".tp-hero-talk").fadeIn();
-                        // hide the player
-                        $('#player-card').removeClass('player-active');
-                        $('body').removeClass('player-actived');
-                        // hide the ribbon
-                        $(".tp-hero-talk-text").removeClass('active');
-                        // hide all open side menus
-                        $('.side-menu-card .icon-close-side').not('#asl-translate-menu .icon-close-side').trigger('click');
-                        // to hide #asl-translate-menu.side-menu-card
-                        $('.side-menu-card').removeClass('active');
-                        // remove translatable-tamkin and non-translatable-tamkin classes
-                        removeHoverClasses();
-                        // stop opening player over pages
-                        localStorage.removeItem('tamkinPlayerOpen');
-
-                        // fire event when player is closed
-                        const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
-                            detail: { state: 0 }
-                        });
-                        document.dispatchEvent(tamkinPlayerStateChangedEvent);
-
-                        $(".tp-lang-modal-icon").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").show();
-                        $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").show();
+                $(".tp-hero-talk").on("click", function (event) {
+                    initiatePlayer();
+                    if (event.originalEvent) {
                         if (soundeffectinplayer == 1) {
                             audio.play();
                         }
                     }
-                    window.closePlayer = closePlayer;
-                    function playerCardActive() {
-                        return $('body').hasClass('player-actived');
-                        // return $('#player-card').hasClass('player-active');
+                });
+                $(".tp-hero-talk").hover(
+                    function () {
+                        $(".tp-hero-talk-text").addClass('active');
+                    }, function () {
+                        $(".tp-hero-talk-text").removeClass('active');
                     }
-                    function handleTextClick(e) {
-                        e.stopPropagation();
-                        // e.stopImmediatePropagation();
-                        var $el = $(e.target);
-                        if (outsidePlayer($el) && playerCardActive()) {
-                            closeOpenCards();
-                            if ($el.text().trim() != '' && !$el.css('cursor').includes('icon-warning')) {
-                                // if the button is clicked by the user show the tooltip and translate
-                                // but it triggered by clicking the tooltip, make the default action of the button
-                                var userTriggered = e.originalEvent?.isTrusted;
-                                // var userTriggered = true;
-                                if (userTriggered) {
-                                    window.clickedText = $el.text();
-                                    $(".btns-action .menu-link").hide()
-                                    $("#player-card .talk-content .btns-action").css("padding", '25px')
-                                    // show loader while sending ajax to get translation animation
-                                    $("#loader-get-translation").show();
-                                    //   setTimeout(() => {
-                                    //       $("#loader-get-translation").fadeOut();
-                                    //       changePlayIcon(false);    
-                                    //   }, 3000);
+                );
 
-                                    if ($el.is('a, button') || $el.closest('a, button').length) {
-                                        var $elPosition = $el;
-                                        $el = $el.closest('a, button').length ? $el.closest('a, button') : $el;
-                                        // e.stopImmediatePropagation();
-                                        e.stopPropagation(); // prevents the X from closing the dialog
-                                        e.preventDefault();
-                                        // $el.off('click')
-                                        showActionTooltip($el, $elPosition);
-                                    }
-                                    getAdAnimate($el.text())
-                                }
-                            } else {
-                                handleNonTextClick(e)
-                            }
-                        }
+                function hideLoaders() {
+                    $("#loader").delay(1000).fadeOut();
+                    $("#loader-hand").delay(2000).fadeOut();
+                    $('body').delay(3000).addClass('player-actived');
+                }
+                $("#icon-close-main").on("click", closePlayer);
 
+                $(".btn-tutorial").on("click", handleBtnTutorial);
+                $(".btn-settings").on("click", handleBtnSettings);
+                var tutImageSrc = { initial: "", new: "" };
+                function handleBtnTutorial() {
+                    if ($(".settings-card").is(':visible'))
+                        $(".btn-settings").trigger("click")
+                    $(".tutorial-card").toggle();
+                    $("#open-tutorial").toggle();
+                    $("#close-tutorial").toggle();
+                    // var image = $(".btn-tutorial img");
+                    // if (!tutImageSrc.initial.length)
+                    //     tutImageSrc.initial = image.attr("src");
+                    // tutImageSrc.new = (tutImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : tutImageSrc.initial;
+                    // image.attr("src", tutImageSrc.new);
+                }
+                var setImageSrc = { initial: "", new: "" };
+                function handleBtnSettings() {
+                    if ($(".tutorial-card").is(':visible'))
+                        $(".btn-tutorial").trigger("click")
+                    $(".settings-card").toggle();
+                    $("#open-settings").toggle();
+                    $("#close-settings").toggle();
+
+                    // var image = $(".btn-settings img");
+                    // if (!setImageSrc.initial.length)
+                    //     setImageSrc.initial = image.attr("src");
+                    // setImageSrc.new = (setImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/close.svg" : setImageSrc.initial;
+                    // image.attr("src", setImageSrc.new);
+                }
+                function closeOpenCards() {
+                    if ($(".settings-card").is(':visible')) {
+                        $(".btn-settings").trigger("click")
+                    }
+                    if ($(".tutorial-card").is(':visible')) {
+                        $(".btn-tutorial").trigger("click")
+                    }
+                }
+                $("#about").on("click", function () {
+                    // $(".talk-content").hide();
+                    $("#about-content").show();
+                });
+
+                $("#icon-close-about").on("click", function () {
+                    // $(".talk-content").show();
+                    $("#about-content").hide();
+                });
+                $("#tutorial").on("click", function () {
+                    // $(".talk-content").hide();
+                    $("#tutorial-content").show();
+                });
+
+                $(".check-rate .item").on("click", function () {
+                    $(".rate-translate .btn-bg").addClass("btn-confirm");
+                });
+                $("#confirm-rate").on("click", function () {
+                    $("#loader-finish-rate").show();
+                    $("#finish-rate").show();
+
+                    $("#loader-finish-rate").show().delay(3000).fadeOut();
+                    $("#finish-rate").show().delay(6000).fadeOut();
+
+                    $("#rate-translate-content").hide();
+                    // $("#finish-rate").toggle();
+                    // $(".talk-content").show();
+
+                });
+
+
+                $("#btn-tutorial-menu").on("click", function () {
+                    // $(".talk-content").toggle();
+                    $('#tutorial-menu').addClass('active');
+                });
+
+                // Show the tutorial card at the given index
+                const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
+                function getAdAnimate(text) {
+                    let arr;
+                    const load = new GLTFLoader();
+                    var loader = new FBXLoader();
+
+                    fetch(animationJSONPath, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': '*/*'
+                        },
+                        body: JSON.stringify({
+                            "text": text,
+                            "lang": localStorage.getItem("player_lang")
+                        })
                     }
 
-                    function showActionTooltip($el, $elPosition) {
-                        // remove any previous tooltips
-                        $('.action-tooltip').remove();
-                        // create a new one
-                        var actionTooltip = $('<div class="action-tooltip"></div>');
-                        actionTooltip.text(' ' + window.tmk_trans_access_link + ' ');
-                        actionTooltip.prepend('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.83299 16.167C6.68033 16.167 5.69766 15.7607 4.88499 14.948C4.07299 14.1353 3.66699 13.1527 3.66699 12C3.66699 10.8473 4.07299 9.86467 4.88499 9.05201C5.69766 8.23934 6.68033 7.83301 7.83299 7.83301H10.25C10.486 7.83301 10.691 7.92001 10.865 8.09401C11.0383 8.26734 11.125 8.47201 11.125 8.70801C11.125 8.94401 11.0383 9.14901 10.865 9.32301C10.691 9.49634 10.486 9.58301 10.25 9.58301H7.83299C7.13899 9.58301 6.56266 9.81234 6.10399 10.271C5.64599 10.729 5.41699 11.3053 5.41699 12C5.41699 12.6947 5.64599 13.271 6.10399 13.729C6.56266 14.1877 7.13899 14.417 7.83299 14.417H10.25C10.486 14.417 10.691 14.5037 10.865 14.677C11.0383 14.851 11.125 15.056 11.125 15.292C11.125 15.528 11.0383 15.7327 10.865 15.906C10.691 16.08 10.486 16.167 10.25 16.167H7.83299ZM9.54199 12.875C9.30599 12.875 9.10099 12.7883 8.92699 12.615C8.75366 12.441 8.66699 12.236 8.66699 12C8.66699 11.764 8.75366 11.559 8.92699 11.385C9.10099 11.2117 9.30599 11.125 9.54199 11.125H14.458C14.694 11.125 14.899 11.2117 15.073 11.385C15.2463 11.559 15.333 11.764 15.333 12C15.333 12.236 15.2463 12.441 15.073 12.615C14.899 12.7883 14.694 12.875 14.458 12.875H9.54199ZM13.75 16.167C13.514 16.167 13.309 16.08 13.135 15.906C12.9617 15.7327 12.875 15.528 12.875 15.292C12.875 15.056 12.9617 14.851 13.135 14.677C13.309 14.5037 13.514 14.417 13.75 14.417H16.167C16.861 14.417 17.4373 14.1877 17.896 13.729C18.354 13.271 18.583 12.6947 18.583 12C18.583 11.3053 18.354 10.729 17.896 10.271C17.4373 9.81234 16.861 9.58301 16.167 9.58301H13.75C13.514 9.58301 13.309 9.49634 13.135 9.32301C12.9617 9.14901 12.875 8.94401 12.875 8.70801C12.875 8.47201 12.9617 8.26734 13.135 8.09401C13.309 7.92001 13.514 7.83301 13.75 7.83301H16.167C17.3197 7.83301 18.3023 8.23934 19.115 9.05201C19.927 9.86467 20.333 10.8473 20.333 12C20.333 13.1527 19.927 14.1353 19.115 14.948C18.3023 15.7607 17.3197 16.167 16.167 16.167H13.75Z" fill="#333333"></path></svg>')
-                        $('body').append(actionTooltip);
+                    )
+                        .then(response => response.json())
+                        .then(animationData => {
 
-                        var offset = $elPosition.offset();
-                        actionTooltip.css({
-                            top: offset.top + $elPosition.outerHeight() + 11,
-                            left: offset.left + ($elPosition.outerWidth() - actionTooltip.outerWidth()) / 2,
-                            cursor: 'pointer'
-                        }).show();
+                            arr = animationData.data;
+                            arr.map((animation) => {
+                                load.load('https://api.tamkin.app/' + animation, (gltf) => {
+
+                                    // Animation setup
+
+                                    //if (gltf.animations && gltf.animations.length) {
+
+                                    gltf.animations.forEach((clip) => {
+
+                                        if (action && action.isRunning()) {
+
+                                            action.stop();
+
+                                            mixer.uncacheRoot(clip);
+
+                                        }
+
+                                        mixer.stopAllAction();
+
+                                        action = mixer.clipAction(clip);
+
+                                        //newAction.reset().fadeIn(duration).play();
+                                        action.timeScale = speedCaracter;
+                                        action.loop = THREE.LoopOnce; // Ensure the animation only plays once
+                                        action.time = 0;
+                                        action.stop();
 
 
+                                        //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
+                                        mixer.addEventListener('finished', function onFinished(e) {
+                                            if (e.action === action) {
+                                                // Remove the event listener to prevent it from being called multiple times
+                                                //mixer.stopAllAction();
 
-                        // Handle action tooltip click
-                        // $('body').on('click', 'p', myClickHandler);
-                        actionTooltip.on('click', function (e) {
-                            e.stopPropagation();
-                            var origHandlers = $el.data('handlertamkin');
-                            if (origHandlers) {
-                                $.each(origHandlers, function () {
-                                    this(e);
+                                                mixer.removeEventListener('finished', onFinished);
+
+                                                // When the animation finishes, possibly resume the principal animation
+                                                crossfade(action, Init_action, 0)
+                                                //Init_action.reset().play();
+                                                console.log("this anim finished")
+                                                changePlayIcon(true, true);
+                                            }
+                                        });
+
+                                        setTimeout(() => {
+
+                                            changePlayIcon(false);
+                                            $("#loader-get-translation").fadeOut();
+                                            $("#player-card .talk-content .btns-action").css("padding", '12px')
+                                            $(".btns-action .menu-link").show()
+
+                                        }, 500);
+                                        action.reset().play().clampWhenFinished = true;
+
+
+                                    });
+                                    //}
+                                }, undefined, (error) => {
+                                    console.error('An error happened while loading the model:', error);
                                 });
-                            } else {
-                                $el[0].click();
-                            }
+                            });
+                            // Process the loaded animation data
 
-                            actionTooltip.remove();
+                        })
+
+
+
+                }
+
+
+                $("#icon-close-rate").on("click", function () {
+                    $(this).closest('#rate-translate-content').hide();
+                });
+                $("#icon-close-tutorial").on("click", function () {
+                    $(this).closest('#tutorial-content').hide();
+                    $('#tutorial-menu').removeClass('active');
+                });
+
+
+
+
+                // start button background 
+                var clickCountBackground = 1;
+                var backgroundText, initialBackgroundText;
+                var trans = 1;
+                backgroundText = initialBackgroundText = window.tmk_trans_background_100;
+                $('#set-background').click(function () {
+                    clickCountBackground++;
+                    if (clickCountBackground > 3) {
+                        clickCountBackground = 1;
+                    }
+                    if (clickCountBackground === 1) {
+                        console.log("ok")
+                        backgroundText = window.tmk_trans_background_100;
+                        initialBackgroundText = window.tmk_trans_background_100;
+                        trans = 1;
+                    } else if (clickCountBackground === 2) {
+                        backgroundText = window.tmk_trans_background_50;
+                        initialBackgroundText = window.tmk_trans_background_50;
+                        trans = 0.5;
+                    } else if (clickCountBackground === 3) {
+                        backgroundText = window.tmk_trans_transparent;
+                        initialBackgroundText = window.tmk_trans_transparent;
+                        trans = 0;
+                    }
+                    $('.change-background-card').text(backgroundText);
+                    var computedColor = $('#player-card').css('background-color');
+                    var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
+                    $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+
+                    if (clickCountBackground == 2 || clickCountBackground == 3) {
+                        $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                    }
+                    if (clickCountBackground == 1) {
+                        $('.btns-action').each(function () {
+                            this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
                         });
                     }
-                    // pause and resume translation
-                    // var playingImageSrc = { initial: "", new: "" };
-                    $(".btn-play").on('click', function () {
+                });
+                $('#set-background').hover(function () {
+                    if (!$('.change-background-card').text().trim());
+                    $('.change-background-card').text(initialBackgroundText);
+                    $('.change-background-card').css('visibility', 'visible');
+                }, function () {
+                    $('.change-background-card').css('visibility', 'hidden');
+                    // $('.change-background-card').text("");
+                });
 
-                        closeOpenCards();
-
-                        // if ($(this).hasClass('translating')) {
-                        //     console.log("click play");
-
-                        //     $("#init_icon").css('display', 'none')
-                        //     $("#play_icon").toggle()
-                        //     $("#pause_icon").toggle()
-                        // $("#play_icon").css('display', 'block')
-
-                        // var image = $(".btn-play img");
-                        // if (!playingImageSrc.initial.length)
-                        //     playingImageSrc.initial = image.attr("src");
-                        // playingImageSrc.new = (playingImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/play.svg" : playingImageSrc.initial;
-                        // image.attr("src", playingImageSrc.new);
-                        // }
+                if (this.props.playerBackground) {
+                    if (this.props.playerBackground === 'option1') {
+                        clickCountBackground = 2;
+                        $('#set-background').trigger('click')
+                    } else if (this.props.playerBackground === 'option2') {
+                        clickCountBackground = 1;
+                        $('#set-background').trigger('click')
+                    } else if (this.props.playerBackground === 'option3') {
+                        clickCountBackground = 0;
+                        $('#set-background').trigger('click')
+                    }
+                }
 
 
+                // end button background 
+                var contrastImageSrc = { initial: `https://tamkin.app${this.props.playerContrastIconInit}`, new: `https://tamkin.app${this.props.playerContrastIconReplaced}` };
+                $("#set-contrast").on("click", function () {
+                    $("#player-card").toggleClass("contrast-style");
+                    var image = $('#set-contrast img');
+                    var currentSrc = image.attr("src");
+                    if (currentSrc === contrastImageSrc.initial) {
+                        image.attr("src", contrastImageSrc.new);
+                    } else {
+                        image.attr("src", contrastImageSrc.initial);
+                    }
+
+                    $("#player-card").css('background-color', '');
+                    $('.change-background-card').text(initialBackgroundText);
+                    clickCountBackground = 1
+                });
+
+
+
+                if (this.props.playerContrast === 'dark') {
+                    $("#player-card").toggleClass("contrast-style");
+                    $("#player-card").css('background-color', '');
+                    $('.change-background-card').text(initialBackgroundText);
+                    clickCountBackground = 1
+                }
+
+                $("#set-position").on("click", function () {
+                    if ($("#player-card").hasClass("left")) {
+                        localStorage.setItem("player_position", 'right');
+                    } else {
+                        localStorage.setItem("player_position", 'left');
+                    }
+                    $("#player-card").toggleClass("left");
+                    $(".tp-hero-talk").toggleClass("left");
+                    $(".tp-hero-talk-text").toggleClass("left");
+                });
+
+                // start button speed 
+                var speedText = window.tmk_trans_normal;
+                var speed = '1.0';
+                var clickCountSpeed = 2;
+                $('.btn-change-speed').click(function () {
+                    // if (action && action.isRunning()) {
+                    closeOpenCards();
+                    clickCountSpeed++;
+                    if (clickCountSpeed > 3) {
+                        clickCountSpeed = 1;
+                    }
+                    if (clickCountSpeed === 1) {
+                        speedText = window.tmk_trans_slow;
+                        speed = '0.5';
+                        if (action && action.isRunning()) {
+
+                            action.timeScale = 0.4;
+                        }
+                        speedCaracter = 0.4;
+                    } else if (clickCountSpeed === 2) {
+                        speedText = window.tmk_trans_normal;
+                        speed = '1.0';
+                        if (action && action.isRunning()) {
+
+                            action.timeScale = 1;
+                        }
+                        speedCaracter = 1;
+                    } else if (clickCountSpeed === 3) {
+                        speedText = window.tmk_trans_fast;
+                        speed = '1.5';
+                        if (action && action.isRunning()) {
+                            action.timeScale = 2;
+                        }
+                        speedCaracter = 2;
+                    }
+                    $('.change-speed-card span').text(speedText);
+                    $('.btn-change-speed span').text(speed);
+                    // }
+                    // else {
+                    //     console.log("animation not running")
+                    // }
+                });
+
+                $(".btn-change-speed").hover(function () {
+                    $('.change-speed-card').css('visibility', 'visible');
+                    $(".change-speed-card span").text(speed);
+                }, function () {
+                    $('.change-speed-card').css('visibility', 'hidden');
+                    $(".change-speed-card span").text("");
+                });
+                // end button speed 	
+
+                // asl
+                $('#about-content .btn-asl').on('click', function (e) {
+                    // show side menu
+                    $('#asl-translate-menu.side-menu-card').addClass('active');
+                    $('#about-content').hide();
+                    // hide (about, tutorial) menu
+                    $('.btn-tutorial').trigger('click');
+                    setTimeout(() => {
+                        changePlayIcon(true);
+                    }, 300);
+
+                })
+                $('#asl-translate-menu.side-menu-card .repeat').on('click', function (e) {
+                    changePlayIcon(true);
+                })
+                $('#asl-translate-menu.side-menu-card .icon-close-side').on('click', function (e) {
+                    $('#about-content').show()
+                })
+
+                // cursor events
+                function wrapTextNodes(elem) {
+                    if (outsidePlayer(elem)) {
+                        elem.contents().each(function () {
+                            if (this.nodeType === 3 && this.nodeValue.trim() !== '') {
+                                // Wrap the text node in a span with the text-hover class
+                                $(this).wrap('<span class="transWrap"></span>');
+                            }
+                            //else if (this.nodeType === 1) {wrapTextNodes($(this));}
+                        });
+                    }
+                }
+                function outsidePlayer(elem) {
+                    var outside = !elem.closest('#player-card').length &&
+                        !elem.closest('.player-icon-container').length &&
+                        !elem.closest('.ui-keyboard').length &&
+                        !elem.closest('.action-tooltip').length &&
+                        elem.not('.action-tooltip').length &&
+                        elem.not('input,textarea').length &&
+                        elem.not('body,html').length;
+                    return outside;
+                }
+                function backupJQHandlers() {
+                    $('a, button').each(function () {
+                        var $el = $(this);
+                        if (outsidePlayer($el)) {
+                            var clickEvents = $._data(this, "events")?.click;
+                            var backedUpHandlers = [];
+                            $.each(clickEvents, function () {
+                                if (!this.namespace) {
+                                    this.namespace = 'default';
+                                }
+                                if (this.handler) {
+                                    $("#back_to_top").off("click.default", this.handler);
+                                    backedUpHandlers.push(this.handler)
+                                }
+                            });
+                            if (backedUpHandlers.length) {
+                                $el.addClass('tamkin__backedup').data('handlertamkin', (backedUpHandlers));
+                            }
+                        }
+                    })
+                    // todo get event handlers sey by vanilla js
+                }
+                function restoreJQHandlers() {
+                    $('.tamkin__backedup').each(function () {
+                        var $elem = $(this);
+                        var origHandlers = ($elem.data('handlertamkin'));
+                        $.each(origHandlers, function () {
+                            $elem.on('click.default', this)
+                        });
                     });
-                    function handleNonTextClick(e) {
-                        var $el = $(e.target);
-                        if (outsidePlayer($el) && playerCardActive() && $el.css('cursor').includes('icon-warning')) {
-                            // e.stopPropagation();
-                            showWarning();
+                }
+
+                function closePlayer() {
+                    if (action && action.isRunning()) {
+                        action.stop();
+                    }
+
+                    if (mixer) {
+                        mixer.stopAllAction();
+                    }
+
+                    changePlayIcon(true);
+
+
+
+                    restoreJQHandlers();
+                    var initialKB = $('.ui-keyboard').data('keyboard');
+                    if (initialKB != undefined) {
+                        initialKB.close(initialKB.options.autoAccept);
+                    }
+                    window.keyboardable = false;
+
+
+                    $(".tp-hero-talk").fadeIn();
+                    // hide the player
+                    $('#player-card').removeClass('player-active');
+                    $('body').removeClass('player-actived');
+                    // hide the ribbon
+                    $(".tp-hero-talk-text").removeClass('active');
+                    // hide all open side menus
+                    $('.side-menu-card .icon-close-side').not('#asl-translate-menu .icon-close-side').trigger('click');
+                    // to hide #asl-translate-menu.side-menu-card
+                    $('.side-menu-card').removeClass('active');
+                    // remove translatable-tamkin and non-translatable-tamkin classes
+                    removeHoverClasses();
+                    // stop opening player over pages
+                    localStorage.removeItem('tamkinPlayerOpen');
+
+                    // fire event when player is closed
+                    const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
+                        detail: { state: 0 }
+                    });
+                    document.dispatchEvent(tamkinPlayerStateChangedEvent);
+
+                    $(".tp-lang-modal-icon").show();
+                    $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").show();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").show();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").show();
+                    $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility4").show();
+                    if (soundeffectinplayer == 1) {
+                        audio.play();
+                    }
+                }
+                window.closePlayer = closePlayer;
+                function playerCardActive() {
+                    return $('body').hasClass('player-actived');
+                    // return $('#player-card').hasClass('player-active');
+                }
+                function handleTextClick(e) {
+                    e.stopPropagation();
+                    // e.stopImmediatePropagation();
+                    var $el = $(e.target);
+                    if (outsidePlayer($el) && playerCardActive()) {
+                        closeOpenCards();
+                        if ($el.text().trim() != '' && !$el.css('cursor').includes('icon-warning')) {
+                            // if the button is clicked by the user show the tooltip and translate
+                            // but it triggered by clicking the tooltip, make the default action of the button
+                            var userTriggered = e.originalEvent?.isTrusted;
+                            // var userTriggered = true;
+                            if (userTriggered) {
+                                window.clickedText = $el.text();
+                                $(".btns-action .menu-link").hide()
+                                $("#player-card .talk-content .btns-action").css("padding", '25px')
+                                // show loader while sending ajax to get translation animation
+                                $("#loader-get-translation").show();
+                                //   setTimeout(() => {
+                                //       $("#loader-get-translation").fadeOut();
+                                //       changePlayIcon(false);    
+                                //   }, 3000);
+
+                                if ($el.is('a, button') || $el.closest('a, button').length) {
+                                    var $elPosition = $el;
+                                    $el = $el.closest('a, button').length ? $el.closest('a, button') : $el;
+                                    // e.stopImmediatePropagation();
+                                    e.stopPropagation(); // prevents the X from closing the dialog
+                                    e.preventDefault();
+                                    // $el.off('click')
+                                    showActionTooltip($el, $elPosition);
+                                }
+                                getAdAnimate($el.text())
+                            }
+                        } else {
+                            handleNonTextClick(e)
                         }
                     }
-                    function showWarning() {
-                        $('#warning-menu.side-menu-card').addClass('active');
+
+                }
+
+                function showActionTooltip($el, $elPosition) {
+                    // remove any previous tooltips
+                    $('.action-tooltip').remove();
+                    // create a new one
+                    var actionTooltip = $('<div class="action-tooltip"></div>');
+                    actionTooltip.text(' ' + window.tmk_trans_access_link + ' ');
+                    actionTooltip.prepend('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.83299 16.167C6.68033 16.167 5.69766 15.7607 4.88499 14.948C4.07299 14.1353 3.66699 13.1527 3.66699 12C3.66699 10.8473 4.07299 9.86467 4.88499 9.05201C5.69766 8.23934 6.68033 7.83301 7.83299 7.83301H10.25C10.486 7.83301 10.691 7.92001 10.865 8.09401C11.0383 8.26734 11.125 8.47201 11.125 8.70801C11.125 8.94401 11.0383 9.14901 10.865 9.32301C10.691 9.49634 10.486 9.58301 10.25 9.58301H7.83299C7.13899 9.58301 6.56266 9.81234 6.10399 10.271C5.64599 10.729 5.41699 11.3053 5.41699 12C5.41699 12.6947 5.64599 13.271 6.10399 13.729C6.56266 14.1877 7.13899 14.417 7.83299 14.417H10.25C10.486 14.417 10.691 14.5037 10.865 14.677C11.0383 14.851 11.125 15.056 11.125 15.292C11.125 15.528 11.0383 15.7327 10.865 15.906C10.691 16.08 10.486 16.167 10.25 16.167H7.83299ZM9.54199 12.875C9.30599 12.875 9.10099 12.7883 8.92699 12.615C8.75366 12.441 8.66699 12.236 8.66699 12C8.66699 11.764 8.75366 11.559 8.92699 11.385C9.10099 11.2117 9.30599 11.125 9.54199 11.125H14.458C14.694 11.125 14.899 11.2117 15.073 11.385C15.2463 11.559 15.333 11.764 15.333 12C15.333 12.236 15.2463 12.441 15.073 12.615C14.899 12.7883 14.694 12.875 14.458 12.875H9.54199ZM13.75 16.167C13.514 16.167 13.309 16.08 13.135 15.906C12.9617 15.7327 12.875 15.528 12.875 15.292C12.875 15.056 12.9617 14.851 13.135 14.677C13.309 14.5037 13.514 14.417 13.75 14.417H16.167C16.861 14.417 17.4373 14.1877 17.896 13.729C18.354 13.271 18.583 12.6947 18.583 12C18.583 11.3053 18.354 10.729 17.896 10.271C17.4373 9.81234 16.861 9.58301 16.167 9.58301H13.75C13.514 9.58301 13.309 9.49634 13.135 9.32301C12.9617 9.14901 12.875 8.94401 12.875 8.70801C12.875 8.47201 12.9617 8.26734 13.135 8.09401C13.309 7.92001 13.514 7.83301 13.75 7.83301H16.167C17.3197 7.83301 18.3023 8.23934 19.115 9.05201C19.927 9.86467 20.333 10.8473 20.333 12C20.333 13.1527 19.927 14.1353 19.115 14.948C18.3023 15.7607 17.3197 16.167 16.167 16.167H13.75Z" fill="#333333"></path></svg>')
+                    $('body').append(actionTooltip);
+
+                    var offset = $elPosition.offset();
+                    actionTooltip.css({
+                        top: offset.top + $elPosition.outerHeight() + 11,
+                        left: offset.left + ($elPosition.outerWidth() - actionTooltip.outerWidth()) / 2,
+                        cursor: 'pointer'
+                    }).show();
+
+
+
+                    // Handle action tooltip click
+                    // $('body').on('click', 'p', myClickHandler);
+                    actionTooltip.on('click', function (e) {
+                        e.stopPropagation();
+                        var origHandlers = $el.data('handlertamkin');
+                        if (origHandlers) {
+                            $.each(origHandlers, function () {
+                                this(e);
+                            });
+                        } else {
+                            $el[0].click();
+                        }
+
+                        actionTooltip.remove();
+                    });
+                }
+                // pause and resume translation
+                // var playingImageSrc = { initial: "", new: "" };
+                $(".btn-play").on('click', function () {
+
+                    closeOpenCards();
+
+                    // if ($(this).hasClass('translating')) {
+                    //     console.log("click play");
+
+                    //     $("#init_icon").css('display', 'none')
+                    //     $("#play_icon").toggle()
+                    //     $("#pause_icon").toggle()
+                    // $("#play_icon").css('display', 'block')
+
+                    // var image = $(".btn-play img");
+                    // if (!playingImageSrc.initial.length)
+                    //     playingImageSrc.initial = image.attr("src");
+                    // playingImageSrc.new = (playingImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/play.svg" : playingImageSrc.initial;
+                    // image.attr("src", playingImageSrc.new);
+                    // }
+
+
+                });
+                function handleNonTextClick(e) {
+                    var $el = $(e.target);
+                    if (outsidePlayer($el) && playerCardActive() && $el.css('cursor').includes('icon-warning')) {
+                        // e.stopPropagation();
+                        showWarning();
                     }
-                    var playImageSrc = { initial: "", new: "" };
+                }
+                function showWarning() {
+                    $('#warning-menu.side-menu-card').addClass('active');
+                }
+                var playImageSrc = { initial: "", new: "" };
 
-                    function changePlayIcon(play, finished = false) {
+                function changePlayIcon(play, finished = false) {
 
 
 
-                        $(".btn-play").addClass('translating');
+                    $(".btn-play").addClass('translating');
 
-                        // var image = $(".btn-play img");
-                        // if (!playImageSrc.initial.length)
+                    // var image = $(".btn-play img");
+                    // if (!playImageSrc.initial.length)
 
-                        // playImageSrc.initial = image.attr("src");
-                        //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
-                        // playImageSrc.new = "https://tamkin.app/assets/tamkin_website/img/player/pause.svg"
+                    // playImageSrc.initial = image.attr("src");
+                    //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
+                    // playImageSrc.new = "https://tamkin.app/assets/tamkin_website/img/player/pause.svg"
 
-                        // image.attr("src", playImageSrc.new);
+                    // image.attr("src", playImageSrc.new);
 
-                        // rate
-                        rateable(false)
-                        // simulate translation ended
-                        if (play) {
-                            $(".btn-play").removeClass('translating');
-                            if (finished) {
-                                $("#init_icon").css('display', 'block')
-                                $("#play_icon").css('display', 'none')
-                            } else {
-                                $("#init_icon").css('display', 'none')
-                                $("#play_icon").css('display', 'block')
-                            }
-                            $("#pause_icon").css('display', 'none')
-                            // show rate icon
-                            rateable(true)
+                    // rate
+                    rateable(false)
+                    // simulate translation ended
+                    if (play) {
+                        $(".btn-play").removeClass('translating');
+                        if (finished) {
+                            $("#init_icon").css('display', 'block')
+                            $("#play_icon").css('display', 'none')
                         } else {
                             $("#init_icon").css('display', 'none')
-                            $("#play_icon").css('display', 'none')
-                            $("#pause_icon").css('display', 'block')
+                            $("#play_icon").css('display', 'block')
                         }
+                        $("#pause_icon").css('display', 'none')
+                        // show rate icon
+                        rateable(true)
+                    } else {
+                        $("#init_icon").css('display', 'none')
+                        $("#play_icon").css('display', 'none')
+                        $("#pause_icon").css('display', 'block')
                     }
-                    function rateable(canRate) {
-                        if (canRate) {
-                            $('.btn-rate-translate #icon-rate-before').hide();
-                            $('.btn-rate-translate #icon-rate-after').show();
-                        } else {
-                            $('.btn-rate-translate #icon-rate-after').hide();
-                            $('.btn-rate-translate #icon-rate-before').show();
-                        }
+                }
+                function rateable(canRate) {
+                    if (canRate) {
+                        $('.btn-rate-translate #icon-rate-before').hide();
+                        $('.btn-rate-translate #icon-rate-after').show();
+                    } else {
+                        $('.btn-rate-translate #icon-rate-after').hide();
+                        $('.btn-rate-translate #icon-rate-before').show();
                     }
-                    function removeHoverClasses() {
-                        $('.translatable-tamkin,.non-translatable-tamkin').removeClass('translatable-tamkin non-translatable-tamkin selector_highlight')
+                }
+                function removeHoverClasses() {
+                    $('.translatable-tamkin,.non-translatable-tamkin').removeClass('translatable-tamkin non-translatable-tamkin selector_highlight')
+                }
+                function backupHref($el) {
+                    if ($el.attr('href')) {
+                        $el.data('hreftamkin', $el.attr('href'));
+                        $el.attr('href', 'javascript:void(0);');
                     }
-                    function backupHref($el) {
-                        if ($el.attr('href')) {
-                            $el.data('hreftamkin', $el.attr('href'));
-                            $el.attr('href', 'javascript:void(0);');
-                        }
-                        if ($el.attr('onclick')) {
-                            $el.data('onclicktamkin', $el.attr('onclick'));
-                            $el.removeAttr('onclick');
-                        }
-                        if ($el.attr('data-bs-toggle')) {
-                            $el.data('data_bs_toggletamkin', $el.attr('data-bs-toggle'));
-                            $el.removeAttr('data-bs-toggle');
-                        }
+                    if ($el.attr('onclick')) {
+                        $el.data('onclicktamkin', $el.attr('onclick'));
+                        $el.removeAttr('onclick');
                     }
-                    function restoreHref($el) {
-                        if ($el.data('hreftamkin')) {
-                            $el.attr('href', $el.data('hreftamkin'));
-                        }
-                        else if ($el.closest('a, button').data('hreftamkin')) {
-                            $el = $el.closest('a, button');
-                            $el.attr('href', $el.data('hreftamkin'));
-                        }
-
-                        if ($el.data('onclicktamkin')) {
-                            $el.attr('onclick', $el.data('onclicktamkin'));
-                        }
-                        else if ($el.closest('a, button').data('onclicktamkin')) {
-                            $el = $el.closest('a, button');
-                            $el.attr('onclick', $el.data('onclicktamkin'));
-                        }
-
-                        if ($el.data('data_bs_toggletamkin')) {
-                            $el.attr('data-bs-toggle', $el.data('data_bs_toggletamkin'));
-                        }
-                        else if ($el.closest('a, button').data('data_bs_toggletamkin')) {
-                            $el = $el.closest('a, button');
-                            $el.attr('data-bs-toggle', $el.data('data_bs_toggletamkin'));
-                        }
+                    if ($el.attr('data-bs-toggle')) {
+                        $el.data('data_bs_toggletamkin', $el.attr('data-bs-toggle'));
+                        $el.removeAttr('data-bs-toggle');
+                    }
+                }
+                function restoreHref($el) {
+                    if ($el.data('hreftamkin')) {
+                        $el.attr('href', $el.data('hreftamkin'));
+                    }
+                    else if ($el.closest('a, button').data('hreftamkin')) {
+                        $el = $el.closest('a, button');
+                        $el.attr('href', $el.data('hreftamkin'));
                     }
 
-                    var checkHighlight = this.props.playerHighlight;
+                    if ($el.data('onclicktamkin')) {
+                        $el.attr('onclick', $el.data('onclicktamkin'));
+                    }
+                    else if ($el.closest('a, button').data('onclicktamkin')) {
+                        $el = $el.closest('a, button');
+                        $el.attr('onclick', $el.data('onclicktamkin'));
+                    }
 
-                    function attachPlayerListeners() {
-                        window.attachedPlayerListeners = true;
-                        var textElemSelector = "a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,lable,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
-                        textElemSelector += ",div,header,aside,main,footer,nav,section,article";
-                        var textClassSelector = ".transWrap";
-                        var textSelector = textElemSelector + ',' + textClassSelector;
-                        var nonTextSelector = ":not(" + textSelector + ")";
+                    if ($el.data('data_bs_toggletamkin')) {
+                        $el.attr('data-bs-toggle', $el.data('data_bs_toggletamkin'));
+                    }
+                    else if ($el.closest('a, button').data('data_bs_toggletamkin')) {
+                        $el = $el.closest('a, button');
+                        $el.attr('data-bs-toggle', $el.data('data_bs_toggletamkin'));
+                    }
+                }
 
-                        $(textSelector).on('mouseenter', function (e) {
-                            var $el = $(e.target);
-                            if (outsidePlayer($el) && playerCardActive()) {
-                                e.stopPropagation();
-                                removeHoverClasses();
-                                if ($el.text().trim() != '') {
-                                    if (checkHighlight) {
-                                        $el.addClass('selector_highlight');
-                                    }
-                                    $el.addClass('translatable-tamkin');
-                                    // extra action for mtp dialog
-                                    if ($el.is('a, button') || $el.closest('a, button').length) {
-                                        // was commented and uncommented for selection of buttons not its inside span
-                                        // $el = $el.closest('a, button').length ? $el.closest('a, button') : $el;
-                                        console.log('e or parent inactive');
-                                        backupHref($el);
-                                    }
-                                } else {
-                                    $el.addClass('non-translatable-tamkin');
+                var checkHighlight = this.props.playerHighlight;
+
+                function attachPlayerListeners() {
+                    window.attachedPlayerListeners = true;
+                    var textElemSelector = "a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,lable,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
+                    textElemSelector += ",div,header,aside,main,footer,nav,section,article";
+                    var textClassSelector = ".transWrap";
+                    var textSelector = textElemSelector + ',' + textClassSelector;
+                    var nonTextSelector = ":not(" + textSelector + ")";
+
+                    $(textSelector).on('mouseenter', function (e) {
+                        var $el = $(e.target);
+                        if (outsidePlayer($el) && playerCardActive()) {
+                            e.stopPropagation();
+                            removeHoverClasses();
+                            if ($el.text().trim() != '') {
+                                if (checkHighlight) {
+                                    $el.addClass('selector_highlight');
                                 }
-                            }
-                        });
-
-                        $('body').on('click.player', textSelector, handleTextClick);
-
-
-                        $('body').on('mouseleave', '.translatable-tamkin', function (e) {
-                            var $el = $(e.target);
-                            if (outsidePlayer($el) && playerCardActive()) {
-                                e.stopPropagation();
-                                if ($el.hasClass('translatable-tamkin')) {
-                                    $el.removeClass('translatable-tamkin');
-                                    if ($el.hasClass('selector_highlight')) {
-                                        $el.removeClass('selector_highlight');
-                                    }
-                                    // Check if the mouse is moving to the parent not outside the parent
-                                    // to fix issue of (when the mouse was moving from child to its parent, the parent.mouseenter was not being triggered)
-                                    if ($(e.relatedTarget).closest($el.parent()).length) {
-                                        $el.parent().trigger('mouseenter');
-                                    }
-                                    // extra action for mtp dialog
-                                    // if ($el.is('a, button') || $el.closest('a, button').length) {
-                                    restoreHref($el)
-                                    // }
+                                $el.addClass('translatable-tamkin');
+                                // extra action for mtp dialog
+                                if ($el.is('a, button') || $el.closest('a, button').length) {
+                                    // was commented and uncommented for selection of buttons not its inside span
+                                    // $el = $el.closest('a, button').length ? $el.closest('a, button') : $el;
+                                    console.log('e or parent inactive');
+                                    backupHref($el);
                                 }
-
+                            } else {
+                                $el.addClass('non-translatable-tamkin');
                             }
-                        });
+                        }
+                    });
 
-                        // $(nonTextSelector).on('click', handleNonTextClick);
-                        // $('body').on('click', '.non-translatable-tamkin', handleNonTextClick);
-                        $('body').on('click', handleNonTextClick);
+                    $('body').on('click.player', textSelector, handleTextClick);
 
-                        // Hide action tooltip on document click
-                        $(document).on('click', function (e) {
-                            if (!$(e.target).closest('.action-tooltip').length && !$(e.target).is('.action-tooltip')) {
-                                $('.action-tooltip').remove();
+
+                    $('body').on('mouseleave', '.translatable-tamkin', function (e) {
+                        var $el = $(e.target);
+                        if (outsidePlayer($el) && playerCardActive()) {
+                            e.stopPropagation();
+                            if ($el.hasClass('translatable-tamkin')) {
+                                $el.removeClass('translatable-tamkin');
+                                if ($el.hasClass('selector_highlight')) {
+                                    $el.removeClass('selector_highlight');
+                                }
+                                // Check if the mouse is moving to the parent not outside the parent
+                                // to fix issue of (when the mouse was moving from child to its parent, the parent.mouseenter was not being triggered)
+                                if ($(e.relatedTarget).closest($el.parent()).length) {
+                                    $el.parent().trigger('mouseenter');
+                                }
+                                // extra action for mtp dialog
+                                // if ($el.is('a, button') || $el.closest('a, button').length) {
+                                restoreHref($el)
+                                // }
                             }
-                        });
 
-                        // made the red cursor the default cursor over the body
-                        // and make it grean if hover over text-selector
-                        /* $(nonTextSelector).on('mouseenter', function (e) {
-                            if (outsidePlayer($(e.target)) && playerCardActive()) {
-                                e.stopPropagation();
-                                removeHoverClasses();
-                                $(e.target).addClass('non-translatable-tamkin');
-                            }
-                        });
-                        $(nonTextSelector).on('mouseleave', function (e) {
-                            if (outsidePlayer($(e.target)) && playerCardActive()) {
-                                e.stopPropagation();
-                                $(e.target).removeClass('non-translatable-tamkin');
-                            }
-                        }); */
+                        }
+                    });
 
+                    // $(nonTextSelector).on('click', handleNonTextClick);
+                    // $('body').on('click', '.non-translatable-tamkin', handleNonTextClick);
+                    $('body').on('click', handleNonTextClick);
+
+                    // Hide action tooltip on document click
+                    $(document).on('click', function (e) {
+                        if (!$(e.target).closest('.action-tooltip').length && !$(e.target).is('.action-tooltip')) {
+                            $('.action-tooltip').remove();
+                        }
+                    });
+
+                    // made the red cursor the default cursor over the body
+                    // and make it grean if hover over text-selector
+                    /* $(nonTextSelector).on('mouseenter', function (e) {
+                        if (outsidePlayer($(e.target)) && playerCardActive()) {
+                            e.stopPropagation();
+                            removeHoverClasses();
+                            $(e.target).addClass('non-translatable-tamkin');
+                        }
+                    });
+                    $(nonTextSelector).on('mouseleave', function (e) {
+                        if (outsidePlayer($(e.target)) && playerCardActive()) {
+                            e.stopPropagation();
+                            $(e.target).removeClass('non-translatable-tamkin');
+                        }
+                    }); */
+
+                }
+
+                $(function () {
+                    // keep player open over pages
+                    if (localStorage.getItem('tamkinPlayerOpen')) {
+                        $(".tp-hero-talk").trigger("click"); // or initiatePlayer()ك
                     }
 
-                    $(function () {
-                        // keep player open over pages
-                        if (localStorage.getItem('tamkinPlayerOpen')) {
-                            $(".tp-hero-talk").trigger("click"); // or initiatePlayer()ك
-                        }
-                        // if(!window.attachedPlayerListeners)
-                        // attachPlayerListeners();
+                    $(".btn-rate-translate").on("click", function () {
+                        closeOpenCards();
+                    });
+                    // show rating window
+                    $(".btn-rate-translate #icon-rate-after").on("click", function () {
+                        $("#rate-translate-content").show();
+                    });
 
-                        $(".btn-rate-translate").on("click", function () {
-                            closeOpenCards();
+
+                    $("#warning-menu.side-menu-card #yes").on("click", function (e) {
+                        // send feedback ajax request by e.target to the dashboard
+                        $('#warning-menu.side-menu-card').removeClass('active');
+                    });
+                    $("#warning-menu.side-menu-card #no").on("click", function () {
+                        $('#warning-menu.side-menu-card').removeClass('active');
+                    });
+
+
+
+
+
+                    // keyboard
+                    var keyboardInputs = 'textarea,' + 'input[type="text"],input[type="number"],input[type="email"],input[type="password"],input[type="search"],input[type="tel"],input[type="url"]';
+                    // var initialKeyboardInput = 'input#firstKeyboard';
+                    var kbOptions = {
+                        // arabic and english layouts added by Taha in jquery.keyboard.js file
+                        layout: 'arabic',
+                        // acceptOnClose implemented inide jquery.keyboard.js by Taha
+                        acceptOnClose: true,
+                        usePreview: false,
+                        stayOpen: true,
+                        tabNavigation: true,
+                        resetDefault: false,
+                        // openOn: '',
+                        css: {
+                            buttonAction: 'ui-state-active2',
+                            buttonActive: 'ui-state-active2',
+                        },
+                    };
+                    window.keyboardable = false;
+                    $(keyboardInputs).keyboard(kbOptions)
+
+                    var initialKB = $('#tamkinInitialKb').data('keyboard');
+                    console.log(initialKB);
+                    $('#set-keyboard').on('click', function (e) {
+                        window.keyboardable = true;
+                        $('.ui-keyboard-input').css('font-family', "'SignalFont', sans-serif")
+                        // show keyboard on screen
+                        initialKB.reveal();
+                    });
+
+                    $(keyboardInputs).on('beforeVisible', function (e, keyboard, el) {
+                        $(".ui-keyboard .ui-keyboard-keyset").each(function () {
+                            var lastKey = $(this).find('button:last');
+                            // lastKey.after('<button href="javascript:void(0)" role="button" type="button" aria-disabled="false" tabindex="-1" class="lang-switch ui-keyboard-button ui-keyboard-1606 ui-state-default ui-corner-all"><span class="ui-keyboard-text">اللغة</span><sub>اللغة</sub></button>')
+                            lastKey.after('<button href="javascript:void(0)" role="button" type="button" aria-disabled="false" tabindex="-1" class="lang-switch ui-keyboard-button ui-keyboard-1606 ui-state-default ui-corner-all"><span class="ui-keyboard-text"><svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg></i></span></button>')
                         });
-                        // show rating window
-                        $(".btn-rate-translate #icon-rate-after").on("click", function () {
-                            $("#rate-translate-content").show();
+                        $('.lang-switch').on('click', function (e) {
+                            e.preventDefault();
+                            keyboard.options.layout = keyboard.options.layout == 'english' ? 'arabic' : 'english';
+                            keyboard.redraw();
                         });
 
-
-                        $("#warning-menu.side-menu-card #yes").on("click", function (e) {
-                            // send feedback ajax request by e.target to the dashboard
-                            $('#warning-menu.side-menu-card').removeClass('active');
-                        });
-                        $("#warning-menu.side-menu-card #no").on("click", function () {
-                            $('#warning-menu.side-menu-card').removeClass('active');
+                        $('.ui-keyboard').draggable({
+                            containment: "window"
                         });
 
-
-
-
-
-                        // keyboard
-                        var keyboardInputs = 'textarea,' + 'input[type="text"],input[type="number"],input[type="email"],input[type="password"],input[type="search"],input[type="tel"],input[type="url"]';
-                        // var initialKeyboardInput = 'input#firstKeyboard';
-                        var kbOptions = {
-                            // arabic and english layouts added by Taha in jquery.keyboard.js file
-                            layout: 'arabic',
-                            // acceptOnClose implemented inide jquery.keyboard.js by Taha
-                            acceptOnClose: true,
-                            usePreview: false,
-                            stayOpen: true,
-                            tabNavigation: true,
-                            resetDefault: false,
-                            // openOn: '',
-                            css: {
-                                buttonAction: 'ui-state-active2',
-                                buttonActive: 'ui-state-active2',
-                            },
-                        };
-                        window.keyboardable = false;
-                        $(keyboardInputs).keyboard(kbOptions)
-
-                        var initialKB = $('#tamkinInitialKb').data('keyboard');
-                        console.log(initialKB);
-                        $('#set-keyboard').on('click', function (e) {
-                            window.keyboardable = true;
-                            $('.ui-keyboard-input').css('font-family', "'SignalFont', sans-serif")
-                            // show keyboard on screen
-                            initialKB.reveal();
+                        /*
+                        // Drag the keyboard
+                        var isDragging = false;
+                        var offsetX, offsetY;
+                        // Add event listeners for mouse down, move, and up events
+                        $('.ui-keyboard').on('mousedown touchstart', function (e) {
+                            isDragging = true;
+                            var boundingBox = $(this).offset();
+                            if(e.type == "mousedown"){
+                                offsetX = e.clientX - boundingBox.left;
+                                offsetY = e.clientY - boundingBox.top;
+                            }else{
+                                offsetX = e.touches[0].clientX - boundingBox.left;
+                                offsetY = e.touches[0].clientY - boundingBox.top;
+                            }
                         });
-
-                        $(keyboardInputs).on('beforeVisible', function (e, keyboard, el) {
-                            $(".ui-keyboard .ui-keyboard-keyset").each(function () {
-                                var lastKey = $(this).find('button:last');
-                                // lastKey.after('<button href="javascript:void(0)" role="button" type="button" aria-disabled="false" tabindex="-1" class="lang-switch ui-keyboard-button ui-keyboard-1606 ui-state-default ui-corner-all"><span class="ui-keyboard-text">اللغة</span><sub>اللغة</sub></button>')
-                                lastKey.after('<button href="javascript:void(0)" role="button" type="button" aria-disabled="false" tabindex="-1" class="lang-switch ui-keyboard-button ui-keyboard-1606 ui-state-default ui-corner-all"><span class="ui-keyboard-text"><svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64H348.7c2.2 20.4 3.3 41.8 3.3 64zm28.8-64H503.9c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64H380.8c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32H376.7c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0H167.7c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0H18.6C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192H131.2c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64H8.1C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6H344.3c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352H135.3zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6H493.4z"/></svg></i></span></button>')
-                            });
-                            $('.lang-switch').on('click', function (e) {
-                                e.preventDefault();
-                                keyboard.options.layout = keyboard.options.layout == 'english' ? 'arabic' : 'english';
-                                keyboard.redraw();
-                            });
-
-                            $('.ui-keyboard').draggable({
-                                containment: "window"
-                            });
-
-                            /*
-                            // Drag the keyboard
-                            var isDragging = false;
-                            var offsetX, offsetY;
-                            // Add event listeners for mouse down, move, and up events
-                            $('.ui-keyboard').on('mousedown touchstart', function (e) {
-                                isDragging = true;
-                                var boundingBox = $(this).offset();
-                                if(e.type == "mousedown"){
-                                    offsetX = e.clientX - boundingBox.left;
-                                    offsetY = e.clientY - boundingBox.top;
-                                }else{
-                                    offsetX = e.touches[0].clientX - boundingBox.left;
-                                    offsetY = e.touches[0].clientY - boundingBox.top;
-                                }
-                            });
-                        
-                            $(document).on('mousemove touchmove', function (e) {
-                                if (isDragging) {
-                                if(e.type == "mousemove"){
-                                    var x = e.clientX - offsetX;
-                                    var y = e.clientY - offsetY;
-                                }else{   
-                                    var x = e.touches[0].clientX - offsetX;
-                                    var y = e.touches[0].clientY - offsetY;
-                                }
                     
-                                // Contain within screen boundaries
-                                var maxX = window.innerWidth - $('.ui-keyboard').width();
-                                var maxY = window.innerHeight - $('.ui-keyboard').height();
-                                x = Math.max(0, Math.min(x, maxX));
-                                y = Math.max(0, Math.min(y, maxY));
-                                
-                                // Set the new position of the draggable div
-                                $('.ui-keyboard').css({ left: x + 'px', top: y + 'px' });
-                                }
-                            });
-                        
-                            $(document).on('mouseup touchend', function () {
-                                isDragging = false;
-                            });
-                            // end drag keyboard
-                            */
-
+                        $(document).on('mousemove touchmove', function (e) {
+                            if (isDragging) {
+                            if(e.type == "mousemove"){
+                                var x = e.clientX - offsetX;
+                                var y = e.clientY - offsetY;
+                            }else{   
+                                var x = e.touches[0].clientX - offsetX;
+                                var y = e.touches[0].clientY - offsetY;
+                            }
+                
+                            // Contain within screen boundaries
+                            var maxX = window.innerWidth - $('.ui-keyboard').width();
+                            var maxY = window.innerHeight - $('.ui-keyboard').height();
+                            x = Math.max(0, Math.min(x, maxX));
+                            y = Math.max(0, Math.min(y, maxY));
+                            
+                            // Set the new position of the draggable div
+                            $('.ui-keyboard').css({ left: x + 'px', top: y + 'px' });
+                            }
                         });
+                    
+                        $(document).on('mouseup touchend', function () {
+                            isDragging = false;
+                        });
+                        // end drag keyboard
+                        */
 
                     });
-                    $(".btn-play").on('click', function () {
-                        if (mixer && action && action.isRunning()) {
-                            if (play == true) {
 
-                                mixer.timeScale = 0;
-                                play = false;
-                                changePlayIcon(true);
-                            }
-                            else {
-                                mixer.timeScale = 1;
-                                play = true;
-                                changePlayIcon(false);
+                });
+                $(".btn-play").on('click', function () {
+                    if (mixer && action && action.isRunning()) {
+                        if (play == true) {
 
-                            }
+                            mixer.timeScale = 0;
+                            play = false;
+                            changePlayIcon(true);
                         }
+                        else {
+                            mixer.timeScale = 1;
+                            play = true;
+                            changePlayIcon(false);
 
+                        }
+                    }
+
+                });
+                const textureLoader = new THREE.TextureLoader();
+
+                var scene, camera, renderer, character;
+                var i = 0;
+                var clock, mixer, actions = {}, activeAction;
+                let Character;
+                // animate();
+
+                function handleLoadedAnimations(animationData, mixer) {
+                    // Create an AnimationMixer to manage the animations
+                    console.log(animationData);
+                    // Create AnimationActions for each animation clip
+                    const animations = [];
+                    for (const clipData of animationData) {
+                        const clip = THREE.AnimationClip.parse(clipData);
+                        const action = mixer.clipAction(clip);
+                        animations.push(action);
+                    }
+
+                    // Add animations to the mixer and play them
+                    animations.forEach(action => {
+                        action.play();
                     });
-                    const textureLoader = new THREE.TextureLoader();
-
-                    var scene, camera, renderer, character;
-                    var i = 0;
-                    var clock, mixer, actions = {}, activeAction;
-                    let Character;
-                    // animate();
-
-                    function handleLoadedAnimations(animationData, mixer) {
-                        // Create an AnimationMixer to manage the animations
-                        console.log(animationData);
-                        // Create AnimationActions for each animation clip
-                        const animations = [];
-                        for (const clipData of animationData) {
-                            const clip = THREE.AnimationClip.parse(clipData);
-                            const action = mixer.clipAction(clip);
-                            animations.push(action);
-                        }
-
-                        // Add animations to the mixer and play them
-                        animations.forEach(action => {
-                            action.play();
-                        });
-                    }
+                }
 
 
-                    function init(idContainner, callback) {
-                        var element = document.getElementById("player-card");
-                        var container = document.getElementById(idContainner);
-                        var width = 500;
-                        var height = 500;
+                function init(idContainner, callback) {
+                    var element = document.getElementById("player-card");
+                    var container = document.getElementById(idContainner);
+                    var width = 500;
+                    var height = 500;
 
-                        if (element) {
-                            var rect = element.getBoundingClientRect();
-                            width = rect.width;
-                            height = rect.height;
-
-                        }
-
-                        scene = new THREE.Scene();
-                        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                        renderer.setSize(width, height);
-                        renderer.shadowMap.enabled = true;
-
-                        //$this.root.appendChild(renderer.domElement);
-                        console.log(withplayer);
-
-                        container.appendChild(renderer.domElement);
-
-
-                        //renderer.setClearColor(0x000022, 0);
-                        clock = new THREE.Clock();
-                        //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
-
-                        const hemiLight = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 3);
-                        hemiLight.position.set(0, 20, 0);
-                        scene.add(hemiLight);
-                        const dirLight = new THREE.DirectionalLight(0xffffff, 1);
-                        dirLight.position.set(3, 10, 10);
-                        dirLight.castShadow = true;
-                        dirLight.shadow.camera.top = 2;
-                        dirLight.shadow.camera.bottom = - 2;
-                        dirLight.shadow.camera.left = - 2;
-                        dirLight.shadow.camera.right = 2;
-                        dirLight.shadow.camera.near = 0.1;
-                        dirLight.shadow.camera.far = 40;
-                        scene.add(dirLight);
-                        let c;
-                        loadCharacter(rigNewOutfit, function (loadedCharacter) {
-
-                            callback(loadedCharacter);
-                        });
-
-
-                        var light = new THREE.AmbientLight(0xffffff);
-                        scene.add(light);
-
-
-                        // camera
-                        camera = new THREE.PerspectiveCamera(50, (width / height), 0.1, 10);
-                        camera.position.set(0, 1, 2);
-                        camera.zoom = 1.5;
-                        camera.updateProjectionMatrix();
-                        const controls = new OrbitControls(camera, renderer.domElement);
-                        controls.enablePan = false;
-                        controls.enableZoom = false;
-                        controls.target.set(0, 1, 0);
-                        controls.enabled = false;
-                        controls.update();
-
-
-                        // Load the character model first
-                        return (c);
+                    if (element) {
+                        var rect = element.getBoundingClientRect();
+                        width = rect.width;
+                        height = rect.height;
 
                     }
 
-                    function recursiveTraversal(object, callback) {
-                        callback(object);
+                    scene = new THREE.Scene();
+                    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                    renderer.setSize(width, height);
+                    renderer.shadowMap.enabled = true;
 
-                        if (object.children && object.children.length > 0) {
-                            for (const child of object.children) {
-                                recursiveTraversal(child, callback);
-                            }
+                    //$this.root.appendChild(renderer.domElement);
+
+                    container.appendChild(renderer.domElement);
+
+
+                    //renderer.setClearColor(0x000022, 0);
+                    clock = new THREE.Clock();
+                    //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
+
+                    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 3);
+                    hemiLight.position.set(0, 20, 0);
+                    scene.add(hemiLight);
+                    const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+                    dirLight.position.set(3, 10, 10);
+                    dirLight.castShadow = true;
+                    dirLight.shadow.camera.top = 2;
+                    dirLight.shadow.camera.bottom = - 2;
+                    dirLight.shadow.camera.left = - 2;
+                    dirLight.shadow.camera.right = 2;
+                    dirLight.shadow.camera.near = 0.1;
+                    dirLight.shadow.camera.far = 40;
+                    scene.add(dirLight);
+                    let c;
+                    loadCharacter(rigNewOutfit, function (loadedCharacter) {
+
+                        callback(loadedCharacter);
+                    });
+
+
+                    var light = new THREE.AmbientLight(0xffffff);
+                    scene.add(light);
+
+
+                    // camera
+                    camera = new THREE.PerspectiveCamera(50, (width / height), 0.1, 10);
+                    camera.position.set(0, 1, 2);
+                    camera.zoom = 1.5;
+                    camera.updateProjectionMatrix();
+                    const controls = new OrbitControls(camera, renderer.domElement);
+                    controls.enablePan = false;
+                    controls.enableZoom = false;
+                    controls.target.set(0, 1, 0);
+                    controls.enabled = false;
+                    controls.update();
+
+
+                    // Load the character model first
+                    return (c);
+
+                }
+
+                function recursiveTraversal(object, callback) {
+                    callback(object);
+
+                    if (object.children && object.children.length > 0) {
+                        for (const child of object.children) {
+                            recursiveTraversal(child, callback);
                         }
                     }
+                }
 
 
-                    function hideElementTemporarily(duration) {
-                        const element = document.getElementById(idContainner);
-                        // Add the class to hide the element
-                        element.classList.add('hidden');
+                function hideElementTemporarily(duration) {
+                    const element = document.getElementById(idContainner);
+                    // Add the class to hide the element
+                    element.classList.add('hidden');
 
-                        // Remove the class after 'duration' milliseconds
-                        setTimeout(() => {
-                            element.classList.remove('hidden');
-                        }, duration);
-                    }
+                    // Remove the class after 'duration' milliseconds
+                    setTimeout(() => {
+                        element.classList.remove('hidden');
+                    }, duration);
+                }
 
-                    // Example usage: Hide #myElement for 5 seconds
-                    function loadCharacter(url, callback) {
-                        var loader = new FBXLoader();
-                        var lad = new GLTFLoader();
-                        var shirtT;
-                        var obj;
-                        const workerScript = `
+                // Example usage: Hide #myElement for 5 seconds
+                function loadCharacter(url, callback) {
+                    var loader = new FBXLoader();
+                    var lad = new GLTFLoader();
+                    var shirtT;
+                    var obj;
+                    const workerScript = `
                                 self.addEventListener('message', e => {
                                     const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
                                     // Example: Directly send back the received URLs or modify as needed
@@ -1153,230 +1147,159 @@
                                     // Add any fetching or processing logic here
                                 });
                                 `;
-                        const blob = new Blob([workerScript], { type: 'application/javascript' });
-                        const workerUrl = URL.createObjectURL(blob);
+                    const blob = new Blob([workerScript], { type: 'application/javascript' });
+                    const workerUrl = URL.createObjectURL(blob);
 
-                        const worker = new Worker(workerUrl);
+                    const worker = new Worker(workerUrl);
 
-                        worker.onmessage = function (e) {
+                    worker.onmessage = function (e) {
 
-                            const objectURL = e.data; // URLs fetched or determined by the worker
-
-
-                            loader.load(objectURL, function (object1) {
-                                //let object1 =  obj.scene;
-                                obj = object1
-                                character = object1;
-                                console.log(character);
-                                object1.scale.set(0.01, 0.01, 0.01);
-                                object1.position.y -= 0.41
-                                object1.name = 'Fares';
-                                object1.userData.name = "Fares";
+                        const objectURL = e.data; // URLs fetched or determined by the worker
 
 
-                                mixer = new THREE.AnimationMixer(object1);
-
-                                scene.add(object1);
-                                // console.log(scene.children);
-                                // console.log(object1);
-                                scene.traverse(function (node) {
-                                    if (node.material && node.material.map) {
-                                        const texture = node.material.map;
-
-                                        console.log(texture)
-                                    }
-                                });
+                        loader.load(objectURL, function (object1) {
+                            //let object1 =  obj.scene;
+                            obj = object1
+                            character = object1;
+                            console.log(character);
+                            object1.scale.set(0.01, 0.01, 0.01);
+                            object1.position.y -= 0.41
+                            object1.name = 'Fares';
+                            object1.userData.name = "Fares";
 
 
+                            mixer = new THREE.AnimationMixer(object1);
 
-                                hideLoaders();
-                                firstanimation();
-                                document.getElementById('buttons').style.display = 'block';
-                                URL.revokeObjectURL(workerUrl);
-                                console.log(obj)
-                                if (callback) {
-                                    callback(obj); // Invoke the callback with the loaded object
+                            scene.add(object1);
+                            // console.log(scene.children);
+                            // console.log(object1);
+                            scene.traverse(function (node) {
+                                if (node.material && node.material.map) {
+                                    const texture = node.material.map;
+
+                                    console.log(texture)
                                 }
-
-
-
-
-
                             });
 
-                        }
-                        worker.postMessage(fares_rigging);
-
-                    }
 
 
-
-
-
-                    /*	var button = document.createElement('button');
-                        button.textContent = "first character";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                             loadCharacter('./files3D/newC/rig_new_outfit.fbx');
-                        });
-                        document.getElementById('buttons').appendChild(button);
-         
-                        var button = document.createElement('button');
-                        button.textContent = "second character";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                        loadCharacter('./files3D/newC/rig_new_outfit.fbx');
-                        });                        
-                        document.getElementById('buttons').appendChild(button);
-         
-                        var button = document.createElement('button');
-                        button.textContent = "-Speed";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                    if (activeAction) {
-                            activeAction.timeScale -= 0.1;  // Increase speed by 10%
-                        }                       
-                     });                        
-                     document.getElementById('buttons').appendChild(button);
-         
-                        var button = document.createElement('button');
-                        button.textContent = "+Speed";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                        if (activeAction) {
-                                activeAction.timeScale += 0.1;  
-                            }                       
-                         });
-                        document.getElementById('buttons').appendChild(button);
-                        var button = document.createElement('button');
-                        button.textContent = "Stop";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                    if (activeAction) {
-                            activeAction.stop();  // Increase speed by 10%
-                        }                       
-                     });                        
-                     document.getElementById('buttons').appendChild(button);
-                     var button = document.createElement('button');
-                        button.textContent = "change background color";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                        console.log("ok");
-                        scene.background = new THREE.Color( "#FFBDBD" );						               
-                     });                        
-                     document.getElementById('buttons').appendChild(button);
-                     var button = document.createElement('button');
-                        button.textContent = "change background images";
-                        button.classList.add('btn');
-                        button.addEventListener('click', function() {
-                        const loader = new THREE.TextureLoader();
-        const texture = loader.load('./files3D/back.jpg', () => {
-        renderer.render(scene, camera);
-        });
-         
-        // Add the background texture to the scene
-        scene.background = texture;						               
-                     });                        
-                     document.getElementById('buttons').appendChild(button);
-                     */
-
-                    function crossfade(actionFrom, actionTo, duration) {
-                        console.log(actionFrom);
-                        // Start fading out the current action
-                        //actionFrom.fadeOut(duration);
-                        actionFrom.crossFadeTo(actionTo, duration, true);
-                        // Ensure the action to fade in starts from the beginning
-                        actionTo.reset();
-
-                        // Start fading in the new action
-                        actionTo.fadeIn(duration);
-
-                        // Start playing the new action
-                        actionTo.play();
-                    }
-
-                    function setActiveAction(name) {
-                        var action = actions[name];
-
-                        action.play();
-
-
-                        activeAction = action;
-                    }
-
-                    function firstanimation() {
-                        const load = new FBXLoader();
-
-                        load.load(pose_animation, (gltf) => {
-                            console.log(gltf)
-
-                            // Animation setup
-
-                            //if (gltf.animations && gltf.animations.length) {
-                            /*  if (Init_action && Init_action.isRunning())
-                            {
-                                 
-                                action.stop();
-                    
-                                mixer.uncacheRoot(clip);
-                                    
-                            }*/
-
-                            Init_action = mixer.clipAction(gltf.animations[0]).play();
-                            console.log(mixer);
-
-                        });
-                    }
-                    function getClothesNames(character) {
-                        let clothesNames = [];
-
-                        character.traverse(function (child) {
-                            // Here, you might want to include some logic to determine whether the child is considered 'clothes'
-                            // This could be based on naming conventions, specific object properties, or layers
-                            console.log(child)
-                            if (child.isMesh) {
-                                clothesNames.push(child.name);
+                            hideLoaders();
+                            firstanimation();
+                            document.getElementById('buttons').style.display = 'block';
+                            URL.revokeObjectURL(workerUrl);
+                            console.log(obj)
+                            if (callback) {
+                                callback(obj); // Invoke the callback with the loaded object
                             }
+
+
+
+
+
                         });
 
-
-                        return clothesNames;
                     }
+                    worker.postMessage(fares_rigging);
 
-                    function toggleClothesVisibility() {
-                        character.traverse((child) => {
-                            if (child.isMesh && child.name.toLowerCase().includes("CLOTHES")) {
-
-                                child.visible = !child.visible;
-                            }
-                        });
-                    }
-
-
-                    function animate() {
-                        requestAnimationFrame(animate);
-
-                        var delta = clock.getDelta();
-                        if (mixer) mixer.update(delta);
-
-                        renderer.render(scene, camera);
-                    }
-                },
-                onUpdated() {
-                },
-                alert(e) {
-                    alert(1)
                 }
-            }
-        </script>
-        <style>
-            :host {
-                display: block
-            }
 
-            h3 {
-                font-size: 120%
+                function crossfade(actionFrom, actionTo, duration) {
+                    console.log(actionFrom);
+                    // Start fading out the current action
+                    //actionFrom.fadeOut(duration);
+                    actionFrom.crossFadeTo(actionTo, duration, true);
+                    // Ensure the action to fade in starts from the beginning
+                    actionTo.reset();
+
+                    // Start fading in the new action
+                    actionTo.fadeIn(duration);
+
+                    // Start playing the new action
+                    actionTo.play();
+                }
+
+                function setActiveAction(name) {
+                    var action = actions[name];
+
+                    action.play();
+
+
+                    activeAction = action;
+                }
+
+                function firstanimation() {
+                    const load = new FBXLoader();
+
+                    load.load(pose_animation, (gltf) => {
+                        console.log(gltf)
+
+                        // Animation setup
+
+                        //if (gltf.animations && gltf.animations.length) {
+                        /*  if (Init_action && Init_action.isRunning())
+                        {
+                             
+                            action.stop();
+                
+                            mixer.uncacheRoot(clip);
+                                
+                        }*/
+
+                        Init_action = mixer.clipAction(gltf.animations[0]).play();
+                        console.log(mixer);
+
+                    });
+                }
+                function getClothesNames(character) {
+                    let clothesNames = [];
+
+                    character.traverse(function (child) {
+                        // Here, you might want to include some logic to determine whether the child is considered 'clothes'
+                        // This could be based on naming conventions, specific object properties, or layers
+                        console.log(child)
+                        if (child.isMesh) {
+                            clothesNames.push(child.name);
+                        }
+                    });
+
+
+                    return clothesNames;
+                }
+
+                function toggleClothesVisibility() {
+                    character.traverse((child) => {
+                        if (child.isMesh && child.name.toLowerCase().includes("CLOTHES")) {
+
+                            child.visible = !child.visible;
+                        }
+                    });
+                }
+
+
+                function animate() {
+                    requestAnimationFrame(animate);
+
+                    var delta = clock.getDelta();
+                    if (mixer) mixer.update(delta);
+
+                    renderer.render(scene, camera);
+                }
+            },
+            onUpdated() {
+            },
+            alert(e) {
+                alert(1)
             }
-        </style>
+        }
+    </script>
+    <style>
+        :host {
+            display: block
+        }
+
+        h3 {
+            font-size: 120%
+        }
+    </style>
 
 </tamkin-sdk>
