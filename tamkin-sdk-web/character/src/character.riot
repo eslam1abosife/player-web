@@ -80,20 +80,30 @@ todo
     import hearts from './player_files/json/hearts.json';
     import loading from './player_files/json/loading.json';
     import twohand from './player_files/json/twohand.json'; 
-              const componentElement = document.querySelector('tamkin-sdk-web-character');
+      let charWidth =0;
+             let   charHeight = 0;
+              
+      let  componentElement;
+
+            
               let lang;
               if (componentElement)
               {
               lang = componentElement.getAttribute('lang');
               }
-              let charWidth;
-              let charHeight;
+             
+              
+              
+             /* let with_player;
               if (componentElement)
               {
-                charWidth = componentElement.getAttribute('charWidth');
-                charHeight = componentElement.getAttribute('charHeight');
-
+              with_player = componentElement.getAttribute('with_player');
               }
+              else{
+                    with_player = 'false';
+                    //charWidth =500;
+                    //charHeight =500;
+              }*/
              
               
               
@@ -124,6 +134,8 @@ return url;
 } ,
   
         onMounted() {
+                              componentElement = document.querySelector('tamkin-sdk-web-character')
+console.log("aaaaaa",componentElement)
         play=true;
         window.mix = [];
         window.loaded =[];
