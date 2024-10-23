@@ -207,7 +207,7 @@ return url;
     }
      
 
-    function adjustCameraBasedOnCharacter(position,zoom,x=0,y=1,z=2) {
+    function adjustCameraBasedOnCharacter(position,zoom,x,y,z) {
         if(position == 1)
     {
   
@@ -362,11 +362,11 @@ node.visible = false;
         window.character= loadedCharacter;
            
           const allClothesNames = getClothesNames(loadedCharacter);
-          adjustCameraBasedOnCharacter(1);
+          adjustCameraBasedOnCharacter(1,1.5,0,1,2);
           var width = $this.state.charWidth ;
           if(width !== 0)
           {
-            adjustCameraBasedOnCharacter(2);
+            adjustCameraBasedOnCharacter(2,1.5,0,1,2);
           }
           default_outfit();
 
