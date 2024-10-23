@@ -69,17 +69,8 @@ todo
               import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
   
               import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-              //import {Keyboard} from 'virtual-keyboard';
-            //   import {Keyboard} from './libs/jquery.keyboard.js';
-            //   import 'jquery-ui/ui/widgets/draggable';
-            //   import 'jquery-ui/ui/position';
-              //import './libs/jquery.ui.touch-punch.min.js';
-            //   import './libs/jquery.ui.touch-punch.js';
-              // import "@lottiefiles/lottie-player";
-              import handload from './player_files/json/handload.json';
-    import hearts from './player_files/json/hearts.json';
-    import loading from './player_files/json/loading.json';
-    import twohand from './player_files/json/twohand.json'; 
+              
+             
       let charWidth =0;
              let   charHeight = 0;
               
@@ -113,10 +104,6 @@ todo
       lang:lang,
       with_player:version,
       with_player:version,
-      handload:handload,
-      hearts:hearts,
-      loading:loading,
-      twohand:twohand,
       charWidth:parseInt(charWidth),
       charHeight:parseInt(charHeight)
        },
@@ -717,7 +704,6 @@ function hideClothesVisibility(name) {
 
             
   
-  hideLoaders();
   window.loaded[name] = true;
   firstanimation();
   URL.revokeObjectURL(workerUrl);
@@ -806,21 +792,7 @@ function crossfade(actionFrom, actionTo, duration) {
   return false;
 
  }
- function hideLoaders(){
-      if(window.characterLoadFinished)
-      {
-        window.characterLoadFinished();
-      }
-      if(window.flutter_inappwebview)
-      {
-        window.flutter_inappwebview.callHandler('characterLoadFinished');
-      }
-
-
-      $("#loader").delay(1000).fadeOut();
-      $("#loader-hand").delay(2000).fadeOut();
-      $('body').delay(3000).addClass('player-actived');
-  }
+ 
  
           function animate() {
               requestAnimationFrame(animate);
