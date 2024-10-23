@@ -1,49 +1,48 @@
 <principle-component>
-  
-   <div id="tamkinPlayerApp">
 
-  
+  <div id="tamkinPlayerApp">
+
+
     <!-- <tamkin-sdk-web-character ></tamkin-sdk-web-character > -->
-  
-    <main-player > </main-player>
-  
-   </div>
+
+    <main-player> </main-player>
+
+  </div>
 
 
-   <script >
-   
+  <script>
+
 
     import main from './main.riot';
     import TaminSDK from './tamkin-sdk.riot';
 
-        
-    import   {character}  from "tamkin-sdk-web";
+
+    import { character } from "tamkin-sdk-web";
 
     let version;
 
     const componentElement = document.querySelector('tamkin-player-sdk');
-    if(componentElement)
-    {
-    version = componentElement.getAttribute('with-player');
+    if (componentElement) {
+      version = componentElement.getAttribute('with-player');
     }
-    export default { 
-        
-       components: {
-        'main-player':main,
-        'tamkin-sdk': TaminSDK,
-         'tamkin-sdk-web-character': character 
-      },
-     state : {
-      with_player:version
-     },
-     onMounted(){
-      console.log("ok");
-     },
-     
-                 
+    export default {
 
-                  
-      onUpdated() { 
+      components: {
+        'main-player': main,
+        // 'tamkin-sdk': TaminSDK,
+        'tamkin-sdk-web-character': character
+      },
+      state: {
+        with_player: version
+      },
+      onMounted() {
+        console.log("ok");
+      },
+
+
+
+
+      onUpdated() {
       },
       alert(e) {
         alert(1)
