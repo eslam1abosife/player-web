@@ -1,9 +1,9 @@
 <tamkin-sdk>
 
-  
+
     <div id="buttons">
 
-        <div id="{state.dynamicId}" style="margin-bottom:70px ;"></div>
+        <!-- <div id="{state.dynamicId}" style="margin-bottom:70px ;"></div> -->
 
 
         <script>
@@ -22,11 +22,11 @@
             //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
             import fares_rigging from "./player_files/files3D/tanslation_pose_body.fbx";
             import pose_animation from "./player_files/files3D/tanslation_pose_anim_only.fbx";
-            const componentElementVers = document.querySelector('tamkin-player-sdk');
-            let version;
-            if (componentElementVers) {
-                version = componentElementVers.getAttribute('with-player');
-            }
+            // const componentElementVers = document.querySelector('tamkin-player-sdk');
+            // let version;
+            // if (componentElementVers) {
+            //     version = componentElementVers.getAttribute('with-player');
+            // }
             //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
 
             window.tamkin_src_base = "";
@@ -1146,13 +1146,13 @@
                         var shirtT;
                         var obj;
                         const workerScript = `
-  self.addEventListener('message', e => {
-    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
-    // Example: Directly send back the received URLs or modify as needed
-    self.postMessage(urlsToFetch);
-    // Add any fetching or processing logic here
-  });
-  `;
+                                self.addEventListener('message', e => {
+                                    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
+                                    // Example: Directly send back the received URLs or modify as needed
+                                    self.postMessage(urlsToFetch);
+                                    // Add any fetching or processing logic here
+                                });
+                                `;
                         const blob = new Blob([workerScript], { type: 'application/javascript' });
                         const workerUrl = URL.createObjectURL(blob);
 
