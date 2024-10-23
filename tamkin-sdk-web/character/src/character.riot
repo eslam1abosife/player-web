@@ -411,7 +411,7 @@ node.visible = false;
   
               scene = new THREE.Scene();
               renderer = new THREE.WebGLRenderer({ antialias: true,alpha: true  });
-              renderer.setSize(width, height);
+              renderer.setSize(width/2, height/2);
               renderer.shadowMap.enabled = true;
               
              //$this.root.appendChild(renderer.domElement);
@@ -445,7 +445,7 @@ node.visible = false;
               scene.add(light);
                   
   
-                      camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
+                      camera = new THREE.PerspectiveCamera(10, (width / height ),1, 10);
                       camera.position.set(0, 1, 2);
                   camera.zoom = 1.5; 
                   camera.updateProjectionMatrix();
