@@ -240,11 +240,8 @@
                                     gltf.animations.forEach((clip) => {
 
                                         if (action && action.isRunning()) {
-
                                             action.stop();
-
                                             mixer.uncacheRoot(clip);
-
                                         }
 
                                         mixer.stopAllAction();
@@ -261,8 +258,6 @@
                                         //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
                                         mixer.addEventListener('finished', function onFinished(e) {
                                             if (e.action === action) {
-                                                // Remove the event listener to prevent it from being called multiple times
-                                                //mixer.stopAllAction();
 
                                                 mixer.removeEventListener('finished', onFinished);
 
@@ -1147,10 +1142,9 @@
                     const worker = new Worker(workerUrl);
 
                     worker.onmessage = function (e) {
+                        console.log("ttttttttttt");
 
                         const objectURL = e.data; // URLs fetched or determined by the worker
-
-
                         loader.load(objectURL, function (object1) {
                             //let object1 =  obj.scene;
                             obj = object1
@@ -1163,6 +1157,8 @@
 
 
                             mixer = new THREE.AnimationMixer(object1);
+
+                            console.log("mixer", mixer);
 
                             scene.add(object1);
                             // console.log(scene.children);
@@ -1223,9 +1219,7 @@
 
                 function firstanimation() {
                     const load = new FBXLoader();
-
                     load.load(pose_animation, (gltf) => {
-                        console.log(gltf)
 
                         // Animation setup
 
@@ -1240,7 +1234,6 @@
                         }*/
 
                         Init_action = mixer.clipAction(gltf.animations[0]).play();
-                        console.log(mixer);
 
                     });
                 }
