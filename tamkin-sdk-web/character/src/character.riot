@@ -409,10 +409,10 @@ node.visible = false;
   
   // } 
   
-  
+
               scene = new THREE.Scene();
               renderer = new THREE.WebGLRenderer({ antialias: true,alpha: true  });
-              renderer.setSize(width/2, height/2);
+              renderer.setSize(width/4, height/2);
               renderer.shadowMap.enabled = true;
               
              //$this.root.appendChild(renderer.domElement);
@@ -659,12 +659,15 @@ function hideClothesVisibility(name) {
   
   loader.load(objectURL, function (object1) {
                   //let object1 =  obj.scene;
-                 
-                  
+                 var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
                   let obj =object1
-                  object1.scale.set(0.0119, 0.0119, 0.0119);
+           
+                  object1.scale.set(0.015, 0.0119, 0.0119);
                   object1.position.y -= 0.41
-                          
+                  object1.position.x = 0
+                  object1.position.z = 0
+                  //character.position.set(0, 0, 0);        
            
                     
       
@@ -717,7 +720,6 @@ function hideClothesVisibility(name) {
            
             
             });
-             
                   }
                   
                  worker.postMessage(url);
