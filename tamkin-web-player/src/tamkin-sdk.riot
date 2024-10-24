@@ -1,6 +1,6 @@
 <tamkin-sdk>
 
-    <tamkin-sdk-web-character charWidth="0" charHeight="0"></tamkin-sdk-web-character>
+    <tamkin-sdk-web-character charWidth="200" charHeight="200"></tamkin-sdk-web-character>
 
     <script>
         // window.adjustCameraBasedOnCharacter(position,zoom,x,y ,z)
@@ -335,10 +335,10 @@
                     $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
 
                     if (clickCountBackground == 2 || clickCountBackground == 3) {
-                        $('.btns-action').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
+                        $('.talk-content .btns-action:first').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
                     }
                     if (clickCountBackground == 1) {
-                        $('.btns-action').each(function () {
+                        $('.talk-content .btns-action:first').each(function () {
                             this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
                         });
                     }
@@ -694,8 +694,6 @@
                 var playImageSrc = { initial: "", new: "" };
 
                 function changePlayIcon(play, finished = false) {
-
-
 
                     $(".btn-play").addClass('translating');
 
