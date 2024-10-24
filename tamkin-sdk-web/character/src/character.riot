@@ -1,212 +1,205 @@
 <character>
-   <!--  
+  <!--  
 todo  
 1- mobile character full screen
 2- loader
 -->
-    <!-- layout -->
-    
-    <div id="buttons" > 
-        <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
-            direction="1" mode="normal" loop autoplay>
-        </lottie-player> -->
-            
-        <div class="man-container">
-            <div id="{state.dynamicId}"></div>
-            <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
-        </div>
+  <!-- layout -->
+
+  <div id="buttons">
+    <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
+           direction="1" mode="normal" loop autoplay>
+       </lottie-player> -->
+
+    <div class="man-container">
+      <div id="{state.dynamicId}"></div>
+      <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
     </div>
-      
-     <script >
+  </div>
+
+  <script>
     // jQuery is now available in all project see webpack.config.js:126
     // import $ from 'jquery';
-     import * as THREE from 'three';
-     let play;
-     let action;
-     let Init_action;
-     let speedCaracter = 1;
-     let controls;
+    import * as THREE from 'three';
+    let play;
+    let action;
+    let Init_action;
+    let speedCaracter = 1;
+    let controls;
 
-      window.state_animation = "idle"; 
-      window.tmk_trans_background_100 = ("Background 100%");
-      window.tmk_trans_background_50 = ("Background 50%");
-      window.tmk_trans_transparent = ("Transparent");
+    window.state_animation = "idle";
+    window.tmk_trans_background_100 = ("Background 100%");
+    window.tmk_trans_background_50 = ("Background 50%");
+    window.tmk_trans_transparent = ("Transparent");
 
-      import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
-      //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
-      // import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
-      // import fares_rigging from "./player_files/files3D/fares_01.fbx";
-      import fares_rigging from "./player_files/files3D/fares_001.fbx";
+    import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
+    //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
+    // import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
+    // import fares_rigging from "./player_files/files3D/fares_01.fbx";
+    import fares_rigging from "./player_files/files3D/fares_001.fbx";
 
-      
-      import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
-      // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
-      // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
-      import sarra_rigging from "./player_files/files3D/sara_003.fbx";
+    import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
+    // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
-      
-      // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
-      // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
+    // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
+    import sarra_rigging from "./player_files/files3D/sara_003.fbx";
 
-      import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
-      // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
 
-      
-      const componentElementVers = document.querySelector('tamkin-player-sdk');
-      let version;
-      if (componentElementVers)
-      {
+    // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
+    // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
+
+    import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
+    // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
+
+
+    const componentElementVers = document.querySelector('tamkin-player-sdk');
+    let version;
+    if (componentElementVers) {
       version = componentElementVers.getAttribute('with-player');
-      }
-     //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
-  
-     
-     
-              import Stats from 'three/addons/libs/stats.module.js';
-  
-              import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-              import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
-  
-              import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-              
-             
-      let charWidth =0;
-             let   charHeight = 0;
-              
-      let  componentElement;
+    }
+    //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
 
-            
-              let lang;
-              if (componentElement)
-              {
-              lang = componentElement.getAttribute('lang');
-              }
-             
-              
-              
-             /* let with_player;
-              if (componentElement)
-              {
-              with_player = componentElement.getAttribute('with_player');
-              }
-              else{
-                    with_player = 'false';
-                    //charWidth =500;
-                    //charHeight =500;
-              }*/
-             
-              
-              
-      export default { 
-        
-      state : {
-      lang:lang,
-      with_player:version,
-      with_player:version,
-      charWidth:parseInt(charWidth),
-      charHeight:parseInt(charHeight)
-       },
-       onBeforeMount() {
-    // Generate a unique ID for each component instance before it mounts
-            this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
-        },
-        createBlob(json){
 
-const blob = new Blob([JSON.stringify(json)], { type: 'application/json' });
 
-// Create a URL object from the Blob
-const url = URL.createObjectURL(blob);
-return url;
-} ,
-  
-        onMounted() {
-                              componentElement = document.querySelector('tamkin-sdk-web-character')
-                              componentElement.style.removeProperty('width');
-console.log(componentElement.style.width,"rrrrrrr")
-console.log("aaaaaa",componentElement)
-        play=true;
+    import Stats from 'three/addons/libs/stats.module.js';
+
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+
+    let charWidth = 0;
+    let charHeight = 0;
+
+    let componentElement;
+
+
+    let lang;
+    if (componentElement) {
+      lang = componentElement.getAttribute('lang');
+    }
+
+
+
+    /* let with_player;
+     if (componentElement)
+     {
+     with_player = componentElement.getAttribute('with_player');
+     }
+     else{
+           with_player = 'false';
+           //charWidth =500;
+           //charHeight =500;
+     }*/
+
+
+
+    export default {
+
+      state: {
+        lang: lang,
+        with_player: version,
+        with_player: version,
+        charWidth: parseInt(charWidth),
+        charHeight: parseInt(charHeight)
+      },
+      onBeforeMount() {
+        // Generate a unique ID for each component instance before it mounts
+        this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
+      },
+      createBlob(json) {
+
+        const blob = new Blob([JSON.stringify(json)], { type: 'application/json' });
+
+        // Create a URL object from the Blob
+        const url = URL.createObjectURL(blob);
+        return url;
+      },
+
+      onMounted() {
+        componentElement = document.querySelector('tamkin-sdk-web-character')
+        componentElement.style.removeProperty('width');
+        console.log(componentElement.style.width, "rrrrrrr")
+        console.log("aaaaaa", componentElement)
+        play = true;
         window.mix = [];
-        window.loaded =[];
+        window.loaded = [];
         var $this = this;
         let dynamicId = this.state.dynamicId;
         const textureLoader = new THREE.TextureLoader();
-        let stream ; // Capture at 60 fps if possible
+        let stream; // Capture at 60 fps if possible
         let recordedChunks = [];
-        var scene, camera, renderer,character;			
-        var i=0;
+        var scene, camera, renderer, character;
+        var i = 0;
         var clock, mixer, actions = {}, activeAction;
-        let Character ;
+        let Character;
 
-  
-        function changeCharacter(character) 
-    {
-        let ActiveChar = window.ActiveChar;
 
-        // if (character == "Fares" || character =="Sara")
-        // {
-        //   ActiveChar = 'Qasim'
-        // }
-        // else if (character == "Qasim" || character =="Sara"){
-        //   ActiveChar = 'Fares'
+        function changeCharacter(character) {
+          let ActiveChar = window.ActiveChar;
 
-        // }
-        // else if (character == "Qasim" || character == "Fares" ){
-        //   ActiveChar = 'Sara'
+          // if (character == "Fares" || character =="Sara")
+          // {
+          //   ActiveChar = 'Qasim'
+          // }
+          // else if (character == "Qasim" || character =="Sara"){
+          //   ActiveChar = 'Fares'
 
-        // }
-        
-        console.log(ActiveChar);
-        const retrievedACharacter = scene.getObjectByName(ActiveChar);
-        console.log(retrievedACharacter,"aaaaa")
-        removeCarater(retrievedACharacter);
-        const retrievedCharacter = scene.getObjectByName(character);
+          // }
+          // else if (character == "Qasim" || character == "Fares" ){
+          //   ActiveChar = 'Sara'
 
-        if(!retrievedCharacter)
-        {
-        if (character == "Qasim")
-        {
+          // }
 
-          loadCharacter(qassem_rigging,"Qasim", function(loadedCharacter) {
-                       window.character = loadedCharacter;
-                       
-                       default_outfit();
-          });
-          
+          console.log(ActiveChar);
+          const retrievedACharacter = scene.getObjectByName(ActiveChar);
+          console.log(retrievedACharacter, "aaaaa")
+          removeCarater(retrievedACharacter);
+          const retrievedCharacter = scene.getObjectByName(character);
+
+          if (!retrievedCharacter) {
+            if (character == "Qasim") {
+
+              loadCharacter(qassem_rigging, "Qasim", function (loadedCharacter) {
+                window.character = loadedCharacter;
+
+                default_outfit();
+              });
+
+
+            }
+            else if (character == "Fares") {
+              loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
+                window.character = loadedCharacter;
+                default_outfit();
+              });
+            }
+            else if (character == "Sara") {
+              loadCharacter(sarra_rigging, "Sara", function (loadedCharacter) {
+                window.character = loadedCharacter;
+                default_outfit();
+              });
+            }
+
+
+          }
+          else {
+            retrievedCharacter.visible = true
+            window.ActiveChar = character;
+            console.log(window.mix[character]);
+            window.mixer = window.mix[character]
+            firstanimation(window.mixer)
+
+
+            console.log(window.mixer);
+          }
+
+          default_outfit();
 
         }
-        else if(character == "Fares")
-        {
-          loadCharacter(fares_rigging,"Fares", function(loadedCharacter) {
-            window.character = loadedCharacter;
-            default_outfit();
-          });
-        }
-        else if(character == "Sara")
-        {
-          loadCharacter(sarra_rigging,"Sara", function(loadedCharacter) {
-            window.character = loadedCharacter;
-            default_outfit();
-          });
-        }
 
-        
-       }
-       else{
-        retrievedCharacter.visible = true
-        window.ActiveChar = character;
-        console.log(window.mix[character]);
-        window.mixer=window.mix[character] 
-        firstanimation(window.mixer)
-
-        
-        console.log(window.mixer);
-       }
-
-       default_outfit();
-
-    }
-     
 
     function adjustCameraBasedOnCharacter(position,zoom,x,y,z) {
         if(position == 1)
@@ -226,110 +219,104 @@ console.log("aaaaaa",componentElement)
   // Update the camera's projection matrix to apply changes
   camera.zoom = zoom; 
 
-  camera.updateProjectionMatrix();
-                  
-  // If using OrbitControls or similar, you might want to update the target
-  if (controls) {
-    controls.target.set( 0, 1, 0 );
-        controls.update();
-  }
+            camera.updateProjectionMatrix();
 
-  
-  }
-
-   
-   
-      else if(position == 2)
-   {
-   
-  var bbox = new THREE.Box3().setFromObject(window.character);
-
-  var size = new THREE.Vector3();
-  bbox.getSize(size);
- 
-  // Calculate a suitable distance of the camera from the character
-  // This is a bit arbitrary and depends on your scene scale and FOV
-  var distance = size.y * 1.8;
-
-  // Adjust camera position. The Y position is set to half the character's height
-  // to aim at the middle of the character. Adjust Z to move the camera back
-  // a distance calculated above. X is set to 0 assuming the character is centered.
-  camera.position.set(0, size.y / 3.2, distance);
-
-  // Adjust the camera's near and far planes to avoid clipping
-  camera.near = distance * 0.1;
-  camera.far = distance * 10;
-
-  // Update the camera's projection matrix to apply changes
-  camera.updateProjectionMatrix();
-
-  // If using OrbitControls or similar, you might want to update the target
-  if (controls) {
-    controls.target.set(0, size.y / 3.8, 0);
-    controls.update();
-  }
-  }
-  
-
-}
-
-function changeBackgroundColor(color) {
-  if(color=="")   
-{
-  scene.background = null;
-
-}
-else{
-  
-  scene.background = new THREE.Color(color); // Replace 0x000000 with your desired color code
-}
-
-}
+            // If using OrbitControls or similar, you might want to update the target
+            if (controls) {
+              controls.target.set(0, 1, 0);
+              controls.update();
+            }
 
 
-function changeBackgroundImage(urlImage) {
-  if(urlImage=="")   
-{
-  scene.background = null;
+          }
 
-}
-else{
-const loader = new THREE.TextureLoader();
-loader.load(urlImage, function(texture) {
-    scene.background = texture;
-});
-}
-}
-function removeCarater(retrievedCharacter)
-{
-if (retrievedCharacter) {
-  console.log(retrievedCharacter,'kkkkk')
-    // Make the character invisible
-    retrievedCharacter.visible = false;
 
-    // If needed, you can toggle visibility back to true
-    // retrievedCharacter.visible = true;
-}
-}
-function without_outfit(){
-  const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
 
-  retrievedACharacter.traverse(function (node) {
-    console.log(node.name)
-    if(node.name.includes("clothes") || node.name.includes("CLOTHES"))
-    {
+          else if (position == 2) {
 
-node.visible = false;
-  
-  
-}
-   });
-}
- function default_outfit(){
-  
-  window.character.traverse(function (node) {
-                    if(node.name.includes("clothes"))
-                    {
+            var bbox = new THREE.Box3().setFromObject(window.character);
+
+            var size = new THREE.Vector3();
+            bbox.getSize(size);
+
+            // Calculate a suitable distance of the camera from the character
+            // This is a bit arbitrary and depends on your scene scale and FOV
+            var distance = size.y * 1.8;
+
+            // Adjust camera position. The Y position is set to half the character's height
+            // to aim at the middle of the character. Adjust Z to move the camera back
+            // a distance calculated above. X is set to 0 assuming the character is centered.
+            camera.position.set(0, size.y / 3.2, distance);
+
+            // Adjust the camera's near and far planes to avoid clipping
+            camera.near = distance * 0.1;
+            camera.far = distance * 10;
+
+            // Update the camera's projection matrix to apply changes
+            camera.updateProjectionMatrix();
+
+            // If using OrbitControls or similar, you might want to update the target
+            if (controls) {
+              controls.target.set(0, size.y / 3.8, 0);
+              controls.update();
+            }
+          }
+
+
+        }
+
+        function changeBackgroundColor(color) {
+          if (color == "") {
+            scene.background = null;
+
+          }
+          else {
+
+            scene.background = new THREE.Color(color); // Replace 0x000000 with your desired color code
+          }
+
+        }
+
+
+        function changeBackgroundImage(urlImage) {
+          if (urlImage == "") {
+            scene.background = null;
+
+          }
+          else {
+            const loader = new THREE.TextureLoader();
+            loader.load(urlImage, function (texture) {
+              scene.background = texture;
+            });
+          }
+        }
+        function removeCarater(retrievedCharacter) {
+          if (retrievedCharacter) {
+            console.log(retrievedCharacter, 'kkkkk')
+            // Make the character invisible
+            retrievedCharacter.visible = false;
+
+            // If needed, you can toggle visibility back to true
+            // retrievedCharacter.visible = true;
+          }
+        }
+        function without_outfit() {
+          const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
+
+          retrievedACharacter.traverse(function (node) {
+            console.log(node.name)
+            if (node.name.includes("clothes") || node.name.includes("CLOTHES")) {
+
+              node.visible = false;
+
+
+            }
+          });
+        }
+        function default_outfit() {
+
+          window.character.traverse(function (node) {
+            if (node.name.includes("clothes")) {
 
         if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
         && !node.name.includes("sara_clothes_origna")
@@ -371,467 +358,455 @@ node.visible = false;
           }*/
           default_outfit();
 
-          // console.log("car");
-          // changeCharacter("qassem")
-          // console.log("car1");
+            // console.log("car");
+            // changeCharacter("qassem")
+            // console.log("car1");
 
-      });
-      
-
-      
-      
-        //   const allClothesNames = getClothesNames(loadedCharacter);
-        //   console.log(allClothesNames);
-
-        // loadCharacter(qassem_rigging, function(loadedCharacter) {
-        //                callback(loadedCharacter);
-        //           });
-   
-  }
- 
- 
- 
-  function changeSpeed(speed) {
-      
-         window.action.timeScale = speed ;
-     
- }
-  
-  function init(idContainner,callback) {
-  var element = document.getElementById("player-card");
-  var container= document.getElementById(idContainner);
-
-  var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
-  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
-
-  // if (element) {
-  //     var rect = element.getBoundingClientRect();
-  //     width = rect.width;
-  //     height = rect.height;
-  
-  // } 
-  
-
-              scene = new THREE.Scene();
-              renderer = new THREE.WebGLRenderer({ antialias: true,alpha: true  });
-              renderer.setSize(width/4, height/2);
-              renderer.shadowMap.enabled = true;
-              
-             //$this.root.appendChild(renderer.domElement);
-             container.appendChild(renderer.domElement);
-
-        
-              //renderer.setClearColor(0x000022, 0);
-                  clock = new THREE.Clock();
-                  //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
-  
-                  const hemiLight = new THREE.HemisphereLight( 0xffffff, 0x8d8d8d, 3 );
-                  hemiLight.position.set( 0, 20, 0 );
-                  scene.add( hemiLight );
-                  const dirLight = new THREE.DirectionalLight( 0xffffff, 1 );
-                  dirLight.position.set( 3, 10, 10 );
-                  dirLight.castShadow = true;
-                  dirLight.shadow.camera.top = 2;
-                  dirLight.shadow.camera.bottom = - 2;
-                  dirLight.shadow.camera.left = - 2;
-                  dirLight.shadow.camera.right = 2;
-                  dirLight.shadow.camera.near = 0.1;
-                  dirLight.shadow.camera.far = 40;
-                  scene.add( dirLight );
-                  let c ;
-                  loadCharacter(fares_rigging,"Fares", function(loadedCharacter) {
-                       callback(loadedCharacter);
-                  });
-                  
-                
-              var light = new THREE.AmbientLight(0xffffff);
-              scene.add(light);
-                  
-  
-                      camera = new THREE.PerspectiveCamera(10, (width / height ),1, 10);
-                      camera.position.set(0, 1, 2);
-                  camera.zoom = 1.5; 
-                  camera.updateProjectionMatrix();
-                  controls = new OrbitControls( camera, renderer.domElement );
-                  controls.enablePan = false;
-                  controls.enableZoom = false;
-                  controls.target.set( 0, 1, 0 );
-                  controls.enabled = false;
-                  controls.update();
-  
-                  
-              // Load the character model first
-              return (c);
-              
-          }
-       
-          function showClothesVisibility(name) {
-            let ch=window.ActiveChar;
-            const retrievedACharacter = scene.getObjectByName(ch);
-
-            retrievedACharacter.traverse((child) => {
-        if (child.name.toLowerCase() === name.toLowerCase()) {
-     
-            child.visible = true; 
-        }
-    });
-}
-function hideClothesVisibility(name) {
-  let ch=window.ActiveChar;
-            const retrievedACharacter = scene.getObjectByName(ch);
-            retrievedACharacter.traverse((child) => {
-        if (child.name.toLowerCase() === name.toLowerCase()) {
-     
-            child.visible = false; 
-        }
-    });
-}
-          function getClothesNames(character) {
-    let clothesNames = [];
-    
-    character.traverse(function (child) {
-        // Here, you might want to include some logic to determine whether the child is considered 'clothes'
-        // This could be based on naming conventions, specific object properties, or layers
-        if (child.isMesh) {
-            clothesNames.push(child.name);
-    }   
-    });
-
-   
-    return clothesNames;
-}
-  
-   const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
-
-
-  function getAdAnimate(text,speed)
-  {
-    
-      let arr;
-      const load = new GLTFLoader();
-              var loader = new FBXLoader();
-              
-              
-      fetch(animationJSONPath,{
-  method: 'POST',
-    headers: {
-      'Content-Type': 'application/json' ,
-      'Accept' :'*/*'
-    },
-    body:JSON.stringify({
-      "text":text,
-      "lang" : lang
-  })
-  }
-  
-  )
-      .then(response => response.json())
-      .then(animationData => {
-         
-          arr = animationData.data;
-          arr.map((animation) => {
-  load.load('https://api.tamkin.app/'+animation, (gltf) => {
-  
-      // Animation setup
-      
-      //if (gltf.animations && gltf.animations.length) {
-        mixer =  window.mixer;
-        action = window.action;
-          gltf.animations.forEach((clip) => {
-
-              if (action && action.isRunning())
-             {
-              window.state_animation = "Running"
-
-              if (window.onRunning)
-              {
-                window.onRunning();
-              }
-              if (window.flutter_inappwebview)
-              {
-                window.flutter_inappwebview.callHandler('onRunning');
-              }
-
-                action.stop();
-
-                mixer.uncacheRoot(clip);
-                    
-             }
-               
-            mixer.stopAllAction();
-            
-            action = mixer.clipAction(clip);
-              //newAction.reset().fadeIn(duration).play();
-              action.timeScale = speed;
-              action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-              action.time = 0;
-              action.stop();
-            
-       mixer.addEventListener('finished', function onFinished(e) {
-            if (e.action === action) {
-                // Remove the event listener to prevent it from being called multiple times
-                //mixer.stopAllAction();
-
-                mixer.removeEventListener('finished', onFinished);
-                
-
-              
-                // When the animation finishes, possibly resume the principal animation
-                crossfade(action, Init_action, 0)
-
-                //Init_action.reset().play();
-            window.state_animation = "Finished"
-            if (window.onFinished)
-              {
-                window.onFinished();
-              }
-              if (window.flutter_inappwebview)
-              {
-                window.flutter_inappwebview.callHandler('onFinished');              }
-              
-              }
-            
-            });
-        setTimeout(() => {
-          if (window.flutter_inappwebview)
-              {
-          window.flutter_inappwebview.callHandler('onAnimFinished');              
-              }
-
-          }, 500);
-        action.reset().play().clampWhenFinished = true;
-        window.action = action;
-        
           });
-      //}
-  }, undefined, (error) => {
-      console.error('An error happened while loading the model:', error);
-  });
-  });
-          // Process the loaded animation data
-          
-      }) 
-  
-  
-  
-  }
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
- function replay()
- {
-  console.log(window.action);
-   window.action.reset().play();
- }
-  
- 
-      
-  function loadCharacter(url,name,callback) {
-              var loader = new FBXLoader();
-              var lad = new GLTFLoader();
-              var shirtT ;
-              var obj;
-              const workerScript = `
-  self.addEventListener('message', e => {
-    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
-    // Example: Directly send back the received URLs or modify as needed
-    self.postMessage(urlsToFetch);
-    // Add any fetching or processing logic here
-  });
-  `;
-  const blob = new Blob([workerScript], { type: 'application/javascript' });
-  const workerUrl = URL.createObjectURL(blob);
-  
-  const worker = new Worker(workerUrl);
-             
-  worker.onmessage = function(e) {
-  
-  const objectURL = e.data; // URLs fetched or determined by the worker
-  
-  
-  loader.load(objectURL, function (object1) {
-                  //let object1 =  obj.scene;
-                 var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
-  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
-                  let obj =object1
-           
-                  object1.scale.set(0.02, 0.0119, 0.0119);
-                  object1.position.y -= 0.41
-                  object1.position.x = 0
-                  object1.position.z = 0
-                  //character.position.set(0, 0, 0);        
-           
-                    
-      
-                  mixer = new THREE.AnimationMixer(object1);
-                  window.mix[name] = mixer;
-                  console.log(window.mix[name]);
-                  object1.name = name;
-                  window.ActiveChar=name;
-                  window.mixer = mixer;
-                  scene.add(object1);
-                //   scene.traverse((object) => {
-                //   console.log(object.type, object);
-                  
-                // });
-                  obj.traverse(function (node) {
 
-                    if (node.name == "Main")
-                  {
+
+
+
+          //   const allClothesNames = getClothesNames(loadedCharacter);
+          //   console.log(allClothesNames);
+
+          // loadCharacter(qassem_rigging, function(loadedCharacter) {
+          //                callback(loadedCharacter);
+          //           });
+
+        }
+
+
+
+        function changeSpeed(speed) {
+
+          window.action.timeScale = speed;
+
+        }
+
+        function init(idContainner, callback) {
+          var element = document.getElementById("player-card");
+          var container = document.getElementById(idContainner);
+
+          var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+          var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
+
+          // if (element) {
+          //     var rect = element.getBoundingClientRect();
+          //     width = rect.width;
+          //     height = rect.height;
+
+          // } 
+
+
+          scene = new THREE.Scene();
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          renderer.setSize(width / 4, height / 2);
+          renderer.shadowMap.enabled = true;
+
+          //$this.root.appendChild(renderer.domElement);
+          container.appendChild(renderer.domElement);
+
+
+          //renderer.setClearColor(0x000022, 0);
+          clock = new THREE.Clock();
+          //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
+
+          const hemiLight = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 3);
+          hemiLight.position.set(0, 20, 0);
+          scene.add(hemiLight);
+          const dirLight = new THREE.DirectionalLight(0xffffff, 1);
+          dirLight.position.set(3, 10, 10);
+          dirLight.castShadow = true;
+          dirLight.shadow.camera.top = 2;
+          dirLight.shadow.camera.bottom = - 2;
+          dirLight.shadow.camera.left = - 2;
+          dirLight.shadow.camera.right = 2;
+          dirLight.shadow.camera.near = 0.1;
+          dirLight.shadow.camera.far = 40;
+          scene.add(dirLight);
+          let c;
+          loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
+            callback(loadedCharacter);
+          });
+
+
+          var light = new THREE.AmbientLight(0xffffff);
+          scene.add(light);
+
+
+          camera = new THREE.PerspectiveCamera(10, (width / height), 1, 10);
+          camera.position.set(0, 1, 2);
+          camera.zoom = 1.5;
+          camera.updateProjectionMatrix();
+          controls = new OrbitControls(camera, renderer.domElement);
+          controls.enablePan = false;
+          controls.enableZoom = false;
+          controls.target.set(0, 1, 0);
+          controls.enabled = false;
+          controls.update();
+
+
+          // Load the character model first
+          return (c);
+
+        }
+
+        function showClothesVisibility(name) {
+          let ch = window.ActiveChar;
+          const retrievedACharacter = scene.getObjectByName(ch);
+
+          retrievedACharacter.traverse((child) => {
+            if (child.name.toLowerCase() === name.toLowerCase()) {
+
+              child.visible = true;
+            }
+          });
+        }
+        function hideClothesVisibility(name) {
+          let ch = window.ActiveChar;
+          const retrievedACharacter = scene.getObjectByName(ch);
+          retrievedACharacter.traverse((child) => {
+            if (child.name.toLowerCase() === name.toLowerCase()) {
+
+              child.visible = false;
+            }
+          });
+        }
+        function getClothesNames(character) {
+          let clothesNames = [];
+
+          character.traverse(function (child) {
+            // Here, you might want to include some logic to determine whether the child is considered 'clothes'
+            // This could be based on naming conventions, specific object properties, or layers
+            if (child.isMesh) {
+              clothesNames.push(child.name);
+            }
+          });
+
+
+          return clothesNames;
+        }
+
+        const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
+
+
+        function getAdAnimate(text, speed) {
+
+          let arr;
+          const load = new GLTFLoader();
+          var loader = new FBXLoader();
+
+
+          fetch(animationJSONPath, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': '*/*'
+            },
+            body: JSON.stringify({
+              "text": text,
+              "lang": lang
+            })
+          }
+
+          )
+            .then(response => response.json())
+            .then(animationData => {
+
+              arr = animationData.data;
+              arr.map((animation) => {
+                load.load('https://api.tamkin.app/' + animation, (gltf) => {
+
+                  // Animation setup
+
+                  //if (gltf.animations && gltf.animations.length) {
+                  mixer = window.mixer;
+                  action = window.action;
+                  gltf.animations.forEach((clip) => {
+
+                    if (action && action.isRunning()) {
+                      window.state_animation = "Running"
+
+                      if (window.onRunning) {
+                        window.onRunning();
+                      }
+                      if (window.flutter_inappwebview) {
+                        window.flutter_inappwebview.callHandler('onRunning');
+                      }
+
+                      action.stop();
+
+                      mixer.uncacheRoot(clip);
+
+                    }
+
+                    mixer.stopAllAction();
+
+                    action = mixer.clipAction(clip);
+                    //newAction.reset().fadeIn(duration).play();
+                    action.timeScale = speed;
+                    action.loop = THREE.LoopOnce; // Ensure the animation only plays once
+                    action.time = 0;
+                    action.stop();
+
+                    mixer.addEventListener('finished', function onFinished(e) {
+                      if (e.action === action) {
+                        // Remove the event listener to prevent it from being called multiple times
+                        //mixer.stopAllAction();
+
+                        mixer.removeEventListener('finished', onFinished);
+
+
+
+                        // When the animation finishes, possibly resume the principal animation
+                        crossfade(action, Init_action, 0)
+
+                        //Init_action.reset().play();
+                        window.state_animation = "Finished"
+                        if (window.onFinished) {
+                          window.onFinished();
+                        }
+                        if (window.flutter_inappwebview) {
+                          window.flutter_inappwebview.callHandler('onFinished');
+                        }
+
+                      }
+
+                    });
+                    setTimeout(() => {
+                      if (window.flutter_inappwebview) {
+                        window.flutter_inappwebview.callHandler('onAnimFinished');
+                      }
+
+                    }, 500);
+                    action.reset().play().clampWhenFinished = true;
+                    window.action = action;
+
+                  });
+                  //}
+                }, undefined, (error) => {
+                  console.error('An error happened while loading the model:', error);
+                });
+              });
+              // Process the loaded animation data
+
+            })
+
+
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        function replay() {
+          console.log(window.action);
+          window.action.reset().play();
+        }
+
+
+
+        function loadCharacter(url, name, callback) {
+          var loader = new FBXLoader();
+          var lad = new GLTFLoader();
+          var shirtT;
+          var obj;
+          const workerScript = `
+ self.addEventListener('message', e => {
+   const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
+   // Example: Directly send back the received URLs or modify as needed
+   self.postMessage(urlsToFetch);
+   // Add any fetching or processing logic here
+ });
+ `;
+          const blob = new Blob([workerScript], { type: 'application/javascript' });
+          const workerUrl = URL.createObjectURL(blob);
+
+          const worker = new Worker(workerUrl);
+
+          worker.onmessage = function (e) {
+
+            const objectURL = e.data; // URLs fetched or determined by the worker
+
+
+            loader.load(objectURL, function (object1) {
+              //let object1 =  obj.scene;
+              var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+              var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
+              let obj = object1
+
+              object1.scale.set(0.02, 0.0119, 0.0119);
+              object1.position.y -= 0.41
+              object1.position.x = 0
+              object1.position.z = 0
+              //character.position.set(0, 0, 0);        
+
+
+
+              mixer = new THREE.AnimationMixer(object1);
+              window.mix[name] = mixer;
+              console.log(window.mix[name]);
+              object1.name = name;
+              window.ActiveChar = name;
+              window.mixer = mixer;
+              scene.add(object1);
+              //   scene.traverse((object) => {
+              //   console.log(object.type, object);
+
+              // });
+              obj.traverse(function (node) {
+
+                if (node.name == "Main") {
+                  node.visible = false;
+                }
+
+
+                if (node.name.includes("clothes")) {
+                  if (
+                    // node.name !== "fares_clothes_glasses1" && 
+                    node.name !== "fares_clothes_tie1_blueblack" &&
+                    node.name !== "fares_clothes_orignal_pants_blueblack" &&
+                    node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
+                    node.name !== "fares_clothes_orignal_shoes_Havana"
+                    // node.name !== "clothes_shirt_purple"
+                  ) {
                     node.visible = false;
                   }
-                  
-                
-                    if(node.name.includes("clothes"))
-                    {
-        if (
-          // node.name !== "fares_clothes_glasses1" && 
-         node.name !==  "fares_clothes_tie1_blueblack" &&
-            node.name !== "fares_clothes_orignal_pants_blueblack" &&
-            node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
-            node.name !== "fares_clothes_orignal_shoes_Havana"
-            // node.name !== "clothes_shirt_purple"
-            ) {
-           node.visible = false;
-                  }
-                  
+
                 }
-                   });
+              });
 
-            
-  
-  window.loaded[name] = true;
-  firstanimation();
-  URL.revokeObjectURL(workerUrl);
-  
-  if (callback) {
-    callback(obj); // Invoke the callback with the loaded object
-  }     
-  
-  
-           
-            
-            });
-                  }
-                  
-                 worker.postMessage(url);
-                 
+
+
+              window.loaded[name] = true;
+              firstanimation();
+              URL.revokeObjectURL(workerUrl);
+
+              if (callback) {
+                callback(obj); // Invoke the callback with the loaded object
               }
-  
-              
-                     
-  
-              
-              
-function crossfade(actionFrom, actionTo, duration) {
-      // Start fading out the current action
-      //actionFrom.fadeOut(duration);
-      actionFrom.crossFadeTo( actionTo, duration, true );
-      // Ensure the action to fade in starts from the beginning
-      actionTo.reset();
-  
-      // Start fading in the new action
-      actionTo.fadeIn(duration);
-  
-      // Start playing the new action
-      actionTo.play();
-      console.log(renderer.domElement);
-  }
-  
-          function setActiveAction(name) {
-              var action = actions[name];
-  
-               action.play();
-  
-  
-               activeAction = action;
+
+
+
+
+            });
           }
-          
-          function firstanimation(mi)
- {
-  
-    const load = new FBXLoader();
 
-    load.load(pose_animation, (gltf) => {
-
-  // Animation setup
-  
-  //if (gltf.animations && gltf.animations.length) {
-        /*  if (Init_action && Init_action.isRunning())
-        {
-             
-            action.stop();
-
-            mixer.uncacheRoot(clip);
-                
-        }*/
-        if(mi)
-        {
-          mixer = mi;
-          Init_action =  mixer.clipAction(gltf.animations[0]).play();
+          worker.postMessage(url);
 
         }
-        else{
-        Init_action =  mixer.clipAction(gltf.animations[0]).play();
+
+
+
+
+
+
+        function crossfade(actionFrom, actionTo, duration) {
+          // Start fading out the current action
+          //actionFrom.fadeOut(duration);
+          actionFrom.crossFadeTo(actionTo, duration, true);
+          // Ensure the action to fade in starts from the beginning
+          actionTo.reset();
+
+          // Start fading in the new action
+          actionTo.fadeIn(duration);
+
+          // Start playing the new action
+          actionTo.play();
+          console.log(renderer.domElement);
         }
-      });
- }
 
- 
- function loadedByName(name){
+        function setActiveAction(name) {
+          var action = actions[name];
 
-  if(window.loaded[name] && window.loaded[name] == true)
-  {
-    return true;
-  }
-  return false;
+          action.play();
 
- }
- 
- 
-          function animate() {
-              requestAnimationFrame(animate);
-  
-              var delta = clock.getDelta();
-              if (mixer) mixer.update(delta);
-  
-              renderer.render(scene, camera);
+
+          activeAction = action;
+        }
+
+        function firstanimation(mi) {
+
+          const load = new FBXLoader();
+
+          load.load(pose_animation, (gltf) => {
+
+            // Animation setup
+
+            //if (gltf.animations && gltf.animations.length) {
+            /*  if (Init_action && Init_action.isRunning())
+            {
+                 
+                action.stop();
+     
+                mixer.uncacheRoot(clip);
+                    
+            }*/
+            if (mi) {
+              mixer = mi;
+              Init_action = mixer.clipAction(gltf.animations[0]).play();
+
+            }
+            else {
+              Init_action = mixer.clipAction(gltf.animations[0]).play();
+            }
+          });
+        }
+
+
+        function loadedByName(name) {
+
+          if (window.loaded[name] && window.loaded[name] == true) {
+            return true;
           }
-       
-          initiatePlayer();
+          return false;
 
-          window.showClothesVisibility = showClothesVisibility;
-          window.hideClothesVisibility = hideClothesVisibility;
-          window.loadedByName = loadedByName;
-          window.changeSpeed = changeSpeed;
-          window.changeBackgroundColor=changeBackgroundColor;
-
-          window.changeBackgroundImage=changeBackgroundImage;
-          window.getAdAnimate = getAdAnimate;
-          window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
-          window.changeCharacter = changeCharacter;
-          window.replay = replay;
-          window.default_outfit = default_outfit;
-          window.without_outfit = without_outfit;
-        },
-        
-        
-        onUpdated() { 
-        },
-        alert(e) {
-          alert(1)
         }
+
+
+        function animate() {
+          requestAnimationFrame(animate);
+
+          var delta = clock.getDelta();
+          if (mixer) mixer.update(delta);
+
+          renderer.render(scene, camera);
+        }
+
+        initiatePlayer();
+
+        window.showClothesVisibility = showClothesVisibility;
+        window.hideClothesVisibility = hideClothesVisibility;
+        window.loadedByName = loadedByName;
+        window.changeSpeed = changeSpeed;
+        window.changeBackgroundColor = changeBackgroundColor;
+
+        window.changeBackgroundImage = changeBackgroundImage;
+        window.getAdAnimate = getAdAnimate;
+        window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
+        window.changeCharacter = changeCharacter;
+        window.replay = replay;
+        window.default_outfit = default_outfit;
+        window.without_outfit = without_outfit;
+      },
+
+
+      onUpdated() {
+      },
+      alert(e) {
+        alert(1)
       }
-    </script>
-   
+    }
+  </script>
+
 </character>
