@@ -201,22 +201,23 @@ todo
         }
 
 
-        function adjustCameraBasedOnCharacter(position, zoom, x, y, z) {
-          if (position == 1) {
-
-
-            // Adjust camera position. The Y position is set to half the character's height
-            // to aim at the middle of the character. Adjust Z to move the camera back
-            // a distance calculated above. X is set to 0 assuming the character is centered.
-            var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
-            var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
-            camera = new THREE.PerspectiveCamera(50, (width / height), 1, 10);
-
-            camera.position.set(x, y, z);
-
-
-            // Update the camera's projection matrix to apply changes
-            camera.zoom = zoom;
+    function adjustCameraBasedOnCharacter(position,zoom,x,y,z) {
+        if(position == 1)
+    {
+  
+    
+  // Adjust camera position. The Y position is set to half the character's height
+  // to aim at the middle of the character. Adjust Z to move the camera back
+  // a distance calculated above. X is set to 0 assuming the character is centered.
+  var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
+  var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
+  camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
+  
+  camera.position.set(x, y+0.05, z);
+  
+  
+  // Update the camera's projection matrix to apply changes
+  camera.zoom = zoom; 
 
             camera.updateProjectionMatrix();
 
@@ -317,42 +318,45 @@ todo
           window.character.traverse(function (node) {
             if (node.name.includes("clothes")) {
 
-              if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
-                && !node.name.includes("sara_clothes_origna")
-                // node.name !== "clothes_shirt_purple"fares_clothes_original_glasses_0016
-              ) {
-                node.visible = false;
-              }
-              else {
-                node.visible = true;
-              }
-
-            }
-          });
-        }
-        function initiatePlayer() {
-          setTimeout(() => {
-            if (window.characterLoadStarted) {
-              window.characterLoadStarted();
-            }
-            if (window.flutter_inappwebview) {
-              window.flutter_inappwebview.callHandler('characterLoadStarted');
-            }
-          }, 10);
-
-
-          init(dynamicId, function (loadedCharacter) {
-
-            animate();
-            window.character = loadedCharacter;
-
-            const allClothesNames = getClothesNames(loadedCharacter);
-            adjustCameraBasedOnCharacter(1, 1.5, 0, 1, 2);
-            var width = $this.state.charWidth;
-            if (width !== 0) {
-              adjustCameraBasedOnCharacter(2, 1.5, 0, 1, 2);
-            }
-            default_outfit();
+        if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
+        && !node.name.includes("sara_clothes_origna")
+            // node.name !== "clothes_shirt_purple"fares_clothes_original_glasses_0016
+            ) {
+           node.visible = false;
+                  }
+                  else{
+                    node.visible = true;
+                  }
+                  
+                }
+                   });
+ }
+ function initiatePlayer() {
+  setTimeout(() => {
+    if(window.characterLoadStarted)
+  {   
+    window.characterLoadStarted();
+  }
+  if(window.flutter_inappwebview)
+  {
+  window.flutter_inappwebview.callHandler('characterLoadStarted');
+  }
+	}, 10);
+ 
+          
+    init(dynamicId, function(loadedCharacter) {
+        
+        animate();
+        window.character= loadedCharacter;
+           
+          const allClothesNames = getClothesNames(loadedCharacter);
+          adjustCameraBasedOnCharacter(1,1.5,0,1,2);
+          var width = $this.state.charWidth ;
+         /* if(width !== 0)
+          {
+            adjustCameraBasedOnCharacter(2.5,1.5,0,1,2);
+          }*/
+          default_outfit();
 
             // console.log("car");
             // changeCharacter("qassem")
