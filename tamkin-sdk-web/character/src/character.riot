@@ -220,7 +220,7 @@ console.log("aaaaaa",componentElement)
   var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
   camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
   
-  camera.position.set(x, y, z);
+  camera.position.set(x, y+0.05, z);
   
   
   // Update the camera's projection matrix to apply changes
@@ -365,10 +365,10 @@ node.visible = false;
           const allClothesNames = getClothesNames(loadedCharacter);
           adjustCameraBasedOnCharacter(1,1.5,0,1,2);
           var width = $this.state.charWidth ;
-          if(width !== 0)
+         /* if(width !== 0)
           {
-            adjustCameraBasedOnCharacter(2,1.5,0,1,2);
-          }
+            adjustCameraBasedOnCharacter(2.5,1.5,0,1,2);
+          }*/
           default_outfit();
 
           // console.log("car");
