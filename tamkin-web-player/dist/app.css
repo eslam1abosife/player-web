@@ -1,78 +1,5 @@
 @import url(https://tamkin.app/assets/tamkin_website/player/tamkin_player/arcgis_main.css);
 #tamkinPlayerApp {
-  --tp-primary: #35c0b4;
-  --tp-primary-grad: #71dad2;
-}
-/*Accessibility Menu*/
-#tp-search-gp {
-  position: relative;
-}
-#tp-search:focus {
-  box-shadow: none !important;
-  outline: 1px solid var(--tp-primary) !important;
-}
-#tp-search-remove {
-  position: absolute;
-  font-size: 22px;
-  cursor: pointer;
-  z-index: 9999999999;
-  right: 30px;
-  top: 4px;
-}
-
-.highlight {
-  background-color: #d0f0fd !important;
-}
-
-.high-contrast * {
-  background-color: #000 !important;
-  color: #fff !important;
-}
-
-.skeleton {
-  display: none;
-  position: relative;
-  overflow: hidden;
-}
-
-.placeholder {
-  position: relative;
-  background-color: #fff;
-  animation: shimmer 1.5s infinite linear;
-}
-
-/* Shimmer animation */
-@keyframes shimmer {
-  0% {
-    background-position: -100% 0;
-  }
-  100% {
-    background-position: 100% 0;
-  }
-}
-
-.placeholder::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(255, 255, 255, 0.8) 50%,
-    rgba(255, 255, 255, 0.6) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-#tamkinPlayerApp .form-control:focus {
-  border-color: var(--tp-primary) !important;
-}
-
-#tamkinPlayerApp {
     --bs-blue: #0d6efd;
     --bs-indigo: #6610f2;
     --bs-purple: #6f42c1;
@@ -10142,6 +10069,79 @@
         display: none !important
     }
 }
+#tamkinPlayerApp {
+  --tp-primary: #35c0b4;
+  --tp-primary-grad: #71dad2;
+}
+/*Accessibility Menu*/
+#tp-search-gp {
+  position: relative;
+}
+#tp-search:focus {
+  box-shadow: none !important;
+  outline: 1px solid var(--tp-primary) !important;
+}
+#tp-search-remove {
+  position: absolute;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999999999;
+  right: 30px;
+  top: 4px;
+}
+
+.highlight {
+  background-color: #d0f0fd !important;
+}
+
+.high-contrast * {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.skeleton {
+  display: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.placeholder {
+  position: relative;
+  background-color: #fff;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+.placeholder::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+#tamkinPlayerApp .form-control:focus {
+  border-color: var(--tp-primary) !important;
+}
+
 /* main.css code required for player */
 #tamkinPlayerApp {
   --tp-player-primary: #35c0b4;
