@@ -122,6 +122,8 @@ return url;
   
         onMounted() {
                               componentElement = document.querySelector('tamkin-sdk-web-character')
+                              componentElement.style.removeProperty('width');
+console.log(componentElement.style.width,"rrrrrrr")
 console.log("aaaaaa",componentElement)
         play=true;
         window.mix = [];
@@ -663,7 +665,7 @@ function hideClothesVisibility(name) {
   var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
                   let obj =object1
            
-                  object1.scale.set(0.015, 0.0119, 0.0119);
+                  object1.scale.set(0.02, 0.0119, 0.0119);
                   object1.position.y -= 0.41
                   object1.position.x = 0
                   object1.position.z = 0
