@@ -8,8 +8,8 @@ todo
 
   <div id="buttons">
     <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
-            direction="1" mode="normal" loop autoplay>
-        </lottie-player> -->
+           direction="1" mode="normal" loop autoplay>
+       </lottie-player> -->
 
     <div class="man-container">
       <div id="{state.dynamicId}"></div>
@@ -120,6 +120,8 @@ todo
 
       onMounted() {
         componentElement = document.querySelector('tamkin-sdk-web-character')
+        componentElement.style.removeProperty('width');
+        console.log(componentElement.style.width, "rrrrrrr")
         console.log("aaaaaa", componentElement)
         play = true;
         window.mix = [];
@@ -483,6 +485,8 @@ todo
         }
 
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
+
+
         function getAdAnimate(text, speed) {
 
           let arr;
@@ -500,7 +504,9 @@ todo
               "text": text,
               "lang": lang
             })
-          })
+          }
+
+          )
             .then(response => response.json())
             .then(animationData => {
 
@@ -612,13 +618,13 @@ todo
           var shirtT;
           var obj;
           const workerScript = `
-  self.addEventListener('message', e => {
-    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
-    // Example: Directly send back the received URLs or modify as needed
-    self.postMessage(urlsToFetch);
-    // Add any fetching or processing logic here
-  });
-  `;
+ self.addEventListener('message', e => {
+   const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
+   // Example: Directly send back the received URLs or modify as needed
+   self.postMessage(urlsToFetch);
+   // Add any fetching or processing logic here
+ });
+ `;
           const blob = new Blob([workerScript], { type: 'application/javascript' });
           const workerUrl = URL.createObjectURL(blob);
 
@@ -635,7 +641,7 @@ todo
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
 
-              object1.scale.set(0.015, 0.0119, 0.0119);
+              object1.scale.set(0.02, 0.0119, 0.0119);
               object1.position.y -= 0.41
               object1.position.x = 0
               object1.position.z = 0
@@ -738,7 +744,7 @@ todo
             {
                  
                 action.stop();
-    
+     
                 mixer.uncacheRoot(clip);
                     
             }*/
