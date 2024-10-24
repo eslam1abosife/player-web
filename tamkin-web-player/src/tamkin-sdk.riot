@@ -4,7 +4,7 @@
 
     <script>
         // window.adjustCameraBasedOnCharacter(position,zoom,x,y ,z)
-        // window.adjustCameraBasedOnCharacter(1, 2, 0, 1, 2)
+        //
         // jQuery is now available in all project see webpack.config.js:126
         // import $ from 'jquery';
         import * as THREE from 'three';
@@ -65,6 +65,7 @@
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                 const audio = new Audio(sound);
                 function initiatePlayer() {
+                    // window.adjustCameraBasedOnCharacter(1, 2, 0, 1, 2)
                     $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").hide();
                     $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").hide();
                     $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").hide();
@@ -207,90 +208,90 @@
                 });
 
                 // Show the tutorial card at the given index
-                const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
-                function getAdAnimate(text) {
-                    let arr;
-                    const load = new GLTFLoader();
-                    var loader = new FBXLoader();
+                // const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
+                // function getAdAnimate(text) {
+                //     let arr;
+                //     const load = new GLTFLoader();
+                //     var loader = new FBXLoader();
 
-                    fetch(animationJSONPath, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': '*/*'
-                        },
-                        body: JSON.stringify({
-                            "text": text,
-                            "lang": localStorage.getItem("player_lang")
-                        })
-                    }
+                //     fetch(animationJSONPath, {
+                //         method: 'POST',
+                //         headers: {
+                //             'Content-Type': 'application/json',
+                //             'Accept': '*/*'
+                //         },
+                //         body: JSON.stringify({
+                //             "text": text,
+                //             "lang": localStorage.getItem("player_lang")
+                //         })
+                //     }
 
-                    )
-                        .then(response => response.json())
-                        .then(animationData => {
+                //     )
+                //         .then(response => response.json())
+                //         .then(animationData => {
 
-                            arr = animationData.data;
-                            arr.map((animation) => {
-                                load.load('https://api.tamkin.app/' + animation, (gltf) => {
+                //             arr = animationData.data;
+                //             arr.map((animation) => {
+                //                 load.load('https://api.tamkin.app/' + animation, (gltf) => {
 
-                                    // Animation setup
+                //                     // Animation setup
 
-                                    //if (gltf.animations && gltf.animations.length) {
+                //                     //if (gltf.animations && gltf.animations.length) {
 
-                                    gltf.animations.forEach((clip) => {
+                //                     gltf.animations.forEach((clip) => {
 
-                                        if (action && action.isRunning()) {
-                                            action.stop();
-                                            mixer.uncacheRoot(clip);
-                                        }
+                //                         if (action && action.isRunning()) {
+                //                             action.stop();
+                //                             mixer.uncacheRoot(clip);
+                //                         }
 
-                                        mixer.stopAllAction();
+                //                         mixer.stopAllAction();
 
-                                        action = mixer.clipAction(clip);
+                //                         action = mixer.clipAction(clip);
 
-                                        //newAction.reset().fadeIn(duration).play();
-                                        action.timeScale = speedCaracter;
-                                        action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-                                        action.time = 0;
-                                        action.stop();
-
-
-                                        //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
-                                        mixer.addEventListener('finished', function onFinished(e) {
-                                            if (e.action === action) {
-
-                                                mixer.removeEventListener('finished', onFinished);
-
-                                                // When the animation finishes, possibly resume the principal animation
-                                                crossfade(action, Init_action, 0)
-                                                //Init_action.reset().play();
-                                                console.log("this anim finished")
-                                                changePlayIcon(true, true);
-                                            }
-                                        });
-
-                                        setTimeout(() => {
-
-                                            changePlayIcon(false);
-                                            $("#loader-get-translation").fadeOut();
-                                            $("#player-card .talk-content .btns-action").css("padding", '12px')
-                                            $(".btns-action .menu-link").show()
-
-                                        }, 500);
-                                        action.reset().play().clampWhenFinished = true;
+                //                         //newAction.reset().fadeIn(duration).play();
+                //                         action.timeScale = speedCaracter;
+                //                         action.loop = THREE.LoopOnce; // Ensure the animation only plays once
+                //                         action.time = 0;
+                //                         action.stop();
 
 
-                                    });
-                                    //}
-                                }, undefined, (error) => {
-                                    console.error('An error happened while loading the model:', error);
-                                });
-                            });
-                            // Process the loaded animation data
+                //                         //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
+                //                         mixer.addEventListener('finished', function onFinished(e) {
+                //                             if (e.action === action) {
 
-                        })
+                //                                 mixer.removeEventListener('finished', onFinished);
 
-                }
+                //                                 // When the animation finishes, possibly resume the principal animation
+                //                                 crossfade(action, Init_action, 0)
+                //                                 //Init_action.reset().play();
+                //                                 console.log("this anim finished")
+                //                                 changePlayIcon(true, true);
+                //                             }
+                //                         });
+
+                //                         setTimeout(() => {
+
+                //                             changePlayIcon(false);
+                //                             $("#loader-get-translation").fadeOut();
+                //                             $("#player-card .talk-content .btns-action").css("padding", '12px')
+                //                             $(".btns-action .menu-link").show()
+
+                //                         }, 500);
+                //                         action.reset().play().clampWhenFinished = true;
+
+
+                //                     });
+                //                     //}
+                //                 }, undefined, (error) => {
+                //                     console.error('An error happened while loading the model:', error);
+                //                 });
+                //             });
+                //             // Process the loaded animation data
+
+                //         })
+
+                // }
 
 
                 $("#icon-close-rate").on("click", function () {
@@ -412,10 +413,12 @@
                     clickCountSpeed++;
                     if (clickCountSpeed > 3) {
                         clickCountSpeed = 1;
+                        window.changeSpeed(1)
                     }
                     if (clickCountSpeed === 1) {
                         speedText = window.tmk_trans_slow;
                         speed = '0.5';
+                        window.changeSpeed(0.5)
                         if (action && action.isRunning()) {
 
                             action.timeScale = 0.4;
@@ -425,10 +428,10 @@
                         speedText = window.tmk_trans_normal;
                         speed = '1.0';
                         if (action && action.isRunning()) {
-
                             action.timeScale = 1;
                         }
                         speedCaracter = 1;
+                        window.changeSpeed(1)
                     } else if (clickCountSpeed === 3) {
                         speedText = window.tmk_trans_fast;
                         speed = '1.5';
@@ -436,13 +439,11 @@
                             action.timeScale = 2;
                         }
                         speedCaracter = 2;
+                        window.changeSpeed(2)
                     }
                     $('.change-speed-card span').text(speedText);
                     $('.btn-change-speed span').text(speed);
-                    // }
-                    // else {
-                    //     console.log("animation not running")
-                    // }
+
                 });
 
                 $(".btn-change-speed").hover(function () {
@@ -614,7 +615,7 @@
                                     // $el.off('click')
                                     showActionTooltip($el, $elPosition);
                                 }
-                                getAdAnimate($el.text())
+                                window.getAdAnimate($el.text(), speedCaracter)
                             }
                         } else {
                             handleNonTextClick(e)
@@ -852,19 +853,19 @@
 
                     // made the red cursor the default cursor over the body
                     // and make it grean if hover over text-selector
-                    /* $(nonTextSelector).on('mouseenter', function (e) {
-                        if (outsidePlayer($(e.target)) && playerCardActive()) {
-                            e.stopPropagation();
-                            removeHoverClasses();
-                            $(e.target).addClass('non-translatable-tamkin');
-                        }
-                    });
-                    $(nonTextSelector).on('mouseleave', function (e) {
-                        if (outsidePlayer($(e.target)) && playerCardActive()) {
-                            e.stopPropagation();
-                            $(e.target).removeClass('non-translatable-tamkin');
-                        }
-                    }); */
+                    // $(nonTextSelector).on('mouseenter', function (e) {
+                    //     if (outsidePlayer($(e.target)) && playerCardActive()) {
+                    //         e.stopPropagation();
+                    //         removeHoverClasses();
+                    //         $(e.target).addClass('non-translatable-tamkin');
+                    //     }
+                    // });
+                    // $(nonTextSelector).on('mouseleave', function (e) {
+                    //     if (outsidePlayer($(e.target)) && playerCardActive()) {
+                    //         e.stopPropagation();
+                    //         $(e.target).removeClass('non-translatable-tamkin');
+                    //     }
+                    // });
 
                 }
 
