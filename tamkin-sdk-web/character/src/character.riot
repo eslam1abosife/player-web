@@ -213,7 +213,7 @@ todo
   var height= $this.state.charHeight === 0 ?  window.innerHeight: $this.state.charHeight;
   camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
   
-  camera.position.set(x, y+0.05, z);
+  camera.position.set(x, y+0.08, z);
   
   
   // Update the camera's projection matrix to apply changes
@@ -645,7 +645,7 @@ todo
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
 
-              object1.scale.set(0.02, 0.0119, 0.0119);
+              object1.scale.set(0.03, 0.0119, 0.0119);
               object1.position.y -= 0.41
               object1.position.x = 0
               object1.position.z = 0
