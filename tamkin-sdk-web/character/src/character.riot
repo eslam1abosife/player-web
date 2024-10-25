@@ -495,6 +495,8 @@ todo
         function getAdAnimate(text, speed) {
 
           let arr;
+                                                       console.log("Running")
+
           const load = new GLTFLoader();
           var loader = new FBXLoader();
 
@@ -525,6 +527,7 @@ todo
                   mixer = window.mixer;
                   action = window.action;
                   gltf.animations.forEach((clip) => {
+                   window.state_animation = "Running"
 
                     if (action && action.isRunning()) {
                       window.state_animation = "Running"
@@ -550,7 +553,8 @@ todo
                     action.loop = THREE.LoopOnce; // Ensure the animation only plays once
                     action.time = 0;
                     action.stop();
-
+                                       
+                                        
                     mixer.addEventListener('finished', function onFinished(e) {
                       if (e.action === action) {
                         // Remove the event listener to prevent it from being called multiple times
