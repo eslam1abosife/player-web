@@ -38,7 +38,6 @@
         import { Keyboard } from './libs/jquery.keyboard.js';
         import 'jquery-ui/ui/widgets/draggable';
         import 'jquery-ui/ui/position';
-        //import './libs/jquery.ui.touch-punch.min.js';
         import './libs/jquery.ui.touch-punch.js';
 
         const componentElement = document.querySelector('tamkin-player-sdk');
@@ -75,9 +74,9 @@
                     if (!window.attachedPlayerListeners)
                         attachPlayerListeners();
                     backupJQHandlers();
-                    hideLoaders();
-                    // $("#loader").show();
-                    // $("#loader-hand").show();
+                    // hideLoaders();
+                    $("#loader").show();
+                    $("#loader-hand").show();
                     // var loadingTime = 6000;
                     $(".tp-hero-talk").delay(300).fadeOut();
                     $('#player-card').addClass('player-active');
@@ -86,22 +85,33 @@
                     $("#loader-get-translation").hide();
                     $(".tp-hero-talk-text").removeClass('active');
 
-                    localStorage.setItem('tamkinPlayerOpen', 1)
-                    if (!window.characterInitialized) {
-                        window.characterInitialized = true
-                        let c;
-                        // init(dynamicId, function (loadedCharacter) {
-                        //     animate();
-                        //     const allClothesNames = getClothesNames(loadedCharacter);
-                        //     console.log(allClothesNames);
-                        //     toggleClothesVisibility();
+                    localStorage.setItem('tamkinPlayerOpen', 1);
 
-                        // });
-                        // console.log(c);
+                    if (window.loaChar) {
+                        let charLoaded;
+                        Object.defineProperty(window, 'loaChar', {
+                            get() {
+                                return charLoaded;
+                            },
+                            set(newValue) {
+                                console.log(`charLoaded changed from ${charLoaded} to ${newValue}`);
+                                charLoaded = newValue;
+                                if (charLoaded) {
+                                    hideLoaders();
+                                } else {
+                                    // hideLoaders();
+                                }
+                            }
+                        });
                     } else {
-                        hideLoaders();
-
+                        hideLoaders()
                     }
+
+                    // if (!window.characterInitialized) {
+                    //     window.characterInitialized = true
+                    // } else {
+                    //     hideLoaders();
+                    // }
 
                     // fire event when player is opened
                     const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
@@ -669,9 +679,7 @@
                                                         }
                                                     }
                                                 });
-                                            // $(".btns-action .btn-change-speed").show()
-                                            // $(".btns-action .btn-tutorial").show()
-                                            // $(".btns-action .btn-settings").show()
+
                                         }
                                     }
                                 });

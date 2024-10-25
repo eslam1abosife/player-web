@@ -69,7 +69,7 @@
                 features: [],
             },
             sendStatus(fauture, enable) {
-                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDictionary', {
+                fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -95,6 +95,9 @@
                 // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
+                if (feature.activeState == 1 || feature.activeState == 0) {
+                    sendStatus(feature.id, feature.activeState == 1 ? true : false)
+                }
                 switch (feature.id) {
                     case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
