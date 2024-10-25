@@ -584,6 +584,7 @@
                     return $('body').hasClass('player-actived');
                     // return $('#player-card').hasClass('player-active');
                 }
+                let state_animationValue;
                 function handleTextClick(e) {
                     e.stopPropagation();
                     // e.stopImmediatePropagation();
@@ -615,7 +616,30 @@
                                     // $el.off('click')
                                     showActionTooltip($el, $elPosition);
                                 }
-                                window.getAdAnimate($el.text(), speedCaracter)
+                                window.getAdAnimate($el.text(), speedCaracter);
+
+
+                                Object.defineProperty(window, 'state_animation', {
+                                    get() {
+                                        return state_animationValue;
+                                    },
+                                    set(newValue) {
+                                        console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
+                                        state_animationValue = newValue;
+                                        if (state_animationValue === "Running") {
+                                            changePlayIcon(false);
+                                            $("#loader-get-translation").fadeOut();
+                                            $("#player-card .talk-content .btns-action").css("padding", '12px')
+                                            $(".btns-action .menu-link").show()
+                                        }
+                                        if (state_animationValue === "Finished") {
+                                            changePlayIcon(true, true);
+                                        }
+                                    }
+                                });
+
+                                // Now whenever you set or get window.state_animation, it will trigger the setter or getter
+                                console.log(window.state_animation);
                             }
                         } else {
                             handleNonTextClick(e)
@@ -696,16 +720,6 @@
                 function changePlayIcon(play, finished = false) {
 
                     $(".btn-play").addClass('translating');
-
-                    // var image = $(".btn-play img");
-                    // if (!playImageSrc.initial.length)
-
-                    // playImageSrc.initial = image.attr("src");
-                    //playImageSrc.new = (playImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/pause.svg" : playImageSrc.initial;
-                    // playImageSrc.new = "https://tamkin.app/assets/tamkin_website/img/player/pause.svg"
-
-                    // image.attr("src", playImageSrc.new);
-
                     // rate
                     rateable(false)
                     // simulate translation ended
@@ -987,23 +1001,23 @@
                     });
 
                 });
+                let paused = false;
                 $(".btn-play").on('click', function () {
-                    if (mixer && action && action.isRunning()) {
-                        if (play == true) {
-
-                            mixer.timeScale = 0;
-                            play = false;
+                    // if (mixer && action && action.isRunning()) {
+                    if (state_animationValue === "Running") {
+                        if (!paused) {
+                            window.changeSpeed(0)
+                            paused = true
                             changePlayIcon(true);
                         }
                         else {
-                            mixer.timeScale = 1;
-                            play = true;
+                            window.changeSpeed(1)
+                            paused = false
                             changePlayIcon(false);
-
                         }
                     }
-
                 });
+
                 const textureLoader = new THREE.TextureLoader();
 
                 var scene, camera, renderer, character;
