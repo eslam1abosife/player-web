@@ -96,7 +96,7 @@
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
                 if (feature.activeState == 1 || feature.activeState == 0) {
-                    sendStatus(feature.id, feature.activeState == 1 ? true : false)
+                    this.sendStatus(feature.id, feature.activeState)
                 }
                 switch (feature.id) {
                     case 'acc-addons-main-menu-dyslexia':

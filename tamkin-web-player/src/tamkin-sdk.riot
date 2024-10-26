@@ -447,26 +447,14 @@
                 }
 
                 function closePlayer() {
-                    if (action && action.isRunning()) {
-                        action.stop();
-                    }
-
-                    if (mixer) {
-                        mixer.stopAllAction();
-                    }
-
+                    window.changeSpeed(0)
                     changePlayIcon(true);
-
-
-
                     restoreJQHandlers();
                     var initialKB = $('.ui-keyboard').data('keyboard');
                     if (initialKB != undefined) {
                         initialKB.close(initialKB.options.autoAccept);
                     }
                     window.keyboardable = false;
-
-
                     $(".tp-hero-talk").fadeIn();
                     // hide the player
                     $('#player-card').removeClass('player-active');
@@ -500,7 +488,6 @@
                 window.closePlayer = closePlayer;
                 function playerCardActive() {
                     return $('body').hasClass('player-actived');
-                    // return $('#player-card').hasClass('player-active');
                 }
                 let state_animationValue;
                 function handleTextClick(e) {
@@ -520,10 +507,6 @@
                                 $("#player-card .talk-content .btns-action").css("padding", '25px')
                                 // show loader while sending ajax to get translation animation
                                 $("#loader-get-translation").show();
-                                //   setTimeout(() => {
-                                //       $("#loader-get-translation").fadeOut();
-                                //       changePlayIcon(false);    
-                                //   }, 3000);
 
                                 if ($el.is('a, button') || $el.closest('a, button').length) {
                                     var $elPosition = $el;
@@ -648,27 +631,8 @@
                     });
                 }
                 // pause and resume translation
-                // var playingImageSrc = { initial: "", new: "" };
                 $(".btn-play").on('click', function () {
-
                     closeOpenCards();
-
-                    // if ($(this).hasClass('translating')) {
-                    //     console.log("click play");
-
-                    //     $("#init_icon").css('display', 'none')
-                    //     $("#play_icon").toggle()
-                    //     $("#pause_icon").toggle()
-                    // $("#play_icon").css('display', 'block')
-
-                    // var image = $(".btn-play img");
-                    // if (!playingImageSrc.initial.length)
-                    //     playingImageSrc.initial = image.attr("src");
-                    // playingImageSrc.new = (playingImageSrc.initial === image.attr("src")) ? "https://tamkin.app/assets/tamkin_website/img/player/play.svg" : playingImageSrc.initial;
-                    // image.attr("src", playingImageSrc.new);
-                    // }
-
-
                 });
                 function handleNonTextClick(e) {
                     var $el = $(e.target);
@@ -808,17 +772,12 @@
                                 if ($(e.relatedTarget).closest($el.parent()).length) {
                                     $el.parent().trigger('mouseenter');
                                 }
-                                // extra action for mtp dialog
-                                // if ($el.is('a, button') || $el.closest('a, button').length) {
                                 restoreHref($el)
-                                // }
                             }
 
                         }
                     });
 
-                    // $(nonTextSelector).on('click', handleNonTextClick);
-                    // $('body').on('click', '.non-translatable-tamkin', handleNonTextClick);
                     $('body').on('click', handleNonTextClick);
 
                     // Hide action tooltip on document click
@@ -827,22 +786,6 @@
                             $('.action-tooltip').remove();
                         }
                     });
-
-                    // made the red cursor the default cursor over the body
-                    // and make it grean if hover over text-selector
-                    // $(nonTextSelector).on('mouseenter', function (e) {
-                    //     if (outsidePlayer($(e.target)) && playerCardActive()) {
-                    //         e.stopPropagation();
-                    //         removeHoverClasses();
-                    //         $(e.target).addClass('non-translatable-tamkin');
-                    //     }
-                    // });
-                    // $(nonTextSelector).on('mouseleave', function (e) {
-                    //     if (outsidePlayer($(e.target)) && playerCardActive()) {
-                    //         e.stopPropagation();
-                    //         $(e.target).removeClass('non-translatable-tamkin');
-                    //     }
-                    // });
 
                 }
 
