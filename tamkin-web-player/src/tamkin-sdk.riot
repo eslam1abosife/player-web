@@ -64,7 +64,6 @@
                 const soundeffectinplayer = localStorage.getItem("enableSoundEffectInPlayer");
                 const audio = new Audio(sound);
                 function initiatePlayer() {
-                    // window.adjustCameraBasedOnCharacter(1, 2, 0, 1, 2)
                     $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").hide();
                     $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2").hide();
                     $("#tamkinPlayerApp .accessibility-icon-container .tp-accessibility3").hide();
@@ -74,7 +73,6 @@
                     if (!window.attachedPlayerListeners)
                         attachPlayerListeners();
                     backupJQHandlers();
-                    // hideLoaders();
                     $("#loader").show();
                     $("#loader-hand").show();
                     // var loadingTime = 6000;
@@ -87,20 +85,25 @@
 
                     localStorage.setItem('tamkinPlayerOpen', 1);
 
-                    if (window.loaChar) {
-                        if (window.loaChar == 1) {
-                            hideLoaders()
-                        }
+                    if (!window.hasOwnProperty('loaChar') && window.loaChar != 1) {
+                        let loaCharValue;
+                        Object.defineProperty(window, 'loaChar', {
+                            get() {
+                                return loaCharValue;
+                            },
+                            set(newValue) {
+                                console.log(`state_animation changed from ${loaCharValue} to ${newValue}`);
+                                loaCharValue = newValue;
+                                if (loaCharValue === 1) {
+                                    hideLoaders();
+                                }
+                            }
+                        });
                     } else {
-                        hideLoaders()
+                        setTimeout(() => {
+                            hideLoaders();
+                        }, 1000);
                     }
-
-                    // if (!window.characterInitialized) {
-                    //     window.characterInitialized = true
-                    // } else {
-                    //     hideLoaders();
-                    // }
-
                     // fire event when player is opened
                     const tamkinPlayerStateChangedEvent = new CustomEvent('tamkinPlayerStateChanged', {
                         detail: { state: 1 }
@@ -108,6 +111,7 @@
                     document.dispatchEvent(tamkinPlayerStateChangedEvent);
                 }
                 window.initiatePlayer = initiatePlayer;
+
 
                 $(".tp-hero-talk").on("click", function (event) {
                     initiatePlayer();
@@ -205,91 +209,7 @@
                     $('#tutorial-menu').addClass('active');
                 });
 
-                // Show the tutorial card at the given index
-                // const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
-                // function getAdAnimate(text) {
-                //     let arr;
-                //     const load = new GLTFLoader();
-                //     var loader = new FBXLoader();
 
-                //     fetch(animationJSONPath, {
-                //         method: 'POST',
-                //         headers: {
-                //             'Content-Type': 'application/json',
-                //             'Accept': '*/*'
-                //         },
-                //         body: JSON.stringify({
-                //             "text": text,
-                //             "lang": localStorage.getItem("player_lang")
-                //         })
-                //     }
-
-                //     )
-                //         .then(response => response.json())
-                //         .then(animationData => {
-
-                //             arr = animationData.data;
-                //             arr.map((animation) => {
-                //                 load.load('https://api.tamkin.app/' + animation, (gltf) => {
-
-                //                     // Animation setup
-
-                //                     //if (gltf.animations && gltf.animations.length) {
-
-                //                     gltf.animations.forEach((clip) => {
-
-                //                         if (action && action.isRunning()) {
-                //                             action.stop();
-                //                             mixer.uncacheRoot(clip);
-                //                         }
-
-                //                         mixer.stopAllAction();
-
-                //                         action = mixer.clipAction(clip);
-
-                //                         //newAction.reset().fadeIn(duration).play();
-                //                         action.timeScale = speedCaracter;
-                //                         action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-                //                         action.time = 0;
-                //                         action.stop();
-
-
-                //                         //action.clampWhenFinished = true; // Optional: clamp the animation's ending state
-                //                         mixer.addEventListener('finished', function onFinished(e) {
-                //                             if (e.action === action) {
-
-                //                                 mixer.removeEventListener('finished', onFinished);
-
-                //                                 // When the animation finishes, possibly resume the principal animation
-                //                                 crossfade(action, Init_action, 0)
-                //                                 //Init_action.reset().play();
-                //                                 console.log("this anim finished")
-                //                                 changePlayIcon(true, true);
-                //                             }
-                //                         });
-
-                //                         setTimeout(() => {
-
-                //                             changePlayIcon(false);
-                //                             $("#loader-get-translation").fadeOut();
-                //                             $("#player-card .talk-content .btns-action").css("padding", '12px')
-                //                             $(".btns-action .menu-link").show()
-
-                //                         }, 500);
-                //                         action.reset().play().clampWhenFinished = true;
-
-
-                //                     });
-                //                     //}
-                //                 }, undefined, (error) => {
-                //                     console.error('An error happened while loading the model:', error);
-                //                 });
-                //             });
-                //             // Process the loaded animation data
-
-                //         })
-
-                // }
 
 
                 $("#icon-close-rate").on("click", function () {
@@ -1046,6 +966,7 @@
                     });
 
                 });
+
                 let paused = false;
                 $(".btn-play").on('click', function () {
                     if (state_animationValue === "Running") {
@@ -1062,272 +983,6 @@
                     }
                 });
 
-                const textureLoader = new THREE.TextureLoader();
-
-                var scene, camera, renderer, character;
-                var i = 0;
-                var clock, mixer, actions = {}, activeAction;
-                let Character;
-                // animate();
-
-                function handleLoadedAnimations(animationData, mixer) {
-                    // Create an AnimationMixer to manage the animations
-                    console.log(animationData);
-                    // Create AnimationActions for each animation clip
-                    const animations = [];
-                    for (const clipData of animationData) {
-                        const clip = THREE.AnimationClip.parse(clipData);
-                        const action = mixer.clipAction(clip);
-                        animations.push(action);
-                    }
-
-                    // Add animations to the mixer and play them
-                    animations.forEach(action => {
-                        action.play();
-                    });
-                }
-
-
-                function init(idContainner, callback) {
-                    var element = document.getElementById("player-card");
-                    var container = document.getElementById(idContainner);
-                    var width = 500;
-                    var height = 500;
-
-                    if (element) {
-                        var rect = element.getBoundingClientRect();
-                        width = rect.width;
-                        height = rect.height;
-
-                    }
-
-                    scene = new THREE.Scene();
-                    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-                    renderer.setSize(width, height);
-                    renderer.shadowMap.enabled = true;
-
-                    //$this.root.appendChild(renderer.domElement);
-
-                    container.appendChild(renderer.domElement);
-
-
-                    //renderer.setClearColor(0x000022, 0);
-                    clock = new THREE.Clock();
-                    //scene.fog = new THREE.Fog( 0xa0a0a0, 10, 50 );
-
-                    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x8d8d8d, 3);
-                    hemiLight.position.set(0, 20, 0);
-                    scene.add(hemiLight);
-                    const dirLight = new THREE.DirectionalLight(0xffffff, 1);
-                    dirLight.position.set(3, 10, 10);
-                    dirLight.castShadow = true;
-                    dirLight.shadow.camera.top = 2;
-                    dirLight.shadow.camera.bottom = - 2;
-                    dirLight.shadow.camera.left = - 2;
-                    dirLight.shadow.camera.right = 2;
-                    dirLight.shadow.camera.near = 0.1;
-                    dirLight.shadow.camera.far = 40;
-                    scene.add(dirLight);
-                    let c;
-                    loadCharacter(rigNewOutfit, function (loadedCharacter) {
-
-                        callback(loadedCharacter);
-                    });
-
-
-                    var light = new THREE.AmbientLight(0xffffff);
-                    scene.add(light);
-
-
-                    // camera
-                    camera = new THREE.PerspectiveCamera(50, (width / height), 0.1, 10);
-                    camera.position.set(0, 1, 2);
-                    camera.zoom = 1.5;
-                    camera.updateProjectionMatrix();
-                    const controls = new OrbitControls(camera, renderer.domElement);
-                    controls.enablePan = false;
-                    controls.enableZoom = false;
-                    controls.target.set(0, 1, 0);
-                    controls.enabled = false;
-                    controls.update();
-
-
-                    // Load the character model first
-                    return (c);
-
-                }
-
-                function recursiveTraversal(object, callback) {
-                    callback(object);
-
-                    if (object.children && object.children.length > 0) {
-                        for (const child of object.children) {
-                            recursiveTraversal(child, callback);
-                        }
-                    }
-                }
-
-
-                function hideElementTemporarily(duration) {
-                    const element = document.getElementById(idContainner);
-                    // Add the class to hide the element
-                    element.classList.add('hidden');
-
-                    // Remove the class after 'duration' milliseconds
-                    setTimeout(() => {
-                        element.classList.remove('hidden');
-                    }, duration);
-                }
-
-                // Example usage: Hide #myElement for 5 seconds
-                function loadCharacter(url, callback) {
-                    var loader = new FBXLoader();
-                    var lad = new GLTFLoader();
-                    var shirtT;
-                    var obj;
-                    const workerScript = `
-                                self.addEventListener('message', e => {
-                                    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
-                                    // Example: Directly send back the received URLs or modify as needed
-                                    self.postMessage(urlsToFetch);
-                                    // Add any fetching or processing logic here
-                                });
-                                `;
-                    const blob = new Blob([workerScript], { type: 'application/javascript' });
-                    const workerUrl = URL.createObjectURL(blob);
-
-                    const worker = new Worker(workerUrl);
-
-                    worker.onmessage = function (e) {
-                        console.log("ttttttttttt");
-
-                        const objectURL = e.data; // URLs fetched or determined by the worker
-                        loader.load(objectURL, function (object1) {
-                            //let object1 =  obj.scene;
-                            obj = object1
-                            character = object1;
-                            console.log(character);
-                            object1.scale.set(0.01, 0.01, 0.01);
-                            object1.position.y -= 0.41
-                            object1.name = 'Fares';
-                            object1.userData.name = "Fares";
-
-
-                            mixer = new THREE.AnimationMixer(object1);
-
-                            console.log("mixer", mixer);
-
-                            scene.add(object1);
-                            // console.log(scene.children);
-                            // console.log(object1);
-                            scene.traverse(function (node) {
-                                if (node.material && node.material.map) {
-                                    const texture = node.material.map;
-
-                                    console.log(texture)
-                                }
-                            });
-
-
-
-                            hideLoaders();
-                            firstanimation();
-                            document.getElementById('buttons').style.display = 'block';
-                            URL.revokeObjectURL(workerUrl);
-                            console.log(obj)
-                            if (callback) {
-                                callback(obj); // Invoke the callback with the loaded object
-                            }
-
-
-
-
-
-                        });
-
-                    }
-                    worker.postMessage(fares_rigging);
-
-                }
-
-                function crossfade(actionFrom, actionTo, duration) {
-                    console.log(actionFrom);
-                    // Start fading out the current action
-                    //actionFrom.fadeOut(duration);
-                    actionFrom.crossFadeTo(actionTo, duration, true);
-                    // Ensure the action to fade in starts from the beginning
-                    actionTo.reset();
-
-                    // Start fading in the new action
-                    actionTo.fadeIn(duration);
-
-                    // Start playing the new action
-                    actionTo.play();
-                }
-
-                function setActiveAction(name) {
-                    var action = actions[name];
-
-                    action.play();
-
-
-                    activeAction = action;
-                }
-
-                function firstanimation() {
-                    const load = new FBXLoader();
-                    load.load(pose_animation, (gltf) => {
-
-                        // Animation setup
-
-                        //if (gltf.animations && gltf.animations.length) {
-                        /*  if (Init_action && Init_action.isRunning())
-                        {
-                             
-                            action.stop();
-                
-                            mixer.uncacheRoot(clip);
-                                
-                        }*/
-
-                        Init_action = mixer.clipAction(gltf.animations[0]).play();
-
-                    });
-                }
-                function getClothesNames(character) {
-                    let clothesNames = [];
-
-                    character.traverse(function (child) {
-                        // Here, you might want to include some logic to determine whether the child is considered 'clothes'
-                        // This could be based on naming conventions, specific object properties, or layers
-                        console.log(child)
-                        if (child.isMesh) {
-                            clothesNames.push(child.name);
-                        }
-                    });
-
-
-                    return clothesNames;
-                }
-
-                function toggleClothesVisibility() {
-                    character.traverse((child) => {
-                        if (child.isMesh && child.name.toLowerCase().includes("CLOTHES")) {
-
-                            child.visible = !child.visible;
-                        }
-                    });
-                }
-
-
-                function animate() {
-                    requestAnimationFrame(animate);
-
-                    var delta = clock.getDelta();
-                    if (mixer) mixer.update(delta);
-
-                    renderer.render(scene, camera);
-                }
             },
             onUpdated() {
             },
