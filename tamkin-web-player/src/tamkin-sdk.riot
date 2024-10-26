@@ -88,21 +88,9 @@
                     localStorage.setItem('tamkinPlayerOpen', 1);
 
                     if (window.loaChar) {
-                        let charLoaded;
-                        Object.defineProperty(window, 'loaChar', {
-                            get() {
-                                return charLoaded;
-                            },
-                            set(newValue) {
-                                console.log(`charLoaded changed from ${charLoaded} to ${newValue}`);
-                                charLoaded = newValue;
-                                if (charLoaded) {
-                                    hideLoaders();
-                                } else {
-                                    // hideLoaders();
-                                }
-                            }
-                        });
+                        if (window.loaChar == 1) {
+                            hideLoaders()
+                        }
                     } else {
                         hideLoaders()
                     }
@@ -634,7 +622,7 @@
                                         return state_animationValue;
                                     },
                                     set(newValue) {
-                                        console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
+                                        // console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
                                         state_animationValue = newValue;
                                         if (state_animationValue === "Running") {
                                             changePlayIcon(false);
@@ -669,6 +657,17 @@
                                         if (state_animationValue === "Finished") {
                                             changePlayIcon(true, true);
                                             $(".btns-action .menu-link")
+                                                .stop(true, true) // Stop any ongoing animations and clear the queue
+                                                .css({ opacity: 0, transform: "scale(0.8)" }) // Reset to initial values
+                                                .hide();
+
+                                            // document.querySelector('.btns-action .menu-link.btn-play').style.opacity = '0'
+                                            // document.querySelector('.btns-action .menu-link.btn-play').style.transform = 'scale(0.8)'
+                                            // document.querySelector('.btns-action .menu-link.btn-change-speed').style.opacity = 0
+                                            // document.querySelector('.btns-action .menu-link.btn-change-speed').style.transform = 'scale(0.8)'
+
+
+                                            $(".btns-action .menu-link")
                                                 .css({ opacity: 0, transform: "scale(0.8)" })
                                                 .show()
                                                 .animate({ opacity: 1 }, {
@@ -684,7 +683,7 @@
                                     }
                                 });
 
-                                // Now whenever you set or get window.state_animation, it will trigger the setter or getter
+
                                 console.log(window.state_animation);
                             }
                         } else {
