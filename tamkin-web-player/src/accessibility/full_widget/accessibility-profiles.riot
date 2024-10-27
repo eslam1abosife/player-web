@@ -16,8 +16,9 @@
     </div>
     <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mx-2 mt-2" data-bs-parent="#tp-accordion">
         <div class="d-flex flex-wrap">
-            <div each="{profile in state.profiles }" class="col-6 profile-item {profile.active ? 'active' : ''}"
-                id="profile-{profile.name}" onclick="{() => activateProfile(profile)}">
+            <div each="{profile in state.profiles }" key="{profile.name}"
+                class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}"
+                onclick="{(e) => activateProfile(e,profile)}">
                 <div class="rounded-4 p-2 d-flex align-items-center">
                     <div class="rounded-circle bg-white"> <!-- tp-icon -->
                         <img class="imggray" width="40" src="{loadFile(profile.image)}" alt="{profile.title}">
@@ -165,7 +166,30 @@
             loadFile(path) {
                 return 'https://tamkin.app' + path;
             },
-            activateProfile(selectedProfile) {
+            sendStatus(fauture, enable) {
+                fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        fauture: fauture,
+                        enable: enable
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+            },
+            activateProfile(e, selectedProfile) {
                 // deactivate others first if clicking a not active profile
                 if (!selectedProfile.active)
                     this.state.profiles.map(profile => profile.active = false);
@@ -174,10 +198,10 @@
 
                 // reset all first
                 this.triggerEvent('resetAccessibility');
-
                 // // the same function of accessibility-controls.riot of reset
                 if (selectedProfile.active) {
-
+                    // console.log("selected", selectedProfile.name);
+                    // this.sendStatus(selectedProfile.name, selectedProfile.active ? 1 : 0)
                     selectedProfile.features.forEach(feature => {
                         // trigger click feature.actiedState times
                         for (let i = 1; i <= feature.activeState; i++) {
@@ -185,6 +209,8 @@
                         }
                     })
                 }
+
+                this.sendStatus(selectedProfile.name, selectedProfile.active ? 1 : 0)
                 this.update()
             }
         }

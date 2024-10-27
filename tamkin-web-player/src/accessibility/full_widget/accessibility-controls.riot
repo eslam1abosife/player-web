@@ -494,6 +494,7 @@
 
                                 if (feature) {
                                     feature.activeState = 0;
+                                    this.sendStatus(feature.id, feature.activeState)
                                 }
                                 this.update();
                             }

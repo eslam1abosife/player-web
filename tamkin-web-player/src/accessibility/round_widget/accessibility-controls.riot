@@ -114,10 +114,36 @@
                     audio.play();
                 }
             },
+            sendStatus(fauture, enable) {
+                fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        fauture: fauture,
+                        enable: enable
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+            },
             handleFeature(e, feature) {
                 // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
                 feature.activeState = (feature.activeState + 1) % feature.states.length
                 let activeStateData = feature.states[feature.activeState]
+                if (feature.activeState == 1 || feature.activeState == 0) {
+                    this.sendStatus(feature.id, feature.activeState)
+                }
                 switch (feature.id) {
                     case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
@@ -490,6 +516,7 @@
 
                                 if (feature) {
                                     feature.activeState = 0;
+                                    this.sendStatus(feature.id, feature.activeState)
                                 }
                                 this.update();
                             }
