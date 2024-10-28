@@ -179,31 +179,35 @@
                         return `top: calc(var(--tp-accessibility4-top) - var(--tp-accessibility4-icon-height) - 24px);`;
                     }
                 },
+                sendStatus(fauture, enable) {
+                    fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            fauture: fauture,
+                            enable: enable
+                        })
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                        })
+                        .catch(error => {
+                            console.error('Fetch error:', error);
+                        });
+                },
 
                 activeLang() {
                     let activeLang = this.state.filteredLanguages.find(lang => lang.active);
                     return activeLang ?? this.state.defaultLang
                 },
                 onBeforeMount(props, state) {
-                    // console.log(" props.mainlanguages", props.mainlanguages);
-
-
-                    // console.log("props", props.languages);
-
-                    // fetch('https://tamkin.app/api/method/tamkin_website.api.getAccessibilityData')
-                    //     .then(response => {
-                    //         if (!response.ok)
-                    //             throw new Error(`HTTP error! Status: ${response.status}`);
-                    //         return response.json();
-                    //     })
-                    //     .then(data => {
-                    // this.update({
-                    //     languages: props.mainlanguages,
-                    //     filteredLanguages: props.mainlanguages,
-                    // });
-                    // })
-                    // .catch(error => { });
-
                 },
                 onMounted(props, state) {
                     this.state.languages = this.props.mainlanguages
@@ -302,6 +306,7 @@
                     return 'https://tamkin.app' + path;
                 },
                 changeLanguage(e, lang) {
+                    this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
                     var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
                     if (selectBox && selectBox.value != lang.language_code) {
                         // trigger google change translate the website

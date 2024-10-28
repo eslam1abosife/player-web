@@ -117,23 +117,28 @@
 
                 <div class="settings-card animated" id="settings-card-id" style="display: none;">
                     <div class="settings-item" id="set-contrast" if="{state.enableContrast}">
-                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerContrastIconInit)}>
+                        <div class="icon">
+                            <img style="{applyFilters()}" src={loadFile(state.playerContrastIconInit)}>
                         </div>
                         Contrast
                     </div>
                     <div class="settings-item" id="set-background" if="{state.enableBackground}">
-                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerBackgroundIcon)}>
+                        <div class="icon">
+                            <img style="{applyFilters()}" src={loadFile(state.playerBackgroundIcon)}>
                         </div>
                         View
                     </div>
                     <div class="settings-item" id="set-position" if="{state.enablePosition}">
-                        <div class="icon"><img style="{applyFilters()}" src={loadFile(state.playerModeIconLeft)}></div>
+                        <div class="icon">
+                            <img style="{applyFilters()}" src={loadFile(state.playerModeIconLeft)}>
+                        </div>
                         Position
                     </div>
                     <div class="settings-item" id="set-keyboard" if="{state.enableKeyboard}">
                         <input type="text" style="display: none;" id="tamkinInitialKb">
-                        <div class="icon"><img style="{applyFilters()}"
-                                src={loadFile(state.player_settings?.keyboard_icon)}></div>
+                        <div class="icon">
+                            <img style="{applyFilters()}" src={loadFile(state.player_settings?.keyboard_icon)}>
+                        </div>
                         Keyboard
                     </div>
 
@@ -573,14 +578,14 @@
                         })
                         const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
-                        this.update({
-                            playerModeIconRight: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'right').icon
-                        });
-                        this.update({
-                            playerModeIconLeft: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'left').icon
-                        });
+
+                        this.state.playerModeIconRight = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'right').icon
+
+
+                        this.state.playerModeIconLeft = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'left').icon
+
 
                         if (playerMode === 'hide') {
                             this.update({ enablePlayer: false })
@@ -613,22 +618,20 @@
                         }
 
                         // set player Background 
-                        this.update({
-                            enableBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').active == 1 ? true : false
-                        })
-                        this.update({
-                            playerBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').value,
-                            playerBackgroundIcon: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                        this.state.enableBackground = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').active == 1 ? true : false
+
+                        this.state.playerBackground = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').value,
+                            this.state.playerBackgroundIcon = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
                                 .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').icon
-                        })
+
 
                         // set player contrast 
-                        this.update({
-                            enableContrast: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').active == 1 ? true : false
-                        })
+
+                        this.state.enableContrast = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').active == 1 ? true : false
+                        this.update()
                         this.state.playerContrast = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').value;
                         this.state.playerContrastIconInit = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
@@ -636,10 +639,10 @@
                         this.state.playerContrastIconReplaced = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.value !== this.state.playerContrast).icon;
 
-                        this.update({
-                            enableKeyboard: data.data.features.find(feature => feature.name === "deaf-customize-sign-language-player-keyboard")?.features
-                                .find(el => el.name == "deaf-customize-sign-language-player-keyboard-sign-language-keyboard").active == 1 ? true : false
-                        })
+
+                        this.state.enableKeyboard = data.data.features.find(feature => feature.name === "deaf-customize-sign-language-player-keyboard")?.features
+                            .find(el => el.name == "deaf-customize-sign-language-player-keyboard-sign-language-keyboard").active == 1 ? true : false
+
 
 
                         const getPlayerLang = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-language')?.features

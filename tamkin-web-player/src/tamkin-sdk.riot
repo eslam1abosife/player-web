@@ -57,6 +57,7 @@
                 // Generate a unique ID for each component instance before it mounts
                 this.state.dynamicId = `element-${Date.now()}--${Math.random().toString(36).substr(2, 9)}`;
             },
+
             onMounted(state, props) {
                 play = true;
                 var $this = this;
@@ -111,8 +112,6 @@
                     document.dispatchEvent(tamkinPlayerStateChangedEvent);
                 }
                 window.initiatePlayer = initiatePlayer;
-
-
                 $(".tp-hero-talk").on("click", function (event) {
                     initiatePlayer();
                     if (event.originalEvent) {
@@ -135,7 +134,6 @@
                     $('body').delay(3000).addClass('player-actived');
                 }
                 $("#icon-close-main").on("click", closePlayer);
-
                 $(".btn-tutorial").on("click", handleBtnTutorial);
                 $(".btn-settings").on("click", handleBtnSettings);
                 var tutImageSrc = { initial: "", new: "" };
@@ -179,39 +177,25 @@
                 });
 
                 $("#icon-close-about").on("click", function () {
-                    // $(".talk-content").show();
                     $("#about-content").hide();
                 });
                 $("#tutorial").on("click", function () {
-                    // $(".talk-content").hide();
                     $("#tutorial-content").show();
                 });
-
                 $(".check-rate .item").on("click", function () {
                     $(".rate-translate .btn-bg").addClass("btn-confirm");
                 });
                 $("#confirm-rate").on("click", function () {
                     $("#loader-finish-rate").show();
                     $("#finish-rate").show();
-
                     $("#loader-finish-rate").show().delay(3000).fadeOut();
                     $("#finish-rate").show().delay(6000).fadeOut();
-
                     $("#rate-translate-content").hide();
-                    // $("#finish-rate").toggle();
-                    // $(".talk-content").show();
-
                 });
-
 
                 $("#btn-tutorial-menu").on("click", function () {
-                    // $(".talk-content").toggle();
                     $('#tutorial-menu').addClass('active');
                 });
-
-
-
-
                 $("#icon-close-rate").on("click", function () {
                     $(this).closest('#rate-translate-content').hide();
                 });
@@ -219,10 +203,66 @@
                     $(this).closest('#tutorial-content').hide();
                     $('#tutorial-menu').removeClass('active');
                 });
+                function sendStatus(fauture, enable, value) {
+                    fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            fauture: fauture,
+                            enable: enable,
+                            value: value
+                        })
+                    })
+                        .then(response => {
+                            if (!response.ok) {
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                        })
+                        .catch(error => {
+                            console.error('Fetch error:', error);
+                        });
+                }
 
+                // start button position 
+                var contrastImageSrc = { initial: `https://tamkin.app${this.props.playerContrastIconInit}`, new: `https://tamkin.app${this.props.playerContrastIconReplaced}` };
+                $("#set-contrast").on("click", function () {
+                    $("#player-card").css('background-color', '')
+                    $('.talk-content .btns-action:first').css('background-color', '');
+                    $("#player-card").toggleClass("contrast-style");
 
+                    if ($("#player-card").hasClass("contrast-style")) {
+                        localStorage.setItem('playerContrast', 'dark')
+                    } else {
+                        localStorage.setItem('playerContrast', 'light')
+                    }
+                    var image = $('#set-contrast img');
+                    var currentSrc = image.attr("src");
+                    if (currentSrc === contrastImageSrc.initial) {
+                        image.attr("src", contrastImageSrc.new);
+                    } else {
+                        image.attr("src", contrastImageSrc.initial);
+                    }
+                    clickCountBackground--;
+                    $('#set-background').trigger('click')
+                    if ($("#player-card").hasClass("contrast-style")) {
+                        sendStatus('deaf-customize-sign-language-player-contrast-sign-language-contrast', 1, 'dark')
+                    } else {
+                        sendStatus('deaf-customize-sign-language-player-contrast-sign-language-contrast', 1, 'light')
+                    }
+                });
 
-
+                if (localStorage.getItem('playerContrast') && localStorage.getItem('playerContrast') == 'dark') {
+                    $("#player-card").addClass("contrast-style");
+                } else {
+                    if (this.props.playerContrast === 'dark') {
+                        $("#player-card").addClass("contrast-style");
+                    }
+                }
                 // start button background 
                 var clickCountBackground = 1;
                 var backgroundText, initialBackgroundText;
@@ -234,7 +274,6 @@
                         clickCountBackground = 1;
                     }
                     if (clickCountBackground === 1) {
-                        console.log("ok")
                         backgroundText = window.tmk_trans_background_100;
                         initialBackgroundText = window.tmk_trans_background_100;
                         trans = 1;
@@ -250,17 +289,39 @@
                     $('.change-background-card').text(backgroundText);
                     var computedColor = $('#player-card').css('background-color');
                     var rgbValues = computedColor.match(/\d+/g).slice(0, 3);
+
                     $('#player-card').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
 
                     if (clickCountBackground == 2 || clickCountBackground == 3) {
                         $('.talk-content .btns-action:first').css('background-color', 'rgba(' + rgbValues.join(', ') + ', ' + trans + ')');
                     }
                     if (clickCountBackground == 1) {
-                        $('.talk-content .btns-action:first').each(function () {
-                            this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
-                        });
+                        if ($('#player-card').hasClass("contrast-style")) {
+                            $('#player-card.contrast-style .talk-content .btns-action:first').each(function () {
+                                this.style.setProperty('background-color', '#333333', 'important');
+                            });
+                        } else {
+                            $('.talk-content .btns-action:first').each(function () {
+                                this.style.setProperty('background-color', 'rgba(231, 231, 231, 1)', 'important');
+                            });
+                        }
+
+                    }
+
+                    if (clickCountBackground == 1) {
+                        localStorage.setItem('playerBackground', 'option3')
+                        sendStatus('deaf-customize-sign-language-background-sign-language-background', 1, 'option3')
+                    }
+                    else if (clickCountBackground == 2) {
+                        localStorage.setItem('playerBackground', 'option2')
+                        sendStatus('deaf-customize-sign-language-background-sign-language-background', 1, 'option2')
+                    } else if (clickCountBackground == 3) {
+                        localStorage.setItem('playerBackground', 'option1')
+                        sendStatus('deaf-customize-sign-language-background-sign-language-background', 1, 'option1')
                     }
                 });
+
+
                 $('#set-background').hover(function () {
                     if (!$('.change-background-card').text().trim());
                     $('.change-background-card').text(initialBackgroundText);
@@ -270,51 +331,44 @@
                     // $('.change-background-card').text("");
                 });
 
-                if (this.props.playerBackground) {
-                    if (this.props.playerBackground === 'option1') {
+                if (localStorage.getItem('playerBackground')) {
+                    if (localStorage.getItem('playerBackground') === 'option1') {
+                        console.log("option1");
+
                         clickCountBackground = 2;
                         $('#set-background').trigger('click')
-                    } else if (this.props.playerBackground === 'option2') {
+                    } else if (localStorage.getItem('playerBackground') === 'option2') {
                         clickCountBackground = 1;
                         $('#set-background').trigger('click')
-                    } else if (this.props.playerBackground === 'option3') {
+                    } else if (localStorage.getItem('playerBackground') === 'option3') {
                         clickCountBackground = 0;
                         $('#set-background').trigger('click')
                     }
+                } else {
+                    if (this.props.playerBackground) {
+                        if (this.props.playerBackground === 'option1') {
+                            clickCountBackground = 2;
+                            $('#set-background').trigger('click')
+                        } else if (this.props.playerBackground === 'option2') {
+                            clickCountBackground = 1;
+                            $('#set-background').trigger('click')
+                        } else if (this.props.playerBackground === 'option3') {
+                            clickCountBackground = 0;
+                            $('#set-background').trigger('click')
+                        }
+                    }
                 }
+
 
 
                 // end button background 
-                var contrastImageSrc = { initial: `https://tamkin.app${this.props.playerContrastIconInit}`, new: `https://tamkin.app${this.props.playerContrastIconReplaced}` };
-                $("#set-contrast").on("click", function () {
-                    $("#player-card").toggleClass("contrast-style");
-                    var image = $('#set-contrast img');
-                    var currentSrc = image.attr("src");
-                    if (currentSrc === contrastImageSrc.initial) {
-                        image.attr("src", contrastImageSrc.new);
-                    } else {
-                        image.attr("src", contrastImageSrc.initial);
-                    }
-
-                    $("#player-card").css('background-color', '');
-                    $('.change-background-card').text(initialBackgroundText);
-                    clickCountBackground = 1
-                });
-
-
-
-                if (this.props.playerContrast === 'dark') {
-                    $("#player-card").toggleClass("contrast-style");
-                    $("#player-card").css('background-color', '');
-                    $('.change-background-card').text(initialBackgroundText);
-                    clickCountBackground = 1
-                }
-
                 $("#set-position").on("click", function () {
                     if ($("#player-card").hasClass("left")) {
                         localStorage.setItem("player_position", 'right');
+                        sendStatus('deaf-customize-sign-language-mode-move-/-hide-sign-language-player', 1, 'right')
                     } else {
                         localStorage.setItem("player_position", 'left');
+                        sendStatus('deaf-customize-sign-language-mode-move-/-hide-sign-language-player', 1, 'left')
                     }
                     $("#player-card").toggleClass("left");
                     $(".tp-hero-talk").toggleClass("left");
@@ -326,43 +380,51 @@
                 var speed = '1.0';
                 var clickCountSpeed = 2;
                 $('.btn-change-speed').click(function () {
-                    // if (action && action.isRunning()) {
                     closeOpenCards();
                     clickCountSpeed++;
                     if (clickCountSpeed > 3) {
                         clickCountSpeed = 1;
                         window.changeSpeed(1)
+                        localStorage.setItem('playerSpeed', '1')
                     }
                     if (clickCountSpeed === 1) {
                         speedText = window.tmk_trans_slow;
                         speed = '0.5';
                         window.changeSpeed(0.5)
-                        if (action && action.isRunning()) {
-
-                            action.timeScale = 0.4;
-                        }
                         speedCaracter = 0.4;
+                        localStorage.setItem('playerSpeed', '0.5')
                     } else if (clickCountSpeed === 2) {
                         speedText = window.tmk_trans_normal;
                         speed = '1.0';
-                        if (action && action.isRunning()) {
-                            action.timeScale = 1;
-                        }
                         speedCaracter = 1;
                         window.changeSpeed(1)
+                        localStorage.setItem('playerSpeed', '1')
                     } else if (clickCountSpeed === 3) {
                         speedText = window.tmk_trans_fast;
                         speed = '1.5';
-                        if (action && action.isRunning()) {
-                            action.timeScale = 2;
-                        }
                         speedCaracter = 2;
                         window.changeSpeed(2)
+                        localStorage.setItem('playerSpeed', '1.5')
                     }
                     $('.change-speed-card span').text(speedText);
                     $('.btn-change-speed span').text(speed);
-
                 });
+
+                if (localStorage.getItem('playerSpeed')) {
+                    if (localStorage.getItem('playerSpeed') == '0.5') {
+                        clickCountSpeed = 0;
+                        $('.btn-change-speed').trigger('click')
+                    } else if (localStorage.getItem('playerSpeed') == '1') {
+                        clickCountSpeed = 1;
+                        $('.btn-change-speed').trigger('click')
+                    } else if (localStorage.getItem('playerSpeed') == '1.5') {
+                        clickCountSpeed = 2
+                        $('.btn-change-speed').trigger('click')
+                    } else {
+                        clickCountSpeed = 1;
+                        $('.btn-change-speed').trigger('click')
+                    }
+                }
 
                 $(".btn-change-speed").hover(function () {
                     $('.change-speed-card').css('visibility', 'visible');
@@ -647,7 +709,6 @@
                 var playImageSrc = { initial: "", new: "" };
 
                 function changePlayIcon(play, finished = false) {
-
                     $(".btn-play").addClass('translating');
                     // rate
                     rateable(false)
@@ -844,7 +905,9 @@
                         $('.ui-keyboard-input').css('font-family', "'SignalFont', sans-serif")
                         // show keyboard on screen
                         initialKB.reveal();
+                        sendStatus('deaf-customize-sign-language-player-keyboard-sign-language-keyboard', 1, '')
                     });
+
 
                     $(keyboardInputs).on('beforeVisible', function (e, keyboard, el) {
                         $(".ui-keyboard .ui-keyboard-keyset").each(function () {
