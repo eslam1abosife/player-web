@@ -5,7 +5,7 @@
                 <!-- dynamic -->
                 <div each="{ (feature, index) in state.features}"
                     class="accessibility-item {feature.activeState ? 'active' : ''}" key="{feature.id}"
-                    id="{feature.id}" onclick="{(e) => handleFeature(e, feature)}" style="{getStyle(index)}">
+                    id="{feature.id}" onclick={handleFeature} style="{getStyle(index)}">
                     <div class="inner-item rounded-4 d-flex flex-column align-items-center">
                         <div class="tp-wrapper-icon" style="{getImageStyle(index)}">
                             <img class="feature-img" style="{feature.states[feature.activeState].imgStyle}"
@@ -137,13 +137,21 @@
                         console.error('Fetch error:', error);
                     });
             },
-            handleFeature(e, feature) {
-                // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
-                feature.activeState = (feature.activeState + 1) % feature.states.length
-                let activeStateData = feature.states[feature.activeState]
+            handleFeature(e) {
+                var feature;
+                if (e.detail && e.detail.feature) {
+                    feature = e.detail.feature;
+                } else {
+                    const featureId = e.currentTarget.id;
+                    feature = this.state.features.find(f => f.id === featureId);
+                    feature.activeState = (feature.activeState + 1) % feature.states.length
+                }
+
                 if (feature.activeState == 1 || feature.activeState == 0) {
                     this.sendStatus(feature.id, feature.activeState)
                 }
+                localStorage.setItem(feature.id, JSON.stringify(feature))
+
                 switch (feature.id) {
                     case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
@@ -628,6 +636,36 @@
                     }
                 }
                 tpTooltipInit(this);
+
+                const updatedFeatures = [];
+                this.state.features.forEach(feature => {
+                    try {
+                        const item = JSON.parse(localStorage.getItem(feature.id));
+                        if (item) {
+                            const parsedItem = item;
+                            updatedFeatures.push(parsedItem);
+
+                            const idElement = document.getElementById(parsedItem.id)
+                            if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure') {
+                                const event = new CustomEvent('click', {
+                                    detail: {
+                                        feature: parsedItem,
+                                    },
+                                    bubbles: true,
+                                    cancelable: true
+                                });
+                                idElement.dispatchEvent(event);
+                            }
+
+                        } else {
+                            updatedFeatures.push(feature);
+                        }
+                    } catch (error) {
+                        console.error("Error processing feature:", feature, error);
+                    }
+                });
+                this.update({ features: updatedFeatures });
+
             },
             onUpdated(props, state) {
                 let hasActiveFeature = state.features.some(feature => feature.activeState);

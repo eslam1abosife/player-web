@@ -4,8 +4,9 @@
             <!-- dynamic -->
             <div each="{feature in state.features}"
                 class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
-                key="{feature.id}" id="{feature.id}" onclick="{(e) => handleFeature(e, feature)}">
+                key="{feature.id}" id="{feature.id}" onclick={handleFeature}>
                 <div class="inner-item rounded-4 d-flex flex-column align-items-center">
+                    {feature.activeState}
                     <div class="rounded-circle tp-icon lg">
                         <img style="{feature.states[feature.activeState].imgStyle}" class="feature-img"
                             color="var(--tp-primary)"
@@ -91,13 +92,21 @@
                         console.error('Fetch error:', error);
                     });
             },
-            handleFeature(e, feature) {
-                // increase activeState by 1 until last state after each it becomes 0 =see> (2 % 5 = 2), (5 % 5 = 0)
-                feature.activeState = (feature.activeState + 1) % feature.states.length
-                let activeStateData = feature.states[feature.activeState]
+            handleFeature(e) {
+                var feature;
+                if (e.detail && e.detail.feature) {
+                    feature = e.detail.feature;
+                } else {
+                    const featureId = e.currentTarget.id;
+                    feature = this.state.features.find(f => f.id === featureId);
+                    feature.activeState = (feature.activeState + 1) % feature.states.length
+                }
+
                 if (feature.activeState == 1 || feature.activeState == 0) {
                     this.sendStatus(feature.id, feature.activeState)
                 }
+                localStorage.setItem(feature.id, JSON.stringify(feature))
+
                 switch (feature.id) {
                     case 'acc-addons-main-menu-dyslexia':
                         this.dyslexiaFriendly(e, feature)
@@ -164,6 +173,7 @@
                 }
                 this.update()
             },
+
             deactivateMediaPlayerFeature(e, feature) {
                 feature.activeState = 0;
                 this.update();
@@ -205,7 +215,6 @@
                 this.resetAccessibilitySettings();
             },
             resetAccessibilitySettings() {
-
                 if (localStorage.getItem('tpSidebarPosition') == 'left') {
                     $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
                     $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
@@ -472,6 +481,9 @@
 
                 window.globalAffectedElDirect = 'body > *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
                 window.globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
+
+
+
             },
             onBeforeUnmount() {
                 if (this.observer) {
@@ -481,7 +493,6 @@
 
             onMounted(props, state) {
                 this.update()
-
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
                     for (const mutation of mutationsList) {
@@ -507,15 +518,6 @@
                 // activate and deactivate tamkinPlayer feature if player is opened or closed without using acc sidebar
                 var $this = this
                 document.addEventListener('tamkinPlayerStateChanged', function (e) {
-
-                    // let open = e.detail.state;
-                    // let tamkinPlayerAccFeature = $this.state.features.find(feature => feature.id === 'acc-addons-main-menu-tamkin-player');
-
-                    // if (open) {
-                    //     tamkinPlayerAccFeature.activeState = 1;
-                    // } else {
-                    //     tamkinPlayerAccFeature.activeState = 0;
-                    // }
                     $this.update();
                 });
                 // event subscription
@@ -529,15 +531,6 @@
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
                         $('#acc-addons-main-menu-page-structure').trigger('click');
                     })
-
-
-
-
-                    // window.DictionaryModal.addEventListener('hide.bs.modal', function () {
-                    //     $('#tp-feature-dictionary').trigger('click');
-                    // })
-
-
 
                     // Function to handle scrolling to clicked item
                     function scrollToItem(selector) {
@@ -563,6 +556,7 @@
                 // end page structure
 
                 $(function () {
+
                     $(window.globalAffectedEl).each(function () {
                         let element = this;
                         let $element = $(this);
@@ -616,6 +610,36 @@
                     }
                 }
                 tpTooltipInit(this);
+
+
+                const updatedFeatures = [];
+                this.state.features.forEach(feature => {
+                    try {
+                        const item = JSON.parse(localStorage.getItem(feature.id));
+                        if (item) {
+                            const parsedItem = item;
+                            updatedFeatures.push(parsedItem);
+
+                            const idElement = document.getElementById(parsedItem.id)
+                            if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure') {
+                                const event = new CustomEvent('click', {
+                                    detail: {
+                                        feature: parsedItem,
+                                    },
+                                    bubbles: true,
+                                    cancelable: true
+                                });
+                                idElement.dispatchEvent(event);
+                            }
+
+                        } else {
+                            updatedFeatures.push(feature);
+                        }
+                    } catch (error) {
+                        console.error("Error processing feature:", feature, error);
+                    }
+                });
+                this.update({ features: updatedFeatures });
             },
             openACC() {
                 document.querySelector("#tamkinPlayerApp #tp-accessibility-sidebar").classList.add("active");
@@ -636,6 +660,8 @@
                     $('.accessibility-icon-container .tp-accessibility2').removeClass('active');
                     $('.accessibility-icon-container .tp-accessibility3').removeClass('active');
                 }
+
+
             },
             resetAndAddNewClasses($affectedEl, feature) {
                 // remove all classes (reset)
@@ -701,7 +727,6 @@
                     speech.rate = validRate;
 
                     if (element) {
-                        console.log("class", element);
                         element.classList.add("highlight")
                     }
 

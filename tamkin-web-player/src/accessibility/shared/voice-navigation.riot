@@ -97,7 +97,6 @@
             },
             onMounted(state, props) {
                 $('#voice-nav-modal #loading').hide();
-
             },
 
 
@@ -536,7 +535,7 @@
                 this.update();
                 $("#openlisten").removeClass("active");
                 $(".tp-accessibility4").css("display", 'block')
-
+                localStorage.setItem('acc-addons-main-menu-voice-navigation', 0)
             },
             stopVoiceNavigation() {
                 this.state.listening = false;
