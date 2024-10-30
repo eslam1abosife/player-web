@@ -572,16 +572,16 @@
                         }
 
                         // handle mode
+                        const playerValueMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player-button')
                         this.update({
-                            enablePosition: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
-                                .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').active == 1 ? true : false
+                            enablePosition: playerValueMode.active == 1 && playerValueMode.value == 1 ? true : false
                         })
                         const playerMode = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').value;
 
                         this.state.playerModeIconRight = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'right').icon
-
 
                         this.state.playerModeIconLeft = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-mode')?.features
                             .find(el => el.name == 'deaf-customize-sign-language-mode-move-/-hide-sign-language-player').tamkin_option_item_values.find(el => el.value === 'left').icon

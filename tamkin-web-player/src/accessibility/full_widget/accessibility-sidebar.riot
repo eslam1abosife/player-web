@@ -403,9 +403,9 @@
             widgetPositionActive() {
                 const activeOr = this.state.enabledFeatures.
                     find(feature => feature.name === "acc-customize-accessibility-mode")
-                    ?.features.find(el => el.name == "acc-customize-accessibility-mode-move-/-hide-accessibility");
+                    ?.features.find(el => el.name == "acc-customize-accessibility-mode-move-/-hide-accessibility-button");
 
-                if (activeOr?.active == 1) {
+                if (activeOr?.active == 1 && activeOr?.value == 1) {
                     return true
                 }
             },
@@ -449,7 +449,12 @@
                 return val
             },
             activeLang() {
-                let activeLang = this.state.filteredLanguages.find(lang => lang.active);
+                let activeLang;
+                if (localStorage.getItem('selectedlangbyuser')) {
+                    activeLang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                } else {
+                    activeLang = this.state.filteredLanguages.find(lang => lang.active);
+                }
                 return activeLang ?? this.state.defaultLang
             },
 
@@ -466,7 +471,6 @@
                         return response.json();
                     })
                     .then(data => {
-
                         this.update({
                             languages: data.data.languages,
                             filteredLanguages: data.data.languages,
@@ -744,8 +748,6 @@
                             }
                         }
 
-
-
                         this.update();
 
                         // handle detect lang 
@@ -839,11 +841,14 @@
 
                 // if (localStorage.getItem('selectedlangbyuser')) {
                 //     const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
-                //     const item = document.getElementById(`g-lang-${lang.language_code}`)
-                //     item.addEventListener('click', (e) => {
-                //         console.log("clicked");
-
-                //         this.changeLanguage(e, lang)
+                //     // const item = document.getElementById(`g-lang-${lang.language_code}`)
+                //     // item.addEventListener('click', (e) => {
+                //     //     console.log("clicked");
+                //     //     this.changeLanguage(e, lang)
+                //     // })
+                //     $(`g-lang-${lang.language_code}`).on('click', (e) => {
+                //         console.log("truuuuuuuue");
+                //         this.changeLanguage(e, lang);
                 //     })
                 // }
                 // set sidebar saved position

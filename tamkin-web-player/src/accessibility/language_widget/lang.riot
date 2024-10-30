@@ -203,10 +203,17 @@
                         });
                 },
 
+
                 activeLang() {
-                    let activeLang = this.state.filteredLanguages.find(lang => lang.active);
+                    let activeLang;
+                    if (localStorage.getItem('selectedlangbyuser')) {
+                        activeLang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                    } else {
+                        activeLang = this.state.filteredLanguages.find(lang => lang.active);
+                    }
                     return activeLang ?? this.state.defaultLang
                 },
+
                 onBeforeMount(props, state) {
                 },
                 onMounted(props, state) {
