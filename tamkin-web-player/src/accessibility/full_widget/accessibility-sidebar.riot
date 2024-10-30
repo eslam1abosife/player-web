@@ -496,19 +496,34 @@
                             langModeIcon: inOrout?.value
                         });
 
-                        // oversized
-                        const oversized = this.state.enabledFeatures.
-                            find(feature => feature.name === "acc-customize-widget-customization-")
-                            ?.features.find(el => el.name == "acc-customize-widget-customization--oversized-widget")
-                        if (oversized.active == 1 && oversized.value == 1) {
-                            $('.nav-link[href="#yes"]').addClass('active')
-                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
-                            $('.nav-link[href="#no"]').removeClass('active')
-                        } else {
-                            $('.nav-link[href="#no"]').addClass('active')
-                            $('.nav-link[href="#yes"]').removeClass('active')
-                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
+                        if (localStorage.getItem('user_oversized')) {
+                            const item = localStorage.getItem('user_oversized');
+                            if (item == 'yes') {
+                                $('.nav-link[href="#yes"]').addClass('active')
+                                $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
+                                $('.nav-link[href="#no"]').removeClass('active')
+                            } else {
+                                $('.nav-link[href="#no"]').addClass('active')
+                                $('.nav-link[href="#yes"]').removeClass('active')
+                                $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
+                            }
                         }
+                        else {
+                            // oversized
+                            const oversized = this.state.enabledFeatures.
+                                find(feature => feature.name === "acc-customize-widget-customization-")
+                                ?.features.find(el => el.name == "acc-customize-widget-customization--oversized-widget")
+                            if (oversized.active == 1 && oversized.value == 1) {
+                                $('.nav-link[href="#yes"]').addClass('active')
+                                $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
+                                $('.nav-link[href="#no"]').removeClass('active')
+                            } else {
+                                $('.nav-link[href="#no"]').addClass('active')
+                                $('.nav-link[href="#yes"]').removeClass('active')
+                                $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
+                            }
+                        }
+
 
                         // 3 colmns
                         const columns = this.state.enabledFeatures.
@@ -822,6 +837,15 @@
                     }, 500);
                 });
 
+                // if (localStorage.getItem('selectedlangbyuser')) {
+                //     const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                //     const item = document.getElementById(`g-lang-${lang.language_code}`)
+                //     item.addEventListener('click', (e) => {
+                //         console.log("clicked");
+
+                //         this.changeLanguage(e, lang)
+                //     })
+                // }
                 // set sidebar saved position
                 // this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
 
@@ -875,6 +899,7 @@
                 this.update({ filteredLanguages: this.state.languages })
             },
             changeLanguage(e, lang) {
+                localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
                 this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
                 $(".tp-accessibility-sidebar-body").css("display", "none")
                 $(".skeleton").css("display", "block")
@@ -893,7 +918,6 @@
                         $('body *:not(div.notranslate *)').each(function () {
                             if ($(this).children().length === 0 && $(this).text().trim() !== '') {
                                 $(this).addClass('highlight');
-
                             }
                         });
                     }
@@ -917,10 +941,12 @@
             },
             oversized(e) {
                 if ($('.nav-link[href="#yes"]').hasClass('active')) {
+                    localStorage.setItem('user_oversized', 'yes')
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('oversized');
                     this.sendStatus('acc-customize-widget-customization--oversized-widget', 1, true)
 
                 } else if ($('.nav-link[href="#no"]').hasClass('active')) {
+                    localStorage.setItem('user_oversized', 'no')
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('oversized');
                     this.sendStatus('acc-customize-widget-customization--oversized-widget', 1, false)
                 }

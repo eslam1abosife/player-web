@@ -6,7 +6,6 @@
                 class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
                 key="{feature.id}" id="{feature.id}" onclick={handleFeature}>
                 <div class="inner-item rounded-4 d-flex flex-column align-items-center">
-                    {feature.activeState}
                     <div class="rounded-circle tp-icon lg">
                         <img style="{feature.states[feature.activeState].imgStyle}" class="feature-img"
                             color="var(--tp-primary)"

@@ -18,7 +18,7 @@
         <div class="d-flex flex-wrap">
             <div each="{profile in state.profiles }" key="{profile.name}"
                 class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}"
-                onclick="{(e) => activateProfile(e,profile)}">
+                onclick="{() => activateProfile(profile)}">
                 <div class="rounded-4 p-2 d-flex align-items-center">
                     <div class="rounded-circle bg-white"> <!-- tp-icon -->
                         <img class="imggray" width="40" src="{loadFile(profile.image)}" alt="{profile.title}">
@@ -189,19 +189,19 @@
                         console.error('Fetch error:', error);
                     });
             },
-            activateProfile(e, selectedProfile) {
+            activateProfile(selectedProfile, istriggered = false) {
                 // deactivate others first if clicking a not active profile
                 if (!selectedProfile.active)
                     this.state.profiles.map(profile => profile.active = false);
                 // if clicking an active profile, toggle its state or if it's not active, activate it
-                selectedProfile.active = !selectedProfile.active;
-
+                if (!istriggered) {
+                    selectedProfile.active = !selectedProfile.active;
+                }
+                localStorage.setItem(selectedProfile.name, JSON.stringify(selectedProfile))
                 // reset all first
                 this.triggerEvent('resetAccessibility');
                 // // the same function of accessibility-controls.riot of reset
                 if (selectedProfile.active) {
-                    // console.log("selected", selectedProfile.name);
-                    // this.sendStatus(selectedProfile.name, selectedProfile.active ? 1 : 0)
                     selectedProfile.features.forEach(feature => {
                         // trigger click feature.actiedState times
                         for (let i = 1; i <= feature.activeState; i++) {
@@ -212,6 +212,33 @@
 
                 this.sendStatus(selectedProfile.name, selectedProfile.active ? 1 : 0)
                 this.update()
+            },
+
+            onMounted(props, state) {
+                const updatedProfiles = [];
+                this.state.profiles.forEach(profile => {
+                    try {
+                        const item = JSON.parse(localStorage.getItem(profile.name));
+                        if (item) {
+                            updatedProfiles.push(item);
+                            if (item.active == true) {
+                                this.activateProfile(item, true)
+                            } else {
+                                profile.features.forEach((feature) => {
+                                    localStorage.removeItem(feature.id)
+                                })
+                                localStorage.removeItem(profile.name)
+                            }
+
+                        } else {
+                            updatedProfiles.push(profile);
+                        }
+                    } catch (error) {
+                        console.error("Error processing feature:", error);
+                    }
+                })
+                this.update({ profiles: updatedProfiles });
+
             }
         }
     </script>
