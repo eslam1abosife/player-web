@@ -42,9 +42,9 @@
 
     <script>
         window.tamkin_src_base = "";
-        if (process.env.NODE_ENV === "production") {
-            window.tamkin_src_base = "https://cdn.tamkin.app";
-        }
+        // if (process.env.NODE_ENV === "production") {
+        //     window.tamkin_src_base = "https://cdn.tamkin.app";
+        // }
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
         const sound = window.tamkin_src_base + fileAudio;
         import AccessibilityControls from '/src/accessibility/full_widget/accessibility-controls.riot';
@@ -328,7 +328,7 @@
                                     'Content-Type': 'application/json',
                                 },
                                 body: JSON.stringify({
-                                    text: document.title
+                                    text: document.title || document.querySelector('meta[name="description"]')
                                 })
                             })
                                 .then(response => {

@@ -280,9 +280,9 @@
         //window.jQuery = window.$ = $;
         //jQuery.noConflict();
         window.tamkin_src_base = "";
-        if (process.env.NODE_ENV === "production") {
-            window.tamkin_src_base = "https://cdn.tamkin.app";
-        }
+        // if (process.env.NODE_ENV === "production") {
+        //     window.tamkin_src_base = "https://cdn.tamkin.app";
+        // }
         const importAllImages = (requireContext) => requireContext.keys().map(requireContext);
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
@@ -689,7 +689,7 @@
                                     'Content-Type': 'application/json',
                                 },
                                 body: JSON.stringify({
-                                    text: document.title
+                                    text: document.title || document.querySelector('meta[name="description"]')
                                 })
                             })
                                 .then(response => {
@@ -976,8 +976,6 @@
                     });
             },
 
-
-
             makePlayerOn() {
                 $(".tp-hero-talk").on("click", window.initiatePlayer);
                 $(".tp-hero-talk").hover(
@@ -995,6 +993,12 @@
         }
     </script>
     <style scoped>
+        .btn::before,
+        button::before,
+        a::before {
+            background-color: transparent !important;
+        }
+
         /* accessibility */
         /* :host #collapseLang .list-group-item.active::before {
             background-image: url('./images/check.svg');

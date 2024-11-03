@@ -10377,7 +10377,7 @@ var(--tp-player-primary-grad) 100%
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 10;
+  z-index: 9999998;
   border-radius: 4px;
 }
 
@@ -12272,7 +12272,7 @@ button.ui-keyboard-extender span {
   border-radius: 50%;
   border: 1px solid #fff;
   position: absolute;
-  z-index: 1002;
+  z-index: 9999998;
   top: -2px;
   left: -5px;
 }
@@ -12314,7 +12314,7 @@ button.ui-keyboard-extender span {
   right: -100%;
   top: var(--tp-accessibility-top);
   transition: all 0.5s;
-  z-index: 1041;
+  z-index: 9999998;
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -12334,6 +12334,11 @@ button.ui-keyboard-extender span {
 #tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility {
   left: -100%;
   right: auto;
+}
+.btn::before,
+button::before,
+a::before {
+  background-color: transparent !important;
 }
 #tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text {
   position: fixed;
@@ -12356,7 +12361,7 @@ button.ui-keyboard-extender span {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
   padding: 0 9px;
   border-radius: 4px;
 }
@@ -12388,7 +12393,7 @@ button.ui-keyboard-extender span {
   width: var(--tp-accessibility-sidebar-width);
   /* height: 100vh; */
   height: 100%;
-  z-index: 1042;
+  z-index: 9999999;
   /* border-radius: 12px 0 0 12px; */
   background-color: var(--tp-secondary);
   transition: 0.7s;
@@ -13266,7 +13271,7 @@ a.tp-contrast-3 {
   border-radius: 50%;
   border: 1px solid #fff;
   position: absolute;
-  z-index: 1002;
+  z-index: 9999998;
   top: -2px;
   left: -5px;
 }
@@ -13304,7 +13309,7 @@ a.tp-contrast-3 {
   position: fixed;
   right: -100%;
   top: var(--tp-accessibility2-top);
-  z-index: 1041;
+  z-index: 9999998;
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -13347,7 +13352,7 @@ a.tp-contrast-3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
   padding: 0 9px;
   border-radius: 4px;
 }
@@ -13375,7 +13380,7 @@ a.tp-contrast-3 {
   /* height: 100vh; */
   height: 100vh;
   overflow-y: auto;
-  z-index: 1042;
+  z-index: 9999999;
   /* border-radius: 12px 0 0 12px; */
   background-color: transparent;
   transition: 0.7s;
@@ -14269,7 +14274,7 @@ a.tp-contrast-3 {
   border-radius: 50%;
   border: 1px solid #fff;
   position: absolute;
-  z-index: 1002;
+  z-index: 9999998;
   top: -2px;
   left: -5px;
 }
@@ -14307,7 +14312,7 @@ a.tp-contrast-3 {
   right: -100%;
   transition: all 0.5s;
   top: var(--tp-accessibility3-top);
-  z-index: 1041;
+  z-index: 9999998;
   /* background: linear-gradient(
     180deg,
     var(--tp-primary) 0%,
@@ -14349,7 +14354,7 @@ a.tp-contrast-3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
   padding: 0 9px;
   border-radius: 4px;
 }
@@ -14376,7 +14381,7 @@ a.tp-contrast-3 {
   width: var(--tp-accessibility3-sidebar-width);
   /* height: 100vh; */
   height: 100%;
-  z-index: 1042;
+  z-index: 9999999;
   /* border-radius: 12px 0 0 12px; */
   background-color: transparent;
   transition: 0.7s;
@@ -15247,7 +15252,7 @@ a.tp-contrast-3 {
   border-radius: 50%;
   border: 1px solid #fff;
   position: absolute;
-  z-index: 1002;
+  z-index: 9999998;
   top: -2px;
   left: -5px;
 }
@@ -15297,7 +15302,7 @@ a.tp-contrast-3 {
   background-repeat: no-repeat;
   display: flex;
   cursor: pointer;
-  z-index: 1041;
+  z-index: 9999998;
   padding: 4px;
   align-items: center;
   justify-content: center;
@@ -15327,7 +15332,7 @@ a.tp-contrast-3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
   padding: 0 9px;
   border-radius: 4px;
 }
@@ -15354,7 +15359,7 @@ a.tp-contrast-3 {
   right: -100%;
   width: var(--tp-accessibility4-sidebar-width);
   height: 100%;
-  z-index: 1042;
+  z-index: 9999999;
   /* border-radius: 12px 0 0 12px; */
   background-color: transparent;
   transition: 0.7s;

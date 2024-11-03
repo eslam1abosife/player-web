@@ -232,7 +232,7 @@ var(--tp-player-primary-grad) 100%
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 10;
+  z-index: 9999998;
   border-radius: 4px;
 }
 

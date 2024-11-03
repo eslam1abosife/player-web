@@ -341,7 +341,7 @@
   border-radius: 50%;
   border: 1px solid #fff;
   position: absolute;
-  z-index: 1002;
+  z-index: 9999998;
   top: -2px;
   left: -5px;
 }
@@ -391,7 +391,7 @@
   background-repeat: no-repeat;
   display: flex;
   cursor: pointer;
-  z-index: 1041;
+  z-index: 9999998;
   padding: 4px;
   align-items: center;
   justify-content: center;
@@ -421,7 +421,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1;
+  z-index: 2;
   padding: 0 9px;
   border-radius: 4px;
 }
@@ -448,7 +448,7 @@
   right: -100%;
   width: var(--tp-accessibility4-sidebar-width);
   height: 100%;
-  z-index: 1042;
+  z-index: 9999999;
   /* border-radius: 12px 0 0 12px; */
   background-color: transparent;
   transition: 0.7s;
