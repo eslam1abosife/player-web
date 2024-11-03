@@ -217,6 +217,9 @@
 #tamkinPlayerApp .tp-icon.lg {
   width: 50px !important;
   height: 50px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #tamkinPlayerApp .tp-icon.sm {
   width: 28px !important;

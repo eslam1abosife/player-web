@@ -897,6 +897,7 @@
             },
             changeLanguage(e, lang) {
                 localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
+                localStorage.setItem("screen_reader_lang", lang.language_code ?? 'en')
                 this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
                 $(".tp-accessibility-sidebar-body").css("display", "none")
                 $(".skeleton").css("display", "block")

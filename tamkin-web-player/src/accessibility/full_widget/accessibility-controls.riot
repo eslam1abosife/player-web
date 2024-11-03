@@ -67,6 +67,7 @@
             },
             state: {
                 features: [],
+                screen_reader_lang: 'en'
             },
             sendStatus(fauture, enable) {
                 fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
@@ -694,7 +695,7 @@
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                 const speech = new SpeechSynthesisUtterance(text);
-                speech.lang = `${localStorage.getItem("lang")}-EG`;
+                speech.lang = `${localStorage.getItem("screen_reader_lang") || 'en'}-EG`;
                 speech.rate = validRate;
 
                 if (element) {
@@ -717,12 +718,14 @@
                 const text = event.target.textContent || event.target.value || event.target.alt;
                 const element = event.target;
                 if (text) {
+                    console.log("this.state.screen_reader_lang", this.state.screen_reader_lang);
+
                     // this.speak(text, rate, event.target);
                     window.speechSynthesis.cancel();
 
                     const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                     const speech = new SpeechSynthesisUtterance(text);
-                    speech.lang = `${localStorage.getItem("lang")}-EG`;
+                    speech.lang = `${localStorage.getItem("screen_reader_lang") ?? 'en'}-EG`;
                     speech.rate = validRate;
 
                     if (element) {
@@ -738,11 +741,35 @@
 
                 }
             },
+            getAuoLang() {
+                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: document.title || document.querySelector('meta[name="description"]')
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        localStorage.setItem("screen_reader_lang", data.data ?? 'en')
 
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
+            },
 
-            screenReader(n, feature) {
+            async screenReader(n, feature) {
+                await this.getAuoLang();
+
                 const checkVoiceActive = this.state.features.find(el => el.id === "acc-addons-main-menu-voice-navigation")
-
                 if (checkVoiceActive.activeState == 0) {
                     if (feature.activeState == 0) {
                         document.querySelectorAll('*').forEach(element => {

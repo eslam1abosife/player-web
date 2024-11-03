@@ -218,6 +218,9 @@
 #tamkinPlayerApp .tp-icon.lg {
   width: 50px !important;
   height: 50px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #tamkinPlayerApp .tp-icon.sm {
   width: 28px !important;
@@ -496,6 +499,10 @@
 #tamkinPlayerApp .tp-accessibility2-sidebar-header {
   height: 56px;
   margin-right: 0px;
+  color: #fff !important;
+}
+#tamkinPlayerApp .tp-accessibility2-sidebar-header p {
+  color: #fff !important;
 }
 #tamkinPlayerApp
   .tp-accessibility2-sidebar.ltr
