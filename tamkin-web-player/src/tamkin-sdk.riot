@@ -3,8 +3,7 @@
     <tamkin-sdk-web-character charWidth="0" charHeight="0"></tamkin-sdk-web-character>
 
     <script>
-        // window.adjustCameraBasedOnCharacter(position,zoom,x,y ,z)
-        //
+
         // jQuery is now available in all project see webpack.config.js:126
         // import $ from 'jquery';
         import * as THREE from 'three';
@@ -59,6 +58,7 @@
             },
 
             onMounted(state, props) {
+
                 play = true;
                 var $this = this;
                 let dynamicId = this.state.dynamicId;
@@ -234,14 +234,14 @@
                     $("#player-card").css('background-color', '')
                     $('.talk-content .btns-action:first').css('background-color', '');
                     $("#player-card").toggleClass("contrast-style");
-
+                    var image = $('#set-contrast img');
+                    var currentSrc = image.attr("src");
                     if ($("#player-card").hasClass("contrast-style")) {
                         localStorage.setItem('playerContrast', 'dark')
                     } else {
                         localStorage.setItem('playerContrast', 'light')
                     }
-                    var image = $('#set-contrast img');
-                    var currentSrc = image.attr("src");
+
                     if (currentSrc === contrastImageSrc.initial) {
                         image.attr("src", contrastImageSrc.new);
                     } else {
