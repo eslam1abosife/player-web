@@ -51,7 +51,7 @@ export default {
     hot: true,
     open: true,
     historyApiFallback: {
-      index: "index.html",
+      index: "test.html",
     },
   },
   module: {
@@ -146,7 +146,7 @@ export default {
     }),
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
-      template: "index.html",
+      template: "test.html",
     }),
     // new HtmlWebpackPlugin({
     //   filename: 'index.html',
