@@ -136,7 +136,10 @@ todo
         var clock, mixer, actions = {}, activeAction;
         let Character;
 
-
+        function changeLanguage(_lang) {
+                  lang = _lang;
+                  console.log(lang)
+                }
         function changeCharacter(character) {
           let ActiveChar = window.ActiveChar;
 
@@ -714,7 +717,7 @@ todo
 
 
 
-
+              
 
         function crossfade(actionFrom, actionTo, duration) {
           // Start fading out the current action
@@ -792,6 +795,7 @@ todo
 
         window.showClothesVisibility = showClothesVisibility;
         window.hideClothesVisibility = hideClothesVisibility;
+        window.changeLanguage = changeLanguage
         window.loadedByName = loadedByName;
         window.changeSpeed = changeSpeed;
         window.changeBackgroundColor = changeBackgroundColor;
