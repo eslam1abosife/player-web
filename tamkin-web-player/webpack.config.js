@@ -19,6 +19,7 @@ export default {
     library: "MyLibrary",
     clean: true,
     libraryTarget: "umd",
+    //publicPath: '/arsha/'
   },
   devtool: "source-map",
   optimization: {
@@ -53,6 +54,10 @@ export default {
     historyApiFallback: {
       index: "test.html",
     },
+    static: { 
+      directory: path.resolve( './arsha'), 
+      publicPath: '/arsha'
+    }
   },
   module: {
     rules: [
