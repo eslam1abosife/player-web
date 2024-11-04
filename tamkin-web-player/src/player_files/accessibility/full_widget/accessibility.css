@@ -1,32 +1,32 @@
 /* start dyslexia-friendly font */
 @font-face {
   font-family: "UDF";
-  src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff"),
-    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff");
+  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff"),
+    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff"),
-    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff");
+  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff"),
+    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff");
   font-weight: normal;
   font-style: italic;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff"),
-    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff");
+  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff"),
+    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff");
   font-weight: bold;
   font-style: normal;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff"),
-    url("https://p.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff");
+  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff"),
+    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff");
   font-weight: bold;
   font-style: italic;
 }
@@ -345,7 +345,7 @@
 }
 .accessibility-icon-container-widget1 .tp-accessibility.active:before {
   content: "";
-  background-image: url("https://p.tamkin.app/accessibility/assets/check_on.svg");
+  background-image: url("https://cdn.tamkin.app/accessibility/assets/check_on.svg");
   background-size: cover;
   display: block;
   width: 16px;
@@ -819,12 +819,12 @@ a.tp-contrast-3 {
 /* white big cursor */
 .tp-cursor-1,
 .tp-cursor-1 * {
-  cursor: url(https://p.tamkin.app/accessibility/assets/arrow-large.svg), auto !important;
+  cursor: url(https://cdn.tamkin.app/accessibility/assets/arrow-large.svg), auto !important;
 }
 /* black big cursor */
 .tp-cursor-2,
 .tp-cursor-2 * {
-  cursor: url(https://p.tamkin.app/accessibility/assets/arrow-large-black.svg),
+  cursor: url(https://cdn.tamkin.app/accessibility/assets/arrow-large-black.svg),
     auto !important;
 }
 /* reading mask */
