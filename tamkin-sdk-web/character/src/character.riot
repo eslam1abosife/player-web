@@ -77,6 +77,7 @@ todo
 
 
     let lang;
+    let source;
     if (componentElement) {
       lang = componentElement.getAttribute('lang');
     }
@@ -120,9 +121,17 @@ todo
 
       onMounted() {
         componentElement = document.querySelector('tamkin-sdk-web-character')
-        componentElement.style.removeProperty('width');
         console.log(componentElement.style.width, "rrrrrrr")
         console.log("aaaaaa", componentElement)
+        let ha=0;
+        let we=0
+             ha = componentElement.getAttribute('charWidth');
+                           we = componentElement.getAttribute('charHeight');
+
+          source = componentElement.getAttribute('source');
+        console.log(charWidth,"aaaaa")
+
+
         play = true;
         window.mix = [];
         window.loaded = [];
@@ -211,9 +220,9 @@ todo
             // Adjust camera position. The Y position is set to half the character's height
             // to aim at the middle of the character. Adjust Z to move the camera back
             // a distance calculated above. X is set to 0 assuming the character is centered.
-            var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
-            var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
-            camera = new THREE.PerspectiveCamera(50, (width / height), 1, 10);
+            var width = window.innerWidth ;
+            var height = window.innerHeight ;
+            camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
             camera.position.set(x, y + 0.13, z);
 
@@ -388,9 +397,9 @@ todo
           var element = document.getElementById("player-card");
           var container = document.getElementById(idContainner);
 
-          var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
-          var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
-
+          var width = window.innerWidth ;
+          var height = window.innerHeight ;
+          console.log("width", width, "height", height);
           // if (element) {
           //     var rect = element.getBoundingClientRect();
           //     width = rect.width;
@@ -401,7 +410,7 @@ todo
 
           scene = new THREE.Scene();
           renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-          renderer.setSize(width / 4, height / 2);
+          renderer.setSize(width / 3, height / 2);
           renderer.shadowMap.enabled = true;
 
           //$this.root.appendChild(renderer.domElement);
@@ -622,6 +631,7 @@ todo
 
         function loadCharacter(url, name, callback) {
           var loader = new FBXLoader();
+          console.log(window.innerWidth," ",window.innerHeight); 
           var lad = new GLTFLoader();
           var shirtT;
           var obj;
@@ -648,8 +658,14 @@ todo
               var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
+              if(window.innerWidth < 522){
+                              object1.scale.set(0.016, 0.0119, 0.0119);
 
-              object1.scale.set(0.025, 0.0119, 0.0119);
+              }
+              else{
+                                              object1.scale.set(0.025, 0.0119, 0.0119);
+
+              }
               object1.position.y -= 0.41
               object1.position.x = 0
               object1.position.z = 0
