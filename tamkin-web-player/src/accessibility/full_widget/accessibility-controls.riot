@@ -1316,7 +1316,43 @@
             },
             highlightLinks(e, feature) {
                 let $affectedEl = $(window.globalAffectedElDirect)
-                this.resetAndAddNewClasses($affectedEl.find('a'), feature)
+                const item = $affectedEl.find('a')
+
+                if (feature.activeState == 1) {
+                    // Store original color and background color only if not already stored
+                    item.each(function () {
+                        const $this = $(this);
+                        if (!$this.data('original-color')) {
+                            $this.data('original-color', $this.css('color'));
+                            $this.data('original-background-color', $this.css('background-color'));
+                            $this.data('original-text-decoration', $this.css('text-decoration'));
+                            $this.data('original-transition', $this.css('transition'));
+                        }
+
+                        // Apply new styles
+                        $this.css('color', 'rgb(255, 255, 0)');
+                        $this.css('background-color', 'rgb(0, 0, 0)');
+                        $this.css('text-decoration', 'underline');
+                        $this.css('transition', 'all 0.3s ease 0s');
+                    });
+                } else if (feature.activeState == 0) {
+                    // Restore original styles
+                    item.each(function () {
+                        const $this = $(this);
+                        $this.css('color', $this.data('original-color') || '');
+                        $this.css('background-color', $this.data('original-background-color') || '');
+                        $this.css('text-decoration', $this.data('original-text-decoration') || '');
+                        $this.css('transition', $this.data('original-transition') || '');
+
+                        // Clear stored data
+                        $this.removeData('original-color');
+                        $this.removeData('original-background-color');
+                        $this.removeData('original-text-decoration');
+                        $this.removeData('original-transition');
+                    });
+                }
+
+                // this.resetAndAddNewClasses($affectedEl.find('a'), feature)
             },
             hideImages(e, feature) {
                 const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
