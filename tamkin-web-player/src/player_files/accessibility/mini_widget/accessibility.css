@@ -447,6 +447,7 @@
 /* sidebar accessibility */
 #tamkinPlayerApp .tp-accessibility2-sidebar {
   position: fixed;
+  direction: ltr !important;
   top: 0;
   right: calc(var(--tp-accessibility2-sidebar-width) * -1);
   width: var(--tp-accessibility2-sidebar-width);
@@ -474,11 +475,15 @@
 }
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility2-sidebar.rtl {
-  direction: rtl;
+  direction: rtl !important;
   text-align: right;
 }
 #tamkinPlayerApp .tp-accessibility2-sidebar.rtl input#tp-search {
   direction: rtl !important;
+  text-align: right !important;
+}
+#tamkinPlayerApp .tp-accessibility2-sidebar input#tp-search {
+  direction: ltr !important;
   text-align: right !important;
 }
 #tamkinPlayerApp .tp-accessibility2-sidebar.rtl img.accordion-arrow {

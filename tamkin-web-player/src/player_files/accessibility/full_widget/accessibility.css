@@ -113,6 +113,11 @@
 #tamkinPlayerApp .nav-pills#xlTabs .nav-item .nav-link.active {
   color: #fff;
 }
+#tamkinPlayerApp .nav-pills#xlTabs .nav-item .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 #tamkinPlayerApp .tp-bg-primary:not(:disabled) {
   background-color: var(--tp-primary);
 }
@@ -236,6 +241,9 @@
 #tamkinPlayerApp #g-lang-active .tp-icon {
   background-color: var(--tp-primary);
   color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 #tamkinPlayerApp #collapseLang .list-group-item.active .tp-icon span,
 #tamkinPlayerApp #g-lang-active .tp-icon span {

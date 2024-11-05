@@ -448,6 +448,7 @@
 #tamkinPlayerApp .tp-accessibility4-sidebar {
   position: fixed;
   top: 0;
+  direction: ltr !important;
   right: -100%;
   width: var(--tp-accessibility4-sidebar-width);
   height: 100%;
@@ -463,11 +464,15 @@
 }
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility4-sidebar.rtl {
-  direction: ltr;
+  direction: ltr !important;
   text-align: left;
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar.rtl input#tp-search {
   direction: rtl !important;
+  text-align: left !important;
+}
+#tamkinPlayerApp .tp-accessibility4-sidebar input#tp-search {
+  direction: ltr !important;
   text-align: left !important;
 }
 #tamkinPlayerApp .tp-accessibility4-sidebar.rtl img.accordion-arrow {

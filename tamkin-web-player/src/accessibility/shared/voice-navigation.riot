@@ -127,22 +127,21 @@
                     this.state.recognition.onerror = (event) => {
                         console.error("Error:", event.error);
                         if (event.error === 'no-speech') {
-                            $("#openlisten").removeClass("active");
                             this.state.listening = false;
+                            this.state.paused = 1;
                             this.state.text = 'Tamkin is paused';
                             document.getElementById("titleModal").innerText = 'Tamkin is paused';
+
+                            $("#openlisten").removeClass("active");
                             this.update();
                         }
 
                     };
 
                     this.state.recognition.onend = () => {
-                        console.log("test", this.state.text);
-                        console.log("listening", this.state.listening);
+                        console.log("test");
 
-                        // if (this.state.listening) {
                         if (this.state.text) {
-
                             if (document.getElementById("titleModal").innerText !== this.state.text) {
                                 if (this.state.paused == 0) {
                                     document.getElementById("titleModal").innerText = this.state.text;
@@ -150,8 +149,8 @@
                                 this.handleCommand(this.state.text);
                             }
                         }
-                        // }
                         this.state.recognition.start();
+
                     };
 
                     const textSpeech = $("#lisetning_text").text();
@@ -169,9 +168,6 @@
                     $("#openlisten").addClass("active");
                 } else {
                     this.stopVoiceNavigation();
-                    // $("#openlisten").removeClass("active");
-                    // this.state.text = 'Tamkin is paused';
-                    // document.getElementById("titleModal").innerText = 'Tamkin is paused';
                 }
             },
 
