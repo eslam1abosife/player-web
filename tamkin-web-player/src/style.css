@@ -38,12 +38,20 @@
 
 #tamkinPlayerApp .placeholder {
   position: relative;
-  background-color: #fff;
-  animation: shimmer 1.5s infinite linear;
+  background-color: #b0b0b0;
+  background-image: linear-gradient(
+    to right,
+    #b0b0b0 0%,
+    #8a8a8a 20%,
+    #b0b0b0 40%,
+    #b0b0b0 100%
+  );
+  background-size: 200% 100%;
+  animation: tp-shimmer 1.5s infinite linear;
 }
 
 /* Shimmer animation */
-@keyframes shimmer {
+@keyframes tp-shimmer {
   0% {
     background-position: -100% 0;
   }

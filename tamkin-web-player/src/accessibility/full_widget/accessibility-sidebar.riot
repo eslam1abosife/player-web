@@ -822,6 +822,7 @@
                         this.activateLanguage(lang);
                     }, 1500);
 
+
                 }
             },
             onMounted(props, state) {
@@ -912,17 +913,19 @@
                     selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
+                    console.log("this.state.makeHighlight", this.state.makeHighlight);
+
                     if (this.state.makeHighlight) {
                         $('body *:not(div.notranslate *)').each(function () {
                             if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-                                $(this).addClass('highlight');
+                                $(this).addClass('tp-lang-highlight');
                             }
                         });
                     }
 
                     // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                     setTimeout(() => {
-                        $('.highlight').removeClass('highlight');
+                        $('.tp-lang-highlight').removeClass('tp-lang-highlight');
                         if (!$('html').hasClass('translated-rtl') && !$('html').hasClass('translated-ltr')) {
                             $(e.target).trigger('click');
                         }

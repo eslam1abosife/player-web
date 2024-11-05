@@ -10,9 +10,3 @@ import * as riot from "riot";
 import prin from "./src/principalApp.riot";
 riot.register("tamkin-player-sdk", prin);
 riot.mount("tamkin-player-sdk");
-
-// riot.mount("main-player");
-// riot.mount("tamkin-sdk");
-// riot.mount("tamkin-sdk-only-player");
-
-// riot.mount("Side-Menu");

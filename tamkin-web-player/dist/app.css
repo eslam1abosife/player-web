@@ -10108,12 +10108,20 @@
 
 #tamkinPlayerApp .placeholder {
   position: relative;
-  background-color: #fff;
-  animation: shimmer 1.5s infinite linear;
+  background-color: #b0b0b0;
+  background-image: linear-gradient(
+    to right,
+    #b0b0b0 0%,
+    #8a8a8a 20%,
+    #b0b0b0 40%,
+    #b0b0b0 100%
+  );
+  background-size: 200% 100%;
+  animation: tp-shimmer 1.5s infinite linear;
 }
 
 /* Shimmer animation */
-@keyframes shimmer {
+@keyframes tp-shimmer {
   0% {
     background-position: -100% 0;
   }
@@ -12655,13 +12663,13 @@ a.tp-highlight-links-1 * {
 }
 /* line height */
 .tp-text-only.tp-line-height-1 {
-  line-height: 1.5 !important;
+  line-height: 33px !important;
 }
 .tp-text-only.tp-line-height-2 {
-  line-height: 2 !important;
+  line-height: 38.5px !important;
 }
 .tp-text-only.tp-line-height-3 {
-  line-height: 2.5 !important;
+  line-height: 44px !important;
 }
 /* text align */
 /* added .tp-text-align for stronger selector */
@@ -12933,6 +12941,10 @@ a.tp-contrast-3 {
   border-radius: 50%;
   /* background: linear-gradient(180deg, #2dada3 0%, #71dad2 100%); */
   background-color: var(--tp-primary);
+}
+
+.tp-lang-highlight {
+  background-color: #d0f0fd !important;
 }
 
 /* start dyslexia-friendly font */

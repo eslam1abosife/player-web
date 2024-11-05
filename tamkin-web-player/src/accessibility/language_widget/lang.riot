@@ -326,13 +326,13 @@
 
                         $('body *:not(div.notranslate *)').each(function () {
                             if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-                                $(this).addClass('highlight');
+                                $(this).addClass('tp-lang-highlight');
                             }
                         });
 
                         // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                         setTimeout(() => {
-                            $('.highlight').removeClass('highlight');
+                            $('.tp-lang-highlight').removeClass('tp-lang-highlight');
                             if (!$('html').hasClass('translated-rtl') && !$('html').hasClass('translated-ltr')) {
                                 $(e.target).trigger('click');
                             }
@@ -366,6 +366,10 @@
         </script>
 
         <style>
+            .tp-lang-highlight {
+                background-color: #d0f0fd !important;
+            }
+
             .tp-lang-modal-icon {
                 position: fixed;
                 right: -100%;

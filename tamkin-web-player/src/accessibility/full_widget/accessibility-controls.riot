@@ -690,7 +690,7 @@
 
             speak(text, rate, element = '') {
                 document.querySelectorAll("*").forEach((el) => {
-                    el.classList.remove("highlight")
+                    el.classList.remove("tp-lang-highlight")
                 })
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
@@ -699,21 +699,21 @@
                 speech.rate = validRate;
 
                 if (element) {
-                    element.classList.add("highlight")
+                    element.classList.add("tp-lang-highlight")
                 }
 
                 window.speechSynthesis.speak(speech);
 
                 speech.onend = () => {
                     if (element) {
-                        element.classList.remove("highlight")
+                        element.classList.remove("tp-lang-highlight")
                     }
                 };
 
             },
             handleFocus(event, rate) {
                 document.querySelectorAll("*").forEach((el) => {
-                    el.classList.remove("highlight")
+                    el.classList.remove("tp-lang-highlight")
                 })
                 const text = event.target.textContent || event.target.value || event.target.alt;
                 const element = event.target;
@@ -729,13 +729,13 @@
                     speech.rate = validRate;
 
                     if (element) {
-                        element.classList.add("highlight")
+                        element.classList.add("tp-lang-highlight")
                     }
 
                     window.speechSynthesis.speak(speech);
                     speech.onend = () => {
                         if (element) {
-                            element.classList.remove("highlight")
+                            element.classList.remove("tp-lang-highlight")
                         }
                     };
 
@@ -1305,7 +1305,9 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             textAlign(e, feature) {
-                let $affectedEl = $(window.globalAffectedEl)
+                const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link ,button)'
+
+                let $affectedEl = $(globalAffectedEl)
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             biggerText(e, feature) {
@@ -1317,8 +1319,15 @@
                 this.resetAndAddNewClasses($affectedEl.find('a'), feature)
             },
             hideImages(e, feature) {
-                let $affectedEl = $(window.globalAffectedEl)
-                this.resetAndAddNewClasses($affectedEl, feature)
+                const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
+                const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg`);
+                const elementsWithBgImage = Array.from(document.querySelectorAll(globalAffectedEl)).filter(element => {
+                    const bgImage = window.getComputedStyle(element).backgroundImage;
+                    return bgImage && bgImage.includes('url(');
+                });
+
+                let $affectedEl = Array.from(imgElements).concat(elementsWithBgImage);
+                this.resetAndAddNewClasses($($affectedEl), feature)
             },
             detectLanguage(text) {
                 const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDCF\uFDF0-\uFDFF\uFE70-\uFEFF]/;
