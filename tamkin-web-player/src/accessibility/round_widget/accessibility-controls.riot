@@ -1260,12 +1260,72 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             highlightLinks(e, feature) {
-                let $affectedEl = $(window.globalAffectedElDirect)
-                this.resetAndAddNewClasses($affectedEl.find('a'), feature)
+                const $affectedEl = $(window.globalAffectedElDirect);
+                const links = $affectedEl.find('a');
+                const parentDiv = $('.hidden');
+
+                // Temporarily show the hidden div to apply styles
+                parentDiv.removeClass('hidden');
+                setTimeout(() => parentDiv.addClass('hidden'), 100);
+
+                if (feature.activeState === 1) {
+                    // Apply new styles and store original styles if not already stored
+                    links.each(function () {
+                        const $link = $(this);
+
+                        // Store original styles only once
+                        if (!$link.data('original-styles-stored')) {
+                            $link.data({
+                                'original-color': $link.css('color'),
+                                'original-background-color': $link.css('background-color'),
+                                'original-text-decoration': $link.css('text-decoration'),
+                                'original-transition': $link.css('transition'),
+                                'original-styles-stored': true // To avoid storing again
+                            });
+                        }
+
+                        // Apply highlight styles with transition
+                        $link.css({
+                            'color': 'rgb(255, 255, 0)',
+                            'background-color': 'rgb(0, 0, 0)',
+                            'text-decoration': 'underline',
+                            'transition': 'all 0.3s ease 0s'
+                        });
+                    });
+                } else if (feature.activeState === 0) {
+                    // Restore original styles
+                    links.each(function () {
+                        const $link = $(this);
+
+                        $link.css({
+                            'color': $link.data('original-color') || '',
+                            'background-color': $link.data('original-background-color') || '',
+                            'text-decoration': $link.data('original-text-decoration') || '',
+                            'transition': $link.data('original-transition') || ''
+                        });
+
+                        // Clear stored data
+                        $link.removeData([
+                            'original-color',
+                            'original-background-color',
+                            'original-text-decoration',
+                            'original-transition',
+                            'original-styles-stored'
+                        ]);
+                    });
+                }
+
             },
             hideImages(e, feature) {
-                let $affectedEl = $(window.globalAffectedEl)
-                this.resetAndAddNewClasses($affectedEl, feature)
+                const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
+                const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg`);
+                const elementsWithBgImage = Array.from(document.querySelectorAll(globalAffectedEl)).filter(element => {
+                    const bgImage = window.getComputedStyle(element).backgroundImage;
+                    return bgImage && bgImage.includes('url(');
+                });
+
+                let $affectedEl = Array.from(imgElements).concat(elementsWithBgImage);
+                this.resetAndAddNewClasses($($affectedEl), feature)
             },
             detectLanguage(text) {
                 const arabicRegex = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDCF\uFDF0-\uFDFF\uFE70-\uFEFF]/;

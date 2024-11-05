@@ -12273,9 +12273,10 @@ button.ui-keyboard-extender span {
 .accessibility-icon-container-widget1 * {
   z-index: 1001;
 }
+
 .accessibility-icon-container-widget1 .tp-accessibility.active:before {
   content: "";
-  background-image: url("https://cdn.tamkin.app/accessibility/assets/check_on.svg");
+  background-image: url(0a26eb6657ef85d9df2d.svg);
   background-size: cover;
   display: block;
   width: 16px;
@@ -12399,6 +12400,7 @@ a::before {
 
 #tamkinPlayerApp .tp-accessibility-sidebar {
   position: fixed;
+  direction: ltr !important;
   top: 0;
   right: calc(var(--tp-accessibility-sidebar-width) * -1);
   width: var(--tp-accessibility-sidebar-width);
@@ -12412,7 +12414,6 @@ a::before {
 #tamkinPlayerApp .tp-accessibility-sidebar.ltr {
   right: auto;
   left: calc(var(--tp-accessibility-sidebar-width) * -1);
-  /* border-radius: 0 12px 12px 0; */
 }
 @media only screen and (max-width: 460px) {
   #tamkinPlayerApp .tp-accessibility-sidebar {
@@ -12425,11 +12426,15 @@ a::before {
 }
 /* used in sidebar language accordion */
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl {
-  direction: rtl;
+  direction: rtl !important;
   text-align: right;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl input#tp-search {
   direction: rtl !important;
+  text-align: right !important;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar input#tp-search {
+  direction: ltr !important;
   text-align: right !important;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl img.accordion-arrow {
@@ -12945,6 +12950,10 @@ a.tp-contrast-3 {
 
 .tp-lang-highlight {
   background-color: #d0f0fd !important;
+}
+
+#tamkinPlayerApp .modal {
+  --bs-modal-zindex: 9999999 !important;
 }
 
 /* start dyslexia-friendly font */

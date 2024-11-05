@@ -289,6 +289,8 @@
         const sound = window.tamkin_src_base + fileAudio;
         import "@lottiefiles/lottie-player";
         import loader from "./player_files/images/h.svg"
+        import checkOnIcon from './player_files/images/check_on.svg';
+
 
         import SideMenu from './Side-Menu.riot'
         import handload from './player_files/json/handload.json';
@@ -382,9 +384,12 @@
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
                 }
+
+
             },
 
             onUpdated() {
+
                 if (this.state.enableColor2) {
                     this.makeGradiant();
                 }
@@ -392,6 +397,19 @@
                     document.querySelector(".tp-hero-talk").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                     document.querySelector(".tp-hero-talk-text").style.background = "linear-gradient(180deg,var(--tp-player-primary) 0%,var(--tp-player-primary-grad) 100%)"
                 }
+
+                const imageUrl = "/src/player_files/images/check_on.svg"; // Replace with your image path
+                // Create a style element if it doesn't exist
+                if (!$("#dynamicStyles").length) {
+                    $("head").append("<style id='dynamicStyles'></style>");
+                }
+                // Add or update the CSS rule for the :before pseudo-element
+                $("#dynamicStyles").html(`
+                    .accessibility-icon-container-widget1 .tp-accessibility.active:before {
+                        background-image: url('${imageUrl}');
+                    }
+                `);
+
             },
 
             async getAccData() {
