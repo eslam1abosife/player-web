@@ -1315,44 +1315,61 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             highlightLinks(e, feature) {
-                let $affectedEl = $(window.globalAffectedElDirect)
-                const item = $affectedEl.find('a')
+                const $affectedEl = $(window.globalAffectedElDirect);
+                const links = $affectedEl.find('a');
+                const parentDiv = $('.hidden');
 
-                if (feature.activeState == 1) {
-                    // Store original color and background color only if not already stored
-                    item.each(function () {
-                        const $this = $(this);
-                        if (!$this.data('original-color')) {
-                            $this.data('original-color', $this.css('color'));
-                            $this.data('original-background-color', $this.css('background-color'));
-                            $this.data('original-text-decoration', $this.css('text-decoration'));
-                            $this.data('original-transition', $this.css('transition'));
+                // Temporarily show the hidden div to apply styles
+                parentDiv.removeClass('hidden');
+                setTimeout(() => parentDiv.addClass('hidden'), 100);
+
+                if (feature.activeState === 1) {
+                    // Apply new styles and store original styles if not already stored
+                    links.each(function () {
+                        const $link = $(this);
+
+                        // Store original styles only once
+                        if (!$link.data('original-styles-stored')) {
+                            $link.data({
+                                'original-color': $link.css('color'),
+                                'original-background-color': $link.css('background-color'),
+                                'original-text-decoration': $link.css('text-decoration'),
+                                'original-transition': $link.css('transition'),
+                                'original-styles-stored': true // To avoid storing again
+                            });
                         }
 
-                        // Apply new styles
-                        $this.css('color', 'rgb(255, 255, 0)');
-                        $this.css('background-color', 'rgb(0, 0, 0)');
-                        $this.css('text-decoration', 'underline');
-                        $this.css('transition', 'all 0.3s ease 0s');
+                        // Apply highlight styles with transition
+                        $link.css({
+                            'color': 'rgb(255, 255, 0)',
+                            'background-color': 'rgb(0, 0, 0)',
+                            'text-decoration': 'underline',
+                            'transition': 'all 0.3s ease 0s'
+                        });
                     });
-                } else if (feature.activeState == 0) {
+                } else if (feature.activeState === 0) {
                     // Restore original styles
-                    item.each(function () {
-                        const $this = $(this);
-                        $this.css('color', $this.data('original-color') || '');
-                        $this.css('background-color', $this.data('original-background-color') || '');
-                        $this.css('text-decoration', $this.data('original-text-decoration') || '');
-                        $this.css('transition', $this.data('original-transition') || '');
+                    links.each(function () {
+                        const $link = $(this);
+
+                        $link.css({
+                            'color': $link.data('original-color') || '',
+                            'background-color': $link.data('original-background-color') || '',
+                            'text-decoration': $link.data('original-text-decoration') || '',
+                            'transition': $link.data('original-transition') || ''
+                        });
 
                         // Clear stored data
-                        $this.removeData('original-color');
-                        $this.removeData('original-background-color');
-                        $this.removeData('original-text-decoration');
-                        $this.removeData('original-transition');
+                        $link.removeData([
+                            'original-color',
+                            'original-background-color',
+                            'original-text-decoration',
+                            'original-transition',
+                            'original-styles-stored'
+                        ]);
                     });
                 }
 
-                // this.resetAndAddNewClasses($affectedEl.find('a'), feature)
             },
             hideImages(e, feature) {
                 const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
