@@ -1087,12 +1087,15 @@
                         }
                     } else if (activeState === 1 && !readable) {
                         // Apply contrast adjustment
-                        element.style.color = tinycolor(color).darken(60).toString();
+                        // element.style.color = tinycolor(color).darken(60).toString();
+                        element.style.setProperty('color', tinycolor(color).darken(60).toString(), 'important');
+
                     }
                 }
 
                 // Apply contrast logic to all visible elements
-                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
+                const elements = document.querySelectorAll('body *:not([hidden]):not([type="hidden"]):not(tamkin-player-sdk):not(tamkin-player-sdk *)' +
+                    ':not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
                 elements.forEach((element) => {
                     if (element.offsetParent !== null) {
                         suggestNewColor(element, feature.activeState);
@@ -1279,12 +1282,15 @@
                 $(document).mousemove(this.readingGuideListener);
             },
             saturation(e, feature) {
-                let $affectedEl = $('html')
+                let $affectedEl = $('html').not('tamkin-player-sdk').not('tamkin-player-sdk *')
+                    .not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
+
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             contrast(e, feature) {
-                let $affectedEl = $('body *')
-                let $invertColorAffectedEl = $('html')
+                let $affectedEl = $('body *:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
+
+                let $invertColorAffectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 let addedClasses = this.resetOldClasses(feature)
                 console.log("addedClasses", addedClasses);
 
@@ -1320,7 +1326,7 @@
 
                 links.each(function () {
                     const $link = $(this);
-                    const $hiddenParent = $link.closest('[style*="display: none"], .hidden'); // Selects hidden parents
+                    const $hiddenParent = $link.closest('.hidden'); // Selects hidden parents
 
                     if (feature.activeState === 1) {
                         // Check if the link is within a hidden container
