@@ -1326,47 +1326,28 @@
 
                 links.each(function () {
                     const $link = $(this);
-                    const $hiddenParent = $link.closest('.hidden'); // Selects hidden parents
+
+                    const elements = document.querySelectorAll('.hidden, [style*="display: none"], [style="display: none"]');
+
+                    elements.forEach(element => {
+                        const links = element.querySelectorAll('a');
+                        links.forEach(link => {
+                            if (feature.activeState === 1) {
+                                link.classList.add('highlighted-link');
+                            } else {
+                                link.classList.remove('highlighted-link');
+                            }
+                        });
+                    });
 
                     if (feature.activeState === 1) {
-                        // Check if the link is within a hidden container
-                        if ($hiddenParent.length > 0) {
-                            // Apply styles directly using jQuery CSS method
-                            $link.css({
-                                'color': 'rgb(255, 255, 0)', // Example highlight color
-                                'background-color': 'rgb(0, 0, 0)', // Example background
-                                'text-decoration': 'underline'
-                            });
-                            $link.find('*').css({
-                                'color': 'rgb(255, 255, 0)',
-                                'background-color': 'rgb(0, 0, 0)',
-                                'text-decoration': 'underline'
-                            });
-                        } else {
-                            // Apply class-based highlighting for visible elements
-                            $link.addClass('highlighted-link');
-                            $link.find('*').addClass('highlighted-link');
-                        }
-                    } else if (feature.activeState === 0) {
-                        // Remove styles when deactivated
-                        if ($hiddenParent.length > 0) {
-                            // Reset inline styles on hidden links
-                            $link.css({
-                                'color': '',
-                                'background-color': '',
-                                'text-decoration': ''
-                            });
-                            $link.find('*').css({
-                                'color': '',
-                                'background-color': '',
-                                'text-decoration': ''
-                            });
-                        } else {
-                            // Remove class-based highlighting for visible elements
-                            $link.removeClass('highlighted-link');
-                            $link.find('*').removeClass('highlighted-link');
-                        }
+                        $link.addClass('highlighted-link');
+                        $link.find('*').addClass('highlighted-link');
+                    } else {
+                        $link.removeClass('highlighted-link');
+                        $link.find('*').removeClass('highlighted-link');
                     }
+
                 });
 
             },
