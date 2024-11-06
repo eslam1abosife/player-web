@@ -80,3 +80,11 @@
 #tamkinPlayerApp .form-control:focus {
   border-color: var(--tp-primary) !important;
 }
+
+.highlighted-link,
+.highlighted-link * {
+  color: rgb(255, 255, 0) !important;
+  background-color: rgb(0, 0, 0) !important;
+  text-decoration: underline !important;
+  transition: all 0.3s ease 0s !important;
+}
