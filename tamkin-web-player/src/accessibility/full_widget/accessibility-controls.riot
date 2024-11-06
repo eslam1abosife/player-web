@@ -1320,36 +1320,19 @@
 
                 links.each(function () {
                     const $link = $(this);
-                    const $parent = $link.closest(':hidden'); // Finds the nearest hidden ancestor
 
                     if (feature.activeState === 1) {
-                        // Apply styles directly if parent is hidden
-                        if ($parent.length > 0) {
-                            $link.data({
-                                'highlight-color': 'rgb(255, 255, 0)',
-                                'highlight-bg': 'rgb(0, 0, 0)',
-                                'highlight-decoration': 'underline'
-                            });
-                        } else {
-                            $link.addClass('highlighted-link');
-                            $link.find('*').addClass('highlighted-link');
-                        }
+                        // Add the highlight class to the link and its children
+                        $link.addClass('highlighted-link');
+                        $('div[style*="display: none"] a').addClass('highlighted-link')
+                        $link.find('*').addClass('highlighted-link'); // Adds class to all child elements
                     } else if (feature.activeState === 0) {
-                        // Restore original styles
-                        if ($parent.length > 0) {
-                            $link.css({
-                                'color': $link.data('highlight-color') || '',
-                                'background-color': $link.data('highlight-bg') || '',
-                                'text-decoration': $link.data('highlight-decoration') || ''
-                            });
-                            $link.removeData(['highlight-color', 'highlight-bg', 'highlight-decoration']);
-                        } else {
-                            $link.removeClass('highlighted-link');
-                            $link.find('*').removeClass('highlighted-link');
-                        }
+                        // Remove the highlight class to restore original styles
+                        $link.removeClass('highlighted-link');
+                        $link.find('*').removeClass('highlighted-link');
+                        $('div[style*="display: none"] a').removeClass('highlighted-link')
                     }
                 });
-
             },
 
 
