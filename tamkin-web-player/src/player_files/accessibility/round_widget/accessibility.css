@@ -758,13 +758,13 @@ a.tp-highlight-links-1 * {
 }
 /* line height */
 .tp-text-only.tp-line-height-1 {
-  line-height: 1.5 !important;
+  line-height: 33px !important;
 }
 .tp-text-only.tp-line-height-2 {
-  line-height: 2 !important;
+  line-height: 38.5px !important;
 }
 .tp-text-only.tp-line-height-3 {
-  line-height: 2.5 !important;
+  line-height: 44px !important;
 }
 /* text align */
 /* added .tp-text-align for stronger selector */

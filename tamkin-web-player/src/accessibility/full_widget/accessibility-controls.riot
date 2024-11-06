@@ -1323,12 +1323,17 @@
                 parentDiv.removeClass('hidden');
                 setTimeout(() => parentDiv.addClass('hidden'), 100);
 
-                if (feature.activeState === 1) {
-                    // Apply new styles and store original styles if not already stored
-                    links.each(function () {
-                        const $link = $(this);
+                // Apply highlight styles to all links, including hidden ones
+                links.each(function () {
+                    const $link = $(this);
 
-                        // Store original styles only once
+                    // Check if the link is hidden or has display: none
+                    if ($link.is(':hidden') || $link.css('display') === 'none') {
+                        $link.css('display', 'inline'); // Temporarily show hidden links to apply styles
+                    }
+
+                    if (feature.activeState === 1) {
+                        // Store original styles if not already stored
                         if (!$link.data('original-styles-stored')) {
                             $link.data({
                                 'original-color': $link.css('color'),
@@ -1346,12 +1351,8 @@
                             'text-decoration': 'underline',
                             'transition': 'all 0.3s ease 0s'
                         });
-                    });
-                } else if (feature.activeState === 0) {
-                    // Restore original styles
-                    links.each(function () {
-                        const $link = $(this);
-
+                    } else if (feature.activeState === 0) {
+                        // Restore original styles
                         $link.css({
                             'color': $link.data('original-color') || '',
                             'background-color': $link.data('original-background-color') || '',
@@ -1367,10 +1368,15 @@
                             'original-transition',
                             'original-styles-stored'
                         ]);
-                    });
-                }
 
+                        // Hide the link again if it was originally hidden
+                        if ($link.css('display') === 'inline') {
+                            $link.css('display', 'none');
+                        }
+                    }
+                });
             },
+
             hideImages(e, feature) {
                 const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
                 const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg`);
