@@ -1317,62 +1317,51 @@
             highlightLinks(e, feature) {
                 const $affectedEl = $(window.globalAffectedElDirect);
                 const links = $affectedEl.find('a');
-                const parentDiv = $('.hidden');
 
-                // Temporarily show the hidden div to apply styles
-                parentDiv.removeClass('hidden');
-                setTimeout(() => parentDiv.addClass('hidden'), 100);
-
-                // Apply highlight styles to all links, including hidden ones
                 links.each(function () {
-                    const $link = $(this);
-
-                    // Check if the link is hidden or has display: none
-                    if ($link.is(':hidden') || $link.css('display') === 'none') {
-                        $link.css('display', 'inline'); // Temporarily show hidden links to apply styles
-                    }
+                    const $link = $(this)[0]; // Use the native DOM element
 
                     if (feature.activeState === 1) {
                         // Store original styles if not already stored
-                        if (!$link.data('original-styles-stored')) {
-                            $link.data({
-                                'original-color': $link.css('color'),
-                                'original-background-color': $link.css('background-color'),
-                                'original-text-decoration': $link.css('text-decoration'),
-                                'original-transition': $link.css('transition'),
+                        if (!$(this).data('original-styles-stored')) {
+                            $(this).data({
+                                'original-color': $link.style.color,
+                                'original-background-color': $link.style.backgroundColor,
+                                'original-text-decoration': $link.style.textDecoration,
+                                'original-transition': $link.style.transition,
                                 'original-styles-stored': true // To avoid storing again
                             });
                         }
 
-                        // Apply highlight styles with transition
-                        $link.css({
-                            'color': 'rgb(255, 255, 0)',
-                            'background-color': 'rgb(0, 0, 0)',
-                            'text-decoration': 'underline',
-                            'transition': 'all 0.3s ease 0s'
-                        });
+                        // Apply highlight styles with `!important`
+                        $link.setAttribute('style', `
+                color: rgb(255, 255, 0) !important;
+                background-color: rgb(0, 0, 0) !important;
+                text-decoration: underline !important;
+                transition: all 0.3s ease 0s !important;
+            `);
                     } else if (feature.activeState === 0) {
                         // Restore original styles
-                        $link.css({
-                            'color': $link.data('original-color') || '',
-                            'background-color': $link.data('original-background-color') || '',
-                            'text-decoration': $link.data('original-text-decoration') || '',
-                            'transition': $link.data('original-transition') || ''
-                        });
+                        const originalColor = $(this).data('original-color') || '';
+                        const originalBackgroundColor = $(this).data('original-background-color') || '';
+                        const originalTextDecoration = $(this).data('original-text-decoration') || '';
+                        const originalTransition = $(this).data('original-transition') || '';
+
+                        $link.setAttribute('style', `
+                color: ${originalColor} !important;
+                background-color: ${originalBackgroundColor} !important;
+                text-decoration: ${originalTextDecoration} !important;
+                transition: ${originalTransition} !important;
+            `);
 
                         // Clear stored data
-                        $link.removeData([
+                        $(this).removeData([
                             'original-color',
                             'original-background-color',
                             'original-text-decoration',
                             'original-transition',
                             'original-styles-stored'
                         ]);
-
-                        // Hide the link again if it was originally hidden
-                        if ($link.css('display') === 'inline') {
-                            $link.css('display', 'none');
-                        }
                     }
                 });
             },
