@@ -1324,9 +1324,11 @@
                     if (feature.activeState === 1) {
                         // Add the highlight class to the link and its children
                         $link.addClass('highlighted-link');
+                        $link.find('*').addClass('highlighted-link'); // Adds class to all child elements
                     } else if (feature.activeState === 0) {
                         // Remove the highlight class to restore original styles
                         $link.removeClass('highlighted-link');
+                        $link.find('*').removeClass('highlighted-link');
                     }
                 });
             },
