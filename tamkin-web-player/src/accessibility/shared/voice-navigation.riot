@@ -496,7 +496,6 @@
                     if (previousIndex < 0) {
                         previousIndex = elements.length - 1;
                     }
-
                     elements[previousIndex].focus();
                 } else if (command === 'enter' || command === 'أدخل' || command === 'ادخل'
                     || command === 'إدخل'
@@ -531,7 +530,7 @@
                 this.update();
                 $("#openlisten").removeClass("active");
                 $(".tp-accessibility4").css("display", 'block')
-                localStorage.setItem('acc-addons-main-menu-voice-navigation', 0)
+                localStorage.removeItem('acc-addons-main-menu-voice-navigation')
             },
             stopVoiceNavigation() {
                 this.state.listening = false;
@@ -547,7 +546,6 @@
                 this.state.paused = 0;
                 this.state.text = 'Tamkin is listening';
                 document.getElementById("titleModal").innerText = 'Tamkin is listening';
-
                 $("#openlisten").addClass("active");
                 this.update();
             },

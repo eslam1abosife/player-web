@@ -12420,12 +12420,11 @@ a::before {
   top: 0;
   right: calc(var(--tp-accessibility-sidebar-width) * -1);
   width: var(--tp-accessibility-sidebar-width);
-  /* height: 100vh; */
   height: 100%;
   z-index: 9999999;
-  /* border-radius: 12px 0 0 12px; */
   background-color: var(--tp-secondary);
   transition: 0.7s;
+  /* filter: invert(0) !important; */
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.ltr {
   right: auto;
@@ -12731,6 +12730,11 @@ img.tp-hide-images-1 {
   filter: invert(100%);
   -webkit-filter: invert(100%);
 }
+.tp-contrast-1 #tamkinPlayerApp .tp-accessibility-sidebar {
+  filter: invert(100%);
+  -webkit-filter: invert(100%);
+}
+
 /* dark contrast */
 :not(a, img).tp-contrast-2 {
   background-color: rgb(0, 0, 0) !important;

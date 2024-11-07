@@ -213,6 +213,8 @@
             resetAccessibilitySettingsandlocalStorage() {
                 localStorage.removeItem('tpSidebarPosition');
                 this.state.features.forEach((el) => {
+                    console.log("ffff", el.id);
+
                     localStorage.removeItem(el.id)
                 })
                 this.resetAccessibilitySettings();
@@ -848,12 +850,12 @@
                             hasTriggered = true;
                         }
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
-                        // $('#tamkinPlayerApp #tp-accessibility2-sidebar').removeClass('active');
                     } else {
                         $('a:not(#tamkinPlayerApp *)').each(function () {
                             $(this).find('.num_tooltip').remove();
                         });
                         $("#voice-nav-modal").removeClass("active");
+                        $("#openlisten").trigger('click');
                     }
                 } else {
                     feature.activeState = 0;
@@ -1288,19 +1290,26 @@
                 let $affectedEl = $('html').not('tamkin-player-sdk').not('tamkin-player-sdk *')
                     .not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
 
+                // if (feature.activeState == 0) {
+                //     $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'saturate(1)')
+                // } else {
+                //     $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'saturate(0)')
+                // }
+
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             contrast(e, feature) {
                 let $affectedEl = $('body *:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
-
-                let $invertColorAffectedEl = $('html');
+                let $invertColorAffectedEl = $('html:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)');
                 let addedClasses = this.resetOldClasses(feature)
 
-                let classIndex = feature.activeState - 1; // because added classes start with 1 (not include 0 (default state)) 
+                let classIndex = feature.activeState - 1;
+
                 if (feature.activeState == 1) {
-                    // invert colors: applied on body not all elements
+                    // $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'invert(1)')
                     $invertColorAffectedEl.addClass(addedClasses[classIndex]);
                 } else if (feature.activeState > 1) {
+                    // $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'invert(0)')
                     $affectedEl.addClass(addedClasses[classIndex]);
                 }
             },
