@@ -212,6 +212,9 @@
             },
             resetAccessibilitySettingsandlocalStorage() {
                 localStorage.removeItem('tpSidebarPosition');
+                this.state.features.forEach((el) => {
+                    localStorage.removeItem(el.id)
+                })
                 this.resetAccessibilitySettings();
             },
             resetAccessibilitySettings() {
@@ -1290,9 +1293,8 @@
             contrast(e, feature) {
                 let $affectedEl = $('body *:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
 
-                let $invertColorAffectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
+                let $invertColorAffectedEl = $('html');
                 let addedClasses = this.resetOldClasses(feature)
-                console.log("addedClasses", addedClasses);
 
                 let classIndex = feature.activeState - 1; // because added classes start with 1 (not include 0 (default state)) 
                 if (feature.activeState == 1) {
