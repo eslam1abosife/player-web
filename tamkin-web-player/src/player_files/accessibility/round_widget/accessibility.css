@@ -757,13 +757,13 @@ a.tp-highlight-links-1 * {
   letter-spacing: 0.36em !important;
 }
 /* line height */
-.tp-text-only.tp-line-height-1 {
+.tp-line-height-1 {
   line-height: 33px !important;
 }
-.tp-text-only.tp-line-height-2 {
+.tp-line-height-2 {
   line-height: 38.5px !important;
 }
-.tp-text-only.tp-line-height-3 {
+.tp-line-height-3 {
   line-height: 44px !important;
 }
 /* text align */
@@ -840,17 +840,17 @@ a.tp-contrast-3 {
   filter: saturate(0) !important;
   -webkit-filter: saturate(0) !important;
 }
+
 /* cursor */
 /* white big cursor */
 .tp-cursor-1,
 .tp-cursor-1 * {
-  cursor: url(https://cdn.tamkin.app/accessibility/assets/arrow-large.svg), auto !important;
+  cursor: url("https://cdn.tamkin.app/images/arrow-large.svg"), auto !important;
 }
 /* black big cursor */
 .tp-cursor-2,
 .tp-cursor-2 * {
-  cursor: url(https://cdn.tamkin.app/accessibility/assets/arrow-large-black.svg),
-    auto !important;
+  cursor: url("https://cdn.tamkin.app/images/arrow-large-black.svg"), auto !important;
 }
 /* reading mask */
 .tp-reading-mask {

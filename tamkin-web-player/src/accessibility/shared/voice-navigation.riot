@@ -2,15 +2,13 @@
     <div id="voice-nav-modal">
         <div class="voice-nav-header d-flex align-items-center justify-content-between">
             <div class=" d-flex align-items-center justify-content-between" style="gap: 25px;">
-                <button id="openlisten" onclick={()=> initRec()}>
+                <button id="openlisten" onclick={initRec}>
                     <img width="40" height="40" src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
                 <p id="titleModal" class="titleModal">
-                    <!-- Please allow access permission to your microphone -->
                     <span>{state.listening ? 'Tamkin is listening' : 'Tamkin is paused'}</span>
-
                 </p>
-                {state.paused}
+
             </div>
             <p id="lisetning_text" style="display: none;">listening</p>
 
@@ -99,6 +97,8 @@
             },
             onMounted(state, props) {
                 $('#voice-nav-modal #loading').hide();
+                window.closeVoiceNav = this.closeVoiceNavigation.bind(this);
+                window.showNumbers = this.showNumbers.bind(this);
             },
 
 
@@ -151,12 +151,14 @@
                     };
 
                     this.state.recognition.onend = () => {
-                        if (this.state.text) {
+                        if (this.state.text && this.state.listening) {
                             if (document.getElementById("titleModal").innerText !== this.state.text) {
                                 if (this.state.paused == 0) {
                                     document.getElementById("titleModal").innerText = this.state.text;
+                                    this.handleCommand(this.state.text);
+                                } else {
+                                    this.handleCommandStart(this.state.text);
                                 }
-                                this.handleCommand(this.state.text);
                             }
                         }
                         this.state.recognition.start();
@@ -264,6 +266,12 @@
             //     navigator.mediaDevices.getUserMedia(enableAudio).then(run).catch(error => console.error('Error accessing media devices.', error));
             // },
 
+            handleCommandStart(command) {
+                if (command.toLowerCase() === 'start' || command.toLowerCase() === 'ابدا' || command.toLowerCase() === 'أبدأ'
+                    || command.toLowerCase() === 'ابدأ' || command.toLowerCase() === 'يبدأ' || command.toLowerCase() === 'يبدا') {
+                    this.startVoiceNavigation();
+                }
+            },
 
             handleCommand(command) {
                 if (command === "help me" || command === "show commands" || command === "please help" ||
@@ -399,9 +407,6 @@
                     || command === 'عرض الأرقام' || command === 'عرض الارقام'
                 ) {
                     this.showNumbers()
-                } else if (command.toLowerCase() === 'start' || command.toLowerCase() === 'ابدا' || command.toLowerCase() === 'أبدأ'
-                    || command.toLowerCase() === 'ابدأ' || command.toLowerCase() === 'يبدأ' || command.toLowerCase() === 'يبدا') {
-                    this.startVoiceNavigation();
                 } else if (command === 'hide numbers' || command === "إخفاء الأرقام" ||
                     command === 'اخفاء الأرقام' || command === 'اخفاء الارقام' ||
                     command === 'أخفاء الارقام' || command === 'إخفاء الارقام'
@@ -415,7 +420,7 @@
                         || command.startsWith('أفتح') || command.startsWith('اضغط') || command.startsWith('إضغط')
                         || command.startsWith('أضغط')
                     )) {
-                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *)');
+                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)');
                     links.forEach((link, index) => {
                         link.setAttribute('data-index', index + 1);
                     });
@@ -436,7 +441,7 @@
                     command.toLowerCase().startsWith('show') && /\d/.test(command)) || (/[\d\u0660-\u0669]/.test(command) && command.startsWith('حدد') || command.startsWith('تركيز')
                         || command.startsWith('إظهر') || command.startsWith('أظهر') || command.startsWith('اظهر')
                     )) {
-                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *)');
+                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)');
                     links.forEach((link, index) => {
                         link.setAttribute('data-index', index + 1);
                     });
@@ -453,7 +458,7 @@
                         }
                     }
                 } else if (/\d /.test(command) || /[\d\u0660-\u0669]/.test(command)) {
-                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *)');
+                    const links = document.querySelectorAll('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)');
                     links.forEach((link, index) => {
                         link.setAttribute('data-index', index + 1);
                     });
@@ -604,7 +609,7 @@
             },
 
             hideNumnbers() {
-                $('a:not(#tamkinPlayerApp *)').each(function () {
+                $('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)').each(function () {
                     $(this).find('.num_tooltip').remove();
                 });
             },

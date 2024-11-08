@@ -101,7 +101,6 @@
                     feature = this.state.features.find(f => f.id === featureId);
                     feature.activeState = (feature.activeState + 1) % feature.states.length
                 }
-
                 if (feature.activeState == 1 || feature.activeState == 0) {
                     this.sendStatus(feature.id, feature.activeState)
                 }
@@ -495,6 +494,8 @@
             },
 
             onMounted(props, state) {
+
+
                 this.update()
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
@@ -614,7 +615,46 @@
                 }
                 tpTooltipInit(this);
 
+                this.updateDataFromLocalStorage();
 
+                setInterval(() => {
+                    const updatedFeatures = [];
+                    this.state.features.forEach(feature => {
+                        try {
+                            const item = JSON.parse(localStorage.getItem(feature.id));
+                            if (item) {
+                                const parsedItem = item;
+                                updatedFeatures.push(parsedItem);
+                                const idElement = document.getElementById(parsedItem.id)
+                                if (parsedItem.id === 'acc-addons-main-menu-voice-navigation') {
+                                    // if (parsedItem.activeState == 1) {
+                                    //     window.showNumbers()
+                                    // }
+                                }
+                                if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure' &&
+                                    parsedItem.id !== 'acc-addons-main-menu-voice-navigation') {
+                                    const event = new CustomEvent('click', {
+                                        detail: {
+                                            feature: parsedItem,
+                                        },
+                                        bubbles: true,
+                                        cancelable: true
+                                    });
+                                    idElement.dispatchEvent(event);
+                                }
+
+                            } else {
+                                updatedFeatures.push(feature);
+                            }
+                        } catch (error) {
+                            console.error("Error processing feature:", feature, error);
+                        }
+                    });
+                    this.update({ features: updatedFeatures });
+                }, 100);
+            },
+
+            updateDataFromLocalStorage() {
                 const updatedFeatures = [];
                 this.state.features.forEach(feature => {
                     try {
@@ -622,7 +662,6 @@
                         if (item) {
                             const parsedItem = item;
                             updatedFeatures.push(parsedItem);
-
                             const idElement = document.getElementById(parsedItem.id)
                             if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure') {
                                 const event = new CustomEvent('click', {
@@ -838,28 +877,18 @@
             },
 
             voiceNavigation(e, feature) {
-                const checkScreenReaderActive = this.state.features.find(el => el.id === "acc-addons-main-menu-screen-reader")
-                if (checkScreenReaderActive.activeState == 0) {
-                    if (feature.activeState == 1) {
-                        $("#voice-nav-modal").addClass("active");
-                        let hasTriggered = false;
-                        if (!hasTriggered) {
-                            $("#openlisten").trigger('click');
-                            hasTriggered = true;
-                        }
-                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
-                    } else {
-                        $('a:not(#tamkinPlayerApp *)').each(function () {
-                            $(this).find('.num_tooltip').remove();
-                        });
-                        $("#voice-nav-modal").removeClass("active");
-                        // $("#openlisten").trigger('click');
-                        $("#openlisten").trigger('click', [1]);
+                if (feature.activeState == 1) {
+                    $("#voice-nav-modal").addClass("active");
+                    let hasTriggered = false;
+                    if (!hasTriggered) {
+                        $("#openlisten").trigger('click');
+                        hasTriggered = true;
                     }
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
                 } else {
-                    feature.activeState = 0;
-                    this.update();
+                    window.closeVoiceNav();
                 }
+
 
                 this.update()
             },
@@ -1286,20 +1315,12 @@
                 $(document).mousemove(this.readingGuideListener);
             },
             saturation(e, feature) {
-                let $affectedEl = $('html').not('tamkin-player-sdk').not('tamkin-player-sdk *')
-                    .not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
-
-                // if (feature.activeState == 0) {
-                //     $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'saturate(1)')
-                // } else {
-                //     $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'saturate(0)')
-                // }
-
+                let $affectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             contrast(e, feature) {
-                let $affectedEl = $('body *:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
-                let $invertColorAffectedEl = $('html:not(#tamkinPlayerApp):not(#tamkinPlayerApp *)');
+                let $affectedEl = $('body').not('#tamkinPlayerApp').not('#tamkinPlayerApp *')
+                let $invertColorAffectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 let addedClasses = this.resetOldClasses(feature)
 
                 let classIndex = feature.activeState - 1;
@@ -1333,10 +1354,8 @@
             highlightLinks(e, feature) {
                 const $affectedEl = $(window.globalAffectedElDirect);
                 const links = $affectedEl.find('a');
-
                 links.each(function () {
                     const $link = $(this);
-
                     const elements = document.querySelectorAll('.hidden, [style*="display: none"], [style="display: none"]');
 
                     elements.forEach(element => {
