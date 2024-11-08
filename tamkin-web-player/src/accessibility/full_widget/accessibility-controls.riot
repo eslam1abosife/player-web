@@ -213,8 +213,6 @@
             resetAccessibilitySettingsandlocalStorage() {
                 localStorage.removeItem('tpSidebarPosition');
                 this.state.features.forEach((el) => {
-                    console.log("ffff", el.id);
-
                     localStorage.removeItem(el.id)
                 })
                 this.resetAccessibilitySettings();
@@ -855,7 +853,8 @@
                             $(this).find('.num_tooltip').remove();
                         });
                         $("#voice-nav-modal").removeClass("active");
-                        $("#openlisten").trigger('click');
+                        // $("#openlisten").trigger('click');
+                        $("#openlisten").trigger('click', [1]);
                     }
                 } else {
                     feature.activeState = 0;

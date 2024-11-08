@@ -2,7 +2,7 @@
     <div id="voice-nav-modal">
         <div class="voice-nav-header d-flex align-items-center justify-content-between">
             <div class=" d-flex align-items-center justify-content-between" style="gap: 25px;">
-                <button id="openlisten" onclick="{initRec}">
+                <button id="openlisten" onclick={()=> initRec()}>
                     <img width="40" height="40" src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
                 <p id="titleModal" class="titleModal">
@@ -10,6 +10,7 @@
                     <span>{state.listening ? 'Tamkin is listening' : 'Tamkin is paused'}</span>
 
                 </p>
+                {state.paused}
             </div>
             <p id="lisetning_text" style="display: none;">listening</p>
 
@@ -20,6 +21,7 @@
                     or click on microphone
                     to continue!
                 </p>
+
 
                 <svg if="{state.showDetails==false}" onclick="{updateShowDetails}" xmlns="http://www.w3.org/2000/svg"
                     width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -104,7 +106,7 @@
             initRec() {
                 this.state.text = 'Tamkin is listening';
                 document.getElementById("titleModal").innerText = 'Tamkin is listening';
-
+                this.state.paused = 0;
                 this.state.listening = !this.state.listening;
 
                 if (this.state.getstart == 0) {
@@ -113,6 +115,16 @@
 
                 this.update();
                 if (this.state.listening) {
+                    const textSpeech = $("#lisetning_text").text();
+                    const speech = new SpeechSynthesisUtterance(textSpeech);
+                    speech.lang = `${localStorage.getItem("lang")}-EG`;
+                    speech.rate = 1.0;
+                    window.speechSynthesis.speak(speech);
+
+                    speech.onend = () => {
+                        window.speechSynthesis.cancel();
+                    };
+
                     this.state.getstart = 1;
                     this.showNumbers();
 
@@ -139,8 +151,6 @@
                     };
 
                     this.state.recognition.onend = () => {
-                        console.log("test");
-
                         if (this.state.text) {
                             if (document.getElementById("titleModal").innerText !== this.state.text) {
                                 if (this.state.paused == 0) {
@@ -153,16 +163,6 @@
 
                     };
 
-                    const textSpeech = $("#lisetning_text").text();
-                    const speech = new SpeechSynthesisUtterance(textSpeech);
-                    speech.lang = `${localStorage.getItem("lang")}-EG`;
-                    speech.rate = 1.0;
-
-                    window.speechSynthesis.speak(speech);
-
-                    speech.onend = () => {
-                        window.speechSynthesis.cancel();
-                    };
 
 
                     $("#openlisten").addClass("active");
@@ -526,6 +526,8 @@
                 $("#voice-nav-modal").removeClass("active");
                 this.state.recognition.stop();
                 this.hideNumnbers();
+
+                this.update();
                 this.state.listening = false;
                 this.update();
                 $("#openlisten").removeClass("active");
@@ -537,7 +539,6 @@
                 this.state.paused = 1;
                 this.state.text = 'Tamkin is paused';
                 document.getElementById("titleModal").innerText = 'Tamkin is paused';
-
                 $("#openlisten").removeClass("active");
                 this.update();
             },
@@ -560,9 +561,8 @@
             },
 
             showNumbers() {
-                $('a:not(#tamkinPlayerApp *)').each(function (index) {
+                $('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)').each(function (index) {
                     $(this).css('position', 'relative')
-
 
                     $(this).append(`<span class="num_tooltip">${index + 1}</span>`)
                     $('<style>')
