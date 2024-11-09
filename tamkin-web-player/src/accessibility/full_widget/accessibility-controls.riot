@@ -11,8 +11,8 @@
                             color="var(--tp-primary)"
                             src="{window.tamkin_src_base+feature.states[feature.activeState].image}" alt="">
                     </div>
-                    <span
-                        class="feature-title font-12 font-w500 mt-1 align-content-center text-center">{feature.states[feature.activeState].title}</span>
+                    <div class="feature-title font-12 font-w500 mt-1 align-content-center text-center">
+                        {feature.states[feature.activeState].title}</div>
                     <div class="feature-levels mt-1">
                         <div>
                             <span each="{(state, index) in feature.states}" key="{index}"
@@ -494,8 +494,6 @@
             },
 
             onMounted(props, state) {
-
-
                 this.update()
                 const targetNode = this.$('#voice-nav-modal');
                 const observer = new MutationObserver((mutationsList) => {
@@ -626,13 +624,8 @@
                                 const parsedItem = item;
                                 updatedFeatures.push(parsedItem);
                                 const idElement = document.getElementById(parsedItem.id)
-                                if (parsedItem.id === 'acc-addons-main-menu-voice-navigation') {
-                                    // if (parsedItem.activeState == 1) {
-                                    //     window.showNumbers()
-                                    // }
-                                }
-                                if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure' &&
-                                    parsedItem.id !== 'acc-addons-main-menu-voice-navigation') {
+
+                                if (idElement && parsedItem.activeState > 0 && parsedItem.id === 'acc-addons-main-menu-highlight-links') {
                                     const event = new CustomEvent('click', {
                                         detail: {
                                             feature: parsedItem,
@@ -888,8 +881,6 @@
                 } else {
                     window.closeVoiceNav();
                 }
-
-
                 this.update()
             },
             closeDictionaryModal() {
@@ -1326,12 +1317,15 @@
                 let classIndex = feature.activeState - 1;
 
                 if (feature.activeState == 1) {
-                    // $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'invert(1)')
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0s')
                     $invertColorAffectedEl.addClass(addedClasses[classIndex]);
                 } else if (feature.activeState > 1) {
-                    // $('#tamkinPlayerApp .tp-accessibility-sidebar').css('filter', 'invert(0)')
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0s')
                     $affectedEl.addClass(addedClasses[classIndex]);
                 }
+                setTimeout(() => {
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0.5s')
+                }, 500);
             },
             textSpacing(e, feature) {
                 let $affectedEl = $(window.globalAffectedEl)

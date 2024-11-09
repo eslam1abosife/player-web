@@ -1,32 +1,32 @@
 /* start dyslexia-friendly font */
 @font-face {
   font-family: "UDF";
-  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff"),
-    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Medium.woff");
+  src: url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Medium.woff"),
+    url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Medium.woff");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff"),
-    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Italic.woff");
+  src: url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Italic.woff"),
+    url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Italic.woff");
   font-weight: normal;
   font-style: italic;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff"),
-    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold.woff");
+  src: url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Bold.woff"),
+    url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Bold.woff");
   font-weight: bold;
   font-style: normal;
 }
 
 @font-face {
   font-family: "UDF";
-  src: url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff"),
-    url("https://cdn.tamkin.app/accessibility/assets/UserwayDyslexiaFont-Bold-Italic.woff");
+  src: url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Bold-Italic.woff"),
+    url("https://cdn.tamkin.app/fonts/UserwayDyslexiaFont-Bold-Italic.woff");
   font-weight: bold;
   font-style: italic;
 }
@@ -74,6 +74,12 @@
   .modal-xl {
     --bs-modal-width: 650px;
   }
+}
+font,
+font:hover,
+font:focus {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 .modal {
   --bs-modal-border-radius: 2.2rem;
@@ -485,8 +491,7 @@ a::before {
   height: 100%;
   z-index: 9999999;
   background-color: var(--tp-secondary);
-  /* transition: 0.7s; */
-  /* filter: invert(0) !important; */
+  transition: 0.5s;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.ltr {
   right: auto;
