@@ -5,13 +5,14 @@
             <div each="{feature in state.features}"
                 class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
                 key="{feature.id}" id="{feature.id}" onclick={handleFeature}>
-                <div class="inner-item rounded-4 d-flex flex-column align-items-center">
-                    <div class="rounded-circle tp-icon lg">
+                <div class="inner-item rounded-4 d-flex flex-column align-items-center" style="user-select: none;">
+                    <div class="rounded-circle tp-icon lg" style="user-select: none;">
                         <img style="{feature.states[feature.activeState].imgStyle}" class="feature-img"
                             color="var(--tp-primary)"
                             src="{window.tamkin_src_base+feature.states[feature.activeState].image}" alt="">
                     </div>
-                    <div class="feature-title font-12 font-w500 mt-1 align-content-center text-center">
+                    <div style="user-select: none;"
+                        class="feature-title font-12 font-w500 mt-1 align-content-center text-center">
                         {feature.states[feature.activeState].title}</div>
                     <div class="feature-levels mt-1">
                         <div>
@@ -94,6 +95,7 @@
             },
             handleFeature(e) {
                 var feature;
+                let sendBool = true;
                 if (e.detail && e.detail.feature) {
                     feature = e.detail.feature;
                 } else {
@@ -101,7 +103,10 @@
                     feature = this.state.features.find(f => f.id === featureId);
                     feature.activeState = (feature.activeState + 1) % feature.states.length
                 }
-                if (feature.activeState == 1 || feature.activeState == 0) {
+                if (e.detail && e.detail.sendStatistic) {
+                    sendBool = false
+                }
+                if (sendBool && (feature.activeState == 1 || feature.activeState == 0)) {
                     this.sendStatus(feature.id, feature.activeState)
                 }
                 localStorage.setItem(feature.id, JSON.stringify(feature))
@@ -215,6 +220,7 @@
                     localStorage.removeItem(el.id)
                 })
                 this.resetAccessibilitySettings();
+                window.resetProfiles()
             },
             resetAccessibilitySettings() {
                 if (localStorage.getItem('tpSidebarPosition') == 'left') {
@@ -554,11 +560,12 @@
                         scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching landmark
                         window.pageStructureModalBs.hide();
                     });
+
+                    $this.updateDataFromLocalStorage();
                 });
                 // end page structure
 
                 $(function () {
-
                     $(window.globalAffectedEl).each(function () {
                         let element = this;
                         let $element = $(this);
@@ -613,37 +620,29 @@
                 }
                 tpTooltipInit(this);
 
-                this.updateDataFromLocalStorage();
+
 
                 setInterval(() => {
-                    const updatedFeatures = [];
                     this.state.features.forEach(feature => {
-                        try {
-                            const item = JSON.parse(localStorage.getItem(feature.id));
-                            if (item) {
-                                const parsedItem = item;
-                                updatedFeatures.push(parsedItem);
-                                const idElement = document.getElementById(parsedItem.id)
-
-                                if (idElement && parsedItem.activeState > 0 && parsedItem.id === 'acc-addons-main-menu-highlight-links') {
-                                    const event = new CustomEvent('click', {
-                                        detail: {
-                                            feature: parsedItem,
-                                        },
-                                        bubbles: true,
-                                        cancelable: true
-                                    });
-                                    idElement.dispatchEvent(event);
-                                }
-
+                        if (feature.activeState > 0 && feature.id !== "acc-addons-main-menu-screen-reader") {
+                            if (feature.id === 'acc-addons-main-menu-voice-navigation') {
+                                window.showNumbers();
                             } else {
-                                updatedFeatures.push(feature);
+                                const idElement = document.getElementById(feature.id);
+                                const event = new CustomEvent('click', {
+                                    detail: {
+                                        feature: feature,
+                                        sendStatistic: true
+                                    },
+                                    bubbles: true,
+                                    cancelable: true
+                                });
+                                idElement.dispatchEvent(event);
                             }
-                        } catch (error) {
-                            console.error("Error processing feature:", feature, error);
+
+
                         }
                     });
-                    this.update({ features: updatedFeatures });
                 }, 100);
             },
 
@@ -656,7 +655,7 @@
                             const parsedItem = item;
                             updatedFeatures.push(parsedItem);
                             const idElement = document.getElementById(parsedItem.id)
-                            if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure') {
+                            if (idElement && parsedItem.activeState > 0) {
                                 const event = new CustomEvent('click', {
                                     detail: {
                                         feature: parsedItem,
@@ -1310,7 +1309,7 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             contrast(e, feature) {
-                let $affectedEl = $('body').not('#tamkinPlayerApp').not('#tamkinPlayerApp *')
+                let $affectedEl = $('body *').not('#tamkinPlayerApp').not('#tamkinPlayerApp *')
                 let $invertColorAffectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 let addedClasses = this.resetOldClasses(feature)
 

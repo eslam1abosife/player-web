@@ -166,6 +166,12 @@
             loadFile(path) {
                 return 'https://tamkin.app' + path;
             },
+            resetProfiles() {
+                this.state.profiles.map(profile => profile.active = false)
+                this.update();
+                this.triggerEvent('resetAccessibility');
+            },
+
             sendStatus(fauture, enable) {
                 fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
                     method: 'POST',
@@ -197,17 +203,24 @@
                 if (!istriggered) {
                     selectedProfile.active = !selectedProfile.active;
                 }
-                localStorage.setItem(selectedProfile.name, JSON.stringify(selectedProfile))
+
                 // reset all first
                 this.triggerEvent('resetAccessibility');
                 // // the same function of accessibility-controls.riot of reset
                 if (selectedProfile.active) {
+                    localStorage.setItem(selectedProfile.name, JSON.stringify(selectedProfile))
                     selectedProfile.features.forEach(feature => {
                         // trigger click feature.actiedState times
                         for (let i = 1; i <= feature.activeState; i++) {
                             $('#' + feature.id).trigger('click');
                         }
                     })
+                } else {
+                    localStorage.removeItem(selectedProfile.name)
+                    selectedProfile.features.map((feature) => {
+                        localStorage.removeItem(feature.id)
+                    })
+
                 }
 
                 this.sendStatus(selectedProfile.name, selectedProfile.active ? 1 : 0)
@@ -215,6 +228,7 @@
             },
 
             onMounted(props, state) {
+                window.resetProfiles = this.resetProfiles.bind(this);
                 const updatedProfiles = [];
                 this.state.profiles.forEach(profile => {
                     try {

@@ -799,7 +799,7 @@ img.tp-hide-images-1 {
   -webkit-filter: invert(100%);
 }
 /* dark contrast */
-:not(a, img).tp-contrast-2 {
+.tp-contrast-2:not(a):not(img) {
   background-color: rgb(0, 0, 0) !important;
   border-color: rgb(255, 255, 255) !important;
   color: rgb(80, 208, 160) !important;
