@@ -567,50 +567,59 @@
 
             showNumbers() {
                 $('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)').each(function (index) {
-                    $(this).css('position', 'relative')
+                    console.log("$(this).css('position')", $(this).css('position'));
 
-                    $(this).append(`<span class="num_tooltip">${index + 1}</span>`)
+                    if ($(this).css('position') === 'fixed' || $(this).css('position') === 'static' || $(this).css('position') === 'absolute') {
+                        $(this).find('.tp-tooltip-wrapper').remove();
+                        $(this).append(`<span class='tp-tooltip-wrapper' style='position:relative'>
+                            <span class="tp-num_tooltip">${index + 1}</span>
+                        </span>`);
+                    } else {
+                        $(this).css('position', 'relative');
+                        $(this).find('.tp-num_tooltip').remove();
+
+                        $(this).append(`<span class="tp-num_tooltip">${index + 1}</span>`);
+                    }
                     $('<style>')
                         .prop('type', 'text/css')
                         .html(`
-                            .num_tooltip {
-                                visibility: visible;
-                                background-color: black;
-                                color: #fff;
-                                text-align: center;
-                                border-radius: 5px;
-                                padding: 5px 10px;
+                        .tp-num_tooltip {
+                            visibility: visible;
+                            background-color: black;
+                            color: #fff !important;
+                            text-align: center;
+                            border-radius: 5px;
+                            padding: 5px 10px;
+                            position: absolute !important;
+                            z-index: 9999999;
+                            top: 100%; 
+                            left: 60%;
+                            margin-left: -30px; 
+                            font-size: 12px;
+                            font-weight: 500 !important;
+                            opacity: 1;
+                            transition: opacity 0.3s;
+                        }
+                            .tp-num_tooltip::after {
+                                content: "";
                                 position: absolute;
+                                bottom: 100%; 
+                                left: 50%;
+                                margin-left: -5px;
                                 z-index: 9999999;
-                                bottom: -100%; 
-                                left: 60%;
-                                margin-left: -30px; 
-                                font-size: 12px;
-                                font-weight: 500;
-                                opacity: 1;
-                                transition: opacity 0.3s;
+                                border-width: 5px;
+                                border-style: solid;
+                                border-color: transparent transparent black transparent;
                             }
-                                .num_tooltip::after {
-                                    content: "";
-                                    position: absolute;
-                                    bottom: 100%; 
-                                    left: 50%;
-                                    margin-left: -5px;
-                                    z-index: 9999999;
-                                    border-width: 5px;
-                                    border-style: solid;
-                                    border-color: transparent transparent black transparent;
-                                }
-                            
-                        
-                        `)
+                    `)
                         .appendTo('head');
                 });
             },
 
             hideNumnbers() {
                 $('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)').each(function () {
-                    $(this).find('.num_tooltip').remove();
+                    $(this).find('.tp-num_tooltip').remove();
+                    $(this).find('.tp-tooltip-wrapper').remove();
                 });
             },
             getCommands() {
