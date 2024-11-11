@@ -488,11 +488,10 @@
                                     return el
                                 }
                             }),
-
-
                         });
 
                         // this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
+                        console.log("window.visualViewport", window.visualViewport.width, window.innerWidth);
 
                         // lang mode icon 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
@@ -550,6 +549,8 @@
 
                             if (obj.active == 1) {
                                 if (desktopLocation === 'postion1') {
+
+
                                     if (localStorage.getItem("tpSidebarPosition") === 'left') {
                                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
                                         $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
@@ -821,8 +822,6 @@
                     setTimeout(() => {
                         this.activateLanguage(lang);
                     }, 1500);
-
-
                 }
             },
             onMounted(props, state) {

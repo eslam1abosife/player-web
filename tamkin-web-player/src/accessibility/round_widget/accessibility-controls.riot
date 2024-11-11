@@ -139,6 +139,7 @@
             },
             handleFeature(e) {
                 var feature;
+                let sendBool = true;
                 if (e.detail && e.detail.feature) {
                     feature = e.detail.feature;
                 } else {
@@ -146,8 +147,10 @@
                     feature = this.state.features.find(f => f.id === featureId);
                     feature.activeState = (feature.activeState + 1) % feature.states.length
                 }
-
-                if (feature.activeState == 1 || feature.activeState == 0) {
+                if (e.detail && e.detail.sendStatistic) {
+                    sendBool = false
+                }
+                if (sendBool && (feature.activeState == 1 || feature.activeState == 0)) {
                     this.sendStatus(feature.id, feature.activeState)
                 }
                 localStorage.setItem(feature.id, JSON.stringify(feature))
@@ -465,9 +468,15 @@
                         let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
 
                         if (enabledFeature) {
-                            feature.states[0].title = enabledFeature.label;
-                            feature.sort = enabledFeature.sort;
-                            featuresToEnable.push(feature);
+                            const isFirefox = navigator.userAgent.includes("Firefox");
+                            const isVoiceNavigation = enabledFeature.name === 'acc-addons-main-menu-voice-navigation';
+                            if (isFirefox && isVoiceNavigation) {
+
+                            } else {
+                                feature.states[0].title = enabledFeature.label;
+                                feature.sort = enabledFeature.sort;
+                                featuresToEnable.push(feature);
+                            }
                         }
 
                     }
@@ -579,6 +588,8 @@
                         scrollToItem(tagName + ':contains("' + text + '")'); // Scroll to matching landmark
                         window.pageStructureModalBs.hide();
                     });
+
+                    $this.updateDataFromLocalStorage();
                 });
                 // end page structure
 
@@ -637,6 +648,34 @@
                 }
                 tpTooltipInit(this);
 
+
+                setInterval(() => {
+                    this.state.features.forEach(feature => {
+                        if (feature.activeState > 0 && feature.id !== "acc-addons-main-menu-screen-reader"
+                            && feature.id !== "acc-addons-main-menu-dictionary"
+                        ) {
+                            if (feature.id === 'acc-addons-main-menu-voice-navigation') {
+                                window.showNumbers();
+                            } else {
+                                const idElement = document.getElementById(feature.id);
+                                const event = new CustomEvent('click', {
+                                    detail: {
+                                        feature: feature,
+                                        sendStatistic: true
+                                    },
+                                    bubbles: true,
+                                    cancelable: true
+                                });
+                                idElement.dispatchEvent(event);
+                            }
+
+
+                        }
+                    });
+                }, 500);
+
+            },
+            updateDataFromLocalStorage() {
                 const updatedFeatures = [];
                 this.state.features.forEach(feature => {
                     try {
@@ -644,9 +683,8 @@
                         if (item) {
                             const parsedItem = item;
                             updatedFeatures.push(parsedItem);
-
                             const idElement = document.getElementById(parsedItem.id)
-                            if (idElement && parsedItem.activeState > 0 && parsedItem.id !== 'acc-addons-main-menu-page-structure') {
+                            if (idElement && parsedItem.activeState > 0) {
                                 const event = new CustomEvent('click', {
                                     detail: {
                                         feature: parsedItem,
@@ -665,7 +703,6 @@
                     }
                 });
                 this.update({ features: updatedFeatures });
-
             },
             onUpdated(props, state) {
                 let hasActiveFeature = state.features.some(feature => feature.activeState);
@@ -700,125 +737,218 @@
             },
             speak(text, rate, element = '') {
                 document.querySelectorAll("*").forEach((el) => {
-                    el.classList.remove("highlight")
+                    el.classList.remove("tp-lang-highlight")
                 })
                 window.speechSynthesis.cancel();
                 const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                 const speech = new SpeechSynthesisUtterance(text);
-                speech.lang = `${localStorage.getItem("lang")}-EG`;
+                speech.lang = `${localStorage.getItem("screen_reader_lang") || 'en'}-EG`;
                 speech.rate = validRate;
 
                 if (element) {
-                    element.classList.add("highlight")
+                    element.classList.add("tp-lang-highlight")
                 }
 
                 window.speechSynthesis.speak(speech);
 
                 speech.onend = () => {
                     if (element) {
-                        element.classList.remove("highlight")
+                        element.classList.remove("tp-lang-highlight")
                     }
                 };
 
             },
             handleFocus(event, rate) {
                 document.querySelectorAll("*").forEach((el) => {
-                    el.classList.remove("highlight")
+                    el.classList.remove("tp-lang-highlight")
                 })
                 const text = event.target.textContent || event.target.value || event.target.alt;
                 const element = event.target;
                 if (text) {
+                    console.log("this.state.screen_reader_lang", this.state.screen_reader_lang);
+
                     // this.speak(text, rate, event.target);
                     window.speechSynthesis.cancel();
 
                     const validRate = isFinite(parseFloat(rate)) ? parseFloat(rate) : 1.0;
                     const speech = new SpeechSynthesisUtterance(text);
-                    speech.lang = `${localStorage.getItem("lang")}-EG`;
+                    speech.lang = `${localStorage.getItem("screen_reader_lang") ?? 'en'}-EG`;
                     speech.rate = validRate;
 
                     if (element) {
-                        console.log("class", element);
-                        element.classList.add("highlight")
+                        element.classList.add("tp-lang-highlight")
                     }
 
                     window.speechSynthesis.speak(speech);
                     speech.onend = () => {
                         if (element) {
-                            element.classList.remove("highlight")
+                            element.classList.remove("tp-lang-highlight")
                         }
                     };
 
                 }
             },
-            screenReader(n, feature) {
-                if (feature.activeState == 0) {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.removeEventListener('click', this.handleFocus.bind(this));
+            getAuoLang() {
+                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: document.title || document.querySelector('meta[name="description"]')
+                    })
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        localStorage.setItem("screen_reader_lang", data.data ?? 'en')
+
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
                     });
-
-                    window.speechSynthesis.cancel();
-                    this.speak($("#readerDisabled").text(), 1.0);
-
-                }
-                else if (feature.activeState == 1) {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 1) {
-                                this.handleFocus(e, 1.0);
-                            } else {
-                                if (feature.activeState == 1) {
-
-                                    this.speak($("#normalMode").text(), 1.0);
-                                }
-                            }
-                        });
-                    });
-                } else if (feature.activeState == 2) {
-
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 2) {
-                                this.handleFocus(e, 2.0);
-                            } else {
-                                if (feature.activeState == 2) {
-                                    this.speak($("#speedMode").text(), 2.0);
-                                }
-                            }
-                        });
-                    });
-
-                } else if (feature.activeState == 3) {
-                    console.log("false");
-                    document.querySelectorAll('*').forEach(element => {
-                        element.addEventListener('click', (e) => {
-                            if (e.target != n.target && feature.activeState == 3) {
-                                this.handleFocus(e, 0.5);
-                            }
-                            if (e.target == n.target && feature.activeState == 3) {
-                                this.speak($("#slowMode").text(), 0.5);
-                            }
-                        });
-                    });
-
-                } else {
-                    document.querySelectorAll('*').forEach(element => {
-                        element.removeEventListener('click', this.handleFocus.bind(this));
-                    });
-                    window.speechSynthesis.cancel();
-                    this.speak($("#readerDisabled").text(), 1.0);
-                }
-
-
             },
-            voiceNavigation(e, feature) {
-                $("#voice-nav-modal").addClass("active");
-                let hasTriggered = false;
 
-                if (!hasTriggered) {
-                    $("#openlisten").trigger('click');
-                    hasTriggered = true;
+            async screenReader(n, feature) {
+                await this.getAuoLang();
+                const isFireFox = navigator.userAgent.includes("Firefox");
+                const checkVoiceActive = this.state.features.find(el => el.id === "acc-addons-main-menu-voice-navigation")
+                if (!isFireFox) {
+                    if (checkVoiceActive.activeState == 0) {
+                        if (feature.activeState == 0) {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.removeEventListener('click', this.handleFocus.bind(this));
+                            });
+
+                            window.speechSynthesis.cancel();
+                            this.speak($("#readerDisabled").text(), 1.0);
+                        }
+                        else if (feature.activeState == 1) {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 1) {
+                                        this.handleFocus(e, 1.0);
+                                    } else {
+                                        if (feature.activeState == 1) {
+
+                                            this.speak($("#normalMode").text(), 1.0);
+                                        }
+                                    }
+                                });
+                            });
+                        } else if (feature.activeState == 2) {
+
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 2) {
+                                        this.handleFocus(e, 2.0);
+                                    } else {
+                                        if (feature.activeState == 2) {
+                                            this.speak($("#speedMode").text(), 2.0);
+                                        }
+                                    }
+                                });
+                            });
+
+                        } else if (feature.activeState == 3) {
+                            console.log("false");
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 3) {
+                                        this.handleFocus(e, 0.5);
+                                    }
+                                    if (e.target == n.target && feature.activeState == 3) {
+                                        this.speak($("#slowMode").text(), 0.5);
+                                    }
+                                });
+                            });
+
+                        } else {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.removeEventListener('click', this.handleFocus.bind(this));
+                            });
+                            window.speechSynthesis.cancel();
+                            this.speak($("#readerDisabled").text(), 1.0);
+                        }
+                    } else {
+                        feature.activeState = 0;
+                        this.update();
+                    }
+                } else {
+                    if (feature.activeState == 0) {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.removeEventListener('click', this.handleFocus.bind(this));
+                        });
+
+                        window.speechSynthesis.cancel();
+                        this.speak($("#readerDisabled").text(), 1.0);
+                    }
+                    else if (feature.activeState == 1) {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 1) {
+                                    this.handleFocus(e, 1.0);
+                                } else {
+                                    if (feature.activeState == 1) {
+
+                                        this.speak($("#normalMode").text(), 1.0);
+                                    }
+                                }
+                            });
+                        });
+                    } else if (feature.activeState == 2) {
+
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 2) {
+                                    this.handleFocus(e, 2.0);
+                                } else {
+                                    if (feature.activeState == 2) {
+                                        this.speak($("#speedMode").text(), 2.0);
+                                    }
+                                }
+                            });
+                        });
+
+                    } else if (feature.activeState == 3) {
+                        console.log("false");
+                        document.querySelectorAll('*').forEach(element => {
+                            element.addEventListener('click', (e) => {
+                                if (e.target != n.target && feature.activeState == 3) {
+                                    this.handleFocus(e, 0.5);
+                                }
+                                if (e.target == n.target && feature.activeState == 3) {
+                                    this.speak($("#slowMode").text(), 0.5);
+                                }
+                            });
+                        });
+
+                    } else {
+                        document.querySelectorAll('*').forEach(element => {
+                            element.removeEventListener('click', this.handleFocus.bind(this));
+                        });
+                        window.speechSynthesis.cancel();
+                        this.speak($("#readerDisabled").text(), 1.0);
+                    }
                 }
-                $('#tamkinPlayerApp #circle-container').removeClass('active');
+            },
+
+            voiceNavigation(e, feature) {
+                if (feature.activeState == 1) {
+                    $("#voice-nav-modal").addClass("active");
+                    let hasTriggered = false;
+                    if (!hasTriggered) {
+                        $("#openlisten").trigger('click');
+                        hasTriggered = true;
+                    }
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('active');
+                } else {
+                    window.closeVoiceNav();
+                }
                 this.update()
             },
             closeDictionaryModal() {
@@ -833,7 +963,20 @@
 
 
                 function getSelectedWords(event) {
-                    const range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    let range;
+
+                    // Cross-browser support for caret range
+                    if (typeof document.caretRangeFromPoint === "function") {
+                        range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    } else if (typeof document.caretPositionFromPoint === "function") {
+                        const caretPosition = document.caretPositionFromPoint(event.clientX, event.clientY);
+                        if (caretPosition) {
+                            range = document.createRange();
+                            range.setStart(caretPosition.offsetNode, caretPosition.offset);
+                            range.setEnd(caretPosition.offsetNode, caretPosition.offset);
+                        }
+                    }
+
                     if (!range || !range.startContainer || range.startContainer.nodeType !== Node.TEXT_NODE) {
                         return null;
                     }
@@ -844,16 +987,15 @@
                     let start = offset;
                     let end = offset;
 
+                    // Expand range to find the word boundaries
                     while (start > 0 && !/\s/.test(text[start - 1])) {
                         start--;
                     }
-
                     while (end < text.length && !/\s/.test(text[end])) {
                         end++;
                     }
 
                     const selectedWords = text.substring(start, end).trim();
-
                     return selectedWords;
                 }
 
@@ -1045,7 +1187,8 @@
                     }
                 }
 
-                const elements = document.querySelectorAll('*:not([hidden]):not([type="hidden"])');
+                const elements = document.querySelectorAll('body *:not([hidden]):not([type="hidden"]):not(tamkin-player-sdk):not(tamkin-player-sdk *)' +
+                    ':not(#tamkinPlayerApp):not(#tamkinPlayerApp *)')
                 elements.forEach((element) => {
                     if (element.offsetParent !== null) { // Check if the element is visible
                         suggestNewColor(element, feature.activeState);
@@ -1228,20 +1371,26 @@
                 $(document).mousemove(this.readingGuideListener);
             },
             saturation(e, feature) {
-                let $affectedEl = $('html')
+                let $affectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             contrast(e, feature) {
-                let $affectedEl = $('body *')
-                let $invertColorAffectedEl = $('html')
+                let $affectedEl = $('body *').not('#tamkinPlayerApp').not('#tamkinPlayerApp *')
+                let $invertColorAffectedEl = $('html').not('#tamkinPlayerApp').not('#tamkinPlayerApp *');
                 let addedClasses = this.resetOldClasses(feature)
-                let classIndex = feature.activeState - 1; // because added classes start with 1 (not include 0 (default state)) 
+
+                let classIndex = feature.activeState - 1;
+
                 if (feature.activeState == 1) {
-                    // invert colors: applied on body not all elements
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0s')
                     $invertColorAffectedEl.addClass(addedClasses[classIndex]);
                 } else if (feature.activeState > 1) {
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0s')
                     $affectedEl.addClass(addedClasses[classIndex]);
                 }
+                setTimeout(() => {
+                    $('#tamkinPlayerApp .tp-accessibility-sidebar').css('transition', '0.5s')
+                }, 500);
             },
             textSpacing(e, feature) {
                 let $affectedEl = $(window.globalAffectedEl)
@@ -1252,7 +1401,9 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             textAlign(e, feature) {
-                let $affectedEl = $(window.globalAffectedEl)
+                const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link ,button)'
+
+                let $affectedEl = $(globalAffectedEl)
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             biggerText(e, feature) {
@@ -1262,60 +1413,34 @@
             highlightLinks(e, feature) {
                 const $affectedEl = $(window.globalAffectedElDirect);
                 const links = $affectedEl.find('a');
-                const parentDiv = $('.hidden');
+                links.each(function () {
+                    const $link = $(this);
+                    const elements = document.querySelectorAll('.hidden, [style*="display: none"], [style="display: none"]');
 
-                // Temporarily show the hidden div to apply styles
-                parentDiv.removeClass('hidden');
-                setTimeout(() => parentDiv.addClass('hidden'), 100);
-
-                if (feature.activeState === 1) {
-                    // Apply new styles and store original styles if not already stored
-                    links.each(function () {
-                        const $link = $(this);
-
-                        // Store original styles only once
-                        if (!$link.data('original-styles-stored')) {
-                            $link.data({
-                                'original-color': $link.css('color'),
-                                'original-background-color': $link.css('background-color'),
-                                'original-text-decoration': $link.css('text-decoration'),
-                                'original-transition': $link.css('transition'),
-                                'original-styles-stored': true // To avoid storing again
-                            });
-                        }
-
-                        // Apply highlight styles with transition
-                        $link.css({
-                            'color': 'rgb(255, 255, 0)',
-                            'background-color': 'rgb(0, 0, 0)',
-                            'text-decoration': 'underline',
-                            'transition': 'all 0.3s ease 0s'
+                    elements.forEach(element => {
+                        const links = element.querySelectorAll('a');
+                        links.forEach(link => {
+                            if (feature.activeState === 1) {
+                                link.classList.add('highlighted-link');
+                            } else {
+                                link.classList.remove('highlighted-link');
+                            }
                         });
                     });
-                } else if (feature.activeState === 0) {
-                    // Restore original styles
-                    links.each(function () {
-                        const $link = $(this);
 
-                        $link.css({
-                            'color': $link.data('original-color') || '',
-                            'background-color': $link.data('original-background-color') || '',
-                            'text-decoration': $link.data('original-text-decoration') || '',
-                            'transition': $link.data('original-transition') || ''
-                        });
+                    if (feature.activeState === 1) {
+                        $link.addClass('highlighted-link');
+                        $link.find('*').addClass('highlighted-link');
+                    } else {
+                        $link.removeClass('highlighted-link');
+                        $link.find('*').removeClass('highlighted-link');
+                    }
 
-                        // Clear stored data
-                        $link.removeData([
-                            'original-color',
-                            'original-background-color',
-                            'original-text-decoration',
-                            'original-transition',
-                            'original-styles-stored'
-                        ]);
-                    });
-                }
+                });
 
             },
+
+
             hideImages(e, feature) {
                 const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
                 const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg`);

@@ -21,11 +21,14 @@ todo
     // jQuery is now available in all project see webpack.config.js:126
     // import $ from 'jquery';
     import * as THREE from 'three';
+import * as riot from "riot";
+
     let play;
     let action;
     let Init_action;
     let speedCaracter = 1;
     let controls;
+
 
     window.state_animation = "idle";
     window.tmk_trans_background_100 = ("Background 100%");
@@ -279,6 +282,13 @@ todo
             }
           }
 
+
+        }
+
+        function mountAll() {
+          
+riot.mount("tamkin-sdk-web-character");
+//riot.mount("*");
 
         }
 
@@ -821,6 +831,7 @@ todo
         window.loadedByName = loadedByName;
         window.changeSpeed = changeSpeed;
         window.changeBackgroundColor = changeBackgroundColor;
+        window.mountAll = mountAll;
 
         window.changeBackgroundImage = changeBackgroundImage;
         window.getAdAnimate = getAdAnimate;

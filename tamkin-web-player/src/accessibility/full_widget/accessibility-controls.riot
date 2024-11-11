@@ -305,6 +305,9 @@
                 return fin;
             },
             onBeforeMount(props, state) {
+                var userAgent = navigator.userAgent;
+
+
                 window.accFeatures = [
                     {
                         id: 'acc-addons-main-menu-tamkin-player', activeState: 0, states: [
@@ -457,9 +460,15 @@
                         let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
 
                         if (enabledFeature) {
-                            feature.states[0].title = enabledFeature.label;
-                            feature.sort = enabledFeature.sort;
-                            featuresToEnable.push(feature);
+                            const isFirefox = navigator.userAgent.includes("Firefox");
+                            const isVoiceNavigation = enabledFeature.name === 'acc-addons-main-menu-voice-navigation';
+                            if (isFirefox && isVoiceNavigation) {
+
+                            } else {
+                                feature.states[0].title = enabledFeature.label;
+                                feature.sort = enabledFeature.sort;
+                                featuresToEnable.push(feature);
+                            }
                         }
 
                     }
@@ -621,10 +630,10 @@
                 tpTooltipInit(this);
 
 
-
                 setInterval(() => {
                     this.state.features.forEach(feature => {
-                        if (feature.activeState > 0 && feature.id !== "acc-addons-main-menu-screen-reader") {
+                        if (feature.activeState > 0 && feature.id !== "acc-addons-main-menu-screen-reader"
+                            && feature.id !== "acc-addons-main-menu-dictionary") {
                             if (feature.id === 'acc-addons-main-menu-voice-navigation') {
                                 window.showNumbers();
                             } else {
@@ -643,7 +652,7 @@
 
                         }
                     });
-                }, 100);
+                }, 2000);
             },
 
             updateDataFromLocalStorage() {
@@ -800,11 +809,12 @@
                     });
             },
 
+
             async screenReader(n, feature) {
                 await this.getAuoLang();
-
+                const isFireFox = navigator.userAgent.includes("Firefox");
                 const checkVoiceActive = this.state.features.find(el => el.id === "acc-addons-main-menu-voice-navigation")
-                if (checkVoiceActive.activeState == 0) {
+                if (isFireFox) {
                     if (feature.activeState == 0) {
                         document.querySelectorAll('*').forEach(element => {
                             element.removeEventListener('click', this.handleFocus.bind(this));
@@ -812,7 +822,6 @@
 
                         window.speechSynthesis.cancel();
                         this.speak($("#readerDisabled").text(), 1.0);
-
                     }
                     else if (feature.activeState == 1) {
                         document.querySelectorAll('*').forEach(element => {
@@ -842,7 +851,6 @@
                         });
 
                     } else if (feature.activeState == 3) {
-                        console.log("false");
                         document.querySelectorAll('*').forEach(element => {
                             element.addEventListener('click', (e) => {
                                 if (e.target != n.target && feature.activeState == 3) {
@@ -862,9 +870,68 @@
                         this.speak($("#readerDisabled").text(), 1.0);
                     }
                 } else {
-                    feature.activeState = 0;
-                    this.update();
+                    if (checkVoiceActive.activeState == 0) {
+                        if (feature.activeState == 0) {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.removeEventListener('click', this.handleFocus.bind(this));
+                            });
+
+                            window.speechSynthesis.cancel();
+                            this.speak($("#readerDisabled").text(), 1.0);
+                        }
+                        else if (feature.activeState == 1) {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 1) {
+                                        this.handleFocus(e, 1.0);
+                                    } else {
+                                        if (feature.activeState == 1) {
+
+                                            this.speak($("#normalMode").text(), 1.0);
+                                        }
+                                    }
+                                });
+                            });
+                        } else if (feature.activeState == 2) {
+
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 2) {
+                                        this.handleFocus(e, 2.0);
+                                    } else {
+                                        if (feature.activeState == 2) {
+                                            this.speak($("#speedMode").text(), 2.0);
+                                        }
+                                    }
+                                });
+                            });
+
+                        } else if (feature.activeState == 3) {
+                            console.log("false");
+                            document.querySelectorAll('*').forEach(element => {
+                                element.addEventListener('click', (e) => {
+                                    if (e.target != n.target && feature.activeState == 3) {
+                                        this.handleFocus(e, 0.5);
+                                    }
+                                    if (e.target == n.target && feature.activeState == 3) {
+                                        this.speak($("#slowMode").text(), 0.5);
+                                    }
+                                });
+                            });
+
+                        } else {
+                            document.querySelectorAll('*').forEach(element => {
+                                element.removeEventListener('click', this.handleFocus.bind(this));
+                            });
+                            window.speechSynthesis.cancel();
+                            this.speak($("#readerDisabled").text(), 1.0);
+                        }
+                    } else {
+                        feature.activeState = 0;
+                        this.update();
+                    }
                 }
+
 
             },
 
@@ -896,7 +963,20 @@
 
 
                 function getSelectedWords(event) {
-                    const range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    let range;
+
+                    // Cross-browser support for caret range
+                    if (typeof document.caretRangeFromPoint === "function") {
+                        range = document.caretRangeFromPoint(event.clientX, event.clientY);
+                    } else if (typeof document.caretPositionFromPoint === "function") {
+                        const caretPosition = document.caretPositionFromPoint(event.clientX, event.clientY);
+                        if (caretPosition) {
+                            range = document.createRange();
+                            range.setStart(caretPosition.offsetNode, caretPosition.offset);
+                            range.setEnd(caretPosition.offsetNode, caretPosition.offset);
+                        }
+                    }
+
                     if (!range || !range.startContainer || range.startContainer.nodeType !== Node.TEXT_NODE) {
                         return null;
                     }
@@ -907,16 +987,15 @@
                     let start = offset;
                     let end = offset;
 
+                    // Expand range to find the word boundaries
                     while (start > 0 && !/\s/.test(text[start - 1])) {
                         start--;
                     }
-
                     while (end < text.length && !/\s/.test(text[end])) {
                         end++;
                     }
 
                     const selectedWords = text.substring(start, end).trim();
-
                     return selectedWords;
                 }
 

@@ -517,7 +517,7 @@ a::before {
 }
 #tamkinPlayerApp .tp-accessibility-sidebar input#tp-search {
   direction: ltr !important;
-  text-align: right !important;
+  text-align: left !important;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl img.accordion-arrow {
   transform: rotate(180deg);
