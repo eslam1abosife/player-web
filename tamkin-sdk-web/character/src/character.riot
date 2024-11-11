@@ -135,6 +135,8 @@ todo
         play = true;
         window.mix = [];
         window.loaded = [];
+        window.names = [];
+
         var $this = this;
         let dynamicId = this.state.dynamicId;
         const textureLoader = new THREE.TextureLoader();
@@ -151,7 +153,6 @@ todo
                 }
         function changeCharacter(character) {
           let ActiveChar = window.ActiveChar;
-
           // if (character == "Fares" || character =="Sara")
           // {
           //   ActiveChar = 'Qasim'
@@ -176,6 +177,7 @@ todo
 
               loadCharacter(qassem_rigging, "Qasim", function (loadedCharacter) {
                 window.character = loadedCharacter;
+                window.ActiveChar = "Qasim";
 
                 default_outfit();
               });
@@ -185,12 +187,16 @@ todo
             else if (character == "Fares") {
               loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
                 window.character = loadedCharacter;
+                window.ActiveChar = "Fares";
+
                 default_outfit();
               });
             }
             else if (character == "Sara") {
               loadCharacter(sarra_rigging, "Sara", function (loadedCharacter) {
                 window.character = loadedCharacter;
+                window.ActiveChar = "Sara";
+
                 default_outfit();
               });
             }
