@@ -168,6 +168,9 @@
             },
             resetProfiles() {
                 this.state.profiles.map(profile => profile.active = false)
+                this.state.profiles.map((profile) => {
+                    localStorage.removeItem(profile.name)
+                })
                 this.update();
                 this.triggerEvent('resetAccessibility');
             },

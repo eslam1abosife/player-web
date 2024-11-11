@@ -239,7 +239,6 @@
 
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
-
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
             if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
@@ -501,6 +500,7 @@
                             const desktopSetting = data.data.features.find(feature => feature.name === 'acc-setting-general-settings')?.features
                                 .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-this-site');
                             if (desktopSetting?.active == 1 && desktopSetting?.value == 1) {
+
                                 this.update({ enableWidegt: true })
                             }
                             this.update();

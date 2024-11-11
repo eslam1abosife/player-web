@@ -5,12 +5,12 @@
                 <button id="openlisten" onclick={initRec}>
                     <img width="40" height="40" src="{window.tamkin_src_base+'/images/mic.svg'}" alt="Close">
                 </button>
-                <p id="titleModal" class="titleModal">
+                <p id="titleModal" class="titleModal ">
                     <span>{state.listening ? 'Tamkin is listening' : 'Tamkin is paused'}</span>
                 </p>
 
             </div>
-            <p id="lisetning_text" style="display: none;">listening</p>
+            <p id="lisetning_text" class="" style="display: none;">listening</p>
 
 
             <div class=" d-flex justify-content-between align-items-center" style="gap: 15px;">
@@ -61,7 +61,7 @@
             </div>
         </div>
         <hr if="{state.showDetails==true}" style="border: 1px solid #A6A6A6;" />
-        <div class="loading" id="loading">
+        <div class="loading " id="loading">
             <div class="spinner"></div>
             <h3>Searching </h3>
             <p>Please wait while we retrieve the definition for you...</p>
@@ -91,9 +91,9 @@
                 listening: false,
                 showDetails: false,
                 commands: [],
-                recognition: new webkitSpeechRecognition(),
+                recognition: !navigator.userAgent.includes("Firefox") ? new webkitSpeechRecognition() : null,
                 getstart: 0,
-                paused: 0
+                paused: 0,
             },
             onMounted(state, props) {
                 $('#voice-nav-modal #loading').hide();
@@ -104,175 +104,82 @@
 
 
             initRec() {
-                this.state.text = 'Tamkin is listening';
-                document.getElementById("titleModal").innerText = 'Tamkin is listening';
-                this.state.paused = 0;
-                this.state.listening = !this.state.listening;
+                if (this.state.recognition) {
+                    this.state.text = 'Tamkin is listening';
+                    document.getElementById("titleModal").innerText = 'Tamkin is listening';
+                    this.state.paused = 0;
+                    this.state.listening = !this.state.listening;
 
-                if (this.state.getstart == 0) {
-                    this.state.recognition.start();
-                }
-
-                this.update();
-                if (this.state.listening) {
-                    const textSpeech = $("#lisetning_text").text();
-                    const speech = new SpeechSynthesisUtterance(textSpeech);
-                    speech.lang = `${localStorage.getItem("lang")}-EG`;
-                    speech.rate = 1.0;
-                    window.speechSynthesis.speak(speech);
-
-                    speech.onend = () => {
-                        window.speechSynthesis.cancel();
-                    };
-
-                    this.state.getstart = 1;
-                    this.showNumbers();
-
-                    this.state.recognition.lang = `${localStorage.getItem("lang")}-EG`;
-                    this.state.recognition.interimResults = true;
-
-                    this.state.recognition.onresult = (event) => {
-                        const transcript = event.results[event.results.length - 1][0].transcript;
-                        this.state.text = transcript;
-                    };
-
-                    this.state.recognition.onerror = (event) => {
-                        console.error("Error:", event.error);
-                        if (event.error === 'no-speech') {
-                            this.state.listening = false;
-                            this.state.paused = 1;
-                            this.state.text = 'Tamkin is paused';
-                            document.getElementById("titleModal").innerText = 'Tamkin is paused';
-
-                            $("#openlisten").removeClass("active");
-                            this.update();
-                        }
-
-                    };
-
-                    this.state.recognition.onend = () => {
-                        if (this.state.text && this.state.listening) {
-                            if (document.getElementById("titleModal").innerText !== this.state.text) {
-                                if (this.state.paused == 0) {
-                                    document.getElementById("titleModal").innerText = this.state.text;
-                                    this.handleCommand(this.state.text);
-                                } else {
-                                    this.handleCommandStart(this.state.text);
-                                }
-                            }
-                        }
+                    if (this.state.getstart == 0) {
                         this.state.recognition.start();
+                    }
 
-                    };
+                    this.update();
+                    if (this.state.listening) {
+                        const textSpeech = $("#lisetning_text").text();
+                        const speech = new SpeechSynthesisUtterance(textSpeech);
+                        speech.lang = `${localStorage.getItem("lang")}-EG`;
+                        speech.rate = 1.0;
+                        window.speechSynthesis.speak(speech);
 
+                        speech.onend = () => {
+                            window.speechSynthesis.cancel();
+                        };
 
+                        this.state.getstart = 1;
+                        this.showNumbers();
 
-                    $("#openlisten").addClass("active");
-                } else {
-                    this.stopVoiceNavigation();
+                        this.state.recognition.lang = `${localStorage.getItem("lang")}-EG`;
+                        this.state.recognition.interimResults = true;
+
+                        this.state.recognition.onresult = (event) => {
+                            const transcript = event.results[event.results.length - 1][0].transcript;
+                            this.state.text = transcript;
+                        };
+
+                        this.state.recognition.onerror = (event) => {
+                            console.error("Error:", event.error);
+                            if (event.error === 'no-speech') {
+                                this.state.listening = false;
+                                this.state.paused = 1;
+                                this.state.text = 'Tamkin is paused';
+                                document.getElementById("titleModal").innerText = 'Tamkin is paused';
+
+                                $("#openlisten").removeClass("active");
+                                this.update();
+                            }
+
+                        };
+
+                        this.state.recognition.onend = () => {
+                            if (this.state.text && this.state.listening) {
+                                if (document.getElementById("titleModal").innerText !== this.state.text) {
+                                    if (this.state.paused == 0) {
+                                        console.log("another");
+                                        document.getElementById("titleModal").innerText = this.state.text;
+                                        this.handleCommand(this.state.text);
+                                    }
+                                }
+                                this.state.recognition.start();
+                            } else {
+                                console.log("elsee");
+                                this.handleStartCommand(this.state.text)
+                            }
+
+                        };
+                        $("#openlisten").addClass("active");
+                    } else {
+                        this.stopVoiceNavigation();
+                    }
                 }
             },
-
-
-
-            // startListen() {
-            //     this.state.showDetails = true
-            //     var recordAudioButton = document.getElementById("openlisten");
-            //     var mediaRecorder;
-            //     var audioContext;
-            //     var scriptProcessor;
-            //     var autoStopAfter = 4000;
-            //     var time;
-            //     var isRecording = false;
-
-            //     var run = function (stream) {
-            //         audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            //         scriptProcessor = audioContext.createScriptProcessor(4096, 1, 1);
-            //         var source = audioContext.createMediaStreamSource(stream);
-            //         source.connect(scriptProcessor);
-            //         scriptProcessor.connect(audioContext.destination);
-
-            //         scriptProcessor.onaudioprocess = function (event) {
-            //             var inputData = event.inputBuffer.getChannelData(0);
-            //             var hasAudio = inputData.some(value => Math.abs(value) > 0.01); // Adjust threshold as needed
-
-            //             // if (hasAudio && !isRecording) {
-            //             //     startRec();
-            //             //     time = setTimeout(stopRec, autoStopAfter);
-            //             // }
-            //         };
-
-            //         mediaRecorder = new MediaRecorder(stream);
-            //         mediaRecorder.ondataavailable = getAudio;
-            //         recordAudioButton.addEventListener("click", recordHandler);
-            //     };
-
-            //     function recordHandler() {
-            //         if (isRecording) {
-            //             stopRec();
-            //         } else {
-            //             startRec();
-            //             time = setTimeout(stopRec, autoStopAfter);
-            //         }
-            //     }
-
-            //     function startRec() {
-            //         const speech = new SpeechSynthesisUtterance('listening');
-            //         speech.lang = `en-US`;
-            //         speech.rate = 1.0;
-
-            //         window.speechSynthesis.speak(speech);
-
-            //         speech.onend = () => {
-            //             window.speechSynthesis.cancel();
-            //         };
-
-            //         $("#openlisten").addClass("active");
-            //         mediaRecorder.start();
-            //         isRecording = true;
-            //     }
-
-            //     function stopRec() {
-            //         mediaRecorder.stop();
-            //         isRecording = false;
-            //         $("#openlisten").removeClass("active");
-            //     }
-
-            //     function getAudio(event) {
-            //         if (event.data.size > 0) {
-            //             var reader = new FileReader();
-            //             reader.onloadend = function () {
-            //                 var base64data = reader.result;
-            //                 sendToServer(base64data);
-            //             };
-            //             reader.readAsDataURL(event.data);
-            //         }
-            //     }
-
-            //     function sendToServer(base64String) {
-            //         fetch('https://api.tamkin.app/v1/api/Widget/Voice2Text', {
-            //             method: 'POST',
-            //             headers: {
-            //                 'Content-Type': 'application/json',
-            //             },
-            //             body: JSON.stringify({ audio: base64String })
-            //         })
-            //             .then(response => response.json())
-            //             .then(data => console.log(data))
-            //             .catch(error => console.error('Error sending audio:', error));
-            //     }
-
-            //     const enableAudio = { audio: true };
-            //     navigator.mediaDevices.getUserMedia(enableAudio).then(run).catch(error => console.error('Error accessing media devices.', error));
-            // },
-
-            handleCommandStart(command) {
+            handleStartCommand(command) {
                 if (command.toLowerCase() === 'start' || command.toLowerCase() === 'ابدا' || command.toLowerCase() === 'أبدأ'
                     || command.toLowerCase() === 'ابدأ' || command.toLowerCase() === 'يبدأ' || command.toLowerCase() === 'يبدا') {
                     this.startVoiceNavigation();
+                    this.state.recognition.start();
                 }
             },
-
             handleCommand(command) {
                 if (command === "help me" || command === "show commands" || command === "please help" ||
                     command === "available commands" || command === "list commands" || command === "help"
@@ -567,8 +474,6 @@
 
             showNumbers() {
                 $('a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)').each(function (index) {
-                    console.log("$(this).css('position')", $(this).css('position'));
-
                     if ($(this).css('position') === 'fixed' || $(this).css('position') === 'static' || $(this).css('position') === 'absolute') {
                         $(this).find('.tp-tooltip-wrapper').remove();
                         $(this).append(`<span class='tp-tooltip-wrapper' style='position:relative'>
