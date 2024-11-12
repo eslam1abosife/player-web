@@ -497,7 +497,11 @@
 
                 window.globalAffectedElDirect = 'body > *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
                 window.globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)'
-
+                const elements = document.querySelectorAll('*');
+                window.itemsWithBackground = Array.from(document.querySelectorAll(globalAffectedEl)).filter(element => {
+                    const bgImage = window.getComputedStyle(element).backgroundImage;
+                    return bgImage && bgImage.includes('url(');
+                });
 
 
             },
@@ -1466,15 +1470,12 @@
             },
 
 
+
             hideImages(e, feature) {
                 const globalAffectedEl = 'body *:not(tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)';
-                const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg`);
-                const elementsWithBgImage = Array.from(document.querySelectorAll(globalAffectedEl)).filter(element => {
-                    const bgImage = window.getComputedStyle(element).backgroundImage;
-                    return bgImage && bgImage.includes('url(');
-                });
+                const imgElements = document.querySelectorAll(`${globalAffectedEl} img, ${globalAffectedEl} svg,  ${globalAffectedEl}[style*="background-image"]`);
 
-                let $affectedEl = Array.from(imgElements).concat(elementsWithBgImage);
+                let $affectedEl = Array.from(imgElements).concat(window.itemsWithBackground);
                 this.resetAndAddNewClasses($($affectedEl), feature)
             },
             detectLanguage(text) {
