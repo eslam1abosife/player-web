@@ -8,7 +8,6 @@
                 <div class="inner-item rounded-4 d-flex flex-column align-items-center" style="user-select: none;">
                     <div class="rounded-circle tp-icon lg" style="user-select: none;">
                         <img style="{feature.states[feature.activeState].imgStyle}" class="feature-img"
-                            color="var(--tp-primary)"
                             src="{window.tamkin_src_base+feature.states[feature.activeState].image}" alt="">
                     </div>
                     <div style="user-select: none;"
@@ -648,8 +647,6 @@
                                 });
                                 idElement.dispatchEvent(event);
                             }
-
-
                         }
                     });
                 }, 2000);
@@ -1295,11 +1292,11 @@
                     this.pageStructureHandler();
                 }
             },
+
             pauseAnimation(e, feature) {
                 let $affectedEl = $('*')
                 this.resetAndAddNewClasses($affectedEl, feature)
-                if (feature.activeState) {
-                    // Pause all videos and audios
+                if (feature.activeState) {                    // Pause all videos and audios
                     $('video, audio').each(function () {
                         this.pause();
                     });
@@ -1311,6 +1308,21 @@
                     if (window.wow) {
                         $('.wow').css('visibility', 'hidden'); // Hide all WOW elements
                         window.wow.stop(); // Stop WOW.js from revealing new animations
+                    }
+
+                } else {
+                    $('video, audio').each(function () {
+                        this.play();
+                    });
+                    // Play Lottie animations if they exist
+                    if (window.lottieAnimations) {
+                        window.lottieAnimations.forEach(animation => animation.play());
+                    }
+
+                    // Restart WOW.js animations if WOW is used
+                    if (window.wow) {
+                        $('.wow').css('visibility', 'visible'); // Show all WOW elements
+                        window.wow.init(); // Re-initialize WOW.js animations
                     }
                 }
             },

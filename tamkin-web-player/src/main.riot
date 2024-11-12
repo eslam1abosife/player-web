@@ -265,7 +265,7 @@
         <language-widget mainlanguages="{state.languages}" widgetType="{state.accessibility_type}"
             sidebarPosition="{ state.sidebarPosition }" langModeIcon="{state.langModeIcon}"
             if="{ state.showLang == true && state.sidebarPosition !== 'hide'}"
-            accessibility_settings="{ state.player_settings }">
+            accessibility_settings="{ state.player_settings }" activeLanguage="{state.defaultLang}">
         </language-widget>
 
     </div>
@@ -359,6 +359,7 @@
                 enableBackground: false,
                 enableContrast: false,
                 enablePosition: false,
+                defaultLang: {}
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -433,6 +434,50 @@
                             accessibility_type: data.data.features.find(feature => feature.name === 'acc-customize-widget-type')?.features.
                                 find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                         });
+
+                        if (localStorage.getItem('selectedlangbyuser')) {
+                            const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                            localStorage.setItem("lang", lang.language_code || 'en')
+                            // handle auto detect 
+                            this.state.defaultLang = lang;
+                        } else {
+                            const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                                .find(el => el.name === 'acc-customize-language-list-of-languages');
+                            if (detectLang.active == 1 && detectLang.value == "auto detect language") {
+                                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        text: document.title || document.querySelector('meta[name="description"]')
+                                    })
+                                })
+                                    .then(response => {
+                                        if (!response.ok) {
+                                            throw new Error(`HTTP error! Status: ${response.status}`);
+                                        }
+                                        return response.json();
+                                    })
+                                    .then(data => {
+                                        if (data.data) {
+                                            localStorage.setItem("lang", data.data || 'en')
+                                            // handle auto detect 
+                                            this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
+                                            this.update()
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.error('Fetch error:', error);
+                                    });
+                            }
+                            else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
+                                localStorage.setItem("lang", detectLang.value || 'en')
+                                // handle auto detect 
+                                this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value);
+                                this.update();
+                            }
+                        }
 
 
                         // hadle lang icon 

@@ -12452,10 +12452,36 @@ a::before {
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl input#tp-search {
   direction: rtl !important;
   text-align: right !important;
+  padding-right: 2.5rem;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar input#tp-search {
   direction: ltr !important;
-  text-align: right !important;
+  text-align: left !important;
+}
+#languages-box .form-group label {
+  position: absolute;
+  top: 13px;
+  left: 1rem;
+  right: auto;
+}
+.tp-accessibility-sidebar.rtl #languages-box .form-group label {
+  position: absolute;
+  top: 13px;
+  right: 1rem;
+  left: auto;
+}
+
+.tp-accessibility-sidebar #tp-search-remove {
+  position: absolute;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 9999999999;
+  right: 30px;
+  top: 4px;
+}
+.tp-accessibility-sidebar.rtl #tp-search-remove {
+  left: 30px;
+  right: auto !important;
 }
 #tamkinPlayerApp .tp-accessibility-sidebar.rtl img.accordion-arrow {
   transform: rotate(180deg);
@@ -12875,6 +12901,7 @@ a.tp-contrast-3 {
 /* pause animation */
 .tp-pause-animation-1 {
   /* transition: all 0s steps(1) 0s; */
+  transition: all 0s !important;
   transition-timing-function: step-end !important;
   transition-duration: 0s !important;
   animation-timing-function: step-end !important;
