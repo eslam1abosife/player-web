@@ -262,12 +262,12 @@
                         setTimeout(() => {
                             $('.tp-lang-highlight').removeClass('tp-lang-highlight');
                             // if (!$('html').hasClass('translated-rtl') && !$('html').hasClass('translated-ltr')) {
-                                $(`#g-lang-${lang.language_code}`).trigger('click');
+                            $(`#g-lang-${lang.language_code}`).trigger('click');
                             // }
                             this.activateLanguage(lang);
                         }, 1500);
 
-                       
+
                     }
                 },
                 activateLanguage(active_lang) {
@@ -295,20 +295,20 @@
                     }
 
                     // rtl sidebar
-                    setTimeout(() => {                        
-                        if ($('html').hasClass('translated-rtl')) {                                
-                            $(' #tp-accessibility-sidebar').addClass('rtl');
-                            $(' #tp-accessibility-lang').addClass('rtl');
-                        } else {                        
-                            $(' #tp-accessibility-sidebar').removeClass('rtl');
-                            $(' #tp-accessibility-lang').removeClass('rtl');
+                    setTimeout(() => {
+                        if ($('html').hasClass('translated-rtl')) {
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                            $('#tp-accessibility-lang').addClass('rtl');
+                        } else {
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                            $('#tp-accessibility-lang').removeClass('rtl');
                         }
                     }, 1000);
 
 
                     localStorage.setItem("lang", activeLanguage.language_code)
                 },
-                
+
                 searchLanguages(e) {
                     let search = $(e.target).val();
                     this.update({ filteredLanguages: this.state.languages.filter(lang => lang.language_name.toLowerCase().includes(search.toLowerCase())) });
@@ -409,6 +409,7 @@
                 transition: right 0.7s, left 0.7s;
                 box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
             }
+
             .tp-accessibility-lang.rtl {
                 direction: rtl !important;
             }
@@ -418,22 +419,26 @@
                 text-align: right !important;
                 padding-right: 2.5rem;
             }
+
             .tp-accessibility-lang .tp-lang-sidebar-body input#tp-search {
                 direction: ltr !important;
                 text-align: left !important;
             }
+
             #languages-box .form-group label {
                 position: absolute;
                 top: 13px;
                 left: 1rem;
                 right: auto;
             }
+
             .tp-accessibility-lang.rtl #languages-box .form-group label {
                 position: absolute;
                 top: 13px;
                 right: 1rem;
                 left: auto;
             }
+
             .tp-accessibility-lang #tp-search-remove {
                 position: absolute;
                 font-size: 22px;
@@ -443,7 +448,8 @@
                 left: auto;
                 top: 4px;
             }
-            .tp-accessibility-lang.rtl  #tp-search-remove {
+
+            .tp-accessibility-lang.rtl #tp-search-remove {
                 left: 30px;
                 right: auto !important
             }
@@ -550,7 +556,7 @@
                 height: 28px !important;
             }
 
-            
+
 
             #languages-box .list-group-item .tp-icon {
                 background-color: var(--tp-primary-light);

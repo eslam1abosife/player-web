@@ -766,7 +766,9 @@
                                         'Content-Type': 'application/json',
                                     },
                                     body: JSON.stringify({
-                                        text: document.title || document.querySelector('meta[name="description"]')
+                                        text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                                            document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                                            document.querySelector('div')?.textContent
                                     })
                                 })
                                     .then(response => {
@@ -883,8 +885,10 @@
                 setTimeout(() => {
                     if ($('html').hasClass('translated-rtl')) {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                        $('#tp-accessibility-lang').addClass('rtl');
                     } else {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                        $('#tp-accessibility-lang').removeClass('rtl');
                     }
                 }, 500);
 
@@ -1042,6 +1046,7 @@
                 }
             },
             sidebarIsLeft() {
+
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
             },
             HidePostion(e) {

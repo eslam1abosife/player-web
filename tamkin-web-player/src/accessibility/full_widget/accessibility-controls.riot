@@ -1,5 +1,5 @@
 <accessibility-controls>
-    <div class="rounded-4 cards-container">
+    <div class="rounded-4 acc-controls cards-container">
         <div class="d-flex flex-wrap mx-1">
             <!-- dynamic -->
             <div each="{feature in state.features}"
@@ -56,11 +56,15 @@
         // if (process.env.NODE_ENV === "production") {
         //     window.tamkin_src_base = "https://cdn.tamkin.app";
         // }
+
+
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
         const sound = window.tamkin_src_base + fileAudio;
         import { Color, Solver } from '/src/player_files/accessibility/image_color.js';
         import voiceNavigation from '/src/accessibility/shared/voice-navigation.riot'
         import tinycolor from "tinycolor2";
+
+        window.screenreader_status = 0
         export default {
             components: {
                 'voice-navigation': voiceNavigation,
@@ -93,6 +97,7 @@
                     });
             },
             handleFeature(e) {
+                e.stopPropagation()
                 var feature;
                 let sendBool = true;
                 if (e.detail && e.detail.feature) {
@@ -215,6 +220,8 @@
             },
             resetAccessibilitySettingsandlocalStorage() {
                 localStorage.removeItem('tpSidebarPosition');
+                localStorage.removeItem('lang');
+                localStorage.removeItem('selectedlangbyuser');
                 this.state.features.forEach((el) => {
                     localStorage.removeItem(el.id)
                 })
@@ -305,8 +312,6 @@
             },
             onBeforeMount(props, state) {
                 var userAgent = navigator.userAgent;
-
-
                 window.accFeatures = [
                     {
                         id: 'acc-addons-main-menu-tamkin-player', activeState: 0, states: [
@@ -457,7 +462,6 @@
                         let feature = window.accFeatures[i];
                         // get enabled features where name = feature.id
                         let enabledFeature = props.enabledFeatures.find(f => f.name == feature.id);
-
                         if (enabledFeature) {
                             const isFirefox = navigator.userAgent.includes("Firefox");
                             const isVoiceNavigation = enabledFeature.name === 'acc-addons-main-menu-voice-navigation';
@@ -469,7 +473,6 @@
                                 featuresToEnable.push(feature);
                             }
                         }
-
                     }
                     if (props.widget_type === 'full_widget') {
                         this.state.features = featuresToEnable?.sort((a, b) => a.sort - b.sort);
@@ -550,6 +553,10 @@
                     // deactivate page structure feature on modal hide
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
                         $('#acc-addons-main-menu-page-structure').trigger('click');
+                        $this.state.features.find(el => el.id == 'acc-addons-main-menu-page-structure').activeState = 0;
+                        $this.update();
+                        console.log("this.stat", $this.state.features.find(el => el.id == 'acc-addons-main-menu-page-structure'));
+
                     })
 
                     // Function to handle scrolling to clicked item
@@ -574,6 +581,7 @@
                     });
 
                     $this.updateDataFromLocalStorage();
+
                 });
                 // end page structure
 
@@ -636,11 +644,12 @@
                 setInterval(() => {
                     this.state.features.forEach(feature => {
                         if (feature.activeState > 0 && feature.id !== "acc-addons-main-menu-screen-reader"
-                            && feature.id !== "acc-addons-main-menu-dictionary") {
+                            && feature.id !== "acc-addons-main-menu-dictionary"
+                            && feature.id !== "acc-addons-main-menu-page-structure") {
                             if (feature.id === 'acc-addons-main-menu-voice-navigation') {
                                 window.showNumbers();
                             } else {
-                                const idElement = document.getElementById(feature.id);
+                                const idElement = document.querySelector(`#tamkinPlayerApp #${feature.id}`);
                                 const event = new CustomEvent('click', {
                                     detail: {
                                         feature: feature,
@@ -664,7 +673,7 @@
                         if (item) {
                             const parsedItem = item;
                             updatedFeatures.push(parsedItem);
-                            const idElement = document.getElementById(parsedItem.id)
+                            const idElement = document.querySelector(`#tamkinPlayerApp #${parsedItem.id}`);
                             if (idElement && parsedItem.activeState > 0) {
                                 const event = new CustomEvent('click', {
                                     detail: {
@@ -762,8 +771,6 @@
                 const text = event.target.textContent || event.target.value || event.target.alt;
                 const element = event.target;
                 if (text) {
-                    console.log("this.state.screen_reader_lang", this.state.screen_reader_lang);
-
                     // this.speak(text, rate, event.target);
                     window.speechSynthesis.cancel();
 
@@ -792,7 +799,9 @@
                         'Content-Type': 'application/json',
                     },
                     body: JSON.stringify({
-                        text: document.title || document.querySelector('meta[name="description"]')
+                        text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                            document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                            document.querySelector('div')?.textContent
                     })
                 })
                     .then(response => {
@@ -802,8 +811,9 @@
                         return response.json();
                     })
                     .then(data => {
-                        localStorage.setItem("screen_reader_lang", data.data ?? 'en')
+                        console.log("entity lang", data);
 
+                        localStorage.setItem("screen_reader_lang", data.data ?? 'en')
                     })
                     .catch(error => {
                         console.error('Fetch error:', error);
@@ -812,6 +822,15 @@
 
 
             async screenReader(n, feature) {
+                if (feature.activeState == 1) {
+                    this.speak($("#normalMode").text(), 1.0);
+                } else if (feature.activeState == 2) {
+                    this.speak($("#speedMode").text(), 2.0);
+                } else if (feature.activeState == 3) {
+                    this.speak($("#slowMode").text(), 0.5);
+                } else {
+                    this.speak($("#readerDisabled").text(), 1.0);
+                }
                 await this.getAuoLang();
                 const isFireFox = navigator.userAgent.includes("Firefox");
                 const checkVoiceActive = this.state.features.find(el => el.id === "acc-addons-main-menu-voice-navigation")
@@ -825,12 +844,13 @@
                         this.speak($("#readerDisabled").text(), 1.0);
                     }
                     else if (feature.activeState == 1) {
-                        document.querySelectorAll('*').forEach(element => {
+                        document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                             element.addEventListener('click', (e) => {
                                 if (e.target != n.target && feature.activeState == 1) {
                                     this.handleFocus(e, 1.0);
                                 } else {
                                     if (feature.activeState == 1) {
+
 
                                         this.speak($("#normalMode").text(), 1.0);
                                     }
@@ -838,8 +858,7 @@
                             });
                         });
                     } else if (feature.activeState == 2) {
-
-                        document.querySelectorAll('*').forEach(element => {
+                        document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                             element.addEventListener('click', (e) => {
                                 if (e.target != n.target && feature.activeState == 2) {
                                     this.handleFocus(e, 2.0);
@@ -850,9 +869,8 @@
                                 }
                             });
                         });
-
                     } else if (feature.activeState == 3) {
-                        document.querySelectorAll('*').forEach(element => {
+                        document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                             element.addEventListener('click', (e) => {
                                 if (e.target != n.target && feature.activeState == 3) {
                                     this.handleFocus(e, 0.5);
@@ -881,21 +899,15 @@
                             this.speak($("#readerDisabled").text(), 1.0);
                         }
                         else if (feature.activeState == 1) {
-                            document.querySelectorAll('*').forEach(element => {
+                            document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                                 element.addEventListener('click', (e) => {
                                     if (e.target != n.target && feature.activeState == 1) {
                                         this.handleFocus(e, 1.0);
-                                    } else {
-                                        if (feature.activeState == 1) {
-
-                                            this.speak($("#normalMode").text(), 1.0);
-                                        }
                                     }
                                 });
                             });
                         } else if (feature.activeState == 2) {
-
-                            document.querySelectorAll('*').forEach(element => {
+                            document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                                 element.addEventListener('click', (e) => {
                                     if (e.target != n.target && feature.activeState == 2) {
                                         this.handleFocus(e, 2.0);
@@ -906,10 +918,8 @@
                                     }
                                 });
                             });
-
                         } else if (feature.activeState == 3) {
-                            console.log("false");
-                            document.querySelectorAll('*').forEach(element => {
+                            document.querySelectorAll('body *:not(.acc-controls):not(.acc-controls *)').forEach(element => {
                                 element.addEventListener('click', (e) => {
                                     if (e.target != n.target && feature.activeState == 3) {
                                         this.handleFocus(e, 0.5);
@@ -919,7 +929,6 @@
                                     }
                                 });
                             });
-
                         } else {
                             document.querySelectorAll('*').forEach(element => {
                                 element.removeEventListener('click', this.handleFocus.bind(this));
@@ -1314,6 +1323,7 @@
                         window.wow.stop(); // Stop WOW.js from revealing new animations
                     }
 
+
                 } else {
                     $('video, audio').each(function () {
                         this.play();
@@ -1328,6 +1338,15 @@
                         $('.wow').css('visibility', 'visible'); // Show all WOW elements
                         window.wow.init(); // Re-initialize WOW.js animations
                     }
+
+                    try {
+                        const owlInstance = $('.hero-slider').data('owl.carousel');
+                        if (owlInstance !== undefined) {
+                            owlInstance.play.apply(owlInstance);
+                        }
+                    } catch (error) {
+                        console.error("Error resuming Owl Carousel animation:", error);
+                    }
                 }
             },
             dyslexiaFriendly(e, feature) {
@@ -1335,6 +1354,8 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             cursor(e, feature) {
+                console.log("cursor on");
+
                 let $affectedEl = $('html')
                 // reset
                 $(document).off('mousemove', this.readingMaskListener);

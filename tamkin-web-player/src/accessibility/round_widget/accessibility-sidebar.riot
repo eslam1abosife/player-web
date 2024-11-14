@@ -284,7 +284,9 @@
                                     'Content-Type': 'application/json',
                                 },
                                 body: JSON.stringify({
-                                    text: document.title || document.querySelector('meta[name="description"]')
+                                    text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                                        document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                                        document.querySelector('div')?.textContent
                                 })
                             })
                                 .then(response => {

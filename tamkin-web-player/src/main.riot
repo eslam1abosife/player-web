@@ -437,6 +437,8 @@
 
                         if (localStorage.getItem('selectedlangbyuser')) {
                             const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                            console.log("lang", lang);
+
                             localStorage.setItem("lang", lang.language_code || 'en')
                             // handle auto detect 
                             this.state.defaultLang = lang;
@@ -450,7 +452,9 @@
                                         'Content-Type': 'application/json',
                                     },
                                     body: JSON.stringify({
-                                        text: document.title || document.querySelector('meta[name="description"]')
+                                        text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                                            document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                                            document.querySelector('h3')?.textContent || document.querySelector('p')?.textContent
                                     })
                                 })
                                     .then(response => {
@@ -461,9 +465,13 @@
                                     })
                                     .then(data => {
                                         if (data.data) {
-                                            localStorage.setItem("lang", data.data || 'en')
-                                            // handle auto detect 
+                                            localStorage.setItem("lang", data.data)
                                             this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
+                                            this.update()
+                                        } else {
+                                            const lang = document.documentElement.getAttribute('lang') || 'en'
+                                            localStorage.setItem("lang", lang)
+                                            this.state.defaultLang = this.state.languages.find(el => el.language_code == lang)
                                             this.update()
                                         }
                                     })
@@ -752,7 +760,9 @@
                                     'Content-Type': 'application/json',
                                 },
                                 body: JSON.stringify({
-                                    text: document.title || document.querySelector('meta[name="description"]')
+                                    text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                                        document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                                        document.querySelector('div')?.textContent
                                 })
                             })
                                 .then(response => {
