@@ -241,8 +241,8 @@
         </div>
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
-            if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
-            accessibility_settings="{ state.player_settings }">
+            if="{state.enableWidegt && state.accessibility_type == 'full-widget' && state.defaultLang}"
+            accessibility_settings="{ state.player_settings }" activeLanguage="{state.defaultLang}">
         </accessibility-full-widget>
         <accessibility-mini-widget accessibility_icon="{state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
@@ -305,12 +305,6 @@
         if (componentElement) {
             version = componentElement.getAttribute('with-player');
         }
-
-
-        window.onload = function () {
-            localStorage.removeItem("lang")
-        };
-
 
         export default {
             components: {
@@ -453,10 +447,10 @@
                     }
                     else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
                         const filteredLang = payload.languages.find((el) => el.language_code === detectLang.value);
-
-                        localStorage.setItem("lang", filteredLang.language_code)
-                        // new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
-                        $this.update({ defaultLang: filteredLang })
+                        if (filteredLang.language_code !== currentLang) {
+                            localStorage.setItem("lang", filteredLang.language_code)
+                            $this.update({ defaultLang: filteredLang })
+                        }
                     }
                 }
             },
@@ -1065,8 +1059,8 @@
                 alert(1)
             },
 
-            getPlayerSettings() {
-                const lang = localStorage.getItem("player_lang");
+            async getPlayerSettings() {
+                const lang = localStorage.getItem('initialLang')
                 fetch(`https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${lang}`, {
                     method: 'GET',
                     headers: {

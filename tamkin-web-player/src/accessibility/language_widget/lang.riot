@@ -253,6 +253,7 @@
                     // }
                 },
                 autoDetectLang(lang) {
+                    $(`#g-lang-${lang.language_code}`).trigger('click');
                     var $this = this;
                     var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
                     if (selectBox && selectBox.value != lang.language_code) {
@@ -323,25 +324,46 @@
                 loadFile(path) {
                     return 'https://tamkin.app' + path;
                 },
+                resetGoogleTranslateff() {
+                    window.googleTranslator = new google.translate.TranslateElement({
+                        pageLanguage: 'en',
+                        includedLanguages: 'es,de,fr'
+                    }, 'google_translate_element');
+
+                    var restored = false;
+                    Object.keys(window.googleTranslator).forEach((k) => {
+                        if (restored) {
+                            return;
+                        }
+                        if (typeof window.googleTranslator[k]?.restore === 'function') {
+                            window.googleTranslator[k].restore();
+                            restored = true;
+                        }
+                    });
+
+                    // Also, flush the cookie that preserves the lang change across reloads
+                    document.cookie = "googtrans="
+                },
                 changeLanguage(e, lang) {
+                    var $this = this
                     localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
                     localStorage.setItem("screen_reader_lang", lang.language_code ?? 'en')
                     this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
 
+                    // if (lang.language_code === localStorage.getItem('initialLang')) {
+                    $this.resetGoogleTranslateff();
+                    // } else {
                     var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
-
                     if (selectBox && selectBox.value != lang.language_code) {
                         // trigger google change translate the website
                         selectBox.value = lang.language_code;
                         var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                         selectBox.dispatchEvent(event);
-
                         $('body *:not(div.notranslate *)').each(function () {
                             if ($(this).children().length === 0 && $(this).text().trim() !== '') {
                                 $(this).addClass('tp-lang-highlight');
                             }
                         });
-
                         // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                         setTimeout(() => {
                             $('.tp-lang-highlight').removeClass('tp-lang-highlight');
@@ -349,9 +371,10 @@
                                 $(e.target).trigger('click');
                             }
                         }, 1500);
-                        this.activateLanguage(lang);
-
                     }
+                    // }
+
+                    this.activateLanguage(lang);
                 },
                 sidebarIsHidden() {
                     const hideUntil = localStorage.getItem('tpAccHideUntil');

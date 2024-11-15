@@ -198,11 +198,7 @@
 #tamkinPlayerApp .form-group {
   position: relative;
 }
-#tamkinPlayerApp .form-group label {
-  position: absolute;
-  top: 13px;
-  left: 1.75rem;
-}
+
 #tamkinPlayerApp hr {
   opacity: 0.15;
 }

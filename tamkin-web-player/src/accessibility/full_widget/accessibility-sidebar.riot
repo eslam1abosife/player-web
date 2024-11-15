@@ -94,8 +94,8 @@
         <div class="tp-accessibility-sidebar-body tp-style-scroll">
             <div class=" mt-2">
                 <div id="tp-accordion">
-                    <!-- languages    -->
-                    <div if='{languageTranslationActive()}' class="bg-white mx-2 rounded-4">
+                    <!-- languages   if='{languageTranslationActive()}' -->
+                    <div class="bg-white mx-2 rounded-4">
                         <a class="btn px-3 py-2 d-flex align-items-center justify-content-between"
                             data-bs-toggle="collapse" id="g-lang-active" href="#collapseLang">
                             <div class="notranslate d-flex g-lang-inside">
@@ -121,8 +121,7 @@
                             </div>
                         </a>
                     </div>
-                    <div if='{languageTranslationActive()}' id="collapseLang"
-                        style="max-height: 350px;overflow-y: auto;"
+                    <div id="collapseLang" style="max-height: 350px;overflow-y: auto;"
                         class="no-style-scroll collapse rounded-4 bg-white py-3 mt-2 mx-2"
                         data-bs-parent="#tp-accordion">
 
@@ -356,7 +355,7 @@
                 sidebarPosition: '',
                 enabledFeatures: [],
                 enabledFeaturesNames: [],
-                defaultLang: { 'language_name': 'English (English)', 'language_code': 'en', 'language_code_display': 'EN', 'image': `/files/us0d2edf.svg` },
+                defaultLang: {},
                 languages: [],
                 filteredLanguages: [],
                 accessabilityFeatures: [],
@@ -488,6 +487,16 @@
                                 }
                             }),
                         });
+
+                        var self = this
+                        this.state.defaultLang = this.props.activeLanguage
+                        this.update();
+                        const checkAutoDetect = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
+                        const activeor = this.state.languageFeature.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
+                        if (activeor?.value == 1 && activeor?.active == 1 && checkAutoDetect?.is_selected == 1) {
+                            self.autoDetectLang(this.state.defaultLang);
+                        }
+
 
                         // lang mode icon 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
@@ -746,55 +755,6 @@
                         }
 
                         this.update();
-                        // handle detect lang 
-                        if (localStorage.getItem('selectedlangbyuser')) {
-                            // const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
-                            // localStorage.setItem("lang", lang.language_code || 'en')
-                            // // handle auto detect 
-                            // this.state.defaultLang = lang;
-                            // this.autoDetectLang(this.state.defaultLang);
-                        } else {
-                            // const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
-                            //     .find(el => el.name === 'acc-customize-language-list-of-languages');
-                            // if (detectLang.active == 1 && detectLang.value == "auto detect language") {
-                            //     fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
-                            //         method: 'POST',
-                            //         headers: {
-                            //             'Content-Type': 'application/json',
-                            //         },
-                            //         body: JSON.stringify({
-                            //             text: document.title || document.querySelector('meta[name="description"]')?.content ||
-                            //                 document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
-                            //                 document.querySelector('div')?.textContent
-                            //         })
-                            //     })
-                            //         .then(response => {
-                            //             if (!response.ok) {
-                            //                 throw new Error(`HTTP error! Status: ${response.status}`);
-                            //             }
-                            //             return response.json();
-                            //         })
-                            //         .then(data => {
-                            //             if (data.data) {
-                            //                 localStorage.setItem("lang", data.data || 'en')
-                            //                 // handle auto detect 
-                            //                 this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
-                            //                 this.autoDetectLang(this.state.defaultLang)
-                            //                 this.update()
-                            //             }
-                            //         })
-                            //         .catch(error => {
-                            //             console.error('Fetch error:', error);
-                            //         });
-                            // }
-                            // else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
-                            //     localStorage.setItem("lang", detectLang.value || 'en')
-                            //     // handle auto detect 
-                            //     this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value);
-                            //     this.autoDetectLang(this.state.defaultLang);
-                            //     this.update();
-                            // }
-                        }
 
                         const checkHighlight = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
                             .find(el => el.name === 'acc-customize-language-show-language-selector-on-the-widget');
@@ -810,20 +770,21 @@
             },
 
             autoDetectLang(lang) {
+
+                $(`#g-lang-${lang.language_code}`).trigger('click');
+                var $this = this;
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
                 if (selectBox && selectBox.value != lang.language_code) {
-                    // trigger google change translate the website
                     selectBox.value = lang.language_code;
-
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
+
                     setTimeout(() => {
                         $('.tp-lang-highlight').removeClass('tp-lang-highlight');
                         if (!$('html').hasClass('translated-rtl') && !$('html').hasClass('translated-ltr')) {
                             $(`#g-lang-${lang.language_code}`).trigger('click');
                         }
-
-                        this.activateLanguage(lang);
+                        $this.activateLanguage(lang);
                     }, 1500);
                 }
             },
@@ -833,7 +794,7 @@
                         element.addEventListener("click", () => {
                             const sidebar = document.getElementById("tp-accessibility-sidebar");
                             if (sidebar && sidebar.classList.contains("active")) {
-                                this.closeAcc(); // Execute the closeAcc method
+                                this.closeAcc();
                             }
                         });
 
@@ -880,14 +841,14 @@
 
                 // rtl sidebar
                 setTimeout(() => {
-                    if ($('html').hasClass('translated-rtl')) {
+                    if ($('html').hasClass('translated-rtl') || activeLanguage.language_code == 'ar') {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
                     } else {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                         $('#tp-accessibility-lang').removeClass('rtl');
                     }
-                }, 500);
+                }, 1000);
 
             },
             onUpdated(props, state) {
@@ -900,32 +861,44 @@
                 $("#tp-search").val('')
                 this.update({ filteredLanguages: this.state.languages })
             },
+            resetGoogleTranslateff() {
+                window.googleTranslator = new google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'es,de,fr'
+                }, 'google_translate_element');
+
+                var restored = false;
+                Object.keys(window.googleTranslator).forEach((k) => {
+                    if (restored) {
+                        return;
+                    }
+                    if (typeof window.googleTranslator[k]?.restore === 'function') {
+                        window.googleTranslator[k].restore();
+                        restored = true;
+                    }
+                });
+                document.cookie = "googtrans="
+            },
             changeLanguage(e, lang) {
+                var $this = this
                 localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
                 localStorage.setItem("screen_reader_lang", lang.language_code ?? 'en')
                 this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
-                $(".tp-accessibility-sidebar-body").css("display", "none")
-                $(".skeleton").css("display", "block")
 
-                setTimeout(() => {
-                    $(".skeleton").css("display", "none")
-                    $(".tp-accessibility-sidebar-body").css("display", "block")
-                }, 2000);
+                // if (lang.language_code === localStorage.getItem('initialLang')) {
+                $this.resetGoogleTranslateff();
+                // } else {
                 var selectBox = document.querySelector("#google_translate_element select.goog-te-combo");
                 if (selectBox && selectBox.value != lang.language_code) {
                     // trigger google change translate the website
                     selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
-
-                    if (this.state.makeHighlight) {
-                        $('body *:not(div.notranslate *)').each(function () {
-                            if ($(this).children().length === 0 && $(this).text().trim() !== '') {
-                                $(this).addClass('tp-lang-highlight');
-                            }
-                        });
-                    }
-
+                    $('body *:not(div.notranslate *)').each(function () {
+                        if ($(this).children().length === 0 && $(this).text().trim() !== '') {
+                            $(this).addClass('tp-lang-highlight');
+                        }
+                    });
                     // sometimes this doesn't work, so i try to trigger it again depending on html tag has eigher 'translated-ltr' or 'translated-rtl'
                     setTimeout(() => {
                         $('.tp-lang-highlight').removeClass('tp-lang-highlight');
@@ -933,10 +906,10 @@
                             $(e.target).trigger('click');
                         }
                     }, 1500);
-
-                    this.activateLanguage(lang);
-                    localStorage.setItem("lang", lang.language_code)
                 }
+                // }
+
+                this.activateLanguage(lang);
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
