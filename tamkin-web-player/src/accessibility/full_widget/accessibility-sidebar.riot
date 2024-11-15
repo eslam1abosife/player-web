@@ -489,9 +489,6 @@
                             }),
                         });
 
-                        // this.setSidebarPositionDom(localStorage.getItem("tpSidebarPosition") ? localStorage.getItem("tpSidebarPosition") : this.state.sidebarPosition);
-                        console.log("window.visualViewport", window.visualViewport.width, window.innerWidth);
-
                         // lang mode icon 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
                         this.update({
@@ -751,52 +748,52 @@
                         this.update();
                         // handle detect lang 
                         if (localStorage.getItem('selectedlangbyuser')) {
-                            const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
-                            localStorage.setItem("lang", lang.language_code || 'en')
-                            // handle auto detect 
-                            this.state.defaultLang = lang;
-                            this.autoDetectLang(this.state.defaultLang);
+                            // const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                            // localStorage.setItem("lang", lang.language_code || 'en')
+                            // // handle auto detect 
+                            // this.state.defaultLang = lang;
+                            // this.autoDetectLang(this.state.defaultLang);
                         } else {
-                            const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
-                                .find(el => el.name === 'acc-customize-language-list-of-languages');
-                            if (detectLang.active == 1 && detectLang.value == "auto detect language") {
-                                fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
-                                    method: 'POST',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({
-                                        text: document.title || document.querySelector('meta[name="description"]')?.content ||
-                                            document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
-                                            document.querySelector('div')?.textContent
-                                    })
-                                })
-                                    .then(response => {
-                                        if (!response.ok) {
-                                            throw new Error(`HTTP error! Status: ${response.status}`);
-                                        }
-                                        return response.json();
-                                    })
-                                    .then(data => {
-                                        if (data.data) {
-                                            localStorage.setItem("lang", data.data || 'en')
-                                            // handle auto detect 
-                                            this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
-                                            this.autoDetectLang(this.state.defaultLang)
-                                            this.update()
-                                        }
-                                    })
-                                    .catch(error => {
-                                        console.error('Fetch error:', error);
-                                    });
-                            }
-                            else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
-                                localStorage.setItem("lang", detectLang.value || 'en')
-                                // handle auto detect 
-                                this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value);
-                                this.autoDetectLang(this.state.defaultLang);
-                                this.update();
-                            }
+                            // const detectLang = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
+                            //     .find(el => el.name === 'acc-customize-language-list-of-languages');
+                            // if (detectLang.active == 1 && detectLang.value == "auto detect language") {
+                            //     fetch('https://api.tamkin.app/v1/api/Widget/LanguageDetector', {
+                            //         method: 'POST',
+                            //         headers: {
+                            //             'Content-Type': 'application/json',
+                            //         },
+                            //         body: JSON.stringify({
+                            //             text: document.title || document.querySelector('meta[name="description"]')?.content ||
+                            //                 document.querySelector('h1')?.textContent || document.querySelector('h2')?.textContent ||
+                            //                 document.querySelector('div')?.textContent
+                            //         })
+                            //     })
+                            //         .then(response => {
+                            //             if (!response.ok) {
+                            //                 throw new Error(`HTTP error! Status: ${response.status}`);
+                            //             }
+                            //             return response.json();
+                            //         })
+                            //         .then(data => {
+                            //             if (data.data) {
+                            //                 localStorage.setItem("lang", data.data || 'en')
+                            //                 // handle auto detect 
+                            //                 this.state.defaultLang = this.state.languages.find(el => el.language_code == data.data)
+                            //                 this.autoDetectLang(this.state.defaultLang)
+                            //                 this.update()
+                            //             }
+                            //         })
+                            //         .catch(error => {
+                            //             console.error('Fetch error:', error);
+                            //         });
+                            // }
+                            // else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
+                            //     localStorage.setItem("lang", detectLang.value || 'en')
+                            //     // handle auto detect 
+                            //     this.state.defaultLang = this.state.languages.find(el => el.language_code == detectLang.value);
+                            //     this.autoDetectLang(this.state.defaultLang);
+                            //     this.update();
+                            // }
                         }
 
                         const checkHighlight = data.data.features.find(feature => feature.name === 'acc-customize-language')?.features
@@ -920,7 +917,6 @@
                     selectBox.value = lang.language_code;
                     var event = new Event('change', { 'bubbles': true, 'cancelable': true });
                     selectBox.dispatchEvent(event);
-                    console.log("this.state.makeHighlight", this.state.makeHighlight);
 
                     if (this.state.makeHighlight) {
                         $('body *:not(div.notranslate *)').each(function () {
@@ -939,9 +935,7 @@
                     }, 1500);
 
                     this.activateLanguage(lang);
-
                     localStorage.setItem("lang", lang.language_code)
-
                 }
             },
             loadFile(path) {
@@ -1046,7 +1040,6 @@
                 }
             },
             sidebarIsLeft() {
-
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
             },
             HidePostion(e) {

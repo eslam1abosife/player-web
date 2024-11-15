@@ -33,8 +33,8 @@
                         </div>
 
 
-                        <div class="loading" id="loading">
-                            <div class="spinner"></div>
+                        <div class="tp-loading" id="tp-loading">
+                            <div class="tp-spinner"></div>
                             <h3>Searching </h3>
                             <p>Please wait while we retrieve the definition for you...</p>
                         </div>
@@ -45,7 +45,7 @@
                         </div>
 
 
-                        <div class="loading" id="no_data">
+                        <div class="tp-loading" id="no_data">
                             <svg xmlns="http://www.w3.org/2000/svg" width="31" height="33" viewBox="0 0 31 33"
                                 fill="none">
                                 <g clip-path="url(#clip0_5_16)">
@@ -183,7 +183,7 @@
                 $('#DictionaryModal #dictionarybody').empty();
                 $('#DictionaryModal #dictionarybody').hide();
                 $('#DictionaryModal #no_data').hide();
-                $('#DictionaryModal #loading').show();
+                $('#DictionaryModal #tp-loading').show();
 
                 window.speechSynthesis.cancel();
                 let selectedText = document.getElementById("dictionaryInput").value;
@@ -207,7 +207,7 @@
                     .then(data => {
                         if (data?.data) {
                             $('#DictionaryModal #dictionarybody').show();
-                            $('#DictionaryModal #loading').hide();
+                            $('#DictionaryModal #tp-loading').hide();
                             $('#DictionaryModal #no_data').hide();
 
                             const readBtn = document.querySelector(".readBtn");
@@ -299,7 +299,7 @@
 
                         } else {
                             $('#DictionaryModal #dictionarybody').hide();
-                            $('#DictionaryModal #loading').hide();
+                            $('#DictionaryModal #tp-loading').hide();
                             $('#DictionaryModal #no_data').show();
                         }
 
@@ -460,19 +460,19 @@
             left: 15px;
         }
 
-        .spinner {
+        .tp-spinner {
             width: 33px;
             height: 33px;
             border: 3.91px solid transparent;
             border-top-color: var(--tp-primary);
             border-right-color: var(--tp-primary);
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            animation: tp-spin 1s linear infinite;
             background-origin: border-box;
             background-clip: border-box;
         }
 
-        @keyframes spin {
+        @keyframes tp-spin {
             0% {
                 transform: rotate(0deg);
             }
@@ -482,7 +482,7 @@
             }
         }
 
-        .loading {
+        .tp-loading {
             margin-top: 20px;
             display: flex;
             flex-direction: column;
@@ -491,7 +491,7 @@
             gap: 8px;
         }
 
-        .loading h3 {
+        .tp-loading h3 {
             font-size: 13px;
             font-weight: 600;
             line-height: 19.5px;
@@ -499,7 +499,7 @@
             text-align: center;
         }
 
-        .loading p {
+        .tp-loading p {
             font-size: 10px;
             font-weight: 400;
             line-height: 15px;
