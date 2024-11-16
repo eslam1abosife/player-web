@@ -463,7 +463,10 @@
             },
 
             onBeforeMount(props, state) {
-                fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
+
+            },
+            async getAccData() {
+                await fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
                         if (!response.ok)
                             throw new Error(`HTTP error! Status: ${response.status}`);
@@ -495,7 +498,6 @@
                         const checkAutoDetect = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
                         const activeor = this.state.languageFeature.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
                         if (activeor?.value == 1 && activeor?.active == 1 && checkAutoDetect?.is_selected == 1) {
-
                             if (this.state.defaultLang.language_code == localStorage.getItem('initialLang')) {
                                 self.resetGoogleTranslateff();
                             } else {
@@ -775,7 +777,6 @@
                     })
                     .catch(error => { });
             },
-
             autoDetectLang(lang) {
                 $(`#g-lang-${lang.language_code}`).trigger('click');
                 var $this = this;
@@ -794,7 +795,8 @@
                     }, 1500);
                 }
             },
-            onMounted(props, state) {
+            async onMounted(props, state) {
+                await this.getAccData();
                 document.querySelectorAll("body > *:not(#tamkinPlayerApp):not(tamkin-player-sdk):not(#tamkinPlayerApp *):not(tamkin-player-sdk *)")
                     .forEach(element => {
                         element.addEventListener("click", () => {

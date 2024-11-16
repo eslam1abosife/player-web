@@ -438,6 +438,8 @@
                         localStorage.setItem("lang", lang.language_code || 'en')
                         new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
                         $this.update({ defaultLang: lang })
+                    } else {
+                        $('body').addClass('notranslate')
                     }
                 } else {
                     const detectLang = payload.features.find(feature => feature.name === 'acc-customize-language')?.features
