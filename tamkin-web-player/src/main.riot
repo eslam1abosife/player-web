@@ -398,6 +398,8 @@
             },
 
             resetGoogleTranslate() {
+                console.log("work");
+
                 const translateIframe = document.querySelector('iframe.goog-te-banner-frame');
                 if (translateIframe) {
                     translateIframe.remove();
@@ -422,9 +424,11 @@
                     new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');  // Reinitialize
                 }
             },
+
+
             async handleAccLanguage(payload) {
-                this.resetGoogleTranslate()
                 var $this = this;
+                $this.resetGoogleTranslate()
                 var currentLang = await this.getCurrentLang();
                 localStorage.setItem('initialLang', currentLang)
 
@@ -438,23 +442,32 @@
                 } else {
                     const detectLang = payload.features.find(feature => feature.name === 'acc-customize-language')?.features
                         .find(el => el.name === 'acc-customize-language-list-of-languages');
-                    new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
 
                     if (detectLang.active == 1 && detectLang.value == "auto detect language") {
                         const filteredLang = payload.languages.find((el) => el.language_code === currentLang)
+                        $('body').addClass('notranslate')
                         localStorage.setItem("lang", currentLang)
                         $this.update({ defaultLang: filteredLang })
                     }
                     else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
                         const filteredLang = payload.languages.find((el) => el.language_code === detectLang.value);
                         if (filteredLang.language_code !== currentLang) {
+                            $('body').addClass('notranslate')
+                            new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+                            localStorage.setItem("lang", filteredLang.language_code)
+                            $this.update({ defaultLang: filteredLang })
+                        } else {
+                            $('body').addClass('notranslate')
                             localStorage.setItem("lang", filteredLang.language_code)
                             $this.update({ defaultLang: filteredLang })
                         }
                     }
                 }
             },
-
+            deleteCookie(c_name) {
+                document.cookie = c_name + '=' + ";expires=Thu, 01 Jan 1970 00:00:01 GMT ;domain=.yourdomain.com;path=/";
+                document.cookie = c_name + '=' + ";expires=Thu, 01 Jan 1970 00:00:01 GMT ;";
+            },
 
             async getCurrentLang() {
                 let lang = 'en'

@@ -237,6 +237,7 @@
                 } else if (localStorage.getItem('inittpSidebarPosition') == 'left') {
                     $('#leftCheck').trigger('click')
                 }
+
                 this.update()
 
                 setTimeout(() => {
@@ -273,7 +274,9 @@
                     $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('left', 'auto');
                     $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('left', 'auto');
                 }
-
+                this.state.features.filter((el) => el.id === 'acc-addons-main-menu-smart-contrast' && el.activeState > 0).map((el) => {
+                    $('#' + el.id).trigger('click');
+                })
                 this.state.features.map(feature => feature.activeState = 0)
                 this.update();
                 // remove all classes from the dom
@@ -1371,8 +1374,6 @@
                 this.resetAndAddNewClasses($affectedEl, feature)
             },
             cursor(e, feature) {
-                console.log("cursor on");
-
                 let $affectedEl = $('html')
                 // reset
                 $(document).off('mousemove', this.readingMaskListener);
