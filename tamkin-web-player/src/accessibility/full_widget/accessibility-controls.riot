@@ -318,6 +318,7 @@
             },
             applyFilters() {
                 const hex = document.getElementById('tamkinPlayerApp').style.getPropertyValue('--tp-primary');
+
                 const rgb = this.hexToRgb(hex);
                 let fin;
                 if (rgb && rgb.length === 3) {
@@ -327,6 +328,7 @@
 
                     fin = result.filter;
                 }
+
                 return fin;
             },
             onBeforeMount(props, state) {
@@ -1035,8 +1037,8 @@
                             const specificElement = document.querySelector('#dictionarybody');
                             const stop1 = document.querySelector(".readBtn");
                             const stop2 = document.querySelector(".spillBtn");
-                            const noDatah3 = document.querySelector("#loading h3");
-                            const noDatap = document.querySelector("#loading p");
+                            const noDatah3 = document.querySelector("#tp-loading h3");
+                            const noDatap = document.querySelector("#tp-loading p");
                             const loaderh3 = document.querySelector("#no_data h3");
                             const loaderp = document.querySelector("#no_data p");
 
@@ -1054,7 +1056,7 @@
 
                                     $('#DictionaryModal #dictionarybody').hide();
                                     $('#DictionaryModal #no_data').hide();
-                                    $('#DictionaryModal #loading').show();
+                                    $('#DictionaryModal #tp-loading').show();
 
                                     const selectedText = getSelectedWords(e);
                                     if (selectedText) {
@@ -1080,7 +1082,7 @@
 
                                                 if (data?.data) {
                                                     $('#DictionaryModal #dictionarybody').show();
-                                                    $('#DictionaryModal #loading').hide();
+                                                    $('#DictionaryModal #tp-loading').hide();
                                                     // $('#DictionaryModal #dictionarybody').append(`<div class="difenition"><span class="wordDif">${selectedText}: </span>${data.data}</div>`);
                                                     $(".readBtn").on('click', () => {
                                                         this.speak(data?.data, 1.0);
@@ -1167,7 +1169,7 @@
                                                 } else {
                                                     $(".readBtn").off('click', this.speak(data?.data, 1.0));
                                                     $('#DictionaryModal #dictionarybody').hide();
-                                                    $('#DictionaryModal #loading').hide();
+                                                    $('#DictionaryModal #tp-loading').hide();
                                                     $('#DictionaryModal #no_data').show();
                                                 }
 
@@ -1325,11 +1327,11 @@
                     this.pageStructureHandler();
                 }
             },
-
             pauseAnimation(e, feature) {
                 let $affectedEl = $('*')
                 this.resetAndAddNewClasses($affectedEl, feature)
-                if (feature.activeState) {                    // Pause all videos and audios
+                if (feature.activeState) {
+                    // Pause all videos and audios
                     $('video, audio').each(function () {
                         this.pause();
                     });
@@ -1342,33 +1344,10 @@
                         $('.wow').css('visibility', 'hidden'); // Hide all WOW elements
                         window.wow.stop(); // Stop WOW.js from revealing new animations
                     }
-
-
-                } else {
-                    $('video, audio').each(function () {
-                        this.play();
-                    });
-                    // Play Lottie animations if they exist
-                    if (window.lottieAnimations) {
-                        window.lottieAnimations.forEach(animation => animation.play());
-                    }
-
-                    // Restart WOW.js animations if WOW is used
-                    if (window.wow) {
-                        $('.wow').css('visibility', 'visible'); // Show all WOW elements
-                        window.wow.init(); // Re-initialize WOW.js animations
-                    }
-
-                    // try {
-                    //     const owlInstance = $('.hero-slider').data('owl.carousel');
-                    //     if (owlInstance !== undefined) {
-                    //         owlInstance.play.apply(owlInstance);
-                    //     }
-                    // } catch (error) {
-                    //     console.error("Error resuming Owl Carousel animation:", error);
-                    // }
                 }
             },
+
+
             dyslexiaFriendly(e, feature) {
                 let $affectedEl = $(window.globalAffectedEl)
                 this.resetAndAddNewClasses($affectedEl, feature)
