@@ -449,6 +449,8 @@
                     function setCookie(key, value, expiry) {
                         var expires = new Date();
                         expires.setTime(expires.getTime() + (expiry * 24 * 60 * 60 * 1000));
+                        document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+
                         document.cookie = key + '=' + value + ';expires=' + expires.toUTCString();
                     }
                     setCookie('googtrans', '/xx/' + lan, 1);
