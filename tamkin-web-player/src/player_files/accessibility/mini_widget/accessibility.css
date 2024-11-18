@@ -432,12 +432,14 @@
 
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text.active {
   right: calc(var(--tp-accessibility2-icon-width) + 12px);
+  z-index: 1000;
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility2-text.active {
   left: calc(var(--tp-accessibility2-icon-width) + 12px);
   right: auto;
+  z-index: 1000;
 }
 
 /* sidebar accessibility */

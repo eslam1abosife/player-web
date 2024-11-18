@@ -227,13 +227,12 @@
                 localStorage.removeItem('tpSidebarPosition');
                 localStorage.removeItem('lang');
                 localStorage.removeItem('selectedlangbyuser');
-                localStorage.removeItem('selectedlangbyuser');
                 const langToReset = JSON.parse(localStorage.getItem('langToReset'))
                 const initialLang = localStorage.getItem('initialLang')
                 if(langToReset.language_code === initialLang){
-                    window.fnGoogleDisable()
+                    window.fnGoogleDisable();
                 }else {
-                    window.fnTrans(langToReset.language_code)    
+                    window.fnTrans(langToReset.language_code)
                 }
                 this.state.features.forEach((el) => {
                     localStorage.removeItem(el.id)
