@@ -400,7 +400,6 @@
 
             fnGoogleDisable() {
                 document.cookie = 'googtrans='
-
                 document.getElementsByTagName("body")[0].classList.add("notranslate");
                 try {
                     document.getElementById(':2.container').contentWindow.document.getElementById(':2.restore').click();
@@ -416,9 +415,18 @@
                 }
                 catch (e) { }
 
+                if ($('html').hasClass('translated-rtl')) { 
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                    $('#tp-accessibility-lang').addClass('rtl');
+                }else {
+                    $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                    $('#tp-accessibility-lang').removeClass('rtl'); 
+                }
+
             },
 
             fnTrans(lan) {
+               
                 try {
                     window.googleTranslateElementInit = function () {
                         var google_translate_element = document.createElement('div');
@@ -446,11 +454,20 @@
                     }
                   
                     setCookie('googtrans', '/xx/' + lan, 1);
+
+
+                    if ($('html').hasClass('translated-rtl') || lan == 'ar') { 
+                        $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                        $('#tp-accessibility-lang').addClass('rtl');
+                    }else {
+                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                        $('#tp-accessibility-lang').removeClass('rtl'); 
+                    }
                 }
                 catch (e) {
                     console.log("errrr", e);
-
                 }
+
             },
 
             async handleAccLanguage(payload) {
@@ -506,9 +523,11 @@
 
                
                     if ($('html').hasClass('translated-rtl') || this.state.defaultLang.language_code == 'ar') {
-                        
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
+                    }else {
+                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                        $('#tp-accessibility-lang').removeClass('rtl'); 
                     }
                 }
             },
