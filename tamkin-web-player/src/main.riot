@@ -363,6 +363,7 @@
             },
 
             async onMounted(props, state) {
+                var $this = this;
                 window.fnGoogleDisable = this.fnGoogleDisable.bind(this)
                 window.fnTrans = this.fnTrans.bind(this)
                 await this.getAccData()
@@ -375,6 +376,9 @@
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
                 }
+
+
+                $this.fnGoogleDisable();
             },
 
             onUpdated() {

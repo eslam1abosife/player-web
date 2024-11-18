@@ -12406,12 +12406,14 @@ a::before {
   .accessibility-icon-container-widget1
   .tp-accessibility-text.active {
   right: calc(var(--tp-accessibility-icon-width) + 12px);
+  z-index: 1000;
 }
 #tamkinPlayerApp
   .accessibility-icon-container-widget1.ltr
   .tp-accessibility-text.active {
   left: calc(var(--tp-accessibility-icon-width) + 12px);
   right: auto;
+  z-index: 1000;
 }
 
 /* sidebar accessibility */
@@ -13462,12 +13464,14 @@ a.tp-contrast-3 {
 
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility2-text.active {
   right: calc(var(--tp-accessibility2-icon-width) + 12px);
+  z-index: 1000;
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility2-text.active {
   left: calc(var(--tp-accessibility2-icon-width) + 12px);
   right: auto;
+  z-index: 1000;
 }
 
 /* sidebar accessibility */
@@ -14473,12 +14477,14 @@ a.tp-contrast-3 {
 
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility3-text.active {
   right: calc(var(--tp-accessibility3-icon-width) + 12px);
+  z-index: 1000;
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility3-text.active {
   left: calc(var(--tp-accessibility3-icon-width) + 12px);
   right: auto;
+  z-index: 1000;
 }
 
 /* sidebar accessibility */
@@ -15457,12 +15463,14 @@ a.tp-contrast-3 {
 #tamkinPlayerApp .accessibility-icon-container .tp-accessibility4-text.active {
   right: calc(var(--tp-accessibility4-icon-width) + 12px);
   left: auto;
+  z-index: 1000;
 }
 #tamkinPlayerApp
   .accessibility-icon-container.ltr
   .tp-accessibility4-text.active {
   left: calc(var(--tp-accessibility4-icon-width) + 12px);
   right: auto;
+  z-index: 1000;
 }
 
 /* sidebar accessibility */

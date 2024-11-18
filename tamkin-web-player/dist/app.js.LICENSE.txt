@@ -2,7 +2,7 @@
 
 /* Riot v9.1.1, @license MIT */
 
-/* Riot v9.4.4, @license MIT */
+/* Riot v9.4.3, @license MIT */
 
 /*!
   * Bootstrap v5.3.3 (https://getbootstrap.com/)
@@ -104,6 +104,8 @@ PERFORMANCE OF THIS SOFTWARE.
 ***************************************************************************** */
 
 /*! jQuery UI Virtual Keyboard v1.30.4 */
+
+/*! js-cookie v3.0.5 | MIT */
 
 /**
  * @license
