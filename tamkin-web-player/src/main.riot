@@ -399,7 +399,8 @@
             },
 
             fnGoogleDisable() {
-                console.log("disaled");
+                document.cookie = 'googtrans='
+
                 document.getElementsByTagName("body")[0].classList.add("notranslate");
                 try {
                     document.getElementById(':2.container').contentWindow.document.getElementById(':2.restore').click();
@@ -418,15 +419,7 @@
             },
 
             fnTrans(lan) {
-                console.log("lag", lan);
-
                 try {
-
-                    // Remove the script element
-                    // var translateScript = document.querySelector('script[src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"]');
-                    // if (translateScript) {
-                    //     translateScript.remove();
-                    // }
                     window.googleTranslateElementInit = function () {
                         var google_translate_element = document.createElement('div');
                         google_translate_element.setAttribute('id', "google_translate_element");
@@ -449,10 +442,9 @@
                     function setCookie(key, value, expiry) {
                         var expires = new Date();
                         expires.setTime(expires.getTime() + (expiry * 24 * 60 * 60 * 1000));
-                        document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
-
                         document.cookie = key + '=' + value + ';expires=' + expires.toUTCString();
                     }
+                  
                     setCookie('googtrans', '/xx/' + lan, 1);
                 }
                 catch (e) {
@@ -467,14 +459,12 @@
                 localStorage.setItem('initialLang', currentLang)
 
                 if (localStorage.getItem('selectedlangbyuser')) {
-                    if (currentLang !== localStorage.getItem('selectedlangbyuser')) {
-                        const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
-                        localStorage.setItem("lang", lang.language_code || 'en')
+                    const lang = JSON.parse(localStorage.getItem('selectedlangbyuser'))
+                    if (currentLang !== lang.language_code) {
                         $this.fnTrans(lang.language_code)
-                        $this.update({ defaultLang: lang })
-                    } else {
-                        $this.fnGoogleDisable()
-                    }
+                    } 
+                    localStorage.setItem("lang", lang.language_code || 'en')
+                    $this.update({ defaultLang: lang })
                 } else {
                     const detectLang = payload.features.find(feature => feature.name === 'acc-customize-language')?.features
                         .find(el => el.name === 'acc-customize-language-list-of-languages');
@@ -488,7 +478,6 @@
                     else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
                         const filteredLang = payload.languages.find((el) => el.language_code === detectLang.value);
                         if (filteredLang.language_code !== currentLang) {
-                            $this.fnGoogleDisable()
                             $this.fnTrans(filteredLang.language_code)
                             localStorage.setItem("lang", filteredLang.language_code)
                             $this.update({ defaultLang: filteredLang })
@@ -539,6 +528,7 @@
             },
 
             async getAccData() {
+                var $this = this;
                 const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
                 try {
                     await fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
@@ -562,7 +552,15 @@
                                     find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                             });
 
-                            this.handleAccLanguage(data.data)
+                  
+                            // const checkAutoDetect = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
+                            // const activeor = this.state.languageFeature.find((feature) => feature.name === 'acc-customize-translations-button-enable-live-site-translations-button');
+                            // if (activeor?.value == 1 && activeor?.active == 1 && checkAutoDetect?.is_selected == 1) {
+                                // if (this.state.defaultLang.language_code !== localStorage.getItem('initialLang')) {
+                                    $this.handleAccLanguage(data.data)
+                                // }
+                            // }
+                            
                             // hadle lang icon 
                             if (this.state.languageFeatures.length) {
                                 const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
