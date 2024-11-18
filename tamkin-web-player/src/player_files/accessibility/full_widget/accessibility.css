@@ -957,8 +957,10 @@ a.tp-contrast-3 {
   font-family: Arial, serif;
 }
 /* pause animation */
+.stoptransform {
+  transform: none !important;
+}
 .tp-pause-animation-1 {
-  /* transition: all 0s steps(1) 0s; */
   transition: all 0s !important;
   transition-timing-function: step-end !important;
   transition-duration: 0s !important;

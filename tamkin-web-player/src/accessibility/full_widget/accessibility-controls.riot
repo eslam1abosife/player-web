@@ -1345,11 +1345,16 @@
                         $('.wow').css('visibility', 'hidden'); // Hide all WOW elements
                         window.wow.stop(); // Stop WOW.js from revealing new animations
                     }
-                    // Stop Owl Carousel autoplay
-                    $('.owl-carousel').trigger('stop.owl.autoplay');
-                } else {
-                    // Resume Owl Carousel autoplay
-                    $('.owl-carousel').trigger('play.owl.autoplay', [1000]); 
+
+                }
+                if (feature.activeState == 0) {
+                    $affectedEl.each(function () {
+                        $(this).addClass('stoptransform');
+                        setTimeout(() => {
+                            $(this).removeClass('stoptransform');
+                        }, 5);
+                    });
+
                 }
             },
 
