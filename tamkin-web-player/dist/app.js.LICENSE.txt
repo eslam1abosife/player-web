@@ -2,7 +2,7 @@
 
 /* Riot v9.1.1, @license MIT */
 
-/* Riot v9.4.3, @license MIT */
+/* Riot v9.4.4, @license MIT */
 
 /*!
   * Bootstrap v5.3.3 (https://getbootstrap.com/)
