@@ -485,6 +485,7 @@
                             $this.fnGoogleDisable()
                             localStorage.setItem("lang", currentLang)
                             $this.update({ defaultLang: filteredLang })
+                            localStorage.setItem('langToReset',JSON.stringify(filteredLang))
                         }
                         else if (detectLang.active == 1 && detectLang.value !== 'auto detect language') {
                             const filteredLang = payload.languages.find((el) => el.language_code === detectLang.value);
@@ -492,12 +493,22 @@
                                 $this.fnTrans(filteredLang.language_code)
                                 localStorage.setItem("lang", filteredLang.language_code)
                                 $this.update({ defaultLang: filteredLang })
+                                localStorage.setItem('langToReset',JSON.stringify(filteredLang))
                             } else {
                                 $this.fnGoogleDisable()
                                 localStorage.setItem("lang", filteredLang.language_code)
                                 $this.update({ defaultLang: filteredLang })
+                                localStorage.setItem('langToReset',JSON.stringify(filteredLang))
                             }
                         }
+                        
+                    }
+
+               
+                    if ($('html').hasClass('translated-rtl') || this.state.defaultLang.language_code == 'ar') {
+                        
+                        $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                        $('#tp-accessibility-lang').addClass('rtl');
                     }
                 }
             },
