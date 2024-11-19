@@ -284,6 +284,8 @@
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
         const sound = window.tamkin_src_base + fileAudio;
         import "@lottiefiles/lottie-player";
+        import Cookies from 'js-cookie'
+
         import loader from "./player_files/images/h.svg"
         import checkOnIcon from './player_files/images/check_on.svg';
         import SideMenu from './Side-Menu.riot'
@@ -361,6 +363,7 @@
             },
 
             async onMounted(props, state) {
+                var $this = this;
                 window.fnGoogleDisable = this.fnGoogleDisable.bind(this)
                 window.fnTrans = this.fnTrans.bind(this)
                 await this.getAccData()
@@ -373,6 +376,9 @@
                 function loadFile(path) {
                     return 'https://tamkin.app' + path;
                 }
+
+
+                $this.fnGoogleDisable();
             },
 
             onUpdated() {
@@ -399,7 +405,8 @@
             },
 
             fnGoogleDisable() {
-                document.cookie = 'googtrans='
+              //  document.cookie = 'googtrans='
+                Cookies.remove('googtrans'); 
                 document.getElementsByTagName("body")[0].classList.add("notranslate");
                 try {
                     document.getElementById(':2.container').contentWindow.document.getElementById(':2.restore').click();
