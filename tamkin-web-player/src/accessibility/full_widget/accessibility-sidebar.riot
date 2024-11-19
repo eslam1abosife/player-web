@@ -97,7 +97,7 @@
                     <!-- languages   -->
                     <div if='{languageTranslationActive()}' class="bg-white mx-2 rounded-4">
                         <a class="btn px-3 py-2 d-flex align-items-center justify-content-between"
-                            data-bs-toggle="collapse" id="g-lang-active" href="#collapseLang">
+                             id="g-lang-active" onclick="{toggleLanguage}">
                             <div class="notranslate d-flex g-lang-inside">
 
                                 <div class="rounded-circle tp-icon text-center" if="{state.langModeIcon == 'option2'}">
@@ -199,8 +199,7 @@
                     <div id="tp-accordion-position">
                         <div class="bg-white rounded-4">
                             <a id="hideshow" onclick="{(e) => HidePostion(e)}"
-                                class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between"
-                                data-bs-toggle="collapse" href="#collapsePosition">
+                                class="collapse-position-btn btn px-3 py-2 d-flex align-items-center justify-content-between">
                                 <div class="d-flex">
                                     <div
                                         class="rounded-circle tp-icon tp-bg-primary text-white d-flex align-items-center justify-content-center">
@@ -340,9 +339,6 @@
 
     <script>
         window.tamkin_src_base = "";
-        // if (process.env.NODE_ENV === "production") {
-        //     window.tamkin_src_base = "https://cdn.tamkin.app";
-        // }
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
         const sound = window.tamkin_src_base + fileAudio;
         import AccessibilityControls from '/src/accessibility/full_widget/accessibility-controls.riot';
@@ -367,14 +363,13 @@
                 gridColumns: 'col-6',
                 makeHighlight: true,
             },
-            toggleCollapse() {
-                const collapseElement = document.getElementById('collapsePosition');
-                if (collapseElement.classList.contains('show')) {
-                    collapseElement.classList.remove('show');
-                } else {
-                    collapseElement.classList.add('show');
-                    collapseElement.style.height = ''; 
-                }
+            toggleLanguage(e){
+                $(e.target).toggleClass('appear')
+                $('#collapseLang').slideToggle(300);
+            },
+            togglePosition(e){
+                $(e.target).toggleClass('appear')
+                $('#collapsePosition').slideToggle(300);
             },
             closeAcc() {
                 document.querySelector('#tamkinPlayerApp #tp-accessibility-sidebar').classList.remove('active');
@@ -776,6 +771,7 @@
             },
             
             async onMounted(props, state) {
+                window.changeLanguageInside = this.changeLanguage.bind(this)
                 await this.getAccData();
                 document.querySelectorAll("body > *:not(#tamkinPlayerApp):not(tamkin-player-sdk):not(#tamkinPlayerApp *):not(tamkin-player-sdk *)")
                     .forEach(element => {
@@ -829,7 +825,7 @@
 
                 // rtl sidebar
                 setTimeout(() => {
-                    if ($('html').hasClass('translated-rtl') || activeLanguage.language_code == 'ar') {
+                    if ($('html').hasClass('translated-rtl')) {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
                     } else {
@@ -982,11 +978,10 @@
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
             },
             HidePostion(e) {
-                // this.toggleCollapse();
-                // $("#tp-accordion-hide").toggle()
-                $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
-                    scrollTop: "+=200px"
-                }, 100);
+                this.togglePosition(e)
+                // $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
+                //     scrollTop: "+=200px"
+                // }, 100);
             }
 
         }

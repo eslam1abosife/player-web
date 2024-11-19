@@ -271,12 +271,7 @@
         };
       },
       closeModal() {
-        $("#DictionaryModal")
-          .removeClass("show")
-          .attr("aria-hidden", "true")
-          .css("display", "none");
-
-        $(".modal-backdrop").remove();
+        window.DictionaryModalBs.hide();
         window.speechSynthesis.cancel();
       },
       sendDataDictionary() {

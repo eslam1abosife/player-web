@@ -12143,7 +12143,7 @@ font:focus {
 #tamkinPlayerApp .h-100px {
   height: 100px;
 }
-#tamkinPlayerApp a[aria-expanded="true"] img.accordion-arrow {
+#tamkinPlayerApp a.appear img.accordion-arrow {
   transform: rotate(90deg) !important;
 }
 #tamkinPlayerApp .form-group {
@@ -12194,7 +12194,8 @@ font:focus {
   border-color: var(--tp-primary-light);
   color: var(--tp-dark);
 }
-.collapsing {
+#tamkinPlayerApp .collapsing,
+#tamkinPlayerApp .collapse {
   transition: all 0.1s !important;
 }
 #tamkinPlayerApp #collapseLang .list-group-item.active::before {
