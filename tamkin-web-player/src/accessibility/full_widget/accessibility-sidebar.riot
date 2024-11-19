@@ -254,7 +254,7 @@
                             </div>
                         </div>
                     </div>
-                    <div if="{state.sidebarPosition === 'hide'}" id="tp-accordion-hide mt-2">
+                    <div if="{state.sidebarPosition === 'hide'}" id="tp-accordion-hide mt-3">
                         <div id="collapseHide" class="collapse show rounded-4 bg-white py-3"
                             data-bs-parent="#tp-accordion-hide">
                             <div class="list-group list-group-flush">
@@ -366,6 +366,15 @@
                 langModeIcon: 'option2',
                 gridColumns: 'col-6',
                 makeHighlight: true,
+            },
+            toggleCollapse() {
+                const collapseElement = document.getElementById('collapsePosition');
+                if (collapseElement.classList.contains('show')) {
+                    collapseElement.classList.remove('show');
+                } else {
+                    collapseElement.classList.add('show');
+                    collapseElement.style.height = ''; 
+                }
             },
             closeAcc() {
                 document.querySelector('#tamkinPlayerApp #tp-accessibility-sidebar').classList.remove('active');
@@ -973,7 +982,8 @@
                 return this.state.sidebarPosition === 'left' || localStorage.getItem('tpSidebarPosition') === 'left';
             },
             HidePostion(e) {
-                $("#tp-accordion-hide").toggle()
+                // this.toggleCollapse();
+                // $("#tp-accordion-hide").toggle()
                 $("#tamkinPlayerApp .tp-accessibility-sidebar-body").animate({
                     scrollTop: "+=200px"
                 }, 100);

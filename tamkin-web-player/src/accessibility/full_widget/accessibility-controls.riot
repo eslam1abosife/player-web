@@ -543,6 +543,7 @@
             },
 
             onMounted(props, state) {
+                window.closeDictionaryModal = this.closeDictionaryModal.bind(this)
                 $('#closeAccBtn .tp-reset-button-spinner').hide()
                 this.update()
                 const targetNode = this.$('#voice-nav-modal');
@@ -579,6 +580,10 @@
                 $(document).ready(function () {
                     window.pageStructureModal = document.getElementById('pageStructureModal');
                     window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
+
+
+                    window.DictionaryModal = document.getElementById('DictionaryModal');;
+                    window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
                     // deactivate page structure feature on modal hide
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
                         $('#acc-addons-main-menu-page-structure').trigger('click');
@@ -990,7 +995,12 @@
                 this.update()
             },
             closeDictionaryModal() {
-                window.DictionaryModalBs.hide();
+                $('#DictionaryModal')
+                    .removeClass('show') 
+                    .attr('aria-hidden', 'true') 
+                    .css('display', 'none');
+
+                $('.modal-backdrop').remove(); 
                 window.speechSynthesis.cancel();
                 $('#DictionaryModal #dictionarybody').empty();
                 this.update();
@@ -1258,6 +1268,8 @@
                 }
                 let containerInner = container.find('#reading-mode-inner');
                 if (feature.activeState) {
+                    console.log("feature.activeState",feature.activeState);
+                    
                     if (feature.activeState < 2) {
                         containerInner.empty();
                         containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
@@ -1269,6 +1281,14 @@
                     } else {
                         // just add dark mode if state is 2
                         container.addClass(feature.states[feature.activeState].addedClass);
+                        containerInner.empty();
+                        containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
+                        $('.tp-text-only, img').not('a,button,li,i,header *,footer *,nav *, aside *,#tamkinPlayerApp *, #tamkinPlayerApp, tamkin-player-sdk, tamkin-player-sdk *').each(function () {
+                            containerInner.append($(this).clone());
+                        });
+                        $('body > *:not(#reading-mode-container, tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)').addClass('reading-mode-d-none');
+                        container.show();
+                        
                     }
                 } else {
                     this.resetReadingMode();
