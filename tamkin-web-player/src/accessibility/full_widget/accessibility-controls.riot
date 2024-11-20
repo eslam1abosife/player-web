@@ -229,11 +229,12 @@
                 localStorage.removeItem('selectedlangbyuser');
                 const langToReset = JSON.parse(localStorage.getItem('langToReset'))
                 const initialLang = localStorage.getItem('initialLang')
-                if(langToReset.language_code === initialLang){
-                    window.fnGoogleDisable();
-                }else {
-                    window.fnTrans(langToReset.language_code)
+                
+                if(langToReset){
+                    window.changeLanguage($(`#g-lang-${langToReset.language_code}`),langToReset)
+                    window.changeLanguageInside($(`#g-lang-${langToReset.language_code}`),langToReset)
                 }
+
                 this.state.features.forEach((el) => {
                     localStorage.removeItem(el.id)
                 })
@@ -282,6 +283,9 @@
                     $('#tamkinPlayerApp .accessibility-icon-container .tp-accessibility2').css('left', 'auto');
                 }
                 this.state.features.filter((el) => el.id === 'acc-addons-main-menu-smart-contrast' && el.activeState > 0).map((el) => {
+                    $('#' + el.id).trigger('click');
+                })
+                this.state.features.filter((el) => el.id === 'acc-addons-main-menu-pause-animation' && el.activeState > 0).map((el) => {
                     $('#' + el.id).trigger('click');
                 })
                 this.state.features.map(feature => feature.activeState = 0)
@@ -543,6 +547,7 @@
             },
 
             onMounted(props, state) {
+                window.closeDictionaryModal = this.closeDictionaryModal.bind(this)
                 $('#closeAccBtn .tp-reset-button-spinner').hide()
                 this.update()
                 const targetNode = this.$('#voice-nav-modal');
@@ -579,6 +584,10 @@
                 $(document).ready(function () {
                     window.pageStructureModal = document.getElementById('pageStructureModal');
                     window.pageStructureModalBs = new bootstrap.Modal(window.pageStructureModal, {});
+
+
+                    window.DictionaryModal = document.getElementById('DictionaryModal');;
+                    window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
                     // deactivate page structure feature on modal hide
                     window.pageStructureModal.addEventListener('hide.bs.modal', function () {
                         $('#acc-addons-main-menu-page-structure').trigger('click');
@@ -998,10 +1007,6 @@
 
 
             dictionary(e, feature) {
-                window.DictionaryModal = document.getElementById('DictionaryModal');
-                window.DictionaryModalBs = new bootstrap.Modal(window.DictionaryModal, {});
-
-
                 function getSelectedWords(event) {
                     let range;
 
@@ -1258,6 +1263,8 @@
                 }
                 let containerInner = container.find('#reading-mode-inner');
                 if (feature.activeState) {
+                    console.log("feature.activeState",feature.activeState);
+                    
                     if (feature.activeState < 2) {
                         containerInner.empty();
                         containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
@@ -1269,6 +1276,14 @@
                     } else {
                         // just add dark mode if state is 2
                         container.addClass(feature.states[feature.activeState].addedClass);
+                        containerInner.empty();
+                        containerInner.append(`<h1 style="border-bottom: 1px solid #888;margin-bottom:50px;padding-bottom: 10px;">${document.title}</h1>`);
+                        $('.tp-text-only, img').not('a,button,li,i,header *,footer *,nav *, aside *,#tamkinPlayerApp *, #tamkinPlayerApp, tamkin-player-sdk, tamkin-player-sdk *').each(function () {
+                            containerInner.append($(this).clone());
+                        });
+                        $('body > *:not(#reading-mode-container, tamkin-player-sdk, tamkin-player-sdk *, #tamkinPlayerApp, #tamkinPlayerApp *, style, script, link)').addClass('reading-mode-d-none');
+                        container.show();
+                        
                     }
                 } else {
                     this.resetReadingMode();
@@ -1361,6 +1376,21 @@
                             $(this).removeClass('stoptransform');
                         }, 5);
                     });
+
+                    $('video, audio').each(function () {
+                        this.play();
+                    });
+
+                    // Play Lottie animations if they exist
+                    if (window.lottieAnimations) {
+                        window.lottieAnimations.forEach(animation => animation.play());
+                    }
+
+                    // Restart WOW.js animations if WOW is used
+                    if (window.wow) {
+                        $('.wow').css('visibility', 'visible'); // Show all WOW elements
+                        window.wow.init(); // Reinitialize WOW.js to trigger new animations
+                    }
 
                 }
             },

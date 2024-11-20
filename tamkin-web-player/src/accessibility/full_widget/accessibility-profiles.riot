@@ -1,7 +1,6 @@
 <accessibility-profiles>
     <div class="bg-white rounded-4 mx-2 mt-2">
-        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" data-bs-toggle="collapse"
-            href="#collapseProfile">
+        <a class="btn px-3 py-2 d-flex align-items-center justify-content-between" onclick="{toggleProfile}">
             <div class="d-flex">
                 <div class="rounded-circle tp-icon tp-bg-primary d-flex align-items-center justify-content-center">
                     <img style="margin-bottom: 3px; width: 23px"
@@ -14,7 +13,7 @@
             </div>
         </a>
     </div>
-    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mx-2 mt-2" data-bs-parent="#tp-accordion">
+    <div id="collapseProfile" class="collapse rounded-4 bg-white py-3 px-2 mx-2 mt-2">
         <div class="d-flex flex-wrap">
             <div each="{profile in state.profiles }" key="{profile.name}"
                 class="col-6 profile-item {profile.active ? 'active' : ''}" id="profile-{profile.name}"
@@ -160,6 +159,10 @@
                 }
             },
 
+            toggleProfile(e){
+                $(e.target).toggleClass('appear')
+                $('#collapseProfile').slideToggle(300);
+            },
             activeProfile() {
                 return this.state.profiles.find(profile => profile.active)
             },
@@ -231,6 +234,20 @@
             },
 
             onMounted(props, state) {
+     
+
+                document.querySelectorAll('[data-bs-toggle="collapse"]').forEach((button) => {
+                    button.addEventListener('click', (event) => {
+                        console.log("event",event.target);
+                        
+                        // if(event.target.classList.contains('show')){
+
+                        // }
+                    });
+                });
+
+                
+
                 window.resetProfiles = this.resetProfiles.bind(this);
                 const updatedProfiles = [];
                 this.state.profiles.forEach(profile => {
@@ -255,7 +272,6 @@
                     }
                 })
                 this.update({ profiles: updatedProfiles });
-
             }
         }
     </script>

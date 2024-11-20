@@ -241,7 +241,7 @@
         </div>
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
-            if="{state.enableWidegt && state.accessibility_type == 'full-widget' && state.defaultLang}"
+            if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
             accessibility_settings="{ state.player_settings }" activeLanguage="{state.defaultLang}">
         </accessibility-full-widget>
         <accessibility-mini-widget accessibility_icon="{state.accessibility_icon}"
@@ -285,7 +285,7 @@
         const sound = window.tamkin_src_base + fileAudio;
         import "@lottiefiles/lottie-player";
         import Cookies from 'js-cookie'
-
+        import * as riot from "riot";
         import loader from "./player_files/images/h.svg"
         import checkOnIcon from './player_files/images/check_on.svg';
         import SideMenu from './Side-Menu.riot'
@@ -405,11 +405,7 @@
             },
 
             fnGoogleDisable() {
-              //  document.cookie = 'googtrans='
-                Cookies.remove('googtrans');  
-
-                 Cookies.remove('googtrans', {  domain: '.google.com' })
-
+                Cookies.remove('googtrans'); 
                 document.getElementsByTagName("body")[0].classList.add("notranslate");
                 try {
                     document.getElementById(':2.container').contentWindow.document.getElementById(':2.restore').click();
@@ -436,7 +432,6 @@
             },
 
             fnTrans(lan) {
-               
                 try {
                     window.googleTranslateElementInit = function () {
                         var google_translate_element = document.createElement('div');
@@ -529,16 +524,20 @@
                             }
                         }
                         
+                        
                     }
-
+                    
+                    setTimeout(() => {
+                        if ($('html').hasClass('translated-rtl')) {
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                            $('#tp-accessibility-lang').addClass('rtl');
+                        }else {
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                            $('#tp-accessibility-lang').removeClass('rtl'); 
+                        }
+                    }, 2000);
                
-                    if ($('html').hasClass('translated-rtl') || this.state.defaultLang.language_code == 'ar') {
-                        $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
-                        $('#tp-accessibility-lang').addClass('rtl');
-                    }else {
-                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
-                        $('#tp-accessibility-lang').removeClass('rtl'); 
-                    }
+                    
                 }
             },
 
