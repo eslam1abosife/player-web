@@ -7,5 +7,7 @@
 			"path": "tamkin-sdk-web"
 		}
 	],
-	"settings": {}
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "tamkin-web-player"
+	}
 }
