@@ -758,6 +758,7 @@ if(window.innerWidth < 522){
               });
 
 
+                hideLoaders();
 
               window.loaded[name] = true;
               window.loaChar = 1;
@@ -846,7 +847,21 @@ if(window.innerWidth < 522){
           return false;
 
         }
+function hideLoaders(){
+      if(window.characterLoadFinished)
+      {
+        window.characterLoadFinished();
+      }
+      if(window.flutter_inappwebview)
+      {
+        window.flutter_inappwebview.callHandler('characterLoadFinished');
+      }
 
+
+      $("#loader").delay(1000).fadeOut();
+      $("#loader-hand").delay(2000).fadeOut();
+      $('body').delay(3000).addClass('player-actived');
+  }
 
         function animate() {
           requestAnimationFrame(animate);
