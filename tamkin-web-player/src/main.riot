@@ -377,7 +377,7 @@
                     return 'https://tamkin.app' + path;
                 }
 
-
+                window.Cookies = Cookies;
                 $this.fnGoogleDisable();
             },
 
@@ -406,7 +406,10 @@
 
             fnGoogleDisable() {
               //  document.cookie = 'googtrans='
-                Cookies.remove('googtrans'); 
+                Cookies.remove('googtrans');  
+
+                 Cookies.remove('googtrans', {  domain: '.google.com' })
+
                 document.getElementsByTagName("body")[0].classList.add("notranslate");
                 try {
                     document.getElementById(':2.container').contentWindow.document.getElementById(':2.restore').click();
