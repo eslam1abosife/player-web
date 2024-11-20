@@ -128,6 +128,10 @@ import * as riot from "riot";
         console.log("aaaaaa", componentElement)
         let ha=0;
         let we=0
+        let device;
+
+                     device = componentElement.getAttribute('device');
+
              ha = componentElement.getAttribute('charWidth');
                            we = componentElement.getAttribute('charHeight');
 
@@ -232,8 +236,14 @@ import * as riot from "riot";
             var width = window.innerWidth ;
             var height = window.innerHeight ;
             camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+            if(device && device == 'mobile') {
+                                          camera.position.set(x, y, z);
 
-            camera.position.set(x, y + 0.13, z);
+            }
+            else {
+                            camera.position.set(x, y + 0.13, z);
+
+            }
 
 
             // Update the camera's projection matrix to apply changes
@@ -426,7 +436,14 @@ riot.mount("tamkin-sdk-web-character");
 
           scene = new THREE.Scene();
           renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-          renderer.setSize(width / 3, height / 2);
+          if(device && device=="mobile"){
+          renderer.setSize(width + 300 , height + 490 );
+
+          }
+          else{
+                      renderer.setSize(width / 3, height / 2);
+
+          }
           renderer.shadowMap.enabled = true;
 
           //$this.root.appendChild(renderer.domElement);
@@ -460,7 +477,7 @@ riot.mount("tamkin-sdk-web-character");
           scene.add(light);
 
 
-          camera = new THREE.PerspectiveCamera(10, (width / height), 1, 10);
+          camera = new THREE.PerspectiveCamera(10, (width / height), 2, 30);
           camera.position.set(0, 1, 2);
           camera.zoom = 1.5;
           camera.updateProjectionMatrix();
@@ -674,7 +691,12 @@ riot.mount("tamkin-sdk-web-character");
               var width = $this.state.charWidth === 0 ? window.innerWidth : $this.state.charWidth;
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
-              if(window.innerWidth < 522){
+              if(device && device == 'mobile') {
+                              object1.scale.set(0.0062, 0.011, 0.0119);
+
+            }
+            else{
+if(window.innerWidth < 522){
                               object1.scale.set(0.016, 0.0119, 0.0119);
 
               }
@@ -682,8 +704,20 @@ riot.mount("tamkin-sdk-web-character");
                                               object1.scale.set(0.025, 0.0119, 0.0119);
 
               }
+            }
+                if(device && device == 'mobile') {
+              object1.position.y -= 0.58
+
+            }
+            else{
               object1.position.y -= 0.41
-              object1.position.x = 0
+            }
+             if(device && device == 'mobile') {
+              object1.position.x -= 0.15
+             }else{
+              object1.position.x = 0  
+
+             }
               object1.position.z = 0
               //character.position.set(0, 0, 0);        
 
