@@ -63,3 +63,4 @@ generated
 .nycrc
 !.gitmodules
 !.travis.yml
+tamkin-web-player/dist/
