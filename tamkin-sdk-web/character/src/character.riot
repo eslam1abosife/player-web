@@ -266,7 +266,7 @@ import * as riot from "riot";
 
 
           else if (position == 2) {
-
+            
             var bbox = new THREE.Box3().setFromObject(window.character);
 
             var size = new THREE.Vector3();
@@ -274,12 +274,12 @@ import * as riot from "riot";
 
             // Calculate a suitable distance of the camera from the character
             // This is a bit arbitrary and depends on your scene scale and FOV
-            var distance = size.y * 1.8;
+            var distance = size.y * 2.5;
 
             // Adjust camera position. The Y position is set to half the character's height
             // to aim at the middle of the character. Adjust Z to move the camera back
             // a distance calculated above. X is set to 0 assuming the character is centered.
-            camera.position.set(0, size.y / 3.2, distance);
+            camera.position.set(0, size.y / 3.5, distance);
 
             // Adjust the camera's near and far planes to avoid clipping
             camera.near = distance * 0.1;
@@ -287,6 +287,7 @@ import * as riot from "riot";
 
             // Update the camera's projection matrix to apply changes
             camera.updateProjectionMatrix();
+                                          window.cha.scale.set(0.0119, 0.0119, 0.0119);
 
             // If using OrbitControls or similar, you might want to update the target
             if (controls) {
@@ -440,7 +441,7 @@ riot.mount("tamkin-sdk-web-character");
           scene = new THREE.Scene();
           renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           if(device && device=="mobile"){
-          renderer.setSize(width, height);
+          renderer.setSize(width, height+110);
 
           }
           else{
@@ -697,7 +698,7 @@ riot.mount("tamkin-sdk-web-character");
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
               if(device && device == 'mobile') {
-                              object1.scale.set(0.0072, 0.011, 0.0119);
+                              object1.scale.set(0.0072, 0.0125, 0.0119);
 
             }
             else{
@@ -711,7 +712,7 @@ if(window.innerWidth < 522){
               }
             }
                 if(device && device == 'mobile') {
-              object1.position.y -= 0.58
+              object1.position.y -= 0.7
 
             }
             else{
@@ -725,7 +726,7 @@ if(window.innerWidth < 522){
              }
               object1.position.z = 0
               //character.position.set(0, 0, 0);        
-
+              window.cha = object1;
 
 
               mixer = new THREE.AnimationMixer(object1);
