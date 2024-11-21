@@ -235,12 +235,15 @@ import * as riot from "riot";
             // a distance calculated above. X is set to 0 assuming the character is centered.
             var width = window.innerWidth ;
             var height = window.innerHeight ;
-            camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
             if(device && device == 'mobile') {
+                camera = new THREE.PerspectiveCamera(50, (width / height ),1, 10);
+
                                           camera.position.set(x, y, z);
 
             }
             else {
+                          camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+
                             camera.position.set(x, y + 0.13, z);
 
             }
@@ -437,7 +440,7 @@ riot.mount("tamkin-sdk-web-character");
           scene = new THREE.Scene();
           renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
           if(device && device=="mobile"){
-          renderer.setSize(width + 300 , height + 490 );
+          renderer.setSize(width, height);
 
           }
           else{
@@ -476,8 +479,10 @@ riot.mount("tamkin-sdk-web-character");
           var light = new THREE.AmbientLight(0xffffff);
           scene.add(light);
 
-
+         
           camera = new THREE.PerspectiveCamera(10, (width / height), 2, 30);
+
+          
           camera.position.set(0, 1, 2);
           camera.zoom = 1.5;
           camera.updateProjectionMatrix();
@@ -692,7 +697,7 @@ riot.mount("tamkin-sdk-web-character");
               var height = $this.state.charHeight === 0 ? window.innerHeight : $this.state.charHeight;
               let obj = object1
               if(device && device == 'mobile') {
-                              object1.scale.set(0.0062, 0.011, 0.0119);
+                              object1.scale.set(0.0072, 0.011, 0.0119);
 
             }
             else{
@@ -758,6 +763,7 @@ if(window.innerWidth < 522){
               });
 
 
+                hideLoaders();
 
               window.loaded[name] = true;
               window.loaChar = 1;
@@ -846,7 +852,21 @@ if(window.innerWidth < 522){
           return false;
 
         }
+function hideLoaders(){
+      if(window.characterLoadFinished)
+      {
+        window.characterLoadFinished();
+      }
+      if(window.flutter_inappwebview)
+      {
+        window.flutter_inappwebview.callHandler('characterLoadFinished');
+      }
 
+
+      $("#loader").delay(1000).fadeOut();
+      $("#loader-hand").delay(2000).fadeOut();
+      $('body').delay(3000).addClass('player-actived');
+  }
 
         function animate() {
           requestAnimationFrame(animate);
