@@ -127,7 +127,7 @@ import * as riot from "riot";
         componentElement = document.querySelector('tamkin-sdk-web-character')
         console.log(componentElement.style.width, "rrrrrrr")
         console.log("aaaaaa", componentElement)
-       
+       let post = 1;
         let device;
          var first= 0 ; 
     
@@ -195,8 +195,10 @@ import * as riot from "riot";
                 window.character = loadedCharacter;
                 window.ActiveChar = "Qasim";
 
-                default_outfit();
-              });
+          adjustCameraBasedOnCharacter(post, width, height);
+          console.log("character changed");   
+              default_outfit();
+           });
 
 
             }
@@ -204,16 +206,18 @@ import * as riot from "riot";
               loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
                 window.character = loadedCharacter;
                 window.ActiveChar = "Fares";
-
-                default_outfit();
+    default_outfit();
+          adjustCameraBasedOnCharacter(post, width, height);
+          console.log("character changed");
               });
             }
             else if (character == "Sara") {
               loadCharacter(sarra_rigging, "Sara", function (loadedCharacter) {
                 window.character = loadedCharacter;
                 window.ActiveChar = "Sara";
-
-                default_outfit();
+                    default_outfit();
+          adjustCameraBasedOnCharacter(post, width, height);
+          console.log("character changed");
               });
             }
 
@@ -231,7 +235,8 @@ import * as riot from "riot";
           }
 
           default_outfit();
-
+          adjustCameraBasedOnCharacter(post, width, height);
+          console.log("character changed");
         }
 
         function setwidthAndheigh(newWidth,newHeight) {
@@ -244,12 +249,15 @@ import * as riot from "riot";
      
         function adjustCameraBasedOnCharacter(position,newWidth,newHeight) {
              width = newWidth;
-          height = newHeight;
+             height = newHeight;
+             console.log(window.ActiveChar)
             renderer.setSize(newWidth, newHeight);
+            post = position;
+            console.log(position,newWidth,newHeight)
           if (position == 1) {
 console.log(width,height)
 
-              window.cha.scale.set(0.000025 * width, 0.022, 0.007);
+              window.character.scale.set(0.000025 * width, 0.022, 0.007);
 
               camera = null
                           camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
@@ -257,8 +265,8 @@ console.log(width,height)
                             camera.position.set(0, 1 + 0.13, 2);
           camera.updateProjectionMatrix();
 
-              window.cha.position.x = -((width/2) / 1000)
-                                window.cha.position.y = -1.8
+              window.character.position.x = -((width/2) / 1000)
+              window.character.position.y = -1.8
 
 
           
@@ -298,7 +306,7 @@ console.log(width,height)
           
             camera.updateProjectionMatrix();
                                           //window.cha.scale.set(0.0119, 0.0119, 0.0119);
-              window.cha.position.set(-(width * 0.0025), -1.8, 0);
+              window.character.position.set(-(width * 0.0025), -1.8, 0);
             // If using OrbitControls or similar, you might want to update the target
             if (controls) {
               controls.target.set(0, size.y / 3.8, 0);
