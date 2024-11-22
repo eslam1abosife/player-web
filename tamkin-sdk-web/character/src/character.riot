@@ -130,7 +130,8 @@ import * as riot from "riot";
        let post = 1;
         let device;
          var first= 0 ; 
-    
+                var size;
+
         device = props.device ;
  
 
@@ -281,7 +282,6 @@ console.log(width,height)
 
           else if (position == 2) {
             
-            var size;
              var bbox ;
            if(first==0){
  bbox = new THREE.Box3().setFromObject(window.character);
