@@ -19,7 +19,7 @@ todo
 
   <script>
     // jQuery is now available in all project see webpack.config.js:126
-    // import $ from 'jquery';
+    import $ from 'jquery';
     import * as THREE from 'three';
 import * as riot from "riot";
 
@@ -122,32 +122,26 @@ import * as riot from "riot";
         return url;
       },
 
-      onMounted() {
+      onMounted(props, state) {
+        var $this = this;
         componentElement = document.querySelector('tamkin-sdk-web-character')
         console.log(componentElement.style.width, "rrrrrrr")
         console.log("aaaaaa", componentElement)
-        let ha=0;
-        let we=0
+       
         let device;
          var first= 0 ; 
+    
+        device = props.device ;
+ 
 
-           
-
-                     device = componentElement.getAttribute('device');
-
-             ha = componentElement.getAttribute('charWidth');
-                           we = componentElement.getAttribute('charHeight');
-
-          source = componentElement.getAttribute('source');
-        console.log(charWidth,"aaaaa")
+        source = props.source;
 
 
         play = true;
         window.mix = [];
         window.loaded = [];
         window.names = [];
-
-        var $this = this;
+ 
         let dynamicId = this.state.dynamicId;
         const textureLoader = new THREE.TextureLoader();
         let stream; // Capture at 60 fps if possible
@@ -156,8 +150,19 @@ import * as riot from "riot";
         var i = 0;
         var clock, mixer, actions = {}, activeAction;
         let Character;
-           var width = 600
-          var height = 600
+
+        var width = props.charwidth?? $($this.root).parent().width() ?? 0  ;
+        var height = props.charheight?? $($this.root).parent().height() ?? 0;
+
+        width = parseInt(width);
+        height = parseInt(height);
+        
+        $($this.root).width(width);
+        $($this.root).height(height);
+
+        console.log(width,"width")
+        console.log(height,"height")
+
         function changeLanguage(_lang) {
                   lang = _lang;
                   console.log(lang)
