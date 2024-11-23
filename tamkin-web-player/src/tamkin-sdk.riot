@@ -1,6 +1,7 @@
 <tamkin-sdk>
-
-    <tamkin-sdk-web-character charWidth="0" charHeight="0" lang='ar' device="mobile" ></tamkin-sdk-web-character>
+    <div style="width: 200px;height: 200px;">
+        <tamkin-sdk-web-character  lang="ar"  device="mobile" charwidth="200" charheight="200"> </tamkin-sdk-web-character>
+    </div>
 
     <script>
 
@@ -85,7 +86,7 @@
                     $(".tp-hero-talk-text").removeClass('active');
 
                     localStorage.setItem('tamkinPlayerOpen', 1);
-
+                    $('body').delay(3000).addClass('player-actived');
                     if (!window.hasOwnProperty('loaChar') && window.loaChar != 1) {
                         let loaCharValue;
                         Object.defineProperty(window, 'loaChar', {

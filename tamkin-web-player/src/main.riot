@@ -8,7 +8,8 @@
                 { (state.player_settings?.icon_text) }
             </div>
         </div>
-
+{state.enablePlayer }
+{state.enableWidegt }
         <div class="tp-talk-card" id="player-card" if="{state.enablePlayer == true}">
             <img style="{applyFilters()}" width="25" src="{window.tamkin_src_base+'/images/close.svg'}"
                 class="icon-close" id="icon-close-main">
@@ -603,11 +604,7 @@
                                     find(feature => feature.name === "acc-customize-widget-type-widget-style").value,
                             });
 
-                  
-                           
                             $this.handleAccLanguage(data.data)
-                         
-                            
                             // hadle lang icon 
                             if (this.state.languageFeatures.length) {
                                 const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
@@ -619,10 +616,12 @@
                                     });
                                 }
                             }
-                            this.update();
+                       
                             if (!localStorage.getItem("tpSidebarPosition")) {
-                                localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
-                                localStorage.setItem("inittpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features[0]?.value)
+                                localStorage.setItem("tpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features
+                                .find(el => el.name === "acc-customize-accessibility-mode-move-/-hide-accessibility")?.value)
+                                localStorage.setItem("inittpSidebarPosition", data.data.features.find(feature => feature.name === 'acc-customize-accessibility-mode')?.features
+                                .find(el => el.name === "acc-customize-accessibility-mode-move-/-hide-accessibility")?.value)
                             }
                             // set colors 
                             const color1 = data.data.features.find(feature => feature.name === 'acc-customize-button-color')?.features[0].value.split(',')[0];
@@ -669,25 +668,24 @@
                             } else {
                                 localStorage.removeItem("enableSoundEffect")
                             }
-                            if (window.visualViewport.width > 500) {
+                            if (window.innerWidth > 500) {
                                 const desktopSetting = data.data.features.find(feature => feature.name === 'acc-setting-general-settings')?.features
                                     .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-this-site');
-                                if (desktopSetting?.active == 1 && desktopSetting?.value == 1) {
-
+                                if (desktopSetting?.active == 1 && desktopSetting?.value == 1 && this.state.sidebarPosition !== 'hide') {
                                     this.update({ enableWidegt: true })
                                 }
                                 this.update();
                             } else {
                                 const mobileSetting = data.data.features.find(feature => feature.name === 'acc-setting-general-settings')?.features
                                     .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-mobile');
-                                if (mobileSetting?.active == 1 && mobileSetting?.value == 1) {
+                                if (mobileSetting?.active == 1 && mobileSetting?.value == 1 && this.state.sidebarPosition !== 'hide') {
                                     this.update({ enableWidegt: true })
                                 }
                             }
 
                             // handle tamkin player 
                             // button shape 
-                            if (window.visualViewport.width > 500) {
+                            if (window.innerWidth > 500) {
                                 // enable player or not
                                 const desktopPlayerSetting = data.data.features.find(feature => feature.name === 'deaf-setting-general-settings')?.features
                                     .find(el => el.name === 'deaf-setting-general-settings-player-enabled-on-this-site');
@@ -904,7 +902,7 @@
                             }
 
                             // widget location 
-                            if (window.visualViewport.width > 500) {
+                            if (window.innerWidth > 500) {
                                 const obj = data.data.features.
                                     find(feature => feature.name === "deaf-customize-button-location")
                                     ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-desktop");
