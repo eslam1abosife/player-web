@@ -152,8 +152,15 @@ import * as riot from "riot";
         var clock, mixer, actions = {}, activeAction;
         let Character;
 
-        var width = props.charwidth?? $($this.root).parent().width() ?? 0  ;
-        var height = props.charheight?? $($this.root).parent().height() ?? 0;
+        var width = props.charwidth??    0  ;
+        var height = props.charheight?? 0;
+       
+        if(!width)
+          width = $($this.root).parent().width();
+        
+        if(!height)
+          height = $($this.root).parent().height();
+
 
         width = parseInt(width);
         height = parseInt(height);
