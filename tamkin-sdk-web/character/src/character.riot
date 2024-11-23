@@ -12,7 +12,7 @@ todo
        </lottie-player> -->
 
     <div class="man-container">
-      <div id="{state.dynamicId}"></div>
+      <div class="tamkin-three-container"></div>
       <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
     </div>
   </div>
@@ -40,6 +40,9 @@ import * as riot from "riot";
     // import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
     // import fares_rigging from "./player_files/files3D/fares_01.fbx";
     import fares_rigging from "./player_files/files3D/fares_001.fbx";
+    import saaied_rigging from "./player_files/files3D/saaied_004.fbx";
+
+    
 
 
     import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
@@ -107,7 +110,8 @@ import * as riot from "riot";
         with_player: version,
         with_player: version,
         charWidth: parseInt(charWidth),
-        charHeight: parseInt(charHeight)
+        charHeight: parseInt(charHeight),
+        isInit : false
       },
       onBeforeMount() {
         // Generate a unique ID for each component instance before it mounts
@@ -124,6 +128,9 @@ import * as riot from "riot";
 
       onMounted(props, state) {
         var $this = this;
+        if(state.isInit)
+        {return false}
+        state.isInit = true;
         componentElement = document.querySelector('tamkin-sdk-web-character')
         console.log(componentElement.style.width, "rrrrrrr")
         console.log("aaaaaa", componentElement)
@@ -131,7 +138,7 @@ import * as riot from "riot";
         let device;
          var first= 0 ; 
                 var size;
-
+        
         device = props.device ;
  
 
@@ -228,6 +235,17 @@ import * as riot from "riot";
           console.log("character changed");
               });
             }
+          else if (character == "Saaied") {
+              loadCharacter(saaied_rigging, "Saaied", function (loadedCharacter) {
+                window.character = loadedCharacter;
+                window.ActiveChar = "Saaied";
+                    default_outfit();
+          adjustCameraBasedOnCharacter(post, width, height);
+          console.log("character changed");
+              });
+            }
+
+
 
 
           }
@@ -265,7 +283,7 @@ import * as riot from "riot";
           if (position == 1) {
 console.log(width,height)
 
-              window.character.scale.set(0.000025 * width, 0.022, 0.007);
+              window.character.scale.set(0.000025 * width, 0.019, 0.007);
 
               camera = null
                           camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
@@ -274,7 +292,7 @@ console.log(width,height)
           camera.updateProjectionMatrix();
 
               window.character.position.x = -((width/2) / 1000)
-              window.character.position.y = -1.8
+              window.character.position.y = -1.5
 
 
           
@@ -382,10 +400,11 @@ riot.mount("tamkin-sdk-web-character");
         function default_outfit() {
 
           window.character.traverse(function (node) {
+            console.log(node.name)
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
-                && !node.name.includes("sara_clothes_origna")
+                && !node.name.includes("sara_clothes_origna") && !node.name.includes("saaied_clothes_original")
                 // node.name !== "clothes_shirt_purple"fares_clothes_original_glasses_0016
               ) {
                 node.visible = false;
@@ -407,9 +426,9 @@ riot.mount("tamkin-sdk-web-character");
             }
           }, 10);
 
-
+      
           init(dynamicId, function (loadedCharacter) {
-
+            state.isInit = true
             animate();
             window.character = loadedCharacter;
 
@@ -430,7 +449,7 @@ riot.mount("tamkin-sdk-web-character");
 
           });
 
-
+        
 
 
           //   const allClothesNames = getClothesNames(loadedCharacter);
@@ -452,7 +471,7 @@ riot.mount("tamkin-sdk-web-character");
 
         function init(idContainner, callback) {
           var element = document.getElementById("player-card");
-          var container = document.getElementById(idContainner);
+          var container = $this.$(".tamkin-three-container");
 
           //var width = window.innerWidth ;
           //var height = window.innerHeight ;
