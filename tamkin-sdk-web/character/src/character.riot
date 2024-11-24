@@ -235,10 +235,10 @@ import * as riot from "riot";
           console.log("character changed");
               });
             }
-          else if (character == "Saaied") {
-              loadCharacter(saaied_rigging, "Saaied", function (loadedCharacter) {
+          else if (character == "saeed") {
+              loadCharacter(saaied_rigging, "saeed", function (loadedCharacter) {
                 window.character = loadedCharacter;
-                window.ActiveChar = "Saaied";
+                window.ActiveChar = "saeed";
                     default_outfit();
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
@@ -283,7 +283,7 @@ import * as riot from "riot";
           if (position == 1) {
 console.log(width,height)
 
-              window.character.scale.set(0.000025 * width, 0.019, 0.007);
+              window.character.scale.set(0.000035 * width, 0.022, 0.007);
 
               camera = null
                           camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
@@ -292,7 +292,7 @@ console.log(width,height)
           camera.updateProjectionMatrix();
 
               window.character.position.x = -((width/2) / 1000)
-              window.character.position.y = -1.5
+              window.character.position.y = -1.8
 
 
           
@@ -433,7 +433,7 @@ riot.mount("tamkin-sdk-web-character");
             window.character = loadedCharacter;
 
             const allClothesNames = getClothesNames(loadedCharacter);
-            adjustCameraBasedOnCharacter(1,600,600);
+            adjustCameraBasedOnCharacter(1,width,height);
                //adjustCameraBasedOnCharacter(2,1.5,0,1,2);
 
             var width = $this.state.charWidth;
