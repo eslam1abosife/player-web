@@ -8,7 +8,11 @@
                 { (state.player_settings?.icon_text) }
             </div>
         </div>
-
+       <!-- {state.playerBackground}  -->
+       
+       <!-- { state.playerContrastIconReplaced }  -->
+       <!-- {state.playerContrast }  -->
+       <!-- {state.playerContrastIconInit} -->
         <div class="tp-talk-card" id="player-card" if="{state.enablePlayer == true}">
             <img style="{applyFilters()}" width="25" src="{window.tamkin_src_base+'/images/close.svg'}"
                 class="icon-close" id="icon-close-main">
@@ -114,7 +118,7 @@
                         { (state.player_settings?.about_text) }
                     </div>
                 </div>
-
+          
                 <div class="settings-card animated" id="settings-card-id" style="display: none;">
                     <div class="settings-item" id="set-contrast" if="{state.enableContrast}">
                         <div class="icon">
@@ -799,16 +803,17 @@
                             }
 
                             // set player Background 
+                            const isBackgroundActive = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background');
+
 
                             this.update({
-                                enableBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-                                    .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').active == 1 ? true : false
+                                enableBackground: isBackgroundActive.active == 1 && isBackgroundActive.value == 1 ? true : false
                             });
-
-
+                            
                             this.update({
                                 playerBackground: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-                                    .find(el => el.name == 'deaf-customize-sign-language-background-sign-language-background').value
+                                    .find(el => el.name == "deaf-customize-sign-language-player-background-sign-language-background-options").value
                             });
 
                             this.update({
@@ -822,13 +827,15 @@
                             });
 
                             // set player contrast 
+                            const isContrastActive = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
+                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast');
                             this.update({
-                                enableContrast: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                    .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').active == 1 ? true : false
+                                enableContrast: isContrastActive.active == 1 && isContrastActive.value == 1 ? true : false
                             })
+                            
                             this.update({
                                 playerContrast: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                    .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').value
+                                    .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").value
                             })
 
                             if (localStorage.getItem('playerContrast')) {
@@ -836,34 +843,34 @@
                                 if (localStorage.getItem('playerContrast') == 'dark') {
                                     this.update({
                                         playerContrastIconInit: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find((el) => el.value == 'dark').icon
+                                            .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find((el) => el.value == 'dark').icon
                                     });
                                     this.update({
                                         playerContrastIconReplaced: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find((el) => el.value == 'light').icon
+                                            .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find((el) => el.value == 'light').icon
                                     });
                                 } else {
                                     this.update({
                                         playerContrastIconInit: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find((el) => el.value == 'light').icon
+                                            .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find((el) => el.value == 'light').icon
                                     });
                                     this.update({
                                         playerContrastIconReplaced: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                            .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find((el) => el.value == 'dark').icon
+                                            .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find((el) => el.value == 'dark').icon
                                     });
                                 }
 
                             } else {
                                 const initIcon = data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                    .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find((el) => el.value == this.state.playerContrast)
+                                    .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find((el) => el.value == this.state.playerContrast)
                                 this.update({
                                     playerContrastIconInit: initIcon ? initIcon.icon : data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                        .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values[0].icon
+                                        .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values[0].icon
                                 });
 
                                 this.update({
                                     playerContrastIconReplaced: data.data.features.find(feature => feature.name === 'deaf-customize-sign-language-player-contrast')?.features
-                                        .find(el => el.name == 'deaf-customize-sign-language-player-contrast-sign-language-contrast').tamkin_option_item_values.find(el => el.icon !== this.state.playerContrastIconInit).icon
+                                        .find(el => el.name == "deaf-customize-sign-language-player-contrast-sign-language-contrast-option").tamkin_option_item_values.find(el => el.icon !== this.state.playerContrastIconInit).icon
                                 });
                             }
 
