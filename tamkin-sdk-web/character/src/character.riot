@@ -290,10 +290,16 @@ import * as riot from "riot";
             post = position;
             console.log(position,newWidth,newHeight)
           if (position == 1) {
-console.log(width,height)
+              console.log(width,height)
+              if(width<400)
+              {
+                                window.character.scale.set(0.00008 * width, 0.02, 0.007);
 
-              window.character.scale.set(0.00008 * width, 0.02, 0.007);
+              }
+              else{
+                               window.character.scale.set(0.00003 * width, 0.02, 0.007);
 
+              }
               camera = null
                           camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
