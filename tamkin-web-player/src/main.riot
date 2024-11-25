@@ -268,8 +268,9 @@
 
         <language-widget mainlanguages="{state.languages}" widgetType="{state.accessibility_type}"
             sidebarPosition="{ state.sidebarPosition }" langModeIcon="{state.langModeIcon}"
+            activeLanguage="{state.defaultLang}"
             if="{ state.showLang == true && state.sidebarPosition !== 'hide' && state.defaultLang}"
-            accessibility_settings="{ state.player_settings }" activeLanguage="{state.defaultLang}">
+            accessibility_settings="{ state.player_settings }">
         </language-widget>
 
     </div>
@@ -1078,6 +1079,8 @@
                             }
 
                             this.update()
+
+                            
 
                         })
                         .catch(error => {
