@@ -497,9 +497,15 @@
                         if (enabledFeature) {
                             const isFirefox = navigator.userAgent.includes("Firefox");
                             const isVoiceNavigation = enabledFeature.name === 'acc-addons-main-menu-voice-navigation';
+                            const initialLang = localStorage.getItem('initialLang')
+                            const lang = localStorage.getItem('lang')
+                            console.log("lang",lang);
+                            
                             if (isFirefox && isVoiceNavigation) {
-
-                            } else {
+                                
+                            } else if(isVoiceNavigation && initialLang!=='ar' && initialLang!=='en'&& lang!=='ar' && lang!=='en'){
+                                
+                            }else {
                                 feature.states[0].title = enabledFeature.label;
                                 feature.sort = enabledFeature.sort;
                                 featuresToEnable.push(feature);

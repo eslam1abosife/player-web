@@ -4,7 +4,7 @@
         <div>
             <div class="accessibility-icon-container-lang notranslate">
 
-                <div if="{props.langModeIcon && state.defaultLang}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}">
+                <div if="{props.langModeIcon && state.defaultLang}" class="tp-lang-modal-icon" style={getTopVar(props.widgetType)}>
                     <div class="iconCode" onclick="{showSideLang}" if="{props.langModeIcon == 'option2'}">
                         {activeLang()?.language_code}
                     </div>
@@ -213,6 +213,8 @@
                 },
 
                 onMounted(props, state) {
+                    console.log("mounted");
+                    
                     window.changeLanguage = this.changeLanguage.bind(this)
                     this.state.languages = this.props.mainlanguages
                     this.state.filteredLanguages = this.props.mainlanguages
