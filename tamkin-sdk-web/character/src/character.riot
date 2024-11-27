@@ -56,6 +56,10 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
     import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
+
+  //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
+
+    
     // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
 
 
@@ -242,10 +246,10 @@ import * as riot from "riot";
           console.log("character changed");
               });
             }
-          else if (character == "saeed") {
-              loadCharacter(saaied_rigging, "saeed", function (loadedCharacter) {
+          else if (character == "Saeed") {
+              loadCharacter(saaied_rigging, "Saeed", function (loadedCharacter) {
                 window.character = loadedCharacter;
-                window.ActiveChar = "saeed";
+                window.ActiveChar = "Saeed";
                     default_outfit();
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
