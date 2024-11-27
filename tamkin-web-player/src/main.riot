@@ -268,7 +268,7 @@
 
         <language-widget mainlanguages="{state.languages}" widgetType="{state.accessibility_type}"
             sidebarPosition="{ state.sidebarPosition }" langModeIcon="{state.langModeIcon}"
-            activeLanguage="{state.defaultLang}"
+            activeLanguage="{state.defaultLang}" isshowLogo="{state.showLogo}" isshowSupport="{state.showSupport}"
             if="{ state.showLang == true && state.sidebarPosition !== 'hide' && state.defaultLang}"
             accessibility_settings="{ state.player_settings }">
         </language-widget>
@@ -354,7 +354,9 @@
                 enableBackground: false,
                 enableContrast: false,
                 enablePosition: false,
-                defaultLang: null
+                defaultLang: null,
+                showlLogo: false,
+                showSupport: false
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -609,6 +611,19 @@
                             });
 
                             $this.handleAccLanguage(data.data)
+
+                            const isShowLogo = this.state.enabledFeatures.
+                                find(feature => feature.name === "acc-customize-menu-customization")
+                                ?.features.find(el => el.name == "acc-customize-menu-customization-hide-logo")
+                            if(isShowLogo.value == 1 && isShowLogo.active == 1){
+                                $this.state.showLogo = true
+                            }
+                            const isShowSupport = this.state.enabledFeatures.
+                                find(feature => feature.name === "acc-customize-menu-customization")
+                                ?.features.find(el => el.name == "acc-customize-menu-customization-hide-support")
+                            if(isShowSupport.value == 1 && isShowSupport.active == 1){
+                                $this.state.showSupport = true
+                            }
                             // hadle lang icon 
                             if (this.state.languageFeatures.length) {
                                 const inOrout = this.state.languageFeatures.find((feature) => feature.name === 'acc-customize-translations-button-position-translation-button-above');
