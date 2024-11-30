@@ -430,10 +430,12 @@
 
                 if ($('html').hasClass('translated-rtl')) { 
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                    $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
                     $('#tp-accessibility-lang').addClass('rtl');
                 }else {
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                     $('#tp-accessibility-lang').removeClass('rtl'); 
+                    $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
                 }
 
             },
@@ -471,9 +473,11 @@
                     if ($('html').hasClass('translated-rtl') || lan == 'ar') { 
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
+                        $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
                     }else {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                         $('#tp-accessibility-lang').removeClass('rtl'); 
+                        $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
                     }
                 }
                 catch (e) {
@@ -538,9 +542,11 @@
                         if ($('html').hasClass('translated-rtl')) {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                             $('#tp-accessibility-lang').addClass('rtl');
+                            $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
                         }else {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                             $('#tp-accessibility-lang').removeClass('rtl'); 
+                            $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
                         }
                     }, 2000);
                
