@@ -431,11 +431,13 @@
                 if ($('html').hasClass('translated-rtl')) { 
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                     $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                    $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                     $('#tp-accessibility-lang').addClass('rtl');
                 }else {
                     $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                     $('#tp-accessibility-lang').removeClass('rtl'); 
                     $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                    $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
                 }
 
             },
@@ -474,10 +476,12 @@
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
                         $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                        $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                     }else {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                         $('#tp-accessibility-lang').removeClass('rtl'); 
                         $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                        $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
                     }
                 }
                 catch (e) {
@@ -543,10 +547,12 @@
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                             $('#tp-accessibility-lang').addClass('rtl');
                             $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                         }else {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                             $('#tp-accessibility-lang').removeClass('rtl'); 
                             $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
                         }
                     }, 2000);
                
@@ -1218,15 +1224,18 @@
         }
     </script>
     <style scoped>
-        .btn::before,
-        button::before,
-        a::before {
+        #tamkinPlayerApp button,#tamkinPlayerApp .btn ,#tamkinPlayerApp a{
+            min-width: auto !important;
+        }
+        #tamkinPlayerApp .btn::before,
+        #tamkinPlayerApp button::before,
+        #tamkinPlayerApp a::before {
             background-color: transparent !important;
         }
 
-        .btn:focus,
-        button:focus,
-        a:focus {
+        #tamkinPlayerApp .btn:focus,
+        #tamkinPlayerApp button:focus,
+        #tamkinPlayerApp a:focus {
             box-shadow: none !important;
         }
 
