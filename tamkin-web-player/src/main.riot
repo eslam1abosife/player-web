@@ -246,8 +246,8 @@
 
             <side-menu message="{ state.player_settings }"></side-menu>
         </div>
-        {state.accessibility_type}
-        {state.enableWidegt}
+        <!-- {state.accessibility_type}
+        {state.enableWidegt} -->
         <accessibility-full-widget accessibility_icon="{ state.accessibility_icon}"
             sidebarPosition="{ state.sidebarPosition }"
             if="{state.enableWidegt && state.accessibility_type == 'full-widget'}"
@@ -379,7 +379,9 @@
                 var $this = this;
                 window.fnGoogleDisable = this.fnGoogleDisable.bind(this)
                 window.fnTrans = this.fnTrans.bind(this)
-               this.state.currentLanguage =  await this.getCurrentLang();
+                this.update({
+                    currentLanguage: await $this.getCurrentLang(),
+                })
                 await this.getAccData()
                 await this.getPlayerSettings()
                 window.tmk_trans_slow = ("Slow");
@@ -392,7 +394,7 @@
                 }
 
                 window.Cookies = Cookies;
-                $this.fnGoogleDisable();
+                // $this.fnGoogleDisable();
             },
 
             onUpdated() {
@@ -478,18 +480,20 @@
                   
                     setCookie('googtrans', '/xx/' + lan, 1);
 
-
-                    if ($('html').hasClass('translated-rtl') || lan == 'ar') { 
-                        $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
-                        $('#tp-accessibility-lang').addClass('rtl');
-                        $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
-                        $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
-                    }else {
-                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
-                        $('#tp-accessibility-lang').removeClass('rtl'); 
-                        $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
-                        $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
-                    }
+                    setTimeout(() => {
+                        if ($('html').hasClass('translated-rtl') || lan == 'ar') {                         
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
+                            $('#tp-accessibility-lang').addClass('rtl');
+                            $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
+                        }else {
+                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
+                            $('#tp-accessibility-lang').removeClass('rtl'); 
+                            $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
+                        }
+                    }, 1000);
+                    
                 }
                 catch (e) {
                     console.log("errrr", e);
@@ -552,6 +556,7 @@
                     }
                     
                     setTimeout(() => {
+
                         if ($('html').hasClass('translated-rtl')) {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                             $('#tp-accessibility-lang').addClass('rtl');
@@ -563,7 +568,7 @@
                             $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
                             $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
                         }
-                    }, 2000);
+                    }, 3000);
                 }
             },
 
@@ -630,7 +635,7 @@
                             });
                             
 
-                            await $this.handleAccLanguage(data.data)
+                       
 
                             const isShowLogo = this.state.enabledFeatures.
                                 find(feature => feature.name === "acc-customize-menu-customization")
@@ -711,7 +716,8 @@
                                 if (mobileSetting?.active == 1 && mobileSetting?.value == 1 && this.state.sidebarPosition !== 'hide') {
                                     this.update({ enableWidegt: true })
                                 }
-                            }                            
+                            }   
+                            await $this.handleAccLanguage(data.data)                         
                             // widget location
                             if (window.innerWidth > 500) {
                                 const obj = $this.state.enabledFeatures.

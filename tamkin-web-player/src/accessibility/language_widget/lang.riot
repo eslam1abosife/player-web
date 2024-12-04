@@ -217,7 +217,7 @@
                 onMounted(props, state) {
                     console.log("mounted");
                     
-                    window.changeLanguage = this.changeLanguage.bind(this)
+                    window.changeLanguageLang = this.changeLanguage.bind(this)
                     this.state.languages = this.props.mainlanguages
                     this.state.filteredLanguages = this.props.mainlanguages
                     this.state.defaultLang = this.props.activeLanguage
@@ -298,6 +298,8 @@
 
 
                 changeLanguage(e, lang) {
+                    // console.log("lllllll",lang);
+                    
                     if(lang.language_code == 'ar' || lang.language_code == 'en'){
                         $('#acc-addons-main-menu-voice-navigation').show()
                     }else {
