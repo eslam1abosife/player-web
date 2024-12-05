@@ -199,6 +199,8 @@ import * as riot from "riot";
                   lang = _lang;
                   console.log(lang)
                 }
+
+        /*        
         function changeCharacter(character) {
           let ActiveChar = window.ActiveChar;
           // if (character == "Fares" || character =="Sara")
@@ -272,7 +274,7 @@ import * as riot from "riot";
             console.log(window.mix[character]);
             window.mixer = window.mix[character]
 
-            firstanimation(window.mixer)
+            //firstanimation(window.mixer)
 
 
             console.log(window.mixer);
@@ -282,6 +284,80 @@ import * as riot from "riot";
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
         }
+*/
+function removeCharacter(characterMesh) {
+    if (characterMesh) {
+        // Remove the character mesh from the scene
+        scene.remove(characterMesh);
+
+        // Dispose of the geometry, material, and textures to free up memory (optional but recommended)
+        if (characterMesh.geometry) {
+            characterMesh.geometry.dispose();
+        }
+        if (characterMesh.material) {
+            // If the material is a multi-material, dispose each material
+            if (Array.isArray(characterMesh.material)) {
+                characterMesh.material.forEach(mat => mat.dispose());
+            } else {
+                characterMesh.material.dispose();
+            }
+        }
+    }
+}
+function onCharacterLoaded(loadedCharacter, previousCharacter) {
+  window.character = loadedCharacter;
+  window.ActiveChar = loadedCharacter.name;
+
+  // If previous character exists, attempt skeleton retargeting
+  if (previousCharacter && previousCharacter.skeleton && loadedCharacter.skeleton) {
+    retargetSkeleton(previousCharacter.skeleton, loadedCharacter.skeleton);
+  }
+
+  // Setup animations
+  // Note: Make sure your FBX models contain animations. If not, you'll need separate animations.
+  if (loadedCharacter.animations && loadedCharacter.animations.length > 0) {
+    mixer = new THREE.AnimationMixer(loadedCharacter);
+    window.mix[loadedCharacter.name] = mixer; 
+    const action = mixer.clipAction(loadedCharacter.animations[0]);
+    action.play();
+  } else {
+    mixer = null;
+  }
+
+  // Apply default outfit and adjust camera
+  default_outfit();
+  adjustCameraBasedOnCharacter(post, width, height);
+
+  console.log("Character changed to:", loadedCharacter.name);
+}
+function changeCharacter(character) {
+  let ActiveChar = window.ActiveChar;
+  const previousCharacter = scene.getObjectByName(ActiveChar);
+
+  // Remove previous character if exists
+  if (previousCharacter) {
+    removeCharacter(previousCharacter);
+  }
+
+  // Load new character depending on the choice
+  if (character === "Qasim") {
+    loadCharacter(qassem_rigging, "Qasim", function(loadedCharacter) {
+      onCharacterLoaded(loadedCharacter, previousCharacter);
+    });
+  } else if (character === "Fares") {
+    loadCharacter(fares_rigging, "Fares", function(loadedCharacter) {
+      onCharacterLoaded(loadedCharacter, previousCharacter);
+    });
+  } else if (character === "Sara") {
+    loadCharacter(sarra_rigging, "Sara", function(loadedCharacter) {
+      onCharacterLoaded(loadedCharacter, previousCharacter);
+    });
+  } else if (character === "Saeed") {
+    loadCharacter(saaied_rigging, "Saeed", function(loadedCharacter) {
+      onCharacterLoaded(loadedCharacter, previousCharacter);
+    });
+  }
+}
 
         function setwidthAndheigh(newWidth,newHeight) {
           width = newWidth;
@@ -402,7 +478,6 @@ riot.mount("tamkin-sdk-web-character");
         }
         function removeCarater(retrievedCharacter) {
           if (retrievedCharacter) {
-            console.log(retrievedCharacter, 'kkkkk')
             // Make the character invisible
             retrievedCharacter.visible = false;
 
@@ -414,7 +489,6 @@ riot.mount("tamkin-sdk-web-character");
           const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
 
           retrievedACharacter.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes") || node.name.includes("CLOTHES")) {
 
               node.visible = false;
@@ -426,7 +500,6 @@ riot.mount("tamkin-sdk-web-character");
         function default_outfit() {
 
           window.character.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
@@ -539,6 +612,7 @@ riot.mount("tamkin-sdk-web-character");
           dirLight.shadow.camera.far = 40;
           scene.add(dirLight);
           let c;
+         // tttttt
           loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
             callback(loadedCharacter);
           });
@@ -843,7 +917,7 @@ if(window.innerWidth < 522){
               window.loaChar = 1;
               console.log("loaded");
 
-              firstanimation();
+              //firstanimation();
               URL.revokeObjectURL(workerUrl);
 
               if (callback) {
