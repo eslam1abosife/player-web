@@ -41,11 +41,10 @@ import * as riot from "riot";
     // import fares_rigging from "./player_files/files3D/fares_01.fbx";
     import fares_rigging from "./player_files/files3D/fares_001.fbx";
     import saaied_rigging from "./player_files/files3D/saaied_004.fbx";
-
+    
     
 
-
-    import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
+    import qassem_rigging from "./player_files/files3D/qassem_002.fbx";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
     // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
@@ -55,7 +54,18 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
-    import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
+    import pose_animation from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Sara from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Fares from "./player_files/files3D/fares_new_anim01.glb";
+    import pose_animation_Qassim from "./player_files/files3D/qassem_anim.glb";
+    import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
+
+
+
+    
+  //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
+
+    
     // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
 
 
@@ -242,10 +252,10 @@ import * as riot from "riot";
           console.log("character changed");
               });
             }
-          else if (character == "saeed") {
-              loadCharacter(saaied_rigging, "saeed", function (loadedCharacter) {
+          else if (character == "Saeed") {
+              loadCharacter(saaied_rigging, "Saeed", function (loadedCharacter) {
                 window.character = loadedCharacter;
-                window.ActiveChar = "saeed";
+                window.ActiveChar = "Saeed";
                     default_outfit();
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
@@ -261,6 +271,7 @@ import * as riot from "riot";
             window.ActiveChar = character;
             console.log(window.mix[character]);
             window.mixer = window.mix[character]
+
             firstanimation(window.mixer)
 
 
@@ -296,10 +307,19 @@ import * as riot from "riot";
                                 window.character.scale.set(0.00008 * width, 0.02, 0.007);
 
               }
-              else{
-                               window.character.scale.set(0.00003 * width, 0.02, 0.007);
+              else if (width>=400 && width<800){
+                   window.character.scale.set(0.00003 * width, 0.02, 0.007);
 
               }
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.00003 * width, 0.02, 0.007);
+
+              }
+              else{
+                   window.character.scale.set(0.00003 * width, 0.02, 0.007);
+
+              }
+              
               camera = null
                           camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
@@ -879,13 +899,29 @@ if(window.innerWidth < 522){
         }
 
         function firstanimation(mi) {
-
-          const load = new FBXLoader();
-
+let pose_animation;
+ 
+          const load = new GLTFLoader();
+ if (window.ActiveChar == "Fares") {
+      pose_animation = pose_animation_Fares
+   }
+   else if(window.ActiveChar == "Sara") {
+    pose_animation=pose_animation_Sara
+   }
+   else if(window.ActiveChar == "Qasim") 
+   {
+    pose_animation=pose_animation_Qassim
+   }
+ else if(window.ActiveChar == "Qasim") 
+   {
+    pose_animation=pose_animation_Qassim
+   }
+pose_animation_Saeed
           load.load(pose_animation, (gltf) => {
 
             // Animation setup
-
+          
+  
             //if (gltf.animations && gltf.animations.length) {
             /*  if (Init_action && Init_action.isRunning())
             {

@@ -4,7 +4,7 @@
         <div>
             <div class="accessibility-icon-container-lang notranslate">
 
-                <div if="{props.langModeIcon && state.defaultLang}" class="tp-lang-modal-icon" style="{getTopVar(props.widgetType)}">
+                <div if="{props.langModeIcon && state.defaultLang}" class="tp-lang-modal-icon" style={getTopVar(props.widgetType)}>
                     <div class="iconCode" onclick="{showSideLang}" if="{props.langModeIcon == 'option2'}">
                         {activeLang()?.language_code}
                     </div>
@@ -114,12 +114,12 @@
                 </div>
                 <div class="tp-accessibility-sidebar-footer"
                     style="background-image: url('{`${window.tamkin_src_base}/images/acc-side-footer-bg.svg`}')">
-                    <div class="d-flex align-items-center justify-content-between py-2 px-3">
-                        <a class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
+                    <div class="d-flex align-items-center justify-content-between py-2 px-3 h-100">
+                        <a if="{state.isShowLogo}"  class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
                             target="_blank">
-                            <img src="{window.tamkin_src_base+'/images/acc-side-footer-logo.svg'}" alt="Tamkin">
+                            <img style="width: 70px;" src="{window.tamkin_src_base+'/images/acc-side-footer-logo.svg'}" alt="Tamkin">
                         </a>
-                        <div class="text-center">
+                        <div if="{state.isShowSupport}"  class="text-center">
                             <p class="mb-1 font-14 font-w400">Report a problem</p>
                             <a style="padding: 1px 10px !important;display: flex;align-items: center;justify-content: center;"
                                 href="mailto:{props.accessibility_settings?.accessibility_settings?.support_email}"
@@ -149,6 +149,8 @@
                     defaultLang: {},
                     languages: [],
                     filteredLanguages: [],
+                    isShowLogo: false,
+                    isShowSupport: false,
                 },
 
                 showSideLang() {
@@ -213,10 +215,14 @@
                 },
 
                 onMounted(props, state) {
-                    window.changeLanguage = this.changeLanguage.bind(this)
+                    console.log("mounted");
+                    
+                    window.changeLanguageLang = this.changeLanguage.bind(this)
                     this.state.languages = this.props.mainlanguages
                     this.state.filteredLanguages = this.props.mainlanguages
                     this.state.defaultLang = this.props.activeLanguage
+                    this.state.isShowSupport = this.props.isshowSupport
+                    this.state.isShowLogo = this.props.isshowLogo
                     this.update();
 
                     $('body > *:not(#tamkinPlayerApp,tamkin-player-sdk, #tamkinPlayerApp *,tamkin-player-sdk *)').on('click', () => {
@@ -258,9 +264,13 @@
                         if ($('html').hasClass('translated-rtl')) {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                             $('#tp-accessibility-lang').addClass('rtl');
+                            $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                         } else {
                             $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                             $('#tp-accessibility-lang').removeClass('rtl');
+                            $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                            $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                         }
                     }, 1000);
 
@@ -288,6 +298,13 @@
 
 
                 changeLanguage(e, lang) {
+                    // console.log("lllllll",lang);
+                    
+                    if(lang.language_code == 'ar' || lang.language_code == 'en'){
+                        $('#acc-addons-main-menu-voice-navigation').show()
+                    }else {
+                        $('#acc-addons-main-menu-voice-navigation').hide()
+                    }
                     localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
                     localStorage.setItem("screen_reader_lang", lang.language_code ?? 'en')
                     this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)
