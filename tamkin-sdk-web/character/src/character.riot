@@ -41,11 +41,10 @@ import * as riot from "riot";
     // import fares_rigging from "./player_files/files3D/fares_01.fbx";
     import fares_rigging from "./player_files/files3D/fares_001.fbx";
     import saaied_rigging from "./player_files/files3D/saaied_004.fbx";
-
+    
     
 
-
-    import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
+    import qassem_rigging from "./player_files/files3D/qassem_002.fbx";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
     // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
@@ -55,8 +54,15 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
-    import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
+    import pose_animation from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Sara from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Fares from "./player_files/files3D/fares_new_anim01.glb";
+    import pose_animation_Qassim from "./player_files/files3D/qassem_anim.glb";
+    import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
 
+
+
+    
   //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
 
     
@@ -265,6 +271,7 @@ import * as riot from "riot";
             window.ActiveChar = character;
             console.log(window.mix[character]);
             window.mixer = window.mix[character]
+
             firstanimation(window.mixer)
 
 
@@ -883,13 +890,29 @@ if(window.innerWidth < 522){
         }
 
         function firstanimation(mi) {
-
-          const load = new FBXLoader();
+let pose_animation;
+ 
+          const load = new GLTFLoader();
+ if (window.ActiveChar == "Fares") {
+      pose_animation = pose_animation_Fares
+   }
+   else if(window.ActiveChar == "Sara") {
+    pose_animation=pose_animation_Sara
+   }
+   else if(window.ActiveChar == "Qasim") 
+   {
+    pose_animation=pose_animation_Qassim
+   }
+ else if(window.ActiveChar == "Saeed") 
+   {
+    pose_animation=pose_animation_Saeed
+   }
 
           load.load(pose_animation, (gltf) => {
 
             // Animation setup
-
+          
+  
             //if (gltf.animations && gltf.animations.length) {
             /*  if (Init_action && Init_action.isRunning())
             {
