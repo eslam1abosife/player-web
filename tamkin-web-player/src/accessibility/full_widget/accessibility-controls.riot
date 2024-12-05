@@ -4,7 +4,9 @@
             <!-- dynamic -->
             <div each="{feature in state.features}"
                 class="{props.cols ? props.cols : 'col-6'} accessibility-item {feature.activeState ? 'active' : ''}"
-                key="{feature.id}" id="{feature.id}" onclick={handleFeature}>
+                key="{feature.id}" id="{feature.id}" onclick={handleFeature} 
+                if="{isFeatureVisible(feature)}"
+                >
                 <div class="inner-item rounded-4 d-flex flex-column align-items-center" style="user-select: none;">
                     <div class="rounded-circle tp-icon lg" style="user-select: none;">
                         <img style="{feature.states[feature.activeState].imgStyle}" class="feature-img"
@@ -75,6 +77,14 @@
             state: {
                 features: [],
                 screen_reader_lang: 'en'
+            },
+            isFeatureVisible(feature) {
+                const lang = localStorage?.getItem('lang') || ''; 
+                const isLangValid = lang === 'en' || lang === 'ar';
+                if (feature.id === 'acc-addons-main-menu-voice-navigation') {
+                    return isLangValid;
+                }
+                return true;
             },
             sendStatus(fauture, enable) {
                 fetch('https://api.tamkin.app/v1/api/Ai/increaseAccessibility', {
@@ -231,8 +241,16 @@
                 const initialLang = localStorage.getItem('initialLang')
                 
                 if(langToReset){
-                    window.changeLanguage($(`#g-lang-${langToReset.language_code}`),langToReset)
-                    window.changeLanguageInside($(`#g-lang-${langToReset.language_code}`),langToReset)
+                    try {
+                        window.changeLanguageLang($(`#g-lang-${langToReset.language_code}`),langToReset)
+                    } catch (error) {
+                        
+                    }
+                    try {
+                        window.changeLanguageInside($(`#g-lang-${langToReset.language_code}`),langToReset)
+                    } catch (error) {
+                        
+                    }
                 }
 
                 this.state.features.forEach((el) => {
@@ -499,11 +517,10 @@
                             const isVoiceNavigation = enabledFeature.name === 'acc-addons-main-menu-voice-navigation';
                             const initialLang = localStorage.getItem('initialLang')
                             const lang = localStorage.getItem('lang')
-                            console.log("lang",lang);
                             
                             if (isFirefox && isVoiceNavigation) {
                                 
-                            } else if(isVoiceNavigation && initialLang!=='ar' && initialLang!=='en'&& lang!=='ar' && lang!=='en'){
+                            } else if(isVoiceNavigation &&  (lang !=='ar' && lang!=='en')){
                                 
                             }else {
                                 feature.states[0].title = enabledFeature.label;

@@ -318,14 +318,14 @@
             </div>
         </div>
         <!-- footer -->
-        <div class="tp-accessibility-sidebar-footer mt-2" style={`background-image:
-            url(${window.tamkin_src_base}/images/acc-side-footer-bg.svg)`}>
-            <div class="d-flex align-items-center justify-content-between py-2 px-3">
-                <a class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
+        <div class="tp-accessibility-sidebar-footer mt-2" 
+        style={`background-image:url(${window.tamkin_src_base}/images/acc-side-footer-bg.svg)`}>
+            <div class="d-flex align-items-center justify-content-between h-100 py-2 px-3">
+                <a if="{state.showLogo}" class="d-block" href="{props.accessibility_settings?.accessibility_settings?.tamkin_url}"
                     target="_blank">
-                    <img src="{window.tamkin_src_base+'/images/acc-side-footer-logo.svg'}" alt="Tamkin">
+                    <img style="width: 70px;" src="{window.tamkin_src_base+'/images/acc-side-footer-logo.svg'}" alt="Tamkin">
                 </a>
-                <div class="text-center">
+                <div class="text-center"  if="{state.showSupport}">
                     <p class="mb-1 font-14 font-w400">Report a problem</p>
                     <a style="padding: 1px 10px !important;"
                         href="mailto:{props.accessibility_settings?.accessibility_settings?.support_email}"
@@ -362,6 +362,8 @@
                 langModeIcon: 'option2',
                 gridColumns: 'col-6',
                 makeHighlight: true,
+                showLogo: true,
+                showSupport: false,
             },
             toggleLanguage(e) {
                 $(e.target).toggleClass('appear')
@@ -466,9 +468,6 @@
                 localStorage.removeItem("lang")
             },
 
-            onBeforeMount(props, state) {
-
-            },
             async getAccData() {
                 await fetch('https://api.tamkin.app/v1/api/Widget/GetAccessibility')
                     .then(response => {
@@ -496,9 +495,20 @@
                             }),
                         });
 
-
                         this.state.defaultLang = this.props.activeLanguage
 
+                        const isShowLogo = this.state.enabledFeatures.
+                            find(feature => feature.name === "acc-customize-menu-customization")
+                            ?.features.find(el => el.name == "acc-customize-menu-customization-hide-logo")
+                        if(isShowLogo.value == 1 && isShowLogo.active == 1){
+                            this.state.showLogo = true
+                        }
+                        const isShowSupport = this.state.enabledFeatures.
+                            find(feature => feature.name === "acc-customize-menu-customization")
+                            ?.features.find(el => el.name == "acc-customize-menu-customization-hide-support")
+                        if(isShowSupport.value == 1 && isShowSupport.active == 1){
+                            this.state.showSupport = true
+                        }
                         // lang mode icon 
                         const inOrout = this.state.languageFeature.find((feature) => feature.name === "acc-customize-translations-button-translation-button-as-default-button");
                         this.update({
@@ -542,223 +552,6 @@
                             this.state.gridColumns = 'col-4'
                             this.update();
                         }
-
-
-                        // widget location 
-                        setTimeout(() => {
-                            if (window.innerWidth > 500) {
-                                const obj = this.state.enabledFeatures.
-                                    find(feature => feature.name === "acc-customize-button-location")
-                                    ?.features.find(el => el.name == "acc-customize-button-location-button-location-desktop");
-                                const desktopLocation = obj.value
-
-                                const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
-
-                                if (obj.active == 1) {
-                                    if (desktopLocation === 'postion1') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '20%');
-                                    } else if (desktopLocation === 'postion2') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            console.log("left option 2", document.querySelector('.accessibility-icon-container-lang'));
-
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
-                                    } else if (desktopLocation === 'postion3') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
-                                    } else if (desktopLocation === 'postion4') {
-                                        $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                        $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', '48%');
-                                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").css('right', '48%')
-                                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text").css('display', 'none')
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '20%');
-                                    } else if (desktopLocation === 'postion5') {
-                                        $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                        $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                        $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', '48%');
-                                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility").css('right', '48%')
-                                        $("#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility-text").css('display', 'none')
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
-                                    } else if (desktopLocation === 'postion6') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '20%');
-                                    } else if (desktopLocation === 'postion7') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                        } else {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
-                                    } else if (desktopLocation === 'postion8') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                        } else {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
-                                    }
-                                }
-                            } else {
-                                const obj = this.state.enabledFeatures.
-                                    find(feature => feature.name === "acc-customize-button-location")
-                                    ?.features.find(el => el.name == "acc-customize-button-location-button-location-mobile");
-                                const mobileLocation = obj.value;
-
-                                const tamkinPlayerApp = document.getElementById('tamkinPlayerApp');
-                                if (obj.active == 1) {
-                                    if (mobileLocation === 'postion1') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '20%');
-                                    } else if (mobileLocation === 'postion2') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
-                                    } else if (mobileLocation === 'postion3') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'left') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
-                                    } else if (mobileLocation === 'postion4') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '20%');
-                                    } else if (mobileLocation === 'postion5') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '50%');
-                                    } else if (mobileLocation === 'postion6') {
-                                        if (localStorage.getItem("tpSidebarPosition") === 'right') {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').removeClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('right', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1 .tp-accessibility').css('right', 0);
-                                        } else {
-                                            $('#tamkinPlayerApp .accessibility-icon-container-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-accessibility-lang').addClass('ltr');
-                                            $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('ltr');
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1').addClass('ltr');
-                                            $('#tamkinPlayerApp .tp-lang-modal-icon').css('left', 0);
-                                            $('#tamkinPlayerApp .accessibility-icon-container-widget1.ltr .tp-accessibility').css('left', 0);
-                                        }
-                                        tamkinPlayerApp.style.setProperty('--tp-accessibility-top', '80%');
-                                    }
-                                }
-                            }
-
-
-
-                        }, 1000);
-
 
                         this.update();
 
@@ -833,9 +626,13 @@
                     if ($('html').hasClass('translated-rtl')) {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').addClass('rtl');
                         $('#tp-accessibility-lang').addClass('rtl');
+                        $('#tamkinPlayerApp #pageStructureModal').addClass('rtl');
+                        $('#tamkinPlayerApp #DictionaryModal').addClass('rtl');
                     } else {
                         $('#tamkinPlayerApp #tp-accessibility-sidebar').removeClass('rtl');
                         $('#tp-accessibility-lang').removeClass('rtl');
+                        $('#tamkinPlayerApp #pageStructureModal').removeClass('rtl');
+                        $('#tamkinPlayerApp #DictionaryModal').removeClass('rtl');
                     }
                 }, 1000);
 
@@ -852,6 +649,13 @@
             },
 
             changeLanguage(e, lang) {
+                // console.log("mmmmm",lang);
+                
+                if(lang.language_code == 'ar' || lang.language_code == 'en'){
+                    $('#acc-addons-main-menu-voice-navigation').show()
+                }else {
+                    $('#acc-addons-main-menu-voice-navigation').hide()
+                }
                 localStorage.setItem('selectedlangbyuser', JSON.stringify(lang))
                 localStorage.setItem("screen_reader_lang", lang.language_code ?? 'en')
                 this.sendStatus('acc-customize-language-list-of-languages', 1, lang.language_code)

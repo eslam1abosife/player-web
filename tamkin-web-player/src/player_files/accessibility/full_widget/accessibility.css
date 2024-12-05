@@ -1092,3 +1092,18 @@ a.tp-contrast-3 {
     transform: rotate(360deg);
   }
 }
+
+#tamkinPlayerApp button,#tamkinPlayerApp .btn ,#tamkinPlayerApp a{
+  min-width: auto !important;
+}
+#tamkinPlayerApp .btn::before,
+#tamkinPlayerApp button::before,
+#tamkinPlayerApp a::before {
+  background-color: transparent !important;
+}
+
+#tamkinPlayerApp .btn:focus,
+#tamkinPlayerApp button:focus,
+#tamkinPlayerApp a:focus {
+  box-shadow: none !important;
+}
