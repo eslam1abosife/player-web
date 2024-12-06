@@ -142,8 +142,8 @@ import * as riot from "riot";
         {return false}
         state.isInit = true;
         componentElement = $this.root;
-        console.log(componentElement.style.width, "rrrrrrr")
-        console.log("aaaaaa", componentElement)
+        // console.log(componentElement.style.width, "rrrrrrr")
+        // console.log("aaaaaa", componentElement)
        let post = 1;
         let device;
          var first= 0 ; 
@@ -302,34 +302,38 @@ import * as riot from "riot";
             post = position;
             console.log(position,newWidth,newHeight)
           if (position == 1) {
+
+              camera = null
+              camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+
+              camera.position.set(0, 1.13, 2);
+              camera.updateProjectionMatrix();
+
+              window.character.position.x = -0.05
+                  window.character.position.y = -1.4
+
               console.log(width,height)
               if(width<400)
               {
-                                window.character.scale.set(0.000045 * width, 0.02, 0.007);
+                  window.character.scale.set(0.00007 * width, 0.020, 0.007);
 
               }
               
               else if (width>=400 && width<800){
-                   window.character.scale.set(0.000043 * width, 0.022, 0.007);
+                   window.character.scale.set(0.000035 * width, 0.02, 0.007); 
 
               }
               else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000028 * width, 0.022, 0.007);
+                  window.character.scale.set(0.000018 * width, 0.020, 0.007); 
 
               }
               else{
-                   window.character.scale.set(0.00002 * width, 0.022, 0.007);
+                   window.character.scale.set(0.000012 * width, 0.019, 0.007);
+                  window.character.position.y = -1.2
 
               }
-              
-              camera = null
-                          camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
-                            camera.position.set(0, 1 + 0.13, 2);
-          camera.updateProjectionMatrix();
-
-              window.character.position.x = 0
-              window.character.position.y = -1.8
+             
 
 
           
