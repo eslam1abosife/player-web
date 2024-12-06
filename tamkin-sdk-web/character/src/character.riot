@@ -90,7 +90,7 @@ import * as riot from "riot";
     let charHeight = 0;
 
     let componentElement;
-
+    let reeantrant = false;
 
     let lang;
     let source;
@@ -200,7 +200,11 @@ import * as riot from "riot";
                   lang = _lang;
                   console.log(lang)
                 }
-        function changeCharacter(character) {
+       /* function changeCharacter(character) {
+          if(window.reeantrant == true){
+            return;
+          }
+          window.reeantrant = true;
           let ActiveChar = window.ActiveChar;
           // if (character == "Fares" || character =="Sara")
           // {
@@ -268,6 +272,7 @@ import * as riot from "riot";
 
           }
           else {
+            window.reeantrant = true;
             retrievedCharacter.visible = true
             window.ActiveChar = character;
             console.log(window.mix[character]);
@@ -282,8 +287,76 @@ import * as riot from "riot";
           default_outfit();
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
+          window.reeantrant=false;
+        }*/
+    async function changeCharacter(character) {
+    // Prevent concurrent executions
+    if (window.reeantrant === true) {
+        return;
+    }
+    window.reeantrant = true;
+
+    try {
+        let activeChar = window.ActiveChar;
+
+        // Retrieve and remove the currently active character
+        if (activeChar) {
+            const retrievedACharacter = scene.getObjectByName(activeChar);
+            if (retrievedACharacter) {
+                removeCarater(retrievedACharacter);
+            }
         }
 
+        // Retrieve the new character
+        let retrievedCharacter = scene.getObjectByName(character);
+
+        if (!retrievedCharacter) {
+            // Character not loaded, load it asynchronously
+            let rigging, name;
+            if (character === "Qasim") {
+                rigging = qassem_rigging;
+                name = "Qasim";
+            } else if (character === "Fares") {
+                rigging = fares_rigging;
+                name = "Fares";
+            } else if (character === "Sara") {
+                rigging = sarra_rigging;
+                name = "Sara";
+            } else if (character === "Saeed") {
+                rigging = saaied_rigging;
+                name = "Saeed";
+            } else {
+                throw new Error("Unknown character: " + character);
+            }
+
+            await new Promise((resolve) => {
+                loadCharacter(rigging, name, function (loadedCharacter) {
+                    window.character = loadedCharacter;
+                    window.ActiveChar = name;
+                    default_outfit();
+                    adjustCameraBasedOnCharacter(post, width, height);
+                    resolve();
+                });
+            });
+        } else {
+            // If the character is already loaded, make it visible
+            retrievedCharacter.visible = true;
+            window.ActiveChar = character;
+            window.mixer = window.mix[character];
+            firstanimation(window.mixer);
+        }
+
+        // Finalize character switch
+        default_outfit();
+        adjustCameraBasedOnCharacter(post, width, height);
+        console.log("Character changed successfully");
+    } catch (error) {
+        console.error("Error changing character:", error);
+    } finally {
+        // Always reset the reentrancy flag
+        window.reeantrant = false;
+    }
+}
         function setwidthAndheigh(newWidth,newHeight) {
           width = newWidth;
           height = newHeight;
@@ -430,7 +503,6 @@ riot.mount("tamkin-sdk-web-character");
           const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
 
           retrievedACharacter.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes") || node.name.includes("CLOTHES")) {
 
               node.visible = false;
@@ -442,7 +514,6 @@ riot.mount("tamkin-sdk-web-character");
         function default_outfit() {
 
           window.character.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
@@ -559,6 +630,7 @@ riot.mount("tamkin-sdk-web-character");
             callback(loadedCharacter);
           });
 
+       
 
           var light = new THREE.AmbientLight(0xffffff);
           scene.add(light);
@@ -752,6 +824,7 @@ riot.mount("tamkin-sdk-web-character");
 
 
         function loadCharacter(url, name, callback) {
+          window.reeantrant = true;
           var loader = new FBXLoader();
           console.log(window.innerWidth," ",window.innerHeight); 
           var lad = new GLTFLoader();
@@ -861,6 +934,7 @@ if(window.innerWidth < 522){
 
               firstanimation();
               URL.revokeObjectURL(workerUrl);
+                        window.reeantrant = false;
 
               if (callback) {
                 callback(obj); // Invoke the callback with the loaded object
@@ -919,9 +993,9 @@ let pose_animation;
    {
     pose_animation=pose_animation_Qassim
    }
- else if(window.ActiveChar == "Qasim") 
+ else if(window.ActiveChar == "Saeed") 
    {
-    pose_animation=pose_animation_Qassim
+    pose_animation=pose_animation_Saeed
    }
 pose_animation_Saeed
           load.load(pose_animation, (gltf) => {
@@ -1001,6 +1075,8 @@ function hideLoaders(){
         window.replay = replay;
         window.default_outfit = default_outfit;
         window.without_outfit = without_outfit;
+
+        
       },
 
 
