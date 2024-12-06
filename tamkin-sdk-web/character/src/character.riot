@@ -442,11 +442,11 @@ import * as riot from "riot";
             // Adjust the camera's near and far planes to avoid clipping
             camera.near = distance * 0.1;
             camera.far = distance * 10;
-            window.cha.scale.set(width * 0.00015, 0.05, 0.007);
+            window.cha.scale.set(width * 0.00013, 0.04, 0.007);
           
             camera.updateProjectionMatrix();
                                           //window.cha.scale.set(0.0119, 0.0119, 0.0119);
-              window.character.position.set(-(width * 0.0025), -1.8, 0);
+              window.character.position.set(-(width * 0.0025), -1, 0);
             // If using OrbitControls or similar, you might want to update the target
             if (controls) {
               controls.target.set(0, size.y / 3.8, 0);
