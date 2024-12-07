@@ -1378,9 +1378,9 @@ body .selector_highlight {
   background-color: #d0f0fd !important;
 }
 
-body.player-actived {
+/* body.player-actived {
   cursor: var(--cursor-non-text), auto;
-}
+} */
 
 #player-card {
   cursor: default;
