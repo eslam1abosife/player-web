@@ -693,123 +693,89 @@ riot.mount("tamkin-sdk-web-character");
 
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
+async function getAdAnimate(text, speed) {
+  console.log("Running");
 
-        function getAdAnimate(text, speed) {
+  const load = new GLTFLoader();
 
-          let arr;
-          console.log("Running")
+  try {
+    // Fetch the animation data
+    const response = await fetch(animationJSONPath, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': '*/*'
+      },
+      body: JSON.stringify({
+        "text": text,
+        "lang": lang
+      })
+    });
 
-          const load = new GLTFLoader();
-          var loader = new FBXLoader();
+    const animationData = await response.json();
+    const animations = animationData.data;
 
+    // Load all animations in parallel
+    const gltfModels = await Promise.all(
+      animations.map(animation => 
+        new Promise((resolve, reject) => {
+          load.load(
+            'https://api.tamkin.app/' + animation,
+            (gltf) => resolve(gltf),
+            undefined,
+            (error) => reject(error)
+          );
+        })
+      )
+    );
 
-          fetch(animationJSONPath, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': '*/*'
-            },
-            body: JSON.stringify({
-              "text": text,
-              "lang": lang
-            })
-          }
+    // Animate models sequentially with crossfade
+    for (let i = 0; i < gltfModels.length; i++) {
+      const nextIndex = (i + 1) % gltfModels.length;
+      await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
+    }
 
-          )
-            .then(response => response.json())
-            .then(animationData => {
+    // Start the first animation after all animations end
+    firstanimation(window.mixer);
 
-              arr = animationData.data;
-              arr.map((animation) => {
-                load.load('https://api.tamkin.app/' + animation, (gltf) => {
+  } catch (error) {
+    console.error('Error occurred while fetching or loading animations:', error);
+  }
+}
 
-                  // Animation setup
+// Function to animate with crossfade
+function animateWithCrossfade(currentGltf, nextGltf, speed) {
+  return new Promise((resolve) => {
+    const mixer = window.mixer || new THREE.AnimationMixer(currentGltf.scene);
+    let currentAction = mixer.clipAction(currentGltf.animations[0]);
+    let nextAction = mixer.clipAction(nextGltf.animations[0]);
 
-                  //if (gltf.animations && gltf.animations.length) {
-                  mixer = window.mixer;
-                  action = window.action;
-                  gltf.animations.forEach((clip) => {
-                    window.state_animation = "Running"
+    currentAction.timeScale = speed;
+    currentAction.loop = THREE.LoopOnce; // Play the animation only once
+    currentAction.clampWhenFinished = true;
 
-                    if (action && action.isRunning()) {
-                      window.state_animation = "Running"
+    currentAction.reset().play();
 
-                      if (window.onRunning) {
-                        window.onRunning();
-                      }
-                      if (window.flutter_inappwebview) {
-                        window.flutter_inappwebview.callHandler('onRunning');
-                      }
+    mixer.addEventListener('finished', function onFinished(e) {
+      if (e.action === currentAction) {
+        mixer.removeEventListener('finished', onFinished);
 
-                      action.stop();
+        // Crossfade to the next action
+        crossfade(currentAction, nextAction, 0.5);
 
-                      mixer.uncacheRoot(clip);
+        resolve(); // Continue to the next animation
+      }
+    });
 
-                    }
+    window.mixer = mixer; // Save the mixer globally
+  });
+}
 
-                    mixer.stopAllAction();
-
-                    action = mixer.clipAction(clip);
-                    //newAction.reset().fadeIn(duration).play();
-                    action.timeScale = speed;
-                    action.loop = THREE.LoopOnce; // Ensure the animation only plays once
-                    action.time = 0;
-                    action.stop();
-
-
-                    mixer.addEventListener('finished', function onFinished(e) {
-                      if (e.action === action) {
-                        // Remove the event listener to prevent it from being called multiple times
-                        //mixer.stopAllAction();
-
-                        mixer.removeEventListener('finished', onFinished);
-
-
-
-                        // When the animation finishes, possibly resume the principal animation
-                        crossfade(action, Init_action, 0)
-
-                        //Init_action.reset().play();
-                        window.state_animation = "Finished"
-                        if (window.onFinished) {
-                          window.onFinished();
-                        }
-                        if (window.flutter_inappwebview) {
-                          window.flutter_inappwebview.callHandler('onFinished');
-                        }
-
-                      }
-
-                    });
-                    setTimeout(() => {
-                      if (window.flutter_inappwebview) {
-                        window.flutter_inappwebview.callHandler('onAnimFinished');
-                      }
-
-                    }, 500);
-                    action.reset().play().clampWhenFinished = true;
-                    window.action = action;
-
-                  });
-                  //}
-                }, undefined, (error) => {
-                  console.error('An error happened while loading the model:', error);
-                });
-              });
-              // Process the loaded animation data
-
-            })
-
-
-
-        }
-
-
-
-
-
-
-
+// Crossfade function
+function crossfade(fromAction, toAction, duration) {
+  fromAction.fadeOut(duration);
+  toAction.reset().fadeIn(duration).play();
+}
 
 
 

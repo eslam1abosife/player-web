@@ -10,7 +10,7 @@
         "build": "webpack --mode production",
         "prepublishOnly": "npm test",
         "start": "webpack serve --mode development --hot --port 3000",
-        "dev": "webpack serve --mode development --hot --port 3000"
+        "dev": "webpack serve --mode development --hot --port 3001"
     },
     "author": "",
     "license": "ISC",
