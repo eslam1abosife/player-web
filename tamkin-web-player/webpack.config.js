@@ -8,7 +8,7 @@ export default {
     app: "./main.js",
   },
   resolve: {
-    extensions: ['.js', '.jsx', '.ts', '.tsx'],
+    extensions: [".js", ".jsx", ".ts", ".tsx"],
   },
   output: {
     path: path.resolve("./dist"),
@@ -54,10 +54,10 @@ export default {
     historyApiFallback: {
       index: "test.html",
     },
-    static: { 
-      directory: path.resolve( './arsha'), 
-      publicPath: '/arsha'
-    }
+    static: {
+      directory: path.resolve("./arsha"),
+      publicPath: "/arsha",
+    },
   },
   module: {
     rules: [
@@ -162,6 +162,11 @@ export default {
       filename: "publish.html",
       template: "publish.html",
       chunks: ["publish"],
+    }),
+    new HtmlWebpackPlugin({
+      filename: "mobile.html",
+      template: "mobile.html",
+      chunks: ["mobile"],
     }),
 
     new webpack.HotModuleReplacementPlugin(),

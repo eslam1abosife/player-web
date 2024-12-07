@@ -41,11 +41,10 @@ import * as riot from "riot";
     // import fares_rigging from "./player_files/files3D/fares_01.fbx";
     import fares_rigging from "./player_files/files3D/fares_001.fbx";
     import saaied_rigging from "./player_files/files3D/saaied_004.fbx";
-
+    
     
 
-
-    import qassem_rigging from "./player_files/files3D/qasem_002.fbx";
+    import qassem_rigging from "./player_files/files3D/qassem_002.fbx";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
     // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
@@ -55,8 +54,15 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
-    import pose_animation from "./player_files/files3D/before_after_trans_anim01.fbx";
+    import pose_animation from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Sara from "./player_files/files3D/sara_animation.glb";
+    import pose_animation_Fares from "./player_files/files3D/fares_new_anim01.glb";
+    import pose_animation_Qassim from "./player_files/files3D/qassem_anim.glb";
+    import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
 
+
+
+    
   //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
 
     
@@ -84,7 +90,7 @@ import * as riot from "riot";
     let charHeight = 0;
 
     let componentElement;
-
+    let reeantrant = false;
 
     let lang;
     let source;
@@ -136,8 +142,8 @@ import * as riot from "riot";
         {return false}
         state.isInit = true;
         componentElement = $this.root;
-        console.log(componentElement.style.width, "rrrrrrr")
-        console.log("aaaaaa", componentElement)
+        // console.log(componentElement.style.width, "rrrrrrr")
+        // console.log("aaaaaa", componentElement)
        let post = 1;
         let device;
          var first= 0 ; 
@@ -166,6 +172,7 @@ import * as riot from "riot";
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
        
+        height = width * 1.3;
         if(!width || width == 0 ){
 
           width = $($this.root).parent().width() ;
@@ -193,7 +200,11 @@ import * as riot from "riot";
                   lang = _lang;
                   console.log(lang)
                 }
-        function changeCharacter(character) {
+       /* function changeCharacter(character) {
+          if(window.reeantrant == true){
+            return;
+          }
+          window.reeantrant = true;
           let ActiveChar = window.ActiveChar;
           // if (character == "Fares" || character =="Sara")
           // {
@@ -261,10 +272,12 @@ import * as riot from "riot";
 
           }
           else {
+            window.reeantrant = true;
             retrievedCharacter.visible = true
             window.ActiveChar = character;
             console.log(window.mix[character]);
             window.mixer = window.mix[character]
+
             firstanimation(window.mixer)
 
 
@@ -274,8 +287,76 @@ import * as riot from "riot";
           default_outfit();
           adjustCameraBasedOnCharacter(post, width, height);
           console.log("character changed");
+          window.reeantrant=false;
+        }*/
+    async function changeCharacter(character) {
+    // Prevent concurrent executions
+    if (window.reeantrant === true) {
+        return;
+    }
+    window.reeantrant = true;
+
+    try {
+        let activeChar = window.ActiveChar;
+
+        // Retrieve and remove the currently active character
+        if (activeChar) {
+            const retrievedACharacter = scene.getObjectByName(activeChar);
+            if (retrievedACharacter) {
+                removeCarater(retrievedACharacter);
+            }
         }
 
+        // Retrieve the new character
+        let retrievedCharacter = scene.getObjectByName(character);
+
+        if (!retrievedCharacter) {
+            // Character not loaded, load it asynchronously
+            let rigging, name;
+            if (character === "Qasim") {
+                rigging = qassem_rigging;
+                name = "Qasim";
+            } else if (character === "Fares") {
+                rigging = fares_rigging;
+                name = "Fares";
+            } else if (character === "Sara") {
+                rigging = sarra_rigging;
+                name = "Sara";
+            } else if (character === "Saeed") {
+                rigging = saaied_rigging;
+                name = "Saeed";
+            } else {
+                throw new Error("Unknown character: " + character);
+            }
+
+            await new Promise((resolve) => {
+                loadCharacter(rigging, name, function (loadedCharacter) {
+                    window.character = loadedCharacter;
+                    window.ActiveChar = name;
+                    default_outfit();
+                    adjustCameraBasedOnCharacter(post, width, height);
+                    resolve();
+                });
+            });
+        } else {
+            // If the character is already loaded, make it visible
+            retrievedCharacter.visible = true;
+            window.ActiveChar = character;
+            window.mixer = window.mix[character];
+            firstanimation(window.mixer);
+        }
+
+        // Finalize character switch
+        default_outfit();
+        adjustCameraBasedOnCharacter(post, width, height);
+        console.log("Character changed successfully");
+    } catch (error) {
+        console.error("Error changing character:", error);
+    } finally {
+        // Always reset the reentrancy flag
+        window.reeantrant = false;
+    }
+}
         function setwidthAndheigh(newWidth,newHeight) {
           width = newWidth;
           height = newHeight;
@@ -294,24 +375,39 @@ import * as riot from "riot";
             post = position;
             console.log(position,newWidth,newHeight)
           if (position == 1) {
+
+              camera = null
+              camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+
+              camera.position.set(0, 1.13, 2);
+              camera.updateProjectionMatrix();
+
+              window.character.position.x = -0.05
+                  window.character.position.y = -1.4
+
               console.log(width,height)
               if(width<400)
               {
-                                window.character.scale.set(0.00008 * width, 0.02, 0.007);
+                  window.character.scale.set(0.00007 * width, 0.020, 0.007);
+
+                  window.character.position.y = -1.5
+              }
+              
+              else if (width>=400 && width<800){
+                   window.character.scale.set(0.000035 * width, 0.02, 0.007); 
+
+              }
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.000018 * width, 0.020, 0.007); 
 
               }
               else{
-                               window.character.scale.set(0.00003 * width, 0.02, 0.007);
+                   window.character.scale.set(0.000012 * width, 0.019, 0.007);
+                  window.character.position.y = -1.2
 
               }
-              camera = null
-                          camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
-                            camera.position.set(0, 1 + 0.13, 2);
-          camera.updateProjectionMatrix();
-
-              window.character.position.x = 0
-              window.character.position.y = -1.4
+             
 
 
           
@@ -346,11 +442,11 @@ import * as riot from "riot";
             // Adjust the camera's near and far planes to avoid clipping
             camera.near = distance * 0.1;
             camera.far = distance * 10;
-            window.cha.scale.set(width * 0.00015, 0.05, 0.007);
+            window.cha.scale.set(width * 0.00013, 0.04, 0.007);
           
             camera.updateProjectionMatrix();
                                           //window.cha.scale.set(0.0119, 0.0119, 0.0119);
-              window.character.position.set(-(width * 0.0025), -1.8, 0);
+              window.character.position.set(-(width * 0.0025), -1, 0);
             // If using OrbitControls or similar, you might want to update the target
             if (controls) {
               controls.target.set(0, size.y / 3.8, 0);
@@ -407,7 +503,6 @@ riot.mount("tamkin-sdk-web-character");
           const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
 
           retrievedACharacter.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes") || node.name.includes("CLOTHES")) {
 
               node.visible = false;
@@ -419,7 +514,6 @@ riot.mount("tamkin-sdk-web-character");
         function default_outfit() {
 
           window.character.traverse(function (node) {
-            console.log(node.name)
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
@@ -536,6 +630,7 @@ riot.mount("tamkin-sdk-web-character");
             callback(loadedCharacter);
           });
 
+       
 
           var light = new THREE.AmbientLight(0xffffff);
           scene.add(light);
@@ -729,6 +824,7 @@ riot.mount("tamkin-sdk-web-character");
 
 
         function loadCharacter(url, name, callback) {
+          window.reeantrant = true;
           var loader = new FBXLoader();
           console.log(window.innerWidth," ",window.innerHeight); 
           var lad = new GLTFLoader();
@@ -838,6 +934,7 @@ if(window.innerWidth < 522){
 
               firstanimation();
               URL.revokeObjectURL(workerUrl);
+                        window.reeantrant = false;
 
               if (callback) {
                 callback(obj); // Invoke the callback with the loaded object
@@ -883,13 +980,29 @@ if(window.innerWidth < 522){
         }
 
         function firstanimation(mi) {
-
-          const load = new FBXLoader();
-
+let pose_animation;
+ 
+          const load = new GLTFLoader();
+ if (window.ActiveChar == "Fares") {
+      pose_animation = pose_animation_Fares
+   }
+   else if(window.ActiveChar == "Sara") {
+    pose_animation=pose_animation_Sara
+   }
+   else if(window.ActiveChar == "Qasim") 
+   {
+    pose_animation=pose_animation_Qassim
+   }
+ else if(window.ActiveChar == "Saeed") 
+   {
+    pose_animation=pose_animation_Saeed
+   }
+pose_animation_Saeed
           load.load(pose_animation, (gltf) => {
 
             // Animation setup
-
+          
+  
             //if (gltf.animations && gltf.animations.length) {
             /*  if (Init_action && Init_action.isRunning())
             {
@@ -962,6 +1075,8 @@ function hideLoaders(){
         window.replay = replay;
         window.default_outfit = default_outfit;
         window.without_outfit = without_outfit;
+
+        
       },
 
 
