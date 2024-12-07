@@ -730,12 +730,17 @@ async function getAdAnimate(text, speed) {
     );
 
     // Animate models sequentially with crossfade
+              window.state_animation = "onRunning"
+
     for (let i = 0; i < gltfModels.length; i++) {
+
       const nextIndex = (i + 1) % gltfModels.length;
       await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
     }
 
     // Start the first animation after all animations end
+                  window.state_animation = "finished"
+
     firstanimation(window.mixer);
 
   } catch (error) {
@@ -755,7 +760,6 @@ function animateWithCrossfade(currentGltf, nextGltf, speed) {
     currentAction.clampWhenFinished = true;
 
     currentAction.reset().play();
-
     mixer.addEventListener('finished', function onFinished(e) {
       if (e.action === currentAction) {
         mixer.removeEventListener('finished', onFinished);
