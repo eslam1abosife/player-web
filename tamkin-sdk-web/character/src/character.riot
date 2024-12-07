@@ -693,12 +693,22 @@ riot.mount("tamkin-sdk-web-character");
 
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
-async function getAdAnimate(text, speed) {
+ 
+       async function getAdAnimate(text, speed) {
   console.log("Running");
+    window.state_animation = "Running";
 
   const load = new GLTFLoader();
 
   try {
+    // Update state to "Running"
+    if (window.onRunning) {
+      window.onRunning();
+    }
+    if (window.flutter_inappwebview) {
+      window.flutter_inappwebview.callHandler('onRunning');
+    }
+
     // Fetch the animation data
     const response = await fetch(animationJSONPath, {
       method: 'POST',
@@ -730,18 +740,22 @@ async function getAdAnimate(text, speed) {
     );
 
     // Animate models sequentially with crossfade
-              window.state_animation = "onRunning"
-
     for (let i = 0; i < gltfModels.length; i++) {
-
       const nextIndex = (i + 1) % gltfModels.length;
       await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
     }
 
-    // Start the first animation after all animations end
-                  window.state_animation = "finished"
+    // Update state to "Finished" after all animations are played
+    window.state_animation = "Finished";
+    if (window.onFinished) {
+      window.onFinished();
+    }
+    if (window.flutter_inappwebview) {
+      window.flutter_inappwebview.callHandler('onFinished');
+    }
 
-    firstanimation(window.mixer);
+    // Start the first animation after all animations end
+    //firstanimation(window.mixer);
 
   } catch (error) {
     console.error('Error occurred while fetching or loading animations:', error);
@@ -767,6 +781,11 @@ function animateWithCrossfade(currentGltf, nextGltf, speed) {
         // Crossfade to the next action
         crossfade(currentAction, nextAction, 0.5);
 
+        // Notify about animation finish
+        if (window.flutter_inappwebview) {
+          window.flutter_inappwebview.callHandler('onAnimFinished');
+        }
+
         resolve(); // Continue to the next animation
       }
     });
@@ -780,6 +799,7 @@ function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
   toAction.reset().fadeIn(duration).play();
 }
+
 
 
 
