@@ -421,8 +421,8 @@ function restoreJQHandlers() {
 function initiatePlayer() {
   console.log("ok");
   wrapTextNodes($("div,header,aside,main,footer,nav,section,article"));
-  if (!window.attachedPlayerListeners) attachPlayerListeners();
-  backupJQHandlers();
+  // if (!window.attachedPlayerListeners) attachPlayerListeners();
+  // backupJQHandlers();
 
   var loadingTime = 6000;
   $(".tp-hero-talk").delay(300).fadeOut();
