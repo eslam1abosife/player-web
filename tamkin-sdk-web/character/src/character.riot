@@ -698,9 +698,22 @@ riot.mount("tamkin-sdk-web-character");
 let currentMixer = null; // Global reference for the current mixer
 let isAnimating = false; // Flag to track if animations are in progress
 let animationAbortController = null; // Abort controller to cancel fetch requests
+let previousAction = null; // Keep track of the previously played action for smooth crossfade
 
-async function getAdAnimate(text, speed) {
+
+async function getAdAnimate(text, speed, batchSize = 3) {
   console.log("Running");
+
+  // Stop the initial pose (firstanimation) if it's currently running
+  if (Init_action) {
+    Init_action.stop();
+    if (currentMixer) {
+      currentMixer.stopAllAction();
+      currentMixer.uncacheClip(Init_action.getClip());
+    }
+    Init_action = null;
+    previousAction = null; // Clear previousAction so we start fresh
+  }
 
   // Stop any ongoing animations and reset
   if (currentMixer) {
@@ -709,13 +722,10 @@ async function getAdAnimate(text, speed) {
     currentMixer = null;
   }
 
-  // If already animating, interrupt and open the first animation
+  // If already animating, interrupt without firstanimation
   if (isAnimating) {
     console.log("Interrupting current animation sequence...");
     isAnimating = false;
-
-    // Call the firstanimation function and stop further execution
-    firstanimation(currentMixer);
     return;
   }
 
@@ -742,54 +752,87 @@ async function getAdAnimate(text, speed) {
         'Content-Type': 'application/json',
         'Accept': '*/*'
       },
-      body: JSON.stringify({
-        text,
-        lang,
-      }),
-      signal: animationAbortController.signal, // Attach abort signal
+      body: JSON.stringify({ text, lang }),
+      signal: animationAbortController.signal
     });
 
     const animationData = await response.json();
     const animations = animationData.data;
 
-    // Load all animations in parallel
-    const gltfModels = await Promise.all(
-      animations.map(animation =>
-        new Promise((resolve, reject) => {
-          load.load(
-            'https://api.tamkin.app/' + animation,
-            (gltf) => resolve(gltf),
-            undefined,
-            (error) => reject(error)
-          );
-        })
-      )
-    );
+    // Split animations into batches
+    const batches = [];
+    for (let i = 0; i < animations.length; i += batchSize) {
+      batches.push(animations.slice(i, i + batchSize));
+    }
 
-    // Animate models sequentially with crossfade
-    for (let i = 0; i < gltfModels.length; i++) {
-      const nextIndex = (i + 1) % gltfModels.length;
-      currentMixer = window.mixer || new THREE.AnimationMixer(gltfModels[i].scene); // Update current mixer
-      await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
+    let currentBatchIndex = 0;
 
-      // Interrupt if a new animation sequence is triggered
-      if (!isAnimating) {
-        console.log("Animation sequence interrupted. Opening firstanimation...");
-        firstanimation(currentMixer);
-        return;
+    // Function to load a batch
+    function loadBatch(batch) {
+      return Promise.all(
+        batch.map(animation =>
+          new Promise((resolve, reject) => {
+            load.load(
+              'https://api.tamkin.app/' + animation,
+              (gltf) => resolve(gltf),
+              undefined,
+              (error) => reject(error)
+            );
+          })
+        )
+      );
+    }
+
+    // Start loading the first batch
+    let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
+
+    while (currentBatchIndex < batches.length && isAnimating) {
+      // Wait for current batch to load
+      const gltfModels = await currentBatchPromise;
+
+      // If there is a next batch, start loading it in parallel now
+      let nextBatchPromise = null;
+      if (currentBatchIndex + 1 < batches.length) {
+        nextBatchPromise = loadBatch(batches[currentBatchIndex + 1]);
+      }
+
+      // Animate the current batch sequentially
+      for (let i = 0; i < gltfModels.length; i++) {
+        // If interrupted, stop immediately (no firstanimation here)
+        if (!isAnimating) {
+          console.log("Animation sequence interrupted.");
+          return;
+        }
+
+        // Animate all animations in this gltf smoothly
+        await playSmoothAnimation(gltfModels[i], speed);
+      }
+
+      // Move to the next batch
+      currentBatchIndex++;
+
+      // If we loaded the next batch in parallel, assign it now
+      if (nextBatchPromise) {
+        currentBatchPromise = nextBatchPromise;
       }
     }
 
-    // Update state to "Finished" after all animations are played
-    window.state_animation = "Finished";
-    if (window.onFinished) {
-      window.onFinished();
-    }
-    if (window.flutter_inappwebview) {
-      window.flutter_inappwebview.callHandler('onFinished');
+    // If we completed all animations without interruption
+    if (isAnimating) {
+      window.state_animation = "Finished";
+      if (window.onFinished) {
+        window.onFinished();
+      }
+      if (window.flutter_inappwebview) {
+        window.flutter_inappwebview.callHandler('onFinished');
+      }
+
+      isAnimating = false; // Reset animating flag
+
+      // After all animations are done, call firstanimation() to return to the initial pose
+      firstanimation(currentMixer);
     }
 
-    isAnimating = false; // Reset animating flag
   } catch (error) {
     if (error.name === "AbortError") {
       console.log("Animation fetching aborted.");
@@ -800,45 +843,63 @@ async function getAdAnimate(text, speed) {
   }
 }
 
-// Function to animate with crossfade
-function animateWithCrossfade(currentGltf, nextGltf, speed) {
+// Play all animations in a gltf smoothly, one after another
+function playSmoothAnimation(gltf, speed) {
   return new Promise((resolve) => {
-    const mixer = currentMixer || new THREE.AnimationMixer(currentGltf.scene);
-    let currentAction = mixer.clipAction(currentGltf.animations[0]);
-    let nextAction = mixer.clipAction(nextGltf.animations[0]);
+    currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
+    const animationClips = gltf.animations;
+    let currentIndex = 0;
 
-    currentAction.timeScale = speed;
-    currentAction.loop = THREE.LoopOnce; // Play the animation only once
-    currentAction.clampWhenFinished = true;
-
-    currentAction.reset().play();
-    mixer.addEventListener('finished', function onFinished(e) {
-      if (e.action === currentAction) {
-        mixer.removeEventListener('finished', onFinished);
-
-        // Crossfade to the next action
-        crossfade(currentAction, nextAction, 0.5);
-
-        // Notify about animation finish
-        if (window.flutter_inappwebview) {
-          window.flutter_inappwebview.callHandler('onAnimFinished');
-        }
-
-        resolve(); // Continue to the next animation
+    function playNextClip() {
+      // If all animations for this model have been played, resolve the promise.
+      if (currentIndex >= animationClips.length) {
+        resolve();
+        return;
       }
-    });
 
-    currentMixer = mixer; // Update the global mixer
+      const clip = animationClips[currentIndex];
+      const currentAction = currentMixer.clipAction(clip);
+
+      currentAction.timeScale = speed;
+      currentAction.loop = THREE.LoopOnce;
+      currentAction.clampWhenFinished = true;
+
+      const fadeDuration = 0.3;
+
+      if (previousAction) {
+        currentAction.play();
+        crossfade(previousAction, currentAction, fadeDuration);
+      } else {
+        currentAction.reset().play();
+      }
+
+      currentMixer.addEventListener('finished', function onFinished(e) {
+        if (e.action === currentAction) {
+          currentMixer.removeEventListener('finished', onFinished);
+
+          // Notify that the current animation finished
+          if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onAnimFinished');
+          }
+
+          previousAction = currentAction;
+          currentIndex++;
+          playNextClip();
+        }
+      });
+    }
+
+    playNextClip();
   });
 }
 
-// Crossfade function
+// Crossfade function for smooth transitions between actions
 function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
   toAction.reset().fadeIn(duration).play();
 }
 
-// Updated firstanimation function
+// firstanimation function stays the same, but is now only called after all animations complete
 function firstanimation(mixerInstance) {
   let pose_animation;
 
@@ -855,7 +916,6 @@ function firstanimation(mixerInstance) {
     pose_animation = pose_animation_Saeed;
   }
 
-  // Stop the current animation if running
   if (Init_action) {
     Init_action.stop();
     if (mixerInstance) {
@@ -865,7 +925,6 @@ function firstanimation(mixerInstance) {
     Init_action = null;
   }
 
-  // Load and play the animation
   load.load(pose_animation, (gltf) => {
     const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
 
@@ -878,9 +937,88 @@ function firstanimation(mixerInstance) {
   });
 }
 
+// Crossfade function for smooth transitions between actions
+function crossfade(fromAction, toAction, duration) {
+  fromAction.fadeOut(duration);
+  toAction.reset().fadeIn(duration).play();
+}
 
+// Global references
+let Init_action = null; // To store the initial pose action
 
+function firstanimation(mixerInstance) {
+  let pose_animation;
 
+  const load = new GLTFLoader();
+
+  // Determine the initial pose animation based on the active character
+  if (window.ActiveChar === "Fares") {
+    pose_animation = pose_animation_Fares;
+  } else if (window.ActiveChar === "Sara") {
+    pose_animation = pose_animation_Sara;
+  } else if (window.ActiveChar === "Qasim") {
+    pose_animation = pose_animation_Qassim;
+  } else if (window.ActiveChar === "Saeed") {
+    pose_animation = pose_animation_Saeed;
+  }
+
+  // If we already have Init_action, no need to reload
+  // Just ensure we have the mixer and action ready
+  if (Init_action && mixerInstance) {
+    // We already have the initial pose loaded
+    // Just crossfade to it when needed
+    return;
+  }
+
+  // Load and play the initial pose animation
+  load.load(pose_animation, (gltf) => {
+    const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
+
+    if (gltf.animations && gltf.animations.length > 0) {
+      Init_action = mixer.clipAction(gltf.animations[0]);
+      Init_action.loop = THREE.LoopOnce;
+      Init_action.clampWhenFinished = true;
+      Init_action.reset().play();
+    } else {
+      console.warn("No animations found in the loaded GLTF model for the initial pose.");
+    }
+  });
+}
+
+// Example usage in your getAdAnimate logic:
+// 1. Start by calling firstanimation at the very beginning of your scene setup:
+// firstanimation(window.mixer);
+
+// 2. When you start sign language animations, crossfade from Init_action to the first sign anim action:
+function startSignLanguageAnimation(firstSignAction) {
+  // Assume previousAction = Init_action at this point
+  if (Init_action && previousAction === Init_action) {
+    crossfade(Init_action, firstSignAction, 0.3);
+  } else {
+    // If for some reason Init_action isn't previousAction, just play directly
+    firstSignAction.reset().play();
+  }
+  previousAction = firstSignAction;
+}
+
+// 3. After finishing all sign language animations, call firstanimation again and crossfade back:
+async function onAllSignAnimationsFinished() {
+  // Re-invoke firstanimation if needed to ensure Init_action is set
+  firstanimation(window.mixer);
+
+  // Wait a moment for Init_action to be ready if it's not already
+  // If Init_action is already loaded and played once, we can just crossfade
+  if (previousAction && Init_action && Init_action !== previousAction) {
+    crossfade(previousAction, Init_action, 0.3);
+    previousAction = Init_action;
+  }
+}
+
+// Crossfade function remains the same
+function crossfade(fromAction, toAction, duration) {
+  fromAction.fadeOut(duration);
+  toAction.reset().fadeIn(duration).play();
+}
 
 
 
@@ -952,7 +1090,7 @@ async function loadCharacter(url, name, callback) {
       window.loaChar = 1;
       console.log("loaded");
 
-      firstanimation();
+      firstanimation(mixer);
       window.reeantrant = false;
 
       if (callback) {
@@ -1024,7 +1162,7 @@ async function loadCharacter(url, name, callback) {
       window.loaChar = 1;
       console.log("loaded");
 
-      firstanimation();
+      firstanimation(mixer);
       URL.revokeObjectURL(workerUrl);
       window.reeantrant = false;
 
@@ -1099,7 +1237,7 @@ function loadFromBlob(blobUrl, name, callback) {
 
               
 
-        function crossfade(actionFrom, actionTo, duration) {
+      /*  function crossfade(actionFrom, actionTo, duration) {
           // Start fading out the current action
           //actionFrom.fadeOut(duration);
           actionFrom.crossFadeTo(actionTo, duration, true);
@@ -1112,7 +1250,7 @@ function loadFromBlob(blobUrl, name, callback) {
           // Start playing the new action
           actionTo.play();
           console.log(renderer.domElement);
-        }
+        }*/
 
         function setActiveAction(name) {
           var action = actions[name];
@@ -1121,52 +1259,6 @@ function loadFromBlob(blobUrl, name, callback) {
 
 
           activeAction = action;
-        }
-
-        function firstanimation(mi) {
-let pose_animation;
- 
-          const load = new GLTFLoader();
- if (window.ActiveChar == "Fares") {
-      pose_animation = pose_animation_Fares
-   }
-   else if(window.ActiveChar == "Sara") {
-    pose_animation=pose_animation_Sara
-   }
-   else if(window.ActiveChar == "Qasim") 
-   {
-    pose_animation=pose_animation_Qassim
-   }
- else if(window.ActiveChar == "Saeed") 
-   {
-    pose_animation=pose_animation_Saeed
-   }
-pose_animation_Saeed
-          load.load(pose_animation, (gltf) => {
-
-            // Animation setup
-          
-  
-            //if (gltf.animations && gltf.animations.length) {
-            if (Init_action && Init_action.isRunning())
-            {
-                 
-                Init_action.stop();
-     
-                //mixer.uncacheRoot(clip);
-                    
-            }
-            if (mi) {
-              mixer = mi;
-              Init_action = mixer.clipAction(gltf.animations[0]).play();
-              Init_action.play();
-
-            }
-            else {
-              Init_action = mixer.clipAction(gltf.animations[0])
-              Init_action.play();
-            }
-          });
         }
 
 
