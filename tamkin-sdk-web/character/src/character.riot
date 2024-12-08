@@ -694,13 +694,39 @@ riot.mount("tamkin-sdk-web-character");
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
  
-    async function getAdAnimate(text, speed) {
+
+let currentMixer = null; // Global reference for the current mixer
+let isAnimating = false; // Flag to track if animations are in progress
+let animationAbortController = null; // Abort controller to cancel fetch requests
+
+async function getAdAnimate(text, speed) {
   console.log("Running");
+
+  // Stop any ongoing animations and reset
+  if (currentMixer) {
+    currentMixer.stopAllAction();
+    currentMixer.uncacheRoot(currentMixer.getRoot());
+    currentMixer = null;
+  }
+
+  // If already animating, interrupt and open the first animation
+  if (isAnimating) {
+    console.log("Interrupting current animation sequence...");
+    isAnimating = false;
+
+    // Call the firstanimation function and stop further execution
+    firstanimation(currentMixer);
+    return;
+  }
+
   window.state_animation = "Running";
 
   const load = new GLTFLoader();
+  animationAbortController = new AbortController(); // Create a new abort controller
 
   try {
+    isAnimating = true; // Set animating flag
+
     // Notify the running state
     if (window.onRunning) {
       window.onRunning();
@@ -717,42 +743,44 @@ riot.mount("tamkin-sdk-web-character");
         'Accept': '*/*'
       },
       body: JSON.stringify({
-        "text": text,
-        "lang": lang
-      })
+        text,
+        lang,
+      }),
+      signal: animationAbortController.signal, // Attach abort signal
     });
 
     const animationData = await response.json();
     const animations = animationData.data;
 
-    let previousAction = null; // Track the previous action for crossfade
+    // Load all animations in parallel
+    const gltfModels = await Promise.all(
+      animations.map(animation =>
+        new Promise((resolve, reject) => {
+          load.load(
+            'https://api.tamkin.app/' + animation,
+            (gltf) => resolve(gltf),
+            undefined,
+            (error) => reject(error)
+          );
+        })
+      )
+    );
 
-    // Load and play animations in a streaming manner with crossfade
-    for (let i = 0; i < animations.length; i++) {
-      await new Promise((resolve, reject) => {
-        load.load(
-          'https://api.tamkin.app/' + animations[i],
-          (gltf) => {
-            // Animate the loaded GLTF model with crossfade
-            runAnimationWithCrossfade(gltf, speed, previousAction, resolve)
-              .then((currentAction) => {
-                previousAction = currentAction; // Update previous action for the next crossfade
-              })
-              .catch((error) => {
-                console.error("Error during animation with crossfade:", error);
-                reject(error);
-              });
-          },
-          undefined,
-          (error) => {
-            console.error("Error loading animation:", error);
-            reject(error);
-          }
-        );
-      });
+    // Animate models sequentially with crossfade
+    for (let i = 0; i < gltfModels.length; i++) {
+      const nextIndex = (i + 1) % gltfModels.length;
+      currentMixer = window.mixer || new THREE.AnimationMixer(gltfModels[i].scene); // Update current mixer
+      await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
+
+      // Interrupt if a new animation sequence is triggered
+      if (!isAnimating) {
+        console.log("Animation sequence interrupted. Opening firstanimation...");
+        firstanimation(currentMixer);
+        return;
+      }
     }
 
-    // Notify that all animations are finished
+    // Update state to "Finished" after all animations are played
     window.state_animation = "Finished";
     if (window.onFinished) {
       window.onFinished();
@@ -761,57 +789,46 @@ riot.mount("tamkin-sdk-web-character");
       window.flutter_inappwebview.callHandler('onFinished');
     }
 
+    isAnimating = false; // Reset animating flag
   } catch (error) {
-    console.error('Error occurred while fetching or loading animations:', error);
+    if (error.name === "AbortError") {
+      console.log("Animation fetching aborted.");
+    } else {
+      console.error('Error occurred while fetching or loading animations:', error);
+    }
+    isAnimating = false; // Ensure flag is reset on error
   }
 }
 
-// Function to run animation with crossfade
-function runAnimationWithCrossfade(gltf, speed, previousAction, resolve) {
-  return new Promise((res, rej) => {
-    const mixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
-    const currentAction = mixer.clipAction(gltf.animations[0]);
+// Function to animate with crossfade
+function animateWithCrossfade(currentGltf, nextGltf, speed) {
+  return new Promise((resolve) => {
+    const mixer = currentMixer || new THREE.AnimationMixer(currentGltf.scene);
+    let currentAction = mixer.clipAction(currentGltf.animations[0]);
+    let nextAction = mixer.clipAction(nextGltf.animations[0]);
 
-    // Notify the animation is running
-    window.state_animation = "Running";
-    if (window.onRunning) {
-      window.onRunning();
-    }
-    if (window.flutter_inappwebview) {
-      window.flutter_inappwebview.callHandler('onRunning');
-    }
-
-    // Configure the current action
     currentAction.timeScale = speed;
     currentAction.loop = THREE.LoopOnce; // Play the animation only once
     currentAction.clampWhenFinished = true;
 
-    // Crossfade if there's a previous action
-    if (previousAction) {
-      crossfade(previousAction, currentAction, 0.5);
-    } else {
-      currentAction.reset().play(); // Play without crossfade if it's the first animation
-    }
-
-    mixer.addEventListener("finished", function onFinished(e) {
+    currentAction.reset().play();
+    mixer.addEventListener('finished', function onFinished(e) {
       if (e.action === currentAction) {
-        mixer.removeEventListener("finished", onFinished);
+        mixer.removeEventListener('finished', onFinished);
 
-        // Notify animation finish
-        window.state_animation = "Finished";
-        if (window.onFinished) {
-          window.onFinished();
-        }
+        // Crossfade to the next action
+        crossfade(currentAction, nextAction, 0.5);
+
+        // Notify about animation finish
         if (window.flutter_inappwebview) {
-          window.flutter_inappwebview.callHandler("onAnimFinished");
+          window.flutter_inappwebview.callHandler('onAnimFinished');
         }
 
         resolve(); // Continue to the next animation
-        res(currentAction); // Resolve with the current action for crossfade
       }
     });
 
-    window.mixer = mixer; // Save the mixer globally
+    currentMixer = mixer; // Update the global mixer
   });
 }
 
@@ -819,6 +836,46 @@ function runAnimationWithCrossfade(gltf, speed, previousAction, resolve) {
 function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
   toAction.reset().fadeIn(duration).play();
+}
+
+// Updated firstanimation function
+function firstanimation(mixerInstance) {
+  let pose_animation;
+
+  const load = new GLTFLoader();
+
+  // Determine the animation based on the active character
+  if (window.ActiveChar === "Fares") {
+    pose_animation = pose_animation_Fares;
+  } else if (window.ActiveChar === "Sara") {
+    pose_animation = pose_animation_Sara;
+  } else if (window.ActiveChar === "Qasim") {
+    pose_animation = pose_animation_Qassim;
+  } else if (window.ActiveChar === "Saeed") {
+    pose_animation = pose_animation_Saeed;
+  }
+
+  // Stop the current animation if running
+  if (Init_action) {
+    Init_action.stop();
+    if (mixerInstance) {
+      mixerInstance.stopAllAction();
+      mixerInstance.uncacheClip(Init_action.getClip());
+    }
+    Init_action = null;
+  }
+
+  // Load and play the animation
+  load.load(pose_animation, (gltf) => {
+    const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
+
+    if (gltf.animations && gltf.animations.length > 0) {
+      Init_action = mixer.clipAction(gltf.animations[0]);
+      Init_action.reset().play();
+    } else {
+      console.warn("No animations found in the loaded GLTF model.");
+    }
+  });
 }
 
 
@@ -1015,14 +1072,14 @@ pose_animation_Saeed
           
   
             //if (gltf.animations && gltf.animations.length) {
-            /*  if (Init_action && Init_action.isRunning())
+            if (Init_action && Init_action.isRunning())
             {
                  
                 action.stop();
      
                 mixer.uncacheRoot(clip);
                     
-            }*/
+            }
             if (mi) {
               mixer = mi;
               Init_action = mixer.clipAction(gltf.animations[0]).play();
