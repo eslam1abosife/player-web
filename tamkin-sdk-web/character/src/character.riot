@@ -48,7 +48,7 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
     // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
-    import sarra_rigging from "./player_files/files3D/sara_003.fbx";
+    import sarra_rigging from "./player_files/files3D/sara_rigg.fbx";
 
 
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
@@ -891,14 +891,84 @@ function firstanimation(mixerInstance) {
 
 
 
-        function loadCharacter(url, name, callback) {
-          window.reeantrant = true;
-          var loader = new FBXLoader();
-          console.log(window.innerWidth," ",window.innerHeight); 
-          var lad = new GLTFLoader();
-          var shirtT;
-          var obj;
-          const workerScript = `
+   const blobCache = new Map(); // In-memory cache for blobs
+
+const characterCacheName = 'character-cache';
+
+async function loadCharacter(url, name, callback) {
+  window.reeantrant = true;
+
+  // Check Cache Storage first
+  const cache = await caches.open(characterCacheName);
+  const cachedResponse = await cache.match(url);
+  if (cachedResponse) {
+    console.log(`Loading character ${name} from Cache Storage.`);
+    const blob = await cachedResponse.blob();
+    const cachedObjectURL = URL.createObjectURL(blob);
+
+    var loader = new FBXLoader();
+    console.log(window.innerWidth, " ", window.innerHeight);
+    var lad = new GLTFLoader();
+    var shirtT;
+    var obj;
+
+    loader.load(cachedObjectURL, function (object1) {
+      let obj = object1;
+      object1.scale.set((600 / 100000) + 0.01, 0.014, 0.007);
+      object1.position.x = -0.07;
+      object1.position.y = -0.8;
+
+      window.cha = object1;
+
+      mixer = new THREE.AnimationMixer(object1);
+      window.mix[name] = mixer;
+      console.log(window.mix[name]);
+      object1.name = name;
+      window.ActiveChar = name;
+      window.mixer = mixer;
+      scene.add(object1);
+      window.loaChar = 0;
+
+      obj.traverse(function (node) {
+        if (node.name == "Main") {
+          node.visible = false;
+        }
+
+        if (node.name.includes("clothes")) {
+          if (
+            node.name !== "fares_clothes_tie1_blueblack" &&
+            node.name !== "fares_clothes_orignal_pants_blueblack" &&
+            node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
+            node.name !== "fares_clothes_orignal_shoes_Havana"
+          ) {
+            node.visible = false;
+          }
+        }
+      });
+
+      hideLoaders();
+
+      window.loaded[name] = true;
+      window.loaChar = 1;
+      console.log("loaded");
+
+      firstanimation();
+      window.reeantrant = false;
+
+      if (callback) {
+        callback(obj); // Invoke the callback with the cached object
+      }
+    });
+
+    return; // Exit after loading from cache
+  }
+
+  var loader = new FBXLoader();
+  console.log(window.innerWidth," ",window.innerHeight); 
+  var lad = new GLTFLoader();
+  var shirtT;
+  var obj;
+  const workerScript = `
  self.addEventListener('message', e => {
    const urlsToFetch = e.data; // Array of URLs or criteria to determine URLs
    // Example: Directly send back the received URLs or modify as needed
@@ -906,118 +976,124 @@ function firstanimation(mixerInstance) {
    // Add any fetching or processing logic here
  });
  `;
-          const blob = new Blob([workerScript], { type: 'application/javascript' });
-          const workerUrl = URL.createObjectURL(blob);
+  const blob = new Blob([workerScript], { type: 'application/javascript' });
+  const workerUrl = URL.createObjectURL(blob);
 
-          const worker = new Worker(workerUrl);
+  const worker = new Worker(workerUrl);
 
-          worker.onmessage = function (e) {
+  worker.onmessage = function (e) {
+    const objectURL = e.data; // URLs fetched or determined by the worker
 
-            const objectURL = e.data; // URLs fetched or determined by the worker
+    loader.load(objectURL, async function (object1) {
+      let obj = object1;
+      object1.scale.set((600 / 100000) + 0.01, 0.014, 0.007);
+      object1.position.x = -0.07;
+      object1.position.y = -0.8;
 
+      window.cha = object1;
 
-            loader.load(objectURL, function (object1) {
-              //let object1 =  obj.scene;
-            
-              let obj = object1
-           /*   if(device && device == 'mobile') {
-                              object1.scale.set(0.0072, 0.0125, 0.0119);
+      mixer = new THREE.AnimationMixer(object1);
+      window.mix[name] = mixer;
+      console.log(window.mix[name]);
+      object1.name = name;
+      window.ActiveChar = name;
+      window.mixer = mixer;
+      scene.add(object1);
+      window.loaChar = 0
 
-            }
-            else{
-if(window.innerWidth < 522){
-                              object1.scale.set(0.016, 0.0119, 0.0119);
-
-              }
-              else{
-                                              object1.scale.set(0.025, 0.0119, 0.0119);
-
-              }
-            }
-*/
-                              object1.scale.set((600 / 100000) + 0.01, 0.014, 0.007);
-
-             /*   if(device && device == 'mobile') {
-              object1.position.y = 0
-
-            }
-            else{
-              object1.position.y -= 0.41
-            }
-             if(device && device == 'mobile') {
-              object1.position.x = 0
-             }else{
-              object1.position.x = 0  
-
-             }
-              object1.position.z = 0
-              */
-              //character.position.set(0, 0, 0);     
-                            object1.position.x = -0.07
-                               object1.position.y = -0.8
-
-              window.cha = object1;
-
-
-              mixer = new THREE.AnimationMixer(object1);
-              window.mix[name] = mixer;
-              console.log(window.mix[name]);
-              object1.name = name;
-              window.ActiveChar = name;
-              window.mixer = mixer;
-              scene.add(object1);
-              window.loaChar = 0
-              //   scene.traverse((object) => {
-              //   console.log(object.type, object);
-
-              // });
-              obj.traverse(function (node) {
-
-                if (node.name == "Main") {
-                  node.visible = false;
-                }
-
-
-                if (node.name.includes("clothes")) {
-                  if (
-                    // node.name !== "fares_clothes_glasses1" && 
-                    node.name !== "fares_clothes_tie1_blueblack" &&
-                    node.name !== "fares_clothes_orignal_pants_blueblack" &&
-                    node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
-                    node.name !== "fares_clothes_orignal_shoes_Havana"
-                    // node.name !== "clothes_shirt_purple"
-                  ) {
-                    node.visible = false;
-                  }
-
-                }
-              });
-
-
-                hideLoaders();
-
-              window.loaded[name] = true;
-              window.loaChar = 1;
-              console.log("loaded");
-
-              firstanimation();
-              URL.revokeObjectURL(workerUrl);
-                        window.reeantrant = false;
-
-              if (callback) {
-                callback(obj); // Invoke the callback with the loaded object
-              }
-
-
-
-
-            });
-          }
-
-          worker.postMessage(url);
-
+      obj.traverse(function (node) {
+        if (node.name == "Main") {
+          node.visible = false;
         }
 
+        if (node.name.includes("clothes")) {
+          if (
+            node.name !== "fares_clothes_tie1_blueblack" &&
+            node.name !== "fares_clothes_orignal_pants_blueblack" &&
+            node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
+            node.name !== "fares_clothes_orignal_shoes_Havana"
+          ) {
+            node.visible = false;
+          }
+        }
+      });
+
+      hideLoaders();
+
+      window.loaded[name] = true;
+      window.loaChar = 1;
+      console.log("loaded");
+
+      firstanimation();
+      URL.revokeObjectURL(workerUrl);
+      window.reeantrant = false;
+
+      if (callback) {
+        callback(obj); // Invoke the callback with the loaded object
+      }
+
+      // After successfully loading, fetch and store in cache
+      const response = await fetch(url);
+      if (response && response.ok) {
+        const cache = await caches.open(characterCacheName);
+        await cache.put(url, response.clone());
+        console.log(`Character ${name} cached in Cache Storage.`);
+      }
+    });
+  }
+
+  worker.postMessage(url);
+}
+
+// Function to load the character from a blob URL
+function loadFromBlob(blobUrl, name, callback) {
+  const loader = new FBXLoader();
+
+  loader.load(blobUrl, function (object1) {
+    object1.scale.set((600 / 100000) + 0.01, 0.014, 0.007);
+    object1.position.x = -0.07;
+    object1.position.y = -0.8;
+
+    window.cha = object1;
+
+    const mixer = new THREE.AnimationMixer(object1);
+    window.mix[name] = mixer;
+    window.mixer = mixer;
+    object1.name = name;
+    window.ActiveChar = name;
+
+    scene.add(object1);
+
+    object1.traverse(function (node) {
+      if (node.name == "Main") {
+        node.visible = false;
+      }
+
+      if (node.name.includes("clothes")) {
+        if (
+          node.name !== "fares_clothes_tie1_blueblack" &&
+          node.name !== "fares_clothes_orignal_pants_blueblack" &&
+          node.name !== "fares_clothes_orignal_shirt_aquamarine" &&
+          node.name !== "fares_clothes_orignal_shoes_Havana"
+        ) {
+          node.visible = false;
+        }
+      }
+    });
+
+    hideLoaders();
+
+    window.loaded[name] = true;
+    window.loaChar = 1;
+    console.log("Character loaded.");
+
+    firstanimation();
+
+    if (callback) {
+      callback(object1); // Invoke the callback with the loaded object
+    }
+  });
+}
 
 
 
@@ -1075,18 +1151,20 @@ pose_animation_Saeed
             if (Init_action && Init_action.isRunning())
             {
                  
-                action.stop();
+                Init_action.stop();
      
-                mixer.uncacheRoot(clip);
+                //mixer.uncacheRoot(clip);
                     
             }
             if (mi) {
               mixer = mi;
               Init_action = mixer.clipAction(gltf.animations[0]).play();
+              Init_action.play();
 
             }
             else {
-              Init_action = mixer.clipAction(gltf.animations[0]).play();
+              Init_action = mixer.clipAction(gltf.animations[0])
+              Init_action.play();
             }
           });
         }
