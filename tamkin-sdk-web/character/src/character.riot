@@ -931,6 +931,9 @@ function crossfade(fromAction, toAction, duration) {
 
 // firstanimation function stays the same, but is now only called after all animations complete
 function firstanimation(mixerInstance) {
+  return
+}
+function firstanimation1(mixerInstance) {
   let pose_animation;
 
   const load = new GLTFLoader();
@@ -976,7 +979,7 @@ function crossfade(fromAction, toAction, duration) {
 // Global references
 let Init_action = null; // To store the initial pose action
 
-function firstanimation(mixerInstance) {
+function firstanimation2(mixerInstance) {
   let pose_animation;
 
   const load = new GLTFLoader();
