@@ -694,14 +694,14 @@ riot.mount("tamkin-sdk-web-character");
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
  
-       async function getAdAnimate(text, speed) {
+    async function getAdAnimate(text, speed) {
   console.log("Running");
-    window.state_animation = "Running";
+  window.state_animation = "Running";
 
   const load = new GLTFLoader();
 
   try {
-    // Update state to "Running"
+    // Notify the running state
     if (window.onRunning) {
       window.onRunning();
     }
@@ -725,27 +725,34 @@ riot.mount("tamkin-sdk-web-character");
     const animationData = await response.json();
     const animations = animationData.data;
 
-    // Load all animations in parallel
-    const gltfModels = await Promise.all(
-      animations.map(animation => 
-        new Promise((resolve, reject) => {
-          load.load(
-            'https://api.tamkin.app/' + animation,
-            (gltf) => resolve(gltf),
-            undefined,
-            (error) => reject(error)
-          );
-        })
-      )
-    );
+    let previousAction = null; // Track the previous action for crossfade
 
-    // Animate models sequentially with crossfade
-    for (let i = 0; i < gltfModels.length; i++) {
-      const nextIndex = (i + 1) % gltfModels.length;
-      await animateWithCrossfade(gltfModels[i], gltfModels[nextIndex], speed);
+    // Load and play animations in a streaming manner with crossfade
+    for (let i = 0; i < animations.length; i++) {
+      await new Promise((resolve, reject) => {
+        load.load(
+          'https://api.tamkin.app/' + animations[i],
+          (gltf) => {
+            // Animate the loaded GLTF model with crossfade
+            runAnimationWithCrossfade(gltf, speed, previousAction, resolve)
+              .then((currentAction) => {
+                previousAction = currentAction; // Update previous action for the next crossfade
+              })
+              .catch((error) => {
+                console.error("Error during animation with crossfade:", error);
+                reject(error);
+              });
+          },
+          undefined,
+          (error) => {
+            console.error("Error loading animation:", error);
+            reject(error);
+          }
+        );
+      });
     }
 
-    // Update state to "Finished" after all animations are played
+    // Notify that all animations are finished
     window.state_animation = "Finished";
     if (window.onFinished) {
       window.onFinished();
@@ -754,39 +761,53 @@ riot.mount("tamkin-sdk-web-character");
       window.flutter_inappwebview.callHandler('onFinished');
     }
 
-    // Start the first animation after all animations end
-    //firstanimation(window.mixer);
-
   } catch (error) {
     console.error('Error occurred while fetching or loading animations:', error);
   }
 }
 
-// Function to animate with crossfade
-function animateWithCrossfade(currentGltf, nextGltf, speed) {
-  return new Promise((resolve) => {
-    const mixer = window.mixer || new THREE.AnimationMixer(currentGltf.scene);
-    let currentAction = mixer.clipAction(currentGltf.animations[0]);
-    let nextAction = mixer.clipAction(nextGltf.animations[0]);
+// Function to run animation with crossfade
+function runAnimationWithCrossfade(gltf, speed, previousAction, resolve) {
+  return new Promise((res, rej) => {
+    const mixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
+    const currentAction = mixer.clipAction(gltf.animations[0]);
 
+    // Notify the animation is running
+    window.state_animation = "Running";
+    if (window.onRunning) {
+      window.onRunning();
+    }
+    if (window.flutter_inappwebview) {
+      window.flutter_inappwebview.callHandler('onRunning');
+    }
+
+    // Configure the current action
     currentAction.timeScale = speed;
     currentAction.loop = THREE.LoopOnce; // Play the animation only once
     currentAction.clampWhenFinished = true;
 
-    currentAction.reset().play();
-    mixer.addEventListener('finished', function onFinished(e) {
+    // Crossfade if there's a previous action
+    if (previousAction) {
+      crossfade(previousAction, currentAction, 0.5);
+    } else {
+      currentAction.reset().play(); // Play without crossfade if it's the first animation
+    }
+
+    mixer.addEventListener("finished", function onFinished(e) {
       if (e.action === currentAction) {
-        mixer.removeEventListener('finished', onFinished);
+        mixer.removeEventListener("finished", onFinished);
 
-        // Crossfade to the next action
-        crossfade(currentAction, nextAction, 0.5);
-
-        // Notify about animation finish
+        // Notify animation finish
+        window.state_animation = "Finished";
+        if (window.onFinished) {
+          window.onFinished();
+        }
         if (window.flutter_inappwebview) {
-          window.flutter_inappwebview.callHandler('onAnimFinished');
+          window.flutter_inappwebview.callHandler("onAnimFinished");
         }
 
         resolve(); // Continue to the next animation
+        res(currentAction); // Resolve with the current action for crossfade
       }
     });
 
