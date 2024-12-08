@@ -121,7 +121,8 @@ import * as riot from "riot";
         with_player: version,
         charWidth: parseInt(charWidth),
         charHeight: parseInt(charHeight),
-        isInit : false
+        isInit : false,
+        position : 1
       },
       onBeforeMount() {
         // Generate a unique ID for each component instance before it mounts
@@ -144,7 +145,8 @@ import * as riot from "riot";
         componentElement = $this.root;
         // console.log(componentElement.style.width, "rrrrrrr")
         // console.log("aaaaaa", componentElement)
-       let post = 1;
+       
+       $this.state.position = parseInt(props.position ??  '1' );
         let device;
          var first= 0 ; 
                 var size;
@@ -334,7 +336,7 @@ import * as riot from "riot";
                     window.character = loadedCharacter;
                     window.ActiveChar = name;
                     default_outfit();
-                    adjustCameraBasedOnCharacter(post, width, height);
+                    adjustCameraBasedOnCharacter($this.state.position, width, height);
                     resolve();
                 });
             });
@@ -348,7 +350,7 @@ import * as riot from "riot";
 
         // Finalize character switch
         default_outfit();
-        adjustCameraBasedOnCharacter(post, width, height);
+        adjustCameraBasedOnCharacter($this.state.position, width, height);
         console.log("Character changed successfully");
     } catch (error) {
         console.error("Error changing character:", error);
@@ -366,69 +368,90 @@ import * as riot from "riot";
 
      
         function adjustCameraBasedOnCharacter(position,newWidth,newHeight) {
+            
+           $this.state.position = position;
+
              width = newWidth;
-             height = newHeight;
-             console.log(width,"******")
-                          console.log(height,"*****")
-
+             height = newWidth * 1.3; 
+ 
             renderer.setSize(newWidth, newHeight);
-            post = position;
-            console.log(position,newWidth,newHeight)
-          if (position == 1) {
+          
+          camera = null
+          camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
 
-              camera = null
-              camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+          camera.position.set(0, 1.13, 2);
+          camera.updateProjectionMatrix();
 
-              camera.position.set(0, 1.13, 2);
-              camera.updateProjectionMatrix();
+          window.character.position.x = -0.05
+          window.character.position.y = -1.4
 
-              window.character.position.x = -0.05
-                  window.character.position.y = -1.4
+          console.log(width,height)
 
-              console.log(width,height)
+
+          if (position == 1) { 
               if(width<400)
               {
-                  window.character.scale.set(0.00007 * width, 0.020, 0.007);
-
+                  window.character.scale.set(0.00007 * width, 0.020, 0.007); 
                   window.character.position.y = -1.5
-              }
-              
+              } 
               else if (width>=400 && width<800){
-                   window.character.scale.set(0.000035 * width, 0.02, 0.007); 
-
+                   window.character.scale.set(0.000035 * width, 0.02, 0.007);  
               }
               else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000018 * width, 0.020, 0.007); 
-
+                  window.character.scale.set(0.000018 * width, 0.020, 0.007);  
               }
               else{
                    window.character.scale.set(0.000012 * width, 0.019, 0.007);
                   window.character.position.y = -1.2
 
+              }  
+          } 
+          if (position == 2) { 
+             window.character.position.y = 0.3;
+              if(width<400)
+              {
+                  window.character.scale.set(0.000075 * width, 0.010, 0.007);  
+              } 
+              else if (width>=400 && width<800){
+                  window.character.scale.set(0.000025 * width, 0.0096, 0.007); 
               }
-
-             
-
-
-          
-
-
-         
-
-
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.000012 * width, 0.0096, 0.007); 
+              }
+              else{
+                  window.character.scale.set(0.000008 * width, 0.0096, 0.007);  
+              }  
           }
+          
+          else if (position == 3) { 
+             window.character.position.y = 0.3;
+              if(width<400)
+              {
+                  window.character.scale.set(0.00007 * width, 0.015, 0.007);  
+              } 
+              else if (width>=400 && width<800){
+                  window.character.scale.set(0.000035 * width, 0.015, 0.007);   
+              }
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.000018 * width, 0.015, 0.007);   
+              }
+              else{
+                  window.character.scale.set(0.000012 * width, 0.015, 0.007);  
 
+              }  
+          } 
 
+/*
 
           else if (position == 2) {
             
              var bbox ;
            if(first==0){
- bbox = new THREE.Box3().setFromObject(window.character);
+              bbox = new THREE.Box3().setFromObject(window.character);
 
-            size = new THREE.Vector3();
-         bbox.getSize(size);
-          first++;
+                size = new THREE.Vector3();
+              bbox.getSize(size);
+              first++;
            }
             // Calculate a suitable distance of the camera from the character
             // This is a bit arbitrary and depends on your scene scale and FOV
@@ -448,11 +471,18 @@ import * as riot from "riot";
                                           //window.cha.scale.set(0.0119, 0.0119, 0.0119);
               window.character.position.set(-(width * 0.0025), -1, 0);
             // If using OrbitControls or similar, you might want to update the target
+           
             if (controls) {
               controls.target.set(0, size.y / 3.8, 0);
               controls.update();
             }
+
+
+
+
           }
+
+          */
 
 
         }
@@ -546,7 +576,7 @@ riot.mount("tamkin-sdk-web-character");
             window.character = loadedCharacter;
 
             const allClothesNames = getClothesNames(loadedCharacter);
-            adjustCameraBasedOnCharacter(1,width,height);
+            adjustCameraBasedOnCharacter($this.state.position,width,height);
                //adjustCameraBasedOnCharacter(2,1.5,0,1,2);
 
             /* if(width !== 0)
