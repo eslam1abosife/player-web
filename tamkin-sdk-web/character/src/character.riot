@@ -731,26 +731,11 @@ let animationAbortController = null; // Abort controller to cancel fetch request
 let previousAction = null; // Keep track of the previously played action for smooth crossfade
 
 
-async function getAdAnimate(text, speed, batchSize = 3) {
+async function getAdAnimate(text, speed, batchSize = 5) {
   console.log("Running");
 
-  // Stop the initial pose (firstanimation) if it's currently running
-  if (Init_action) {
-    Init_action.stop();
-    if (currentMixer) {
-      currentMixer.stopAllAction();
-      currentMixer.uncacheClip(Init_action.getClip());
-    }
-    Init_action = null;
-    previousAction = null; // Clear previousAction so we start fresh
-  }
-
-  // Stop any ongoing animations and reset
-  if (currentMixer) {
-    currentMixer.stopAllAction();
-    currentMixer.uncacheRoot(currentMixer.getRoot());
-    currentMixer = null;
-  }
+  // Do NOT stop all animations at this point.
+  // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
   if (isAnimating) {
@@ -797,7 +782,6 @@ async function getAdAnimate(text, speed, batchSize = 3) {
 
     let currentBatchIndex = 0;
 
-    // Function to load a batch
     function loadBatch(batch) {
       return Promise.all(
         batch.map(animation =>
@@ -817,10 +801,18 @@ async function getAdAnimate(text, speed, batchSize = 3) {
     let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
 
     while (currentBatchIndex < batches.length && isAnimating) {
-      // Wait for current batch to load
+      // Wait for the current batch to load fully
       const gltfModels = await currentBatchPromise;
 
-      // If there is a next batch, start loading it in parallel now
+      // **Now** we have at least one batch of animations ready.
+      // Before animating them, we can crossfade from Init_action to the first animation.
+      // This ensures the character never appears frozen.
+
+      // If you want, you can now stop the initial pose:
+      // But first, start the first animation from gltfModels[0] with playSmoothAnimation
+      // It will crossfade from Init_action if Init_action is still active.
+      // Once the crossfade starts, you can safely stop Init_action afterward in playSmoothAnimation.
+
       let nextBatchPromise = null;
       if (currentBatchIndex + 1 < batches.length) {
         nextBatchPromise = loadBatch(batches[currentBatchIndex + 1]);
@@ -828,26 +820,26 @@ async function getAdAnimate(text, speed, batchSize = 3) {
 
       // Animate the current batch sequentially
       for (let i = 0; i < gltfModels.length; i++) {
-        // If interrupted, stop immediately (no firstanimation here)
+        // If interrupted, stop immediately
         if (!isAnimating) {
           console.log("Animation sequence interrupted.");
           return;
         }
 
-        // Animate all animations in this gltf smoothly
+        // This will handle crossfading from Init_action to the first sign animation internally.
+        if (Init_action) {
+    Init_action.stop();
+    Init_action = null;
+    }
         await playSmoothAnimation(gltfModels[i], speed);
       }
 
-      // Move to the next batch
       currentBatchIndex++;
-
-      // If we loaded the next batch in parallel, assign it now
       if (nextBatchPromise) {
         currentBatchPromise = nextBatchPromise;
       }
     }
 
-    // If we completed all animations without interruption
     if (isAnimating) {
       window.state_animation = "Finished";
       if (window.onFinished) {
@@ -857,8 +849,7 @@ async function getAdAnimate(text, speed, batchSize = 3) {
         window.flutter_inappwebview.callHandler('onFinished');
       }
 
-      isAnimating = false; // Reset animating flag
-
+      isAnimating = false;
       // After all animations are done, call firstanimation() to return to the initial pose
       firstanimation(currentMixer);
     }
@@ -872,6 +863,7 @@ async function getAdAnimate(text, speed, batchSize = 3) {
     isAnimating = false; // Ensure flag is reset on error
   }
 }
+
 
 // Play all animations in a gltf smoothly, one after another
 function playSmoothAnimation(gltf, speed) {
@@ -929,11 +921,7 @@ function crossfade(fromAction, toAction, duration) {
   toAction.reset().fadeIn(duration).play();
 }
 
-// firstanimation function stays the same, but is now only called after all animations complete
 function firstanimation(mixerInstance) {
-  return
-}
-function firstanimation1(mixerInstance) {
   let pose_animation;
 
   const load = new GLTFLoader();
@@ -1042,7 +1030,7 @@ async function onAllSignAnimationsFinished() {
   // Wait a moment for Init_action to be ready if it's not already
   // If Init_action is already loaded and played once, we can just crossfade
   if (previousAction && Init_action && Init_action !== previousAction) {
-    crossfade(previousAction, Init_action, 0.3);
+    crossfade(previousAction, Init_action, 1);
     previousAction = Init_action;
   }
 }
