@@ -173,9 +173,13 @@ import * as riot from "riot";
 
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
-        console.log(props.no_load)
-        
-        var no_load = props.no_load ? false : true;
+        var  princ_Char ;
+         if (componentElement)
+     {
+     princ_Char = componentElement.getAttribute('princ_Char');
+     }
+     
+        princ_Char = princ_Char ? princ_Char : "Fares";
         height = width * 1.3;
         if(!width || width == 0 ){
 
@@ -658,16 +662,37 @@ riot.mount("tamkin-sdk-web-character");
           dirLight.shadow.camera.far = 40;
           scene.add(dirLight);
           let c;
-          if(no_load)
+          let rigging ;
+        
+    
+    
+
+          console.log(princ_Char, "princ_Char")
+
+
+          if(princ_Char =="Fares")
+          {rigging = fares_rigging}
+          else if(princ_Char =="Sara")
           {
-          loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
-            callback(loadedCharacter);
-          });
+            rigging = sarra_rigging
+          }
+           else if(princ_Char =="Qasim")
+          {
+            rigging = qassem_rigging
+          }
+           else if(princ_Char =="Saeed")
+          {
+            rigging = saaied_rigging
           }
           else{
-                  hideLoaders();
+                        rigging = fares_rigging
 
           }
+       
+          loadCharacter(rigging, princ_Char, function (loadedCharacter) {
+            callback(loadedCharacter);
+          });
+          
 
           var light = new THREE.AmbientLight(0xffffff);
           scene.add(light);
@@ -745,11 +770,11 @@ async function getAdAnimate(text, speed, batchSize = 5) {
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
-  if (isAnimating) {
+  /*if (isAnimating) {
     console.log("Interrupting current animation sequence...");
     isAnimating = false;
     return;
-  }
+  }*/
 
   window.state_animation = "Running";
 
@@ -835,8 +860,8 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
         // This will handle crossfading from Init_action to the first sign animation internally.
         if (Init_action) {
+          console.log("Stopping Init_action");
     Init_action.stop();
-    Init_action = null;
     }
         await playSmoothAnimation(gltfModels[i], speed);
       }
@@ -848,9 +873,10 @@ async function getAdAnimate(text, speed, batchSize = 5) {
     }
 
     if (isAnimating) {
-      window.state_animation = "Finished";
       if (window.onFinished) {
         window.onFinished();
+        window.state_animation = "Finished";
+  console.log(window.state_animation)
       }
       if (window.flutter_inappwebview) {
         window.flutter_inappwebview.callHandler('onFinished');
@@ -858,7 +884,9 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
       isAnimating = false;
       // After all animations are done, call firstanimation() to return to the initial pose
-      firstanimation(currentMixer);
+      console.log("All animations finished.");
+crossfade(previousAction,Init_action,0.5)
+      
     }
 
   } catch (error) {
@@ -946,13 +974,10 @@ function firstanimation(mixerInstance) {
 
   if (Init_action) {
     Init_action.stop();
-    if (mixerInstance) {
-      mixerInstance.stopAllAction();
-      mixerInstance.uncacheClip(Init_action.getClip());
-    }
-    Init_action = null;
-  }
+    crossfade(currentAction, Init_action, 0.5);
 
+  }
+  else{
   load.load(pose_animation, (gltf) => {
     const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
 
@@ -963,6 +988,7 @@ function firstanimation(mixerInstance) {
       console.warn("No animations found in the loaded GLTF model.");
     }
   });
+  }
 }
 
 // Crossfade function for smooth transitions between actions
