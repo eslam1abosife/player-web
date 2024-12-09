@@ -88,7 +88,7 @@ import * as riot from "riot";
 
     let charWidth = 0;
     let charHeight = 0;
-
+    
     let componentElement;
     let reeantrant = false;
 
@@ -173,7 +173,9 @@ import * as riot from "riot";
 
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
-       
+        console.log(props.no_load)
+        
+        var no_load = props.no_load ? false : true;
         height = width * 1.3;
         if(!width || width == 0 ){
 
@@ -656,11 +658,16 @@ riot.mount("tamkin-sdk-web-character");
           dirLight.shadow.camera.far = 40;
           scene.add(dirLight);
           let c;
+          if(no_load)
+          {
           loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
             callback(loadedCharacter);
           });
+          }
+          else{
+                  hideLoaders();
 
-       
+          }
 
           var light = new THREE.AmbientLight(0xffffff);
           scene.add(light);
