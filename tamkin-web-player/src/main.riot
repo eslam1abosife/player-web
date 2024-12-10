@@ -387,6 +387,8 @@
                 await this.getAccData()
                 await this.getPlayerSettings()
                 this.update()
+                console.log("this.state.charachterType",this.state.charachterType);
+                
                 window.changeCharacter(this.state.charachterType)
                 window.tmk_trans_slow = ("Slow");
                 window.tmk_trans_normal = ("Normal");
