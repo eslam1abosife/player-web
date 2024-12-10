@@ -351,7 +351,7 @@ import * as riot from "riot";
             retrievedCharacter.visible = true;
             window.ActiveChar = character;
             window.mixer = window.mix[character];
-            firstanimation(window.mixer);
+            firstanimation(window.mixer,"changeCharacter");
         }
 
         // Finalize character switch
@@ -956,7 +956,7 @@ function crossfade(fromAction, toAction, duration) {
   toAction.reset().fadeIn(duration).play();
 }
 
-function firstanimation(mixerInstance) {
+function firstanimation(mixerInstance,action) {
   let pose_animation;
 
   const load = new GLTFLoader();
@@ -970,14 +970,16 @@ function firstanimation(mixerInstance) {
     pose_animation = pose_animation_Qassim;
   } else if (window.ActiveChar === "Saeed") {
     pose_animation = pose_animation_Saeed;
+  } else{
+    pose_animation = pose_animation_Fares;
   }
 
-  if (Init_action) {
+  if (Init_action && !action) {
     Init_action.stop();
-    crossfade(currentAction, Init_action, 0.5);
+    Init_action = null;
+    //crossfade(currentAction, Init_action, 0.5);
 
   }
-  else{
   load.load(pose_animation, (gltf) => {
     const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
 
@@ -988,7 +990,7 @@ function firstanimation(mixerInstance) {
       console.warn("No animations found in the loaded GLTF model.");
     }
   });
-  }
+  
 }
 
 // Crossfade function for smooth transitions between actions
@@ -1144,7 +1146,7 @@ async function loadCharacter(url, name, callback) {
       window.loaChar = 1;
       console.log("loaded");
 
-      firstanimation(mixer);
+      firstanimation(mixer,"change");
       window.reeantrant = false;
 
       if (callback) {
@@ -1216,7 +1218,7 @@ async function loadCharacter(url, name, callback) {
       window.loaChar = 1;
       console.log("loaded");
 
-      firstanimation(mixer);
+      firstanimation(mixer,"change");
       URL.revokeObjectURL(workerUrl);
       window.reeantrant = false;
 
@@ -1279,7 +1281,7 @@ function loadFromBlob(blobUrl, name, callback) {
     window.loaChar = 1;
     console.log("Character loaded.");
 
-    firstanimation();
+    firstanimation(window.mixer,"change");
 
     if (callback) {
       callback(object1); // Invoke the callback with the loaded object
