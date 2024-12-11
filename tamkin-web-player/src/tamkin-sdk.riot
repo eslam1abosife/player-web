@@ -1,15 +1,13 @@
 <tamkin-sdk>
   {props.charachterType}
-  <!-- <div style="width: 400px;height: 300px;"> -->
   <tamkin-sdk-web-character
     lang="ar"
     device="mobile"
     charwidth="250"
     charheight="400"
-    princ_Char=" {props.charachterType}"
+    princ_Char="{props.charachterType}"
   >
   </tamkin-sdk-web-character>
-  <!-- </div> -->
 
   <script>
     // jQuery is now available in all project see webpack.config.js:126
@@ -126,6 +124,9 @@
               hideLoaders();
             }, 1000);
           }
+          hideLoaders();
+          if (!window.attachedPlayerListeners) attachPlayerListeners();
+          backupJQHandlers();
           // fire event when player is opened
           const tamkinPlayerStateChangedEvent = new CustomEvent(
             "tamkinPlayerStateChanged",
@@ -197,7 +198,6 @@
           }
         }
         $("#about").on("click", function () {
-          // $(".talk-content").hide();
           $("#about-content").show();
         });
 
@@ -594,7 +594,7 @@
 
         function closePlayer() {
           window.changeSpeed(0);
-          changePlayIcon(true);
+          // changePlayIcon(true, true);
           restoreJQHandlers();
           var initialKB = $(".ui-keyboard").data("keyboard");
           if (initialKB != undefined) {
@@ -643,6 +643,21 @@
           if (soundeffectinplayer == 1) {
             audio.play();
           }
+          $("#loader-get-translation").fadeOut();
+          $(".btns-action .menu-link")
+            .css({ opacity: 0, transform: "scale(0.8)" })
+            .show()
+            .animate(
+              { opacity: 1 },
+              {
+                duration: 500,
+                step: function (now, fx) {
+                  if (fx.prop === "opacity") {
+                    $(this).css("transform", `scale(${0.8 + 0.2 * now})`);
+                  }
+                },
+              }
+            );
         }
         window.closePlayer = closePlayer;
         function playerCardActive() {
@@ -691,7 +706,7 @@
                     return state_animationValue;
                   },
                   set(newValue) {
-                    // console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
+                    console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
                     state_animationValue = newValue;
                     if (state_animationValue === "Running") {
                       changePlayIcon(false);
@@ -743,11 +758,6 @@
                         .css({ opacity: 0, transform: "scale(0.8)" }) // Reset to initial values
                         .hide();
 
-                      // document.querySelector('.btns-action .menu-link.btn-play').style.opacity = '0'
-                      // document.querySelector('.btns-action .menu-link.btn-play').style.transform = 'scale(0.8)'
-                      // document.querySelector('.btns-action .menu-link.btn-change-speed').style.opacity = 0
-                      // document.querySelector('.btns-action .menu-link.btn-change-speed').style.transform = 'scale(0.8)'
-
                       $(".btns-action .menu-link")
                         .css({ opacity: 0, transform: "scale(0.8)" })
                         .show()
@@ -768,8 +778,6 @@
                     }
                   },
                 });
-
-                console.log(window.state_animation);
               }
             } else {
               handleNonTextClick(e);
