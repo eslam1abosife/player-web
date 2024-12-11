@@ -891,6 +891,8 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
       isAnimating = false;
       // After all animations are done, call firstanimation() to return to the initial pose
+                        window.state_animation = "Finished";
+
       console.log("All animations finished.");
 crossfade(previousAction,Init_action,0.5)
       
@@ -913,7 +915,7 @@ function playSmoothAnimation(gltf, speed) {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
     let currentIndex = 0;
-                  window.state_animation = "Finished";
+                  window.state_animation = "Running";
 
     function playNextClip() {
       // If all animations for this model have been played, resolve the promise.
