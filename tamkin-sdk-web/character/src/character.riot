@@ -1140,7 +1140,6 @@ async function loadCharacter(url, name, callback) {
         }
       });
 
-      hideLoaders();
 
       window.loaded[name] = true;
       window.loaChar = 1;
@@ -1153,6 +1152,7 @@ async function loadCharacter(url, name, callback) {
         callback(obj); // Invoke the callback with the cached object
       }
     });
+    hideLoaders();
 
     return; // Exit after loading from cache
   }
