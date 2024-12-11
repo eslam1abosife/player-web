@@ -1013,10 +1013,10 @@ function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
   toAction.reset().fadeIn(duration).play();
 }
-
-// Global references
-let Init_action = null; // To store the initial pose action
-
+function stopAllAnimations() {
+  window.mixer.stopAllAction();
+  Init_action.play();  //tttt
+}
 function firstanimation2(mixerInstance) {
   let pose_animation;
 
@@ -1371,6 +1371,7 @@ function hideLoaders(){
         window.showClothesVisibility = showClothesVisibility;
         window.hideClothesVisibility = hideClothesVisibility;
         window.changeLanguage = changeLanguage
+        window.stopAllAnimations = stopAllAnimations
         window.loadedByName = loadedByName;
         window.setwidthAndheigh = setwidthAndheigh;
         window.changeSpeed = changeSpeed;
