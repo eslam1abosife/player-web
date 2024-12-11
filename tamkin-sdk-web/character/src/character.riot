@@ -837,6 +837,7 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
     // Start loading the first batch
     let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
+    window.state_animation = "Running";
 
     while (currentBatchIndex < batches.length && isAnimating) {
       // Wait for the current batch to load fully
@@ -911,14 +912,19 @@ crossfade(previousAction,Init_action,0.5)
 
 // Play all animations in a gltf smoothly, one after another
 function playSmoothAnimation(gltf, speed) {
+   
   return new Promise((resolve) => {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
     let currentIndex = 0;
-                  window.state_animation = "Running";
-
+    
     function playNextClip() {
       // If all animations for this model have been played, resolve the promise.
+       if (window.state_animation != "Running"){
+          window.state_animation = "Running";
+
+    }
+
       if (currentIndex >= animationClips.length) {
         resolve();
         return;
