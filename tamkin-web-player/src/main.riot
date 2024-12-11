@@ -42,7 +42,7 @@
                         playerBackground="{state.playerBackground}" playerContrast="{state.playerContrast}"
                         playerContrastIconReplaced="{state.playerContrastIconReplaced}"
                         playerContrastIconInit="{state.playerContrastIconInit}"
-                        playerHighlight="{state.playerHighlight}">
+                        playerHighlight="{state.playerHighlight}" charachterType="{state.charachterType}">
                     </tamkin-sdk>
                 </div>
                 <div class="btns-action" id="links-container">
@@ -362,7 +362,8 @@
                 defaultLang: null,
                 showlLogo: false,
                 showSupport: false,
-                currentLanguage: null
+                currentLanguage: null,
+                charachterType: null
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -382,8 +383,13 @@
                 this.update({
                     currentLanguage: await $this.getCurrentLang(),
                 })
+                await this.getPlayerCharacterType()
                 await this.getAccData()
                 await this.getPlayerSettings()
+                this.update()
+                console.log("this.state.charachterType",this.state.charachterType);
+                
+                window.changeCharacter(this.state.charachterType)
                 window.tmk_trans_slow = ("Slow");
                 window.tmk_trans_normal = ("Normal");
                 window.tmk_trans_fast = ("Fast");
@@ -1410,6 +1416,30 @@
             },
             alert(e) {
                 alert(1)
+            },
+
+            async getPlayerCharacterType() {
+                await fetch('https://api.tamkin.app/v1/api/Widget/GetPlayer', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! Status: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.data) {
+                            console.log("data.data.charachter", data.data.charachter);
+                            this.state.charachterType = data.data.charachter
+                        } 
+                    })
+                    .catch(error => {
+                        console.error('Fetch error:', error);
+                    });
             },
 
             async getPlayerSettings() {

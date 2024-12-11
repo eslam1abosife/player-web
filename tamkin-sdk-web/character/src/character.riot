@@ -122,7 +122,8 @@ import * as riot from "riot";
         charWidth: parseInt(charWidth),
         charHeight: parseInt(charHeight),
         isInit : false,
-        position : 1
+        position : 1,
+        character : 'Fares'
       },
       onBeforeMount() {
         // Generate a unique ID for each component instance before it mounts
@@ -147,6 +148,7 @@ import * as riot from "riot";
         // console.log("aaaaaa", componentElement)
        
        $this.state.position = parseInt(props.position ??  '1' );
+       $this.state.character = props.character ?? state.character;
         let device;
          var first= 0 ; 
                 var size;
@@ -173,13 +175,13 @@ import * as riot from "riot";
 
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
-        var  princ_Char ;
-         if (componentElement)
-     {
-     princ_Char = componentElement.getAttribute('princ_Char');
-     }
+        var  princ_Char = $this.state.character ;
+    //      if (componentElement)
+    //  {
+    //  princ_Char = componentElement.getAttribute('princ_Char');
+    //  }
      
-        princ_Char = princ_Char ? princ_Char : "Fares";
+    //     princ_Char = princ_Char ? princ_Char : "Fares";
         height = width * 1.3;
         if(!width || width == 0 ){
 
@@ -299,6 +301,10 @@ import * as riot from "riot";
         }*/
     async function changeCharacter(character) {
     // Prevent concurrent executions
+
+    $this.state.character = character ?? $this.state.character;
+    character = $this.state.character;
+
     if (window.reeantrant === true) {
         return;
     }
