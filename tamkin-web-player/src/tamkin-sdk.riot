@@ -99,6 +99,7 @@
 
           localStorage.setItem("tamkinPlayerOpen", 1);
           $("body").delay(3000).addClass("player-actived");
+
           if (!window.hasOwnProperty("loaChar") && window.loaChar != 1) {
             let loaCharValue;
             Object.defineProperty(window, "loaChar", {
@@ -121,10 +122,13 @@
             setTimeout(() => {
               hideLoaders();
             }, 1000);
+
+            setTimeout(() => {
+              if (!window.attachedPlayerListeners) attachPlayerListeners();
+              backupJQHandlers();
+            }, 2000);
           }
-          hideLoaders();
-          if (!window.attachedPlayerListeners) attachPlayerListeners();
-          backupJQHandlers();
+
           // fire event when player is opened
           const tamkinPlayerStateChangedEvent = new CustomEvent(
             "tamkinPlayerStateChanged",
@@ -591,8 +595,11 @@
         }
 
         function closePlayer() {
-          window.changeSpeed(0);
-          // changePlayIcon(true, true);
+          window.stopAllAnimations();
+          $("#init_icon").css("display", "block");
+          $("#play_icon").css("display", "none");
+          $("#pause_icon").css("display", "none");
+          // changePlayIcon(false);
           restoreJQHandlers();
           var initialKB = $(".ui-keyboard").data("keyboard");
           if (initialKB != undefined) {
