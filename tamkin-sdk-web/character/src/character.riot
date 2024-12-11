@@ -776,11 +776,11 @@ async function getAdAnimate(text, speed, batchSize = 5) {
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
-  /*if (isAnimating) {
+  if (isAnimating) {
     console.log("Interrupting current animation sequence...");
     isAnimating = false;
-    return;
-  }*/
+    window.state_animation=null;
+stopAllAnimations()  }
 
 
   const load = new GLTFLoader();
@@ -1013,10 +1013,10 @@ function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
   toAction.reset().fadeIn(duration).play();
 }
-
-// Global references
-let Init_action = null; // To store the initial pose action
-
+function stopAllAnimations() {
+  window.mixer.stopAllAction();
+  Init_action.play();  //tttt
+}
 function firstanimation2(mixerInstance) {
   let pose_animation;
 
@@ -1371,6 +1371,7 @@ function hideLoaders(){
         window.showClothesVisibility = showClothesVisibility;
         window.hideClothesVisibility = hideClothesVisibility;
         window.changeLanguage = changeLanguage
+        window.stopAllAnimations = stopAllAnimations
         window.loadedByName = loadedByName;
         window.setwidthAndheigh = setwidthAndheigh;
         window.changeSpeed = changeSpeed;
