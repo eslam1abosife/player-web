@@ -1157,11 +1157,12 @@ async function loadCharacter(url, name, callback) {
 
 
       window.loaded[name] = true;
-      window.loaChar = 1;
       console.log("loaded");
 
       firstanimation(mixer,"change");
       window.reeantrant = false;
+            window.loaChar = 1;
+            console.log("loaded char");
 
       if (callback) {
         callback(obj); // Invoke the callback with the cached object
@@ -1231,7 +1232,7 @@ async function loadCharacter(url, name, callback) {
 
       window.loaded[name] = true;
       window.loaChar = 1;
-      console.log("loaded");
+      console.log("loaded char");
 
       firstanimation(mixer,"change");
       URL.revokeObjectURL(workerUrl);
