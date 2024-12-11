@@ -782,7 +782,6 @@ async function getAdAnimate(text, speed, batchSize = 5) {
     return;
   }*/
 
-  window.state_animation = "Running";
 
   const load = new GLTFLoader();
   animationAbortController = new AbortController(); // Create a new abort controller
@@ -837,7 +836,6 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
     // Start loading the first batch
     let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
-    window.state_animation = "Running";
 
     while (currentBatchIndex < batches.length && isAnimating) {
       // Wait for the current batch to load fully
@@ -920,11 +918,7 @@ function playSmoothAnimation(gltf, speed) {
     
     function playNextClip() {
       // If all animations for this model have been played, resolve the promise.
-       if (window.state_animation != "Running"){
-          window.state_animation = "Running";
-
-    }
-
+     
       if (currentIndex >= animationClips.length) {
         resolve();
         return;
@@ -936,10 +930,15 @@ function playSmoothAnimation(gltf, speed) {
       currentAction.timeScale = speed;
       currentAction.loop = THREE.LoopOnce;
       currentAction.clampWhenFinished = true;
-
+      window.action = currentAction;
       const fadeDuration = 0.3;
+ if (window.state_animation != "Running"){
+          window.state_animation = "Running";
 
+    }
       if (previousAction) {
+         
+
         currentAction.play();
         crossfade(previousAction, currentAction, fadeDuration);
       } else {
