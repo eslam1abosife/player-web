@@ -859,6 +859,7 @@ async function getAdAnimate(text, speed, batchSize = 5) {
       // Animate the current batch sequentially
       for (let i = 0; i < gltfModels.length; i++) {
         // If interrupted, stop immediately
+
         if (!isAnimating) {
           console.log("Animation sequence interrupted.");
           return;
@@ -879,9 +880,9 @@ async function getAdAnimate(text, speed, batchSize = 5) {
     }
 
     if (isAnimating) {
+
       if (window.onFinished) {
         window.onFinished();
-        window.state_animation = "Finished";
   console.log(window.state_animation)
       }
       if (window.flutter_inappwebview) {
@@ -912,6 +913,7 @@ function playSmoothAnimation(gltf, speed) {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
     let currentIndex = 0;
+                  window.state_animation = "Finished";
 
     function playNextClip() {
       // If all animations for this model have been played, resolve the promise.
