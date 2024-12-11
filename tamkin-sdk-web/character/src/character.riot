@@ -776,11 +776,11 @@ async function getAdAnimate(text, speed, batchSize = 5) {
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
-  /*if (isAnimating) {
+  if (isAnimating) {
     console.log("Interrupting current animation sequence...");
     isAnimating = false;
-    return;
-  }*/
+    window.state_animation=null;
+stopAllAnimations()  }
 
 
   const load = new GLTFLoader();
