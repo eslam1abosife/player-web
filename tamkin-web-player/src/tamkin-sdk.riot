@@ -1,5 +1,4 @@
 <tamkin-sdk>
-  {props.charachterType}
   <tamkin-sdk-web-character
     lang="ar"
     device="mobile"
@@ -108,7 +107,7 @@
               },
               set(newValue) {
                 console.log(
-                  `state_animation changed from ${loaCharValue} to ${newValue}`
+                  `loaChar changed from ${loaCharValue} to ${newValue}`
                 );
                 loaCharValue = newValue;
                 if (loaCharValue == 1) {
@@ -706,7 +705,9 @@
                     return state_animationValue;
                   },
                   set(newValue) {
-                    console.log(`state_animation changed from ${state_animationValue} to ${newValue}`);
+                    console.log(
+                      `state_animation changed from ${state_animationValue} to ${newValue}`
+                    );
                     state_animationValue = newValue;
                     if (state_animationValue === "Running") {
                       changePlayIcon(false);
