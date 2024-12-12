@@ -53,13 +53,13 @@
 
                     <span class="menu-link just-a-placeholder"></span>
 
-                    <span class="menu-link btn-play" id="playButt">
+                    <span class="menu-link btn-play {state.loading_settings ? 'tp-loader-circle' : ''}" id="playButt" >
                         <img id="init_icon" if="{state.player_settings.play_grey_icon}" src={loadFile(state.player_settings.play_grey_icon)}>
                         <img style="{applyFilters()}" id="play_icon"
                             src={loadFile(state.player_settings.play_grey_icon)}>
                         <img style="{applyFilters()}" id="pause_icon" src={loadFile(state.player_settings.pause_icon)}>
                     </span>
-                    <span class="menu-link btn-rate-translate">
+                    <span class="menu-link btn-rate-translate {state.loading_settings ? 'tp-loader-circle' : ''}">
                         <img id="icon-rate-before" if="{state.player_settings?.rate_grey_icon}" src={loadFile(state.player_settings?.rate_grey_icon)}>
                         <img id="icon-rate-after" src={loadFile(state.player_settings.rate_icon)}
                             style="{applyFilters()}">
@@ -67,13 +67,13 @@
                     <span class="menu-link btn-change-speed">
                         <span>1.0</span>
                     </span>
-                    <span class="menu-link btn-tutorial">
+                    <span class="menu-link btn-tutorial {state.loading_settings ? 'tp-loader-circle' : ''}">
                         <img id="open-tutorial" if="{state.player_settings.learn_icon}" src={loadFile(state.player_settings.learn_icon)} class="tamkin-logo"
                             style="{applyFilters()}">
                         <img id="close-tutorial" src={loadFile(state.player_settings.close_icon)}
                             style="{applyFilters()}">
                     </span>
-                    <span class="menu-link btn-settings">
+                    <span class="menu-link btn-settings {state.loading_settings ? 'tp-loader-circle' : ''}">
                         <img id="open-settings" if="{state.player_settings.settings_icon}" src={loadFile(state.player_settings.settings_icon)}
                             style="{applyFilters()}">
                         <img id="close-settings" src={loadFile(state.player_settings.close_icon)}
@@ -363,7 +363,8 @@
                 showlLogo: false,
                 showSupport: false,
                 currentLanguage: null,
-                charachterType: null
+                charachterType: null,
+                loading_settings : false
             },
             loadFile(path) {
                 return 'https://tamkin.app' + path;
@@ -1446,6 +1447,7 @@
             },
 
             async getPlayerSettings() {
+                this.update({loading_settings : true})
                 const lang = localStorage.getItem('initialLang')
                 fetch(`https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${lang}`, {
                     method: 'GET',
@@ -1460,10 +1462,12 @@
                         return response.json();
                     })
                     .then(data => {
+                        this.update({loading_settings : false})
                         this.state.player_settings = data.data;
                         this.update({ player_settings: data.data });
                     })
                     .catch(error => {
+                        this.update({loading_settings : false})
                         console.error("Error fetching player settings:", error);
                     });
             },

@@ -96,9 +96,8 @@
           $("#finish-rate").hide();
           $("#loader-get-translation").hide();
           $(".tp-hero-talk-text").removeClass("active");
-
+          removeHoverClasses();
           localStorage.setItem("tamkinPlayerOpen", 1);
-          $("body").delay(3000).addClass("player-actived");
 
           if (!window.hasOwnProperty("loaChar") && window.loaChar != 1) {
             let loaCharValue;
@@ -112,18 +111,17 @@
                 );
                 loaCharValue = newValue;
                 if (loaCharValue == 1) {
-                  hideLoaders();
+                  $("body").delay(3000).addClass("player-actived");
                   if (!window.attachedPlayerListeners) attachPlayerListeners();
                   backupJQHandlers();
                 }
               },
             });
           } else {
+            $("#loader").delay(1000).fadeOut();
+            $("#loader-hand").delay(2000).fadeOut();
             setTimeout(() => {
-              hideLoaders();
-            }, 1000);
-
-            setTimeout(() => {
+              $("body").delay(3000).addClass("player-actived");
               if (!window.attachedPlayerListeners) attachPlayerListeners();
               backupJQHandlers();
             }, 2000);

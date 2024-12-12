@@ -1378,6 +1378,19 @@ body .selector_highlight {
   background-color: #d0f0fd !important;
 }
 
+.tp-loader-circle {
+  border-top: 3px solid var(--tp-player-primary);
+  animation: tp-spin-loader 1s linear infinite;
+}
+
+@keyframes tp-spin-loader {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
 /* body.player-actived {
   cursor: var(--cursor-non-text), auto;
 } */
