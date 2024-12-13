@@ -304,13 +304,16 @@ import * as riot from "riot";
 
     $this.state.character = character ?? $this.state.character;
     character = $this.state.character;
-
+    
     if (window.reeantrant === true) {
         return;
     }
     window.reeantrant = true;
 
     try {
+       if (window.flutter_inappwebview) {
+              window.flutter_inappwebview.callHandler('characterLoadStarted');
+            }
         let activeChar = window.ActiveChar;
 
         // Retrieve and remove the currently active character
@@ -364,6 +367,10 @@ import * as riot from "riot";
         default_outfit();
         adjustCameraBasedOnCharacter($this.state.position, width, height);
         console.log("Character changed successfully");
+           if(window.flutter_inappwebview)
+      {
+        window.flutter_inappwebview.callHandler('characterLoadFinished');
+      }
     } catch (error) {
         console.error("Error changing character:", error);
     } finally {
@@ -1177,12 +1184,12 @@ async function loadCharacter(url, name, callback) {
       window.reeantrant = false;
             window.loaChar = 1;
             console.log("loaded char");
+    hideLoaders();
 
       if (callback) {
         callback(obj); // Invoke the callback with the cached object
       }
     });
-    hideLoaders();
 
     return; // Exit after loading from cache
   }
@@ -1242,14 +1249,15 @@ async function loadCharacter(url, name, callback) {
         }
       });
 
-      hideLoaders();
 
       window.loaded[name] = true;
       window.loaChar = 1;
       console.log("loaded char");
+      hideLoaders();
 
       firstanimation(mixer,"change");
       URL.revokeObjectURL(workerUrl);
+      
       window.reeantrant = false;
 
       if (callback) {
