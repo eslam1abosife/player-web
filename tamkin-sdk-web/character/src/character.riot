@@ -776,11 +776,21 @@ async function getAdAnimate(text, speed, batchSize = 5) {
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
-  if (isAnimating) {
-    console.log("Interrupting current animation sequence...");
-    isAnimating = false;
-    window.state_animation=null;
-stopAllAnimations()  }
+ if (window.state_animation == "Running") {
+  console.log("Interrupting current animation sequence...");
+  isAnimating = false; // Stop the current animation sequence
+  window.state_animation = null;
+
+  if (window.action) {
+    // Crossfade smoothly back to Init_action instead of abruptly resetting
+    crossfade(window.action, Init_action, 0.5);
+  } else {
+    // If no active animation, simply play Init_action
+    Init_action.reset().play();
+  }
+
+  console.log("Animation sequence interrupted, transitioned to Init_action.");
+}
 
 
   const load = new GLTFLoader();
@@ -865,10 +875,7 @@ stopAllAnimations()  }
         }
 
         // This will handle crossfading from Init_action to the first sign animation internally.
-        if (Init_action) {
-          console.log("Stopping Init_action");
-    Init_action.stop();
-    }
+      
         await playSmoothAnimation(gltfModels[i], speed);
       }
 
@@ -910,7 +917,10 @@ crossfade(previousAction,Init_action,0.5)
 
 // Play all animations in a gltf smoothly, one after another
 function playSmoothAnimation(gltf, speed) {
-   
+     if (Init_action) {
+          console.log("Stopping Init_action");
+    Init_action.reset().stop();
+    }
   return new Promise((resolve) => {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
@@ -989,7 +999,7 @@ function firstanimation(mixerInstance,action) {
     pose_animation = pose_animation_Fares;
   }
 
-  if (Init_action && !action) {
+  if (Init_action) {
     Init_action.stop();
     Init_action = null;
     //crossfade(currentAction, Init_action, 0.5);
@@ -1014,9 +1024,13 @@ function crossfade(fromAction, toAction, duration) {
   toAction.reset().fadeIn(duration).play();
 }
 function stopAllAnimations() {
+  if(Init_action){
+
   window.mixer.stopAllAction();
-  Init_action.play();  //tttt
+  Init_action.play(); 
+  }
 }
+
 function firstanimation2(mixerInstance) {
   let pose_animation;
 
