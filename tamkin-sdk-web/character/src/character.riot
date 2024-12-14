@@ -47,8 +47,8 @@ import * as riot from "riot";
     import qassem_rigging from "./player_files/files3D/qassem_002.fbx";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
-    // import sarra_rigging from "./player_files/files3D/sara_01.fbx";
-    import sarra_rigging from "./player_files/files3D/sara_rigg.fbx";
+    // import sarra_rigging from "./player_files/files3D/sara_0.fbx";
+    import sarra_rigging from "./player_files/files3D/sara_003.fbx";
 
 
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
@@ -1179,7 +1179,12 @@ async function loadCharacter(url, name, callback) {
 
       window.loaded[name] = true;
       console.log("loaded");
+        if (object1.morphTargetInfluences) {
+    const morphTargets = object1.morphTargetDictionary;
+    console.log("Available morph targets:", morphTargets);
 
+   
+  }
       firstanimation(mixer,"change");
       window.reeantrant = false;
             window.loaChar = 1;
