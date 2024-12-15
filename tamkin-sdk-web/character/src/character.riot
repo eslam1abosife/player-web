@@ -61,7 +61,7 @@ import * as riot from "riot";
     import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
 
 
-
+var delta;
     
   //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
 
@@ -161,6 +161,8 @@ import * as riot from "riot";
 
         play = true;
         window.mix = [];
+        window.Init_actions = [];
+
         window.loaded = [];
         window.names = [];
  
@@ -319,6 +321,8 @@ import * as riot from "riot";
         // Retrieve and remove the currently active character
         if (activeChar) {
             const retrievedACharacter = scene.getObjectByName(activeChar);
+                scene.remove(retrievedACharacter);
+
             if (retrievedACharacter) {
                 removeCarater(retrievedACharacter);
             }
@@ -330,6 +334,7 @@ import * as riot from "riot";
         if (!retrievedCharacter) {
             // Character not loaded, load it asynchronously
             let rigging, name;
+            console.log(character);
             if (character === "Qasim") {
                 rigging = qassem_rigging;
                 name = "Qasim";
@@ -351,16 +356,18 @@ import * as riot from "riot";
                     window.character = loadedCharacter;
                     window.ActiveChar = name;
                     default_outfit();
+
                     adjustCameraBasedOnCharacter($this.state.position, width, height);
                     resolve();
                 });
             });
         } else {
             // If the character is already loaded, make it visible
+            console.log('******')
             retrievedCharacter.visible = true;
             window.ActiveChar = character;
             window.mixer = window.mix[character];
-            firstanimation(window.mixer,"changeCharacter");
+            firstanimationRetr(window.mixer,character);
         }
 
         // Finalize character switch
@@ -538,16 +545,90 @@ riot.mount("tamkin-sdk-web-character");
             });
           }
         }
-        function removeCarater(retrievedCharacter) {
-          if (retrievedCharacter) {
-            console.log(retrievedCharacter, 'kkkkk')
-            // Make the character invisible
-            retrievedCharacter.visible = false;
+       function removeCarater(retrievedCharacter) {
+  /*if (retrievedCharacter) {
+    console.log(retrievedCharacter, 'Removing character from scene');
 
-            // If needed, you can toggle visibility back to true
-            // retrievedCharacter.visible = true;
+    // Stop all actions for the character's mixer
+    const mixer = window.mix[retrievedCharacter];
+    if (mixer) {
+      mixer.stopAllAction();
+      console.log('Stopped all actions for mixer:', retrievedCharacter.name);
+    }
+
+  
+    // Make the character invisible
+    retrievedCharacter.visible = false;
+
+    // Reset global mixer reference if this was the active character
+    if (window.ActiveChar === retrievedCharacter) {
+      window.mixer = null;
+      console.log('Reset global mixer reference for:', retrievedCharacter.name);
+    }
+  }*/
+       deleteCharacter(retrievedCharacter);
+
+}
+function deleteCharacter(characterName) {
+  const character = scene.getObjectByName(characterName);
+
+  if (character) {
+    console.log(`Deleting character: ${characterName}`);
+
+    // Remove from scene
+    scene.remove(character);
+
+    // Dispose of geometry and materials
+    character.traverse((node) => {
+      if (node.isMesh) {
+        if (node.geometry) {
+          node.geometry.dispose();
+        }
+        if (node.material) {
+          // Dispose of materials
+          if (Array.isArray(node.material)) {
+            node.material.forEach((material) => {
+              if (material.map) material.map.dispose();
+              if (material.lightMap) material.lightMap.dispose();
+              if (material.bumpMap) material.bumpMap.dispose();
+              if (material.normalMap) material.normalMap.dispose();
+              if (material.specularMap) material.specularMap.dispose();
+              if (material.envMap) material.envMap.dispose();
+              material.dispose();
+            });
+          } else {
+            if (node.material.map) node.material.map.dispose();
+            if (node.material.lightMap) node.material.lightMap.dispose();
+            if (node.material.bumpMap) node.material.bumpMap.dispose();
+            if (node.material.normalMap) node.material.normalMap.dispose();
+            if (node.material.specularMap) node.material.specularMap.dispose();
+            if (node.material.envMap) node.material.envMap.dispose();
+            node.material.dispose();
           }
         }
+      }
+    });
+
+    // Remove associated animation mixer
+    if (window.mix[characterName]) {
+      const mixer = window.mix[characterName];
+      mixer.stopAllAction();
+      delete window.mix[characterName]; // Remove from global mixers
+      console.log(`Animation mixer for ${characterName} removed.`);
+    }
+
+    // Clean up global references
+    if (window.ActiveChar === characterName) {
+      window.mixer = null;
+      window.ActiveChar = null;
+    }
+
+    console.log(`${characterName} successfully deleted.`);
+  } else {
+    console.warn(`Character "${characterName}" not found in the scene.`);
+  }
+}
+
         function without_outfit() {
           const retrievedACharacter = scene.getObjectByName(window.ActiveChar);
 
@@ -775,9 +856,10 @@ let isAnimating = false; // Flag to track if animations are in progress
 let animationAbortController = null; // Abort controller to cancel fetch requests
 let previousAction = null; // Keep track of the previously played action for smooth crossfade
 
-
+let ax;
 async function getAdAnimate(text, speed, batchSize = 5) {
   console.log("Running");
+ax =false;
 
   // Do NOT stop all animations at this point.
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
@@ -897,6 +979,12 @@ async function getAdAnimate(text, speed, batchSize = 5) {
       if (window.onFinished) {
         window.onFinished();
   console.log(window.state_animation)
+  
+        console.log("All animations finished.*****");
+
+  
+  
+
       }
       if (window.flutter_inappwebview) {
         window.flutter_inappwebview.callHandler('onFinished');
@@ -921,13 +1009,9 @@ crossfade(previousAction,Init_action,0.5)
   }
 }
 
-
 // Play all animations in a gltf smoothly, one after another
 function playSmoothAnimation(gltf, speed) {
-     if (Init_action) {
-          console.log("Stopping Init_action");
-    Init_action.reset().stop();
-    }
+   
   return new Promise((resolve) => {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
@@ -953,9 +1037,17 @@ function playSmoothAnimation(gltf, speed) {
           window.state_animation = "Running";
 
     }
+    if (Init_action && !ax) {
+              console.log("Init_action");
+          console.log("Stopping Init_action");
+  Init_action.fadeOut(0.3);
+  Init_action.stop()
+
+     ax=true
+    }
       if (previousAction) {
          
-
+    
         currentAction.play();
         crossfade(previousAction, currentAction, fadeDuration);
       } else {
@@ -964,6 +1056,7 @@ function playSmoothAnimation(gltf, speed) {
 
       currentMixer.addEventListener('finished', function onFinished(e) {
         if (e.action === currentAction) {
+        
           currentMixer.removeEventListener('finished', onFinished);
 
           // Notify that the current animation finished
@@ -992,7 +1085,7 @@ function firstanimation(mixerInstance,action) {
   let pose_animation;
 
   const load = new GLTFLoader();
-
+  console.log(window.ActiveChar)
   // Determine the animation based on the active character
   if (window.ActiveChar === "Fares") {
     pose_animation = pose_animation_Fares;
@@ -1005,18 +1098,21 @@ function firstanimation(mixerInstance,action) {
   } else{
     pose_animation = pose_animation_Fares;
   }
-
-  if (Init_action) {
+  
+  if (Init_action ) {
     Init_action.stop();
-    Init_action = null;
+   // Init_action = null;
     //crossfade(currentAction, Init_action, 0.5);
-
+   //return ;
   }
+  
   load.load(pose_animation, (gltf) => {
-    const mixer = mixerInstance || new THREE.AnimationMixer(gltf.scene);
-
+    console.log(mixer)
     if (gltf.animations && gltf.animations.length > 0) {
       Init_action = mixer.clipAction(gltf.animations[0]);
+            window.Init_actions[window.ActiveChar] = Init_action;
+
+      console.log(window.ActiveChar)
       Init_action.reset().play();
     } else {
       console.warn("No animations found in the loaded GLTF model.");
@@ -1025,6 +1121,13 @@ function firstanimation(mixerInstance,action) {
   
 }
 
+function firstanimationRetr(mixerInstance,char) {
+   mixer.update(delta);
+  window.Init_actions[char].stop()
+    window.Init_actions[char].play()
+
+  
+}
 // Crossfade function for smooth transitions between actions
 function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
@@ -1178,14 +1281,8 @@ async function loadCharacter(url, name, callback) {
 
 
       window.loaded[name] = true;
-      console.log("loaded");
-        if (object1.morphTargetInfluences) {
-    const morphTargets = object1.morphTargetDictionary;
-    console.log("Available morph targets:", morphTargets);
-
-   
-  }
-      firstanimation(mixer,"change");
+  
+      firstanimation(window.mix[name],"change");
       window.reeantrant = false;
             window.loaChar = 1;
             console.log("loaded char");
@@ -1230,7 +1327,7 @@ async function loadCharacter(url, name, callback) {
 
       mixer = new THREE.AnimationMixer(object1);
       window.mix[name] = mixer;
-      console.log(window.mix[name]);
+      console.log(window.mix[name],4);
       object1.name = name;
       window.ActiveChar = name;
       window.mixer = mixer;
@@ -1260,7 +1357,7 @@ async function loadCharacter(url, name, callback) {
       console.log("loaded char");
       hideLoaders();
 
-      firstanimation(mixer,"change");
+      firstanimation(window.mix[name],"change");
       URL.revokeObjectURL(workerUrl);
       
       window.reeantrant = false;
@@ -1388,7 +1485,7 @@ function hideLoaders(){
         function animate() {
           requestAnimationFrame(animate);
 
-          var delta = clock.getDelta();
+          delta = clock.getDelta();
           if (mixer) mixer.update(delta);
 
           renderer.render(scene, camera);
