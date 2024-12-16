@@ -1037,6 +1037,7 @@ function playSmoothAnimation(gltf, speed) {
           window.state_animation = "Running";
 
     }
+       setTimeout(() => {
     if (Init_action && !ax) {
               console.log("Init_action");
           console.log("Stopping Init_action");
@@ -1045,6 +1046,8 @@ function playSmoothAnimation(gltf, speed) {
 
      ax=true
     }
+}, 200);
+   
       if (previousAction) {
          
     
@@ -1283,11 +1286,12 @@ async function loadCharacter(url, name, callback) {
       window.loaded[name] = true;
   
       firstanimation(window.mix[name],"change");
-      window.reeantrant = false;
-            window.loaChar = 1;
-            console.log("loaded char");
+   setTimeout(() => {
+    window.reeantrant = false;
+    window.loaChar = 1;
+    console.log("loaded char");
     hideLoaders();
-
+}, 50);
       if (callback) {
         callback(obj); // Invoke the callback with the cached object
       }
