@@ -48,14 +48,14 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/qasem_01.fbx";
 
     // import sarra_rigging from "./player_files/files3D/sara_0.fbx";
-    import sarra_rigging from "./player_files/files3D/sara_003.fbx";
+    import sarra_rigging from "./player_files/files3D/sara_0.fbx";
 
 
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
-    import pose_animation from "./player_files/files3D/sara_animation.glb";
-    import pose_animation_Sara from "./player_files/files3D/sara_animation.glb";
+    import pose_animation from "./player_files/files3D/new_before_after_sara.glb";
+    import pose_animation_Sara from "./player_files/files3D/new_before_after_sara.glb";
     import pose_animation_Fares from "./player_files/files3D/fares_new_anim01.glb";
     import pose_animation_Qassim from "./player_files/files3D/qassem_anim.glb";
     import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
@@ -1037,6 +1037,7 @@ function playSmoothAnimation(gltf, speed) {
           window.state_animation = "Running";
 
     }
+       setTimeout(() => {
     if (Init_action && !ax) {
               console.log("Init_action");
           console.log("Stopping Init_action");
@@ -1045,6 +1046,8 @@ function playSmoothAnimation(gltf, speed) {
 
      ax=true
     }
+}, 300);
+   
       if (previousAction) {
          
     
@@ -1283,11 +1286,12 @@ async function loadCharacter(url, name, callback) {
       window.loaded[name] = true;
   
       firstanimation(window.mix[name],"change");
-      window.reeantrant = false;
-            window.loaChar = 1;
-            console.log("loaded char");
+   setTimeout(() => {
+    window.reeantrant = false;
+    window.loaChar = 1;
+    console.log("loaded char");
     hideLoaders();
-
+}, 150);
       if (callback) {
         callback(obj); // Invoke the callback with the cached object
       }
