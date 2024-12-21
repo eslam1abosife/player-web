@@ -1133,6 +1133,12 @@ function firstanimationRetr(mixerInstance,char) {
 
   
 }
+function firstanimationStop() {
+  
+      Init_action.reset().stop();
+
+  
+}
 // Crossfade function for smooth transitions between actions
 function crossfade(fromAction, toAction, duration) {
   fromAction.fadeOut(duration);
@@ -1508,7 +1514,7 @@ function hideLoaders(){
         window.changeSpeed = changeSpeed;
         window.changeBackgroundColor = changeBackgroundColor;
         window.mountAll = mountAll;
-
+        window.firstanimationStop = firstanimationStop;
         window.changeBackgroundImage = changeBackgroundImage;
         window.getAdAnimate = getAdAnimate;
         window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
