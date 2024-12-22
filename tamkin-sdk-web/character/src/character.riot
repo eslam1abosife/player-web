@@ -922,6 +922,7 @@ ax =false;
       return Promise.all(
         batch.map(animation =>
           new Promise((resolve, reject) => {
+          //  animation = animation.replace("/_animation/files/","/_animation/fileszip/")
             load.load(
               'https://api.tamkin.app/' + animation,
               (gltf) => resolve(gltf),
