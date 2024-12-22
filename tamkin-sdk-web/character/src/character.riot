@@ -54,9 +54,9 @@ import * as riot from "riot";
     // import qassem_rigging from "./player_files/files3D/Qassem_anim01.fbx";
     // import qassem_rigging from "./player_files/files3D/qassem_Anim_scale.fbx";
 
-    import pose_animation from "./player_files/files3D/sara_animation.glb";
-    import pose_animation_Sara from "./player_files/files3D/sara_animation.glb";
-    import pose_animation_Fares from "./player_files/files3D/fares_new_anim01.glb";
+    import pose_animation from "./player_files/files3D/new_before_after_sara.glb";
+    import pose_animation_Sara from "./player_files/files3D/new_before_after_sara.glb";
+    import pose_animation_Fares from "./player_files/files3D/new_b4_after.glb";
     import pose_animation_Qassim from "./player_files/files3D/qassem_anim.glb";
     import pose_animation_Saeed from "./player_files/files3D/b4_after_animation_glb.glb";
 
@@ -415,6 +415,25 @@ var delta;
 
 
           if (position == 1) { 
+            if (window.ActiveChar== "Sara"){
+if(width<400)
+              {
+                  window.character.scale.set(0.00009 * width, 0.020, 0.007); 
+                  window.character.position.y = -1.5
+              } 
+              else if (width>=400 && width<800){
+                   window.character.scale.set(0.000038 * width, 0.02, 0.007);  
+              }
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.000020 * width, 0.020, 0.007);  
+              }
+              else{
+                   window.character.scale.set(0.000015 * width, 0.019, 0.007);
+                  window.character.position.y = -1.2
+
+              }  
+            }
+            else{
               if(width<400)
               {
                   window.character.scale.set(0.00007 * width, 0.020, 0.007); 
@@ -431,6 +450,7 @@ var delta;
                   window.character.position.y = -1.2
 
               }  
+            }
           } 
           if (position == 2) { 
              window.character.position.y = 0.3;
@@ -1037,6 +1057,7 @@ function playSmoothAnimation(gltf, speed) {
  if (window.state_animation != "Running"){
           window.state_animation = "Running";
 
+
     }
        setTimeout(() => {
     if (Init_action && !ax) {
@@ -1047,7 +1068,7 @@ function playSmoothAnimation(gltf, speed) {
 
      ax=true
     }
-}, 200);
+}, 300);
    
       if (previousAction) {
          
@@ -1094,11 +1115,12 @@ function firstanimation(mixerInstance,action) {
   if (window.ActiveChar === "Fares") {
     pose_animation = pose_animation_Fares;
   } else if (window.ActiveChar === "Sara") {
-    pose_animation = pose_animation_Sara;
+    pose_animation = pose_animation_Fares;
   } else if (window.ActiveChar === "Qasim") {
-    pose_animation = pose_animation_Qassim;
+    pose_animation = pose_animation_Fares;
+
   } else if (window.ActiveChar === "Saeed") {
-    pose_animation = pose_animation_Saeed;
+    pose_animation = pose_animation_Fares;
   } else{
     pose_animation = pose_animation_Fares;
   }
@@ -1129,6 +1151,12 @@ function firstanimationRetr(mixerInstance,char) {
    mixer.update(delta);
   window.Init_actions[char].stop()
     window.Init_actions[char].play()
+
+  
+}
+function firstanimationStop() {
+  
+      Init_action.reset().stop();
 
   
 }
@@ -1292,7 +1320,7 @@ async function loadCharacter(url, name, callback) {
     window.loaChar = 1;
     console.log("loaded char");
     hideLoaders();
-}, 50);
+}, 150);
       if (callback) {
         callback(obj); // Invoke the callback with the cached object
       }
@@ -1507,7 +1535,7 @@ function hideLoaders(){
         window.changeSpeed = changeSpeed;
         window.changeBackgroundColor = changeBackgroundColor;
         window.mountAll = mountAll;
-
+        window.firstanimationStop = firstanimationStop;
         window.changeBackgroundImage = changeBackgroundImage;
         window.getAdAnimate = getAdAnimate;
         window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;

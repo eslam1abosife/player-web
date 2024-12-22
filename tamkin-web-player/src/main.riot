@@ -607,7 +607,9 @@
                             localStorage.setItem("lang", data.data)
                             lang = data.data
                         } else {
-                            const langdetect = document.documentElement.getAttribute('lang') || 'en'
+                            const langdetect = document.documentElement.getAttribute('lang').split('-')[0] || 'en'
+                            console.log("langdetect",langdetect);
+                            
                             localStorage.setItem("lang", lang)
                             lang = langdetect
                         }
