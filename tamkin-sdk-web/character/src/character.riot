@@ -415,6 +415,25 @@ var delta;
 
 
           if (position == 1) { 
+            if (window.ActiveChar== "Sara"){
+if(width<400)
+              {
+                  window.character.scale.set(0.00009 * width, 0.020, 0.007); 
+                  window.character.position.y = -1.5
+              } 
+              else if (width>=400 && width<800){
+                   window.character.scale.set(0.000038 * width, 0.02, 0.007);  
+              }
+              else if (width>=800 && width<1200){
+                  window.character.scale.set(0.000020 * width, 0.020, 0.007);  
+              }
+              else{
+                   window.character.scale.set(0.000015 * width, 0.019, 0.007);
+                  window.character.position.y = -1.2
+
+              }  
+            }
+            else{
               if(width<400)
               {
                   window.character.scale.set(0.00007 * width, 0.020, 0.007); 
@@ -431,6 +450,7 @@ var delta;
                   window.character.position.y = -1.2
 
               }  
+            }
           } 
           if (position == 2) { 
              window.character.position.y = 0.3;
