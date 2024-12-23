@@ -664,6 +664,7 @@ function deleteCharacter(characterName) {
         function default_outfit() {
 
           window.character.traverse(function (node) {
+            console.log(node,node.visible);
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
