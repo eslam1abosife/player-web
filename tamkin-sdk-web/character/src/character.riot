@@ -865,6 +865,8 @@ function deleteCharacter(characterName) {
 
         const animationJSONPath = 'https://api.tamkin.app/v1/api/Ai/GetAnimation';
 
+        const expressionsJSONPath = 'https://api.tamkin.app/v1/api/Tamkin Expressions/Get';
+
  
 
 let currentMixer = null; // Global reference for the current mixer
@@ -893,8 +895,9 @@ ax =false;
     // If no active animation, simply play Init_action
     Init_action.reset().play();
   }
+    console.log("Animation sequence interrupted, transitioned to Init_action.");
 
-  console.log("Animation sequence interrupted, transitioned to Init_action.");
+ return;
 }
 
 
