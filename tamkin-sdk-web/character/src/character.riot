@@ -1059,13 +1059,14 @@ function playSmoothAnimation(gltf, speed) {
 
 
     }
-      Init_action.fadeOut(0.3);
 
        setTimeout(() => {
     if (Init_action && !ax) {
               console.log("Init_action");
           console.log("Stopping Init_action");
-  Init_action.stop()
+                Init_action.fadeOut(0.3);
+
+  //Init_action.stop()
 
      ax=true
     }
