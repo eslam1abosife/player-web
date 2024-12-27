@@ -373,7 +373,7 @@ var delta;
       {
         window.flutter_inappwebview.callHandler('characterLoadFinished');
       }
-      return window.ActiveChar;
+      return true;
     } catch (error) {
         console.error("Error changing character:", error);
     } finally {
@@ -1155,7 +1155,7 @@ async function getExpression(expressionName, speed = 1) {
     // Stop the initial animation
    
     // Load and play the expression animation
-    await loadAndPlayExpressionAnimation(`https://tamkin.app${animationFile}`, speed);
+    await loadAndPlayExpressionAnimation(`https://api.tamkin.app/_animation${animationFile}`, speed);
 
     // Notify when finished
 firstanimation();
