@@ -164,11 +164,12 @@
         $(".btn-settings").on("click", handleBtnSettings);
         var tutImageSrc = { initial: "", new: "" };
         function handleBtnTutorial() {
-          if ($(".settings-card").is(":visible"))
-            $(".btn-settings").trigger("click");
-          $(".tutorial-card").toggle();
-          $("#open-tutorial").toggle();
-          $("#close-tutorial").toggle();
+          window.open("https://tamkin.app", "_blank");
+          // if ($(".settings-card").is(":visible"))
+          //   $(".btn-settings").trigger("click");
+          // $(".tutorial-card").toggle();
+          // $("#open-tutorial").toggle();
+          // $("#close-tutorial").toggle();
           // var image = $(".btn-tutorial img");
           // if (!tutImageSrc.initial.length)
           //     tutImageSrc.initial = image.attr("src");
