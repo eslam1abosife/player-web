@@ -373,6 +373,7 @@ var delta;
       {
         window.flutter_inappwebview.callHandler('characterLoadFinished');
       }
+      return window.ActiveChar;
     } catch (error) {
         console.error("Error changing character:", error);
     } finally {
@@ -659,7 +660,6 @@ function deleteCharacter(characterName) {
         function default_outfit() {
 
           window.character.traverse(function (node) {
-            console.log(node,node.visible);
             if (node.name.includes("clothes")) {
 
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
@@ -890,14 +890,18 @@ ax =false;
 
   if (window.action) {
     // Crossfade smoothly back to Init_action instead of abruptly resetting
-    crossfade(window.action, Init_action, 0.5);
+    window.action.fadeOut(0.5)
+        Init_action.fadeOut(0.5)
+
+    Init_action.reset().play()
   } else {
     // If no active animation, simply play Init_action
-    Init_action.reset().play();
+    Init_action.fadeOut(0.5).play();
+    
   }
     console.log("Animation sequence interrupted, transitioned to Init_action.");
-
- return;
+animationAbortController.abort()
+ //return;
 }
 
 
