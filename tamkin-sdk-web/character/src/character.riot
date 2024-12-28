@@ -1002,6 +1002,7 @@ animationAbortController.abort()
     if (isAnimating) {
 
       if (window.onFinished) {
+
         window.onFinished();
   console.log(window.state_animation)
   
@@ -1016,11 +1017,11 @@ animationAbortController.abort()
       }
 
       isAnimating = false;
+
       // After all animations are done, call firstanimation() to return to the initial pose
                         window.state_animation = "Finished";
-
+      Init_action.reset().play();
       console.log("All animations finished.");
-crossfade(previousAction,Init_action,0.5)
       
     }
 
@@ -1057,14 +1058,14 @@ function playSmoothAnimation(gltf, speed) {
       currentAction.loop = THREE.LoopOnce;
       currentAction.clampWhenFinished = true;
       window.action = currentAction;
-      const fadeDuration = 0.3;
+      const fadeDuration = 0.7;
  if (window.state_animation != "Running"){
           window.state_animation = "Running";
 
 
     }
 
-       setTimeout(() => {
+      setTimeout(() => {
     if (Init_action && !ax) {
               console.log("Init_action");
           console.log("Stopping Init_action");
@@ -1094,7 +1095,7 @@ function playSmoothAnimation(gltf, speed) {
           if (window.flutter_inappwebview) {
             window.flutter_inappwebview.callHandler('onAnimFinished');
           }
-
+          currentAction.fadeOut(0.3);
           previousAction = currentAction;
           currentIndex++;
           playNextClip();
