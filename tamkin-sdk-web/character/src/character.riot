@@ -883,7 +883,8 @@ ax =false;
   // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
 
   // If already animating, interrupt without firstanimation
- if (window.state_animation == "Running") {
+  console.log(window.state_animation)
+ if (isAnimating) {
   console.log("Interrupting current animation sequence...");
   isAnimating = false; // Stop the current animation sequence
   window.state_animation = null;
@@ -903,7 +904,6 @@ ax =false;
 animationAbortController.abort()
  //return;
 }
-
 
   const load = new GLTFLoader();
   animationAbortController = new AbortController(); // Create a new abort controller
@@ -1058,7 +1058,7 @@ function playSmoothAnimation(gltf, speed) {
       currentAction.loop = THREE.LoopOnce;
       currentAction.clampWhenFinished = true;
       window.action = currentAction;
-      const fadeDuration = 0.7;
+      const fadeDuration = 0.3;
  if (window.state_animation != "Running"){
           window.state_animation = "Running";
 
