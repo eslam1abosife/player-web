@@ -874,178 +874,204 @@ let isAnimating = false; // Flag to track if animations are in progress
 let animationAbortController = null; // Abort controller to cancel fetch requests
 let previousAction = null; // Keep track of the previously played action for smooth crossfade
 
-let ax;
+let ax = false; // Initialize ax to false
+
+let pendingAnimationParams = null; // Variable to store pending animation parameters
+
 async function getAdAnimate(text, speed, batchSize = 5) {
-  console.log("Running");
-ax =false;
+    console.log("getAdAnimate called with text:", text, "speed:", speed);
+    ax = false;
 
-  // Do NOT stop all animations at this point.
-  // Keep Init_action (the firstanimation pose) running until we have something else to crossfade into.
+    // If already animating, interrupt the current animation sequence
+    if (isAnimating) {
+        console.log("Interrupting current animation sequence...");
 
-  // If already animating, interrupt without firstanimation
-  console.log(window.state_animation)
- if (isAnimating) {
-  console.log("Interrupting current animation sequence...");
-  isAnimating = false; // Stop the current animation sequence
-  window.state_animation = null;
+        // Store the new animation parameters
+        pendingAnimationParams = { text, speed, batchSize };
 
-  if (window.action) {
-    // Crossfade smoothly back to Init_action instead of abruptly resetting
-    window.action.fadeOut(0.5)
-        Init_action.fadeOut(0.5)
-
-    Init_action.reset().play()
-  } else {
-    // If no active animation, simply play Init_action
-    Init_action.fadeOut(0.5).play();
-    
-  }
-    console.log("Animation sequence interrupted, transitioned to Init_action.");
-animationAbortController.abort()
- //return;
-}
-
-  const load = new GLTFLoader();
-  animationAbortController = new AbortController(); // Create a new abort controller
-
-  try {
-    isAnimating = true; // Set animating flag
-
-    // Notify the running state
-    if (window.onRunning) {
-      window.onRunning();
-    }
-    if (window.flutter_inappwebview) {
-      window.flutter_inappwebview.callHandler('onRunning');
-    }
-
-    // Fetch the animation data
-    const response = await fetch(animationJSONPath, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': '*/*'
-      },
-      body: JSON.stringify({ text, lang }),
-      signal: animationAbortController.signal
-    });
-
-    const animationData = await response.json();
-    const animations = animationData.data;
-
-    // Split animations into batches
-    const batches = [];
-    for (let i = 0; i < animations.length; i += batchSize) {
-      batches.push(animations.slice(i, i + batchSize));
-    }
-
-    let currentBatchIndex = 0;
-
-    function loadBatch(batch) {
-      return Promise.all(
-        batch.map(animation =>
-          new Promise((resolve, reject) => {
-       //     debugger
-        //  animation = animation.replaceAll("_animation/files/","_animation/fileszip/");
-            load.load(
-              'https://api.tamkin.app/' + animation,
-              (gltf) => resolve(gltf),
-              undefined,
-              (error) => reject(error)
-            );
-          })
-        )
-      );
-    }
-
-    // Start loading the first batch
-    let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
-
-    while (currentBatchIndex < batches.length && isAnimating) {
-      // Wait for the current batch to load fully
-      const gltfModels = await currentBatchPromise;
-
-      // **Now** we have at least one batch of animations ready.
-      // Before animating them, we can crossfade from Init_action to the first animation.
-      // This ensures the character never appears frozen.
-
-      // If you want, you can now stop the initial pose:
-      // But first, start the first animation from gltfModels[0] with playSmoothAnimation
-      // It will crossfade from Init_action if Init_action is still active.
-      // Once the crossfade starts, you can safely stop Init_action afterward in playSmoothAnimation.
-
-      let nextBatchPromise = null;
-      if (currentBatchIndex + 1 < batches.length) {
-        nextBatchPromise = loadBatch(batches[currentBatchIndex + 1]);
-      }
-
-      // Animate the current batch sequentially
-      for (let i = 0; i < gltfModels.length; i++) {
-        // If interrupted, stop immediately
-
-        if (!isAnimating) {
-          console.log("Animation sequence interrupted.");
-          return;
+        // Abort the current fetch request
+        if (animationAbortController) {
+            animationAbortController.abort();
         }
 
-        // This will handle crossfading from Init_action to the first sign animation internally.
-      
-        await playSmoothAnimation(gltfModels[i], speed);
-      }
+        // Reset the animation state
+        window.state_animation = null;
 
-      currentBatchIndex++;
-      if (nextBatchPromise) {
-        currentBatchPromise = nextBatchPromise;
-      }
+        if (window.action && Init_action) {
+            // Crossfade smoothly back to Init_action instead of abruptly resetting
+            window.action.fadeOut(0.5);
+            Init_action.fadeOut(0.5);
+            Init_action.reset().play();
+        } else if (Init_action) {
+            // If no active animation, simply play Init_action
+            Init_action.fadeOut(0.5).play();
+        }
+
+        console.log("Animation sequence interrupted, transitioned to Init_action.");
+
+        // Set isAnimating to false to allow the new animation to start
+        isAnimating = false;
+
+        // Exit the function; the catch block will handle the pending animation
+        //return;
     }
 
-    if (isAnimating) {
+    const load = new GLTFLoader();
+    animationAbortController = new AbortController(); // Create a new abort controller
 
-      if (window.onFinished) {
+    try {
+        isAnimating = true; // Set animating flag
 
-        window.onFinished();
-  console.log(window.state_animation)
-  
-        console.log("All animations finished.*****");
+        // Notify the running state
+        if (window.onRunning) {
+            window.onRunning();
+        }
+        if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onRunning');
+        }
 
-  
-  
+        // Fetch the animation data
+        console.log("Fetching animation data from API...");
+        const response = await fetch(animationJSONPath, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': '*/*'
+            },
+            body: JSON.stringify({ text, lang }),
+            signal: animationAbortController.signal
+        });
 
-      }
-      if (window.flutter_inappwebview) {
-        window.flutter_inappwebview.callHandler('onFinished');
-      }
+        console.log("Animation data fetched successfully.");
+        const animationData = await response.json();
+        const animations = animationData.data;
 
-      isAnimating = false;
+        // Split animations into batches
+        const batches = [];
+        for (let i = 0; i < animations.length; i += batchSize) {
+            batches.push(animations.slice(i, i + batchSize));
+        }
 
-      // After all animations are done, call firstanimation() to return to the initial pose
-                        window.state_animation = "Finished";
-      Init_action.reset().play();
-      console.log("All animations finished.");
-      
+        let currentBatchIndex = 0;
+
+        function loadBatch(batch) {
+            console.log(`Loading batch ${currentBatchIndex + 1}/${batches.length}:`, batch);
+            return Promise.all(
+                batch.map(animation =>
+                    new Promise((resolve, reject) => {
+                        load.load(
+                            'https://api.tamkin.app/' + animation,
+                            (gltf) => {
+                                console.log(`Loaded animation: ${animation}`);
+                                resolve(gltf);
+                            },
+                            undefined,
+                            (error) => {
+                                console.error(`Error loading animation: ${animation}`, error);
+                                reject(error);
+                            }
+                        );
+                    })
+                )
+            );
+        }
+        console.log("here")
+        // Start loading the first batch
+        let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
+        console.log(isAnimating,"here")
+isAnimating = true
+        while (currentBatchIndex < batches.length && isAnimating) {
+            // Wait for the current batch to load fully
+            console.log(`Awaiting batch ${currentBatchIndex + 1} to load...`);
+            const gltfModels = await currentBatchPromise;
+
+            // Check if a new animation was requested during loading
+            if (!isAnimating) {
+                console.log("Animation sequence interrupted during batch loading.");
+                break;
+            }
+
+            // Preload the next batch if it exists
+            let nextBatchPromise = null;
+            if (currentBatchIndex + 1 < batches.length) {
+                nextBatchPromise = loadBatch(batches[currentBatchIndex + 1]);
+            }
+
+            // Animate the current batch sequentially
+            for (let i = 0; i < gltfModels.length; i++) {
+                // If interrupted, stop immediately
+                if (!isAnimating) {
+                    console.log("Animation sequence interrupted during playback.");
+                    break;
+                }
+
+                console.log(`Playing animation ${i + 1} of batch ${currentBatchIndex + 1}`);
+                await playSmoothAnimation(gltfModels[i], speed);
+            }
+
+            currentBatchIndex++;
+            if (nextBatchPromise) {
+                currentBatchPromise = nextBatchPromise;
+            }
+        }
+
+        if (isAnimating) {
+            console.log("All batches played successfully.");
+            if (window.onFinished) {
+                window.onFinished();
+                console.log("All animations finished.");
+            }
+            if (window.flutter_inappwebview) {
+                window.flutter_inappwebview.callHandler('onFinished');
+            }
+
+            isAnimating = false;
+            window.state_animation = "Finished";
+            Init_action.reset().play();
+            console.log("Returned to Init_action.");
+        }
+
+    } catch (error) {
+        if (error.name === "AbortError") {
+            console.log("Animation fetching aborted.");
+
+            // After aborting, check if there are pending animation parameters
+            if (pendingAnimationParams) {
+                const { text: newText, speed: newSpeed, batchSize: newBatchSize } = pendingAnimationParams;
+                console.log("Starting new animation after aborting previous one.");
+                // Clear the stored parameters to prevent repeated calls
+                pendingAnimationParams = null;
+                // Start the new animation
+                getAdAnimate(newText, newSpeed, newBatchSize);
+            }
+        } else {
+            console.error('Error occurred while fetching or loading animations:', error);
+        }
+        isAnimating = false; // Ensure flag is reset on error
+
+        // Reset to Init_action if necessary
+        if (Init_action) {
+            Init_action.reset().play();
+            console.log("Init_action played after error.");
+        }
     }
-
-  } catch (error) {
-    if (error.name === "AbortError") {
-      console.log("Animation fetching aborted.");
-    } else {
-      console.error('Error occurred while fetching or loading animations:', error);
-    }
-    isAnimating = false; // Ensure flag is reset on error
-  }
 }
+
+
+
+
+// Assuming Init_action is defined and initialized elsewhere
+let Init_action; // Initialize this with your initial animation action
 
 // Play all animations in a gltf smoothly, one after another
 function playSmoothAnimation(gltf, speed) {
-   
   return new Promise((resolve) => {
     currentMixer = window.mixer || new THREE.AnimationMixer(gltf.scene);
     const animationClips = gltf.animations;
     let currentIndex = 0;
-    
+
     function playNextClip() {
       // If all animations for this model have been played, resolve the promise.
-     
       if (currentIndex >= animationClips.length) {
         resolve();
         return;
@@ -1059,27 +1085,23 @@ function playSmoothAnimation(gltf, speed) {
       currentAction.clampWhenFinished = true;
       window.action = currentAction;
       const fadeDuration = 0.3;
- if (window.state_animation != "Running"){
-          window.state_animation = "Running";
-
-
-    }
+      if (window.state_animation !== "Running") {
+        window.state_animation = "Running";
+      }
 
       setTimeout(() => {
-    if (Init_action && !ax) {
-              console.log("Init_action");
+        if (Init_action && !ax) {
+          console.log("Init_action");
           console.log("Stopping Init_action");
-                Init_action.fadeOut(0.3);
+          Init_action.fadeOut(0.3);
 
-  //Init_action.stop()
+          // Init_action.stop()
 
-     ax=true
-    }
-}, 180);
-   
+          ax = true;
+        }
+      }, 180);
+
       if (previousAction) {
-         
-    
         currentAction.play();
         crossfade(previousAction, currentAction, fadeDuration);
       } else {
@@ -1088,7 +1110,6 @@ function playSmoothAnimation(gltf, speed) {
 
       currentMixer.addEventListener('finished', function onFinished(e) {
         if (e.action === currentAction) {
-        
           currentMixer.removeEventListener('finished', onFinished);
 
           // Notify that the current animation finished
@@ -1106,6 +1127,13 @@ function playSmoothAnimation(gltf, speed) {
     playNextClip();
   });
 }
+
+// Ensure you have the crossfade function defined
+function crossfade(fromAction, toAction, duration) {
+  fromAction.crossFadeTo(toAction, duration, false);
+}
+
+
 // Add state to track the expression animation
 window.expressionState = {
   isRunning: false,
