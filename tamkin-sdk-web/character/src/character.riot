@@ -1025,9 +1025,15 @@ isAnimating = true
                 window.flutter_inappwebview.callHandler('onFinished');
             }
 
+                                 Init_action.fadeIn(0.17);
+
+            Init_action.reset().play();
+                                 window.action.fadeOut(0.17);
+
             isAnimating = false;
             window.state_animation = "Finished";
-            Init_action.reset().play();
+
+          
             console.log("Returned to Init_action.");
         }
 
