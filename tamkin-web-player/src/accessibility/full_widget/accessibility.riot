@@ -173,7 +173,9 @@
       )
     );
 
-    import "@lottiefiles/lottie-player";
+    if (!customElements.get("lottie-player")) {
+      import("@lottiefiles/lottie-player");
+    }
     import loader from "/src/player_files/images/h.svg";
     import handload from "/src/player_files/json/handload.json";
     import hearts from "/src/player_files/json/hearts.json";
