@@ -648,6 +648,11 @@
             audio.play();
           }
           $("#loader-get-translation").fadeOut();
+          $("#player-card .talk-content .btns-action").css(
+              "padding",
+              "12px"
+            );
+
           $(".btns-action .menu-link")
             .css({ opacity: 0, transform: "scale(0.8)" })
             .show()
@@ -657,11 +662,15 @@
                 duration: 500,
                 step: function (now, fx) {
                   if (fx.prop === "opacity") {
-                    $(this).css("transform", `scale(${0.8 + 0.2 * now})`);
+                    $(this).css(
+                      "transform",
+                      `scale(${0.8 + 0.2 * now})`
+                    );
                   }
                 },
               }
             );
+           
         }
         window.closePlayer = closePlayer;
         function playerCardActive() {

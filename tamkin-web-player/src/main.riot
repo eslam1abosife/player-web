@@ -293,11 +293,14 @@
         const images = importAllImages(require.context('/src/player_files/accessibility/img', false, /\.(png|jpe?g|svg)$/));
         import fileAudio from "/src/player_files/audio/open_audio.mp3";
         const sound = window.tamkin_src_base + fileAudio;
-        import "@lottiefiles/lottie-player";
+       
+        if (!customElements.get('lottie-player')) {
+            import("@lottiefiles/lottie-player");
+        }
         import Cookies from 'js-cookie'
         import * as riot from "riot";
         import loader from "./player_files/images/h.svg"
-        import checkOnIcon from './player_files/images/check_on.svg';
+        import checkOnIcon from './player_files/images/check_on.svg'
         import SideMenu from './Side-Menu.riot'
         import handload from './player_files/json/handload.json';
         import hearts from './player_files/json/hearts.json';
