@@ -2,7 +2,6 @@
   "name": "tamkin-sdk-web",
   "version": "1.0.0",
   "main": "index.js",
-
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "webpack serve --mode development --hot --port 3000",
@@ -36,8 +35,10 @@
     "@riotjs/hot-reload": "^9.0.1",
     "@riotjs/lazy": "^9.0.0",
     "@riotjs/route": "^9.1.2",
+    "@zip.js/zip.js": "^2.7.54",
     "jquery": "^3.7.1",
     "jquery-ui": "^1.13.2",
+    "jszip": "^3.10.1",
     "riot": "^9.1.1",
     "three": "^0.160.0"
   }

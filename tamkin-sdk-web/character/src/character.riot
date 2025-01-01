@@ -21,6 +21,8 @@ todo
     // jQuery is now available in all project see webpack.config.js:126
     import $ from 'jquery';
     import * as THREE from 'three';
+import * as zip from '@zip.js/zip.js';
+
 import * as riot from "riot";
 
     let play;
@@ -35,7 +37,6 @@ import * as riot from "riot";
     window.tmk_trans_background_50 = ("Background 50%");
     window.tmk_trans_transparent = ("Transparent");
 
-    import rigNewOutfit from './files3D/newC/rig_new_outfit.fbx';
     //import fares_rigging from "./player_files/files3D/fares_rigg_optmized_001.fbx";
     // import fares_rigging from "./player_files/files3D/anim_clothes_off 01.fbx";
     // import fares_rigging from "./player_files/files3D/fares_01.fbx";
@@ -954,27 +955,115 @@ async function getAdAnimate(text, speed, batchSize = 5) {
 
         let currentBatchIndex = 0;
 
-        function loadBatch(batch) {
-            console.log(`Loading batch ${currentBatchIndex + 1}/${batches.length}:`, batch);
-            return Promise.all(
-                batch.map(animation =>
-                    new Promise((resolve, reject) => {
-                        load.load(
-                            'https://api.tamkin.app/' + animation,
-                            (gltf) => {
-                                console.log(`Loaded animation: ${animation}`);
-                                resolve(gltf);
-                            },
-                            undefined,
-                            (error) => {
-                                console.error(`Error loading animation: ${animation}`, error);
-                                reject(error);
+   function loadBatch(batch, login, password) {
+    console.log(`Loading batch ${currentBatchIndex + 1}/${batches.length}:`, batch);
+    
+    // Generate the decryption key from login and password
+    const decryptionKey = "foo123";
+    
+    return Promise.all(
+        batch.map(zipFilename => {
+            // Replace '_animation/files' with '_animation/fileszip' in the zipFilename
+            const updatedZipFilename = zipFilename.replace('_animation/files', '_animation/fileszip');
+            const zipUrl = `https://api.tamkin.app/${updatedZipFilename}`;
+            console.log(`Fetching ZIP from: ${zipUrl}`);
+
+            return fetch(zipUrl)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Failed to fetch ${zipFilename}: ${response.statusText}`);
+                    }
+                    return response.blob(); // Fetch as Blob
+                })
+                .then(blob => {
+                    return new Promise((resolve, reject) => {
+                        // Create a ZipReader with the Blob
+                        const zipReader = new zip.ZipReader(new zip.BlobReader(blob));
+
+                        // Get all entries (files) in the ZIP
+                        zipReader.getEntries().then(entries => {
+                            if (entries.length === 0) {
+                                zipReader.close().then(() => {
+                                    reject(new Error('No entries found in the ZIP file.'));
+                                });
+                                return;
                             }
-                        );
-                    })
-                )
-            );
-        }
+
+                            // Filter out directories and select .glb/.gltf files
+                            const gltfEntries = entries.filter(entry => {
+                                return !entry.directory && (entry.filename.endsWith('.gltf') || entry.filename.endsWith('.glb'));
+                            });
+
+                            if (gltfEntries.length === 0) {
+                                zipReader.close().then(() => {
+                                    reject(new Error('No .glb or .gltf files found in the ZIP.'));
+                                });
+                                return;
+                            }
+
+                            // Load all GLTF files
+                            const loadPromises = gltfEntries.map(entry => {
+                                return entry.getData(new zip.BlobWriter(), {
+                                    password: decryptionKey // Provide the decryption key here
+                                }).then(decryptedBlob => {
+                                    return new Promise((resolve, reject) => {
+                                        const url = URL.createObjectURL(decryptedBlob);
+                                        load.load(
+                                            url,
+                                            gltf => {
+                                                console.log(`Loaded animation: ${entry.filename}`);
+                                                // Add the loaded GLTF model to the scene
+                                                scene.add(gltf.scene);
+                                                resolve(gltf);
+                                                URL.revokeObjectURL(url); // Clean up
+                                            },
+                                            undefined,
+                                            error => {
+                                                console.error(`Error loading animation ${entry.filename}:`, error);
+                                                reject(error);
+                                                URL.revokeObjectURL(url); // Clean up
+                                            }
+                                        );
+                                    });
+                                }).catch(err => {
+                                    console.error(`Failed to extract ${entry.filename}:`, err);
+                                    throw err;
+                                });
+                            });
+
+                            // Wait for all GLTF files to load
+                            Promise.all(loadPromises)
+                                .then(gltfResults => {
+                                    resolve(gltfResults);
+                                    zipReader.close(); // Close the ZIP reader
+                                })
+                                .catch(error => {
+                                    zipReader.close().then(() => {
+                                        reject(error);
+                                    });
+                                });
+                        }).catch(err => {
+                            zipReader.close().then(() => {
+                                reject(err);
+                            });
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error(`Error processing ${zipFilename}:`, error);
+                    throw error; // Propagate the error to Promise.all
+                });
+        })
+    )
+    .then(results => {
+        // Flatten the array if each batch returns an array of animations
+        return results.flat();
+    })
+    .catch(error => {
+        console.error('Error loading batch:', error);
+        throw error; // Propagate the error if needed
+    });
+}
         console.log("here")
         // Start loading the first batch
         let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
@@ -1024,7 +1113,7 @@ isAnimating = true
             if (window.flutter_inappwebview) {
                 window.flutter_inappwebview.callHandler('onFinished');
             }
-            
+
 
             Init_action.fadeIn(0.17);
 
