@@ -598,7 +598,7 @@
           $("#init_icon").css("display", "block");
           $("#play_icon").css("display", "none");
           $("#pause_icon").css("display", "none");
-          // changePlayIcon(false);
+
           restoreJQHandlers();
           var initialKB = $(".ui-keyboard").data("keyboard");
           if (initialKB != undefined) {
@@ -648,10 +648,7 @@
             audio.play();
           }
           $("#loader-get-translation").fadeOut();
-          $("#player-card .talk-content .btns-action").css(
-              "padding",
-              "12px"
-            );
+          $("#player-card .talk-content .btns-action").css("padding", "12px");
 
           $(".btns-action .menu-link")
             .css({ opacity: 0, transform: "scale(0.8)" })
@@ -662,15 +659,11 @@
                 duration: 500,
                 step: function (now, fx) {
                   if (fx.prop === "opacity") {
-                    $(this).css(
-                      "transform",
-                      `scale(${0.8 + 0.2 * now})`
-                    );
+                    $(this).css("transform", `scale(${0.8 + 0.2 * now})`);
                   }
                 },
               }
             );
-           
         }
         window.closePlayer = closePlayer;
         function playerCardActive() {
@@ -679,7 +672,6 @@
         let state_animationValue;
         function handleTextClick(e) {
           e.stopPropagation();
-          // e.stopImmediatePropagation();
           var $el = $(e.target);
           if (outsidePlayer($el) && playerCardActive()) {
             closeOpenCards();
@@ -693,13 +685,19 @@
               // var userTriggered = true;
               if (userTriggered) {
                 window.clickedText = $el.text();
+
                 $(".btns-action .menu-link").hide();
                 $("#player-card .talk-content .btns-action").css(
                   "padding",
                   "25px"
                 );
                 // show loader while sending ajax to get translation animation
+
                 $("#loader-get-translation").show();
+                $(".btns-action .menu-link")
+                  .stop(true, true)
+                  .css({ opacity: 0, transform: "scale(0.8)" })
+                  .hide();
 
                 if ($el.is("a, button") || $el.closest("a, button").length) {
                   var $elPosition = $el;
@@ -726,6 +724,10 @@
                     if (state_animationValue === "Running") {
                       changePlayIcon(false);
                       $("#loader-get-translation").fadeOut();
+                      $(".btns-action .menu-link")
+                        .stop(true, true)
+                        .css({ opacity: 0, transform: "scale(0.8)" })
+                        .hide();
                       $("#player-card .talk-content .btns-action").css(
                         "padding",
                         "12px"
@@ -772,24 +774,25 @@
                         .stop(true, true) // Stop any ongoing animations and clear the queue
                         .css({ opacity: 0, transform: "scale(0.8)" }) // Reset to initial values
                         .hide();
-
-                      $(".btns-action .menu-link")
-                        .css({ opacity: 0, transform: "scale(0.8)" })
-                        .show()
-                        .animate(
-                          { opacity: 1 },
-                          {
-                            duration: 500,
-                            step: function (now, fx) {
-                              if (fx.prop === "opacity") {
-                                $(this).css(
-                                  "transform",
-                                  `scale(${0.8 + 0.2 * now})`
-                                );
-                              }
-                            },
-                          }
-                        );
+                      if (!$("#loader-get-translation").is(":visible")) {
+                        $(".btns-action .menu-link")
+                          .css({ opacity: 0, transform: "scale(0.8)" })
+                          .show()
+                          .animate(
+                            { opacity: 1 },
+                            {
+                              duration: 500,
+                              step: function (now, fx) {
+                                if (fx.prop === "opacity") {
+                                  $(this).css(
+                                    "transform",
+                                    `scale(${0.8 + 0.2 * now})`
+                                  );
+                                }
+                              },
+                            }
+                          );
+                      }
                     }
                   },
                 });

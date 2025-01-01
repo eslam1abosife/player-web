@@ -393,8 +393,6 @@
                     this.getAccData(),
                 ]);
 
-                // await this.getAccData()
-                // await this.getPlayerSettings()
                 this.update()
 
                 window.tmk_trans_slow = ("Slow");
@@ -1377,15 +1375,16 @@
                     : null;
             },
 
-            applyFilters() {
+            applyFilters() {                
                 const hex = document.getElementById('tamkinPlayerApp').style.getPropertyValue('--tp-player-primary');
                 const rgb = this.hexToRgb(hex);
+                
                 let fin;
                 if (rgb && rgb.length === 3) {
                     const color = new Color(rgb[0], rgb[1], rgb[2]);
                     const solver = new Solver(color);
                     const result = solver.solve();
-
+                    
                     fin = result.filter;
                 }
                 return fin;
