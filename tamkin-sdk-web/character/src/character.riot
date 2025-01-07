@@ -1756,10 +1756,7 @@ function loadFromBlob(blobUrl, name, callback) {
 
         function loadedByName(name) {
 
-          if (window.loaded[name] && window.loaded[name] == true) {
-            return true;
-          }
-          return false;
+          return window.activeChar== name;
 
         }
 function hideLoaders(){
