@@ -662,7 +662,6 @@ function deleteCharacter(characterName) {
 
           window.character.traverse(function (node) {
             if (node.name.includes("clothes")) {
-              console.log(node.name);
               if (!node.name.includes("fares_clothes_orignal") && !node.name.includes("fares_clothes_original")
                 && !node.name.includes("sara_clothes_origna") && !node.name.includes("saaied_clothes_original")
                 // node.name !== "clothes_shirt_purple"fares_clothes_original_glasses_0016
@@ -1804,6 +1803,7 @@ function hideLoaders(){
         window.replay = replay;
         window.default_outfit = default_outfit;
         window.without_outfit = without_outfit;
+        window.getClothesNames = getClothesNames;
 
         
       },
