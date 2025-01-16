@@ -31,7 +31,7 @@ import * as riot from "riot";
     let speedCaracter = 1;
     let controls;
 
-
+    window.speed = 1;
     window.state_animation = "idle";
     window.tmk_trans_background_100 = ("Background 100%");
     window.tmk_trans_background_50 = ("Background 50%");
@@ -722,7 +722,12 @@ function deleteCharacter(characterName) {
 
 
         function changeSpeed(speed) {
-          if (window.action) { window.action.timeScale = speed; }
+          console.log( window.action)
+                    console.log(  window.action.timeScale)
+          if( window.action){
+                     window.action.timeScale = speed; 
+
+          }
 
 
         }
@@ -1175,7 +1180,7 @@ function playSmoothAnimation(gltf, speed) {
       const clip = animationClips[currentIndex];
       const currentAction = currentMixer.clipAction(clip);
 
-      currentAction.timeScale = speed;
+      currentAction.timeScale = window.speed;
       currentAction.loop = THREE.LoopOnce;
       currentAction.clampWhenFinished = true;
       window.action = currentAction;
