@@ -1198,6 +1198,9 @@ function playSmoothAnimation(gltf, speed) {
       const fadeDuration = 0.3;
       if (window.state_animation !== "Running") {
         window.state_animation = "Running";
+        if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onAnimFinished');
+        }
       }
 
       setTimeout(() => {
@@ -1224,9 +1227,7 @@ function playSmoothAnimation(gltf, speed) {
           currentMixer.removeEventListener('finished', onFinished);
 
           // Notify that the current animation finished
-          if (window.flutter_inappwebview) {
-            window.flutter_inappwebview.callHandler('onAnimFinished');
-          }
+          
           currentAction.fadeOut(0.3);
           previousAction = currentAction;
           currentIndex++;
