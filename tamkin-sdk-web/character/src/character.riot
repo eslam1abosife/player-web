@@ -950,7 +950,18 @@ async function getAdAnimate(text, speed, batchSize = 5) {
         console.log("Animation data fetched successfully.");
         const animationData = await response.json();
         const animations = animationData.data;
+        if (animations.length === 0) {
+            if (window.flutter_inappwebview) {
+                window.flutter_inappwebview.callHandler('onFinished');
+            }
 
+
+         
+
+            isAnimating = false;
+            window.state_animation = "Finished";
+          return;
+        }
         // Split animations into batches
         const batches = [];
         for (let i = 0; i < animations.length; i += batchSize) {
