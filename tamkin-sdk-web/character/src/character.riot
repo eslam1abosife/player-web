@@ -173,7 +173,22 @@ var delta;
 
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
-        var  princ_Char = $this.state.character ;
+        const url = new URL(window.location.href);
+
+// If you have a specific URL as a string
+// const url = new URL('https://example.com?character=Fares');
+
+// Use URLSearchParams to access query parameters
+const params = new URLSearchParams(url.search);
+
+// Get the value of the "character" parameter
+var  princ_Char;
+if (params.has('character')) {
+princ_Char = params.get('character');
+;
+}       else{
+princ_Char = $this.state.character ;
+} 
     //      if (componentElement)
     //  {
     //  princ_Char = componentElement.getAttribute('princ_Char');
@@ -951,6 +966,7 @@ async function getAdAnimate(text, speed, batchSize = 5) {
         const animationData = await response.json();
         const animations = animationData.data;
         if (animations.length === 0) {
+          console.log("No animations found.");
             if (window.flutter_inappwebview) {
                 window.flutter_inappwebview.callHandler('onFinished');
             }
