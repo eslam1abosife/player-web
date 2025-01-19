@@ -903,6 +903,7 @@ let pendingAnimationParams = null; // Variable to store pending animation parame
 async function getAdAnimate(text, speed, batchSize = 5) {
     console.log("getAdAnimate called with text:", text, "speed:", speed);
     ax = false;
+    window.speed = speed;
 
     // If already animating, interrupt the current animation sequence
     if (isAnimating) {
