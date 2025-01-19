@@ -968,7 +968,7 @@ async function getAdAnimate(text, speed, batchSize = 5) {
         if (animations.length === 0) {
           console.log("No animations found.");
             if (window.flutter_inappwebview) {
-                window.flutter_inappwebview.callHandler('onFinished');
+                window.flutter_inappwebview.callHandler('onAnimFinished');
             }
 
 
