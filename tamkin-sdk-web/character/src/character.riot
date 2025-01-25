@@ -900,7 +900,11 @@ let ax = false; // Initialize ax to false
 
 let pendingAnimationParams = null; // Variable to store pending animation parameters
 
-async function getAdAnimate(text, speed, batchSize = 5) {
+async function fnAnimateText(text, lang , speed) {
+  changeLanguage(lang);
+  return getAdAnimate(text, speed ?? 1,  5);
+}
+async function getAdAnimate(text, speed=1, batchSize = 5) {
     console.log("getAdAnimate called with text:", text, "speed:", speed);
     ax = false;
     window.speed = speed;
@@ -1836,6 +1840,7 @@ function hideLoaders(){
         window.firstanimationStop = firstanimationStop;
         window.changeBackgroundImage = changeBackgroundImage;
         window.getAdAnimate = getAdAnimate;
+        window.fnAnimateText = fnAnimateText;
         window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
         window.changeCharacter = changeCharacter;
         window.replay = replay;
