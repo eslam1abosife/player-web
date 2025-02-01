@@ -1536,8 +1536,8 @@ function playSmoothAnimation(gltf, speed) {
         }
       });
     }
-
-    playNextClip();
+    try{ playNextClip();} catch(e){console.log(e)}
+   
   });
 }
 
