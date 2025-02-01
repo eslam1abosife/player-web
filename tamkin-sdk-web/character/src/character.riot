@@ -1004,7 +1004,10 @@ async function getAdAnimate(text, speed=1, batchSize = 5) {
     return Promise.all(
         batch.map(zipFilename => {
             // Replace '_animation/files' with '_animation/fileszip' in the zipFilename
-            const updatedZipFilename = zipFilename.replace('_animation/files', '_animation/fileszip');
+            var updatedZipFilename = zipFilename.replace('_animation/files', '_animation/fileszip'); 
+             updatedZipFilename = updatedZipFilename.replace('_animation/private/files', '_animation/private/fileszip');
+           
+
             const zipUrl = `https://api.tamkin.app/${updatedZipFilename}`;
             console.log(`Fetching ZIP from: ${zipUrl}`);
 
