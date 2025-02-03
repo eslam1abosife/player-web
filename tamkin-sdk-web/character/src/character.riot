@@ -462,7 +462,12 @@ princ_Char = $this.state.character ;
                 }  
             }
             else{
-                if(width<400)
+                if(width>=height)
+                {
+                    window.character.scale.set(0.00007 * width, 0.0180, 0.007); 
+                    //window.character.position.y = -1.5
+                }
+                else if(width<400)
                 {
                     window.character.scale.set(0.00007 * width, 0.020, 0.007); 
                     window.character.position.y = -1.5
