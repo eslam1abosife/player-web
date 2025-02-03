@@ -216,8 +216,11 @@ princ_Char = $this.state.character ;
         height = parseInt(height);
 
          
-        height = width * 1.3;// keep it . do't change 
-        
+         if( height > width * 1.3)
+            height = width * 1.3; // keep it . do't change 
+        else
+          width  = height * 0.7;
+
         $($this.root).width(width);
         $($this.root).height(height);
 
