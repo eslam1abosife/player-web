@@ -137,7 +137,11 @@ var delta;
       },
 
       onMounted(props, state) {
-        alert(3)
+        setTimeout(() =>{
+alert(4)
+
+        },100);
+
         var $this = this;
         if(state.isInit)
         {return false}
@@ -220,7 +224,7 @@ princ_Char = $this.state.character ;
          if( height > width * 1.3)
             height = width * 1.3; // keep it . do't change 
           else
-            width  = height * 0.4;
+            width  = height * 0.6;
 
         $($this.root).width(width);
         $($this.root).height(height);
@@ -462,12 +466,7 @@ princ_Char = $this.state.character ;
                 }  
             }
             else{
-                if(width>=height)
-                {
-                    window.character.scale.set(0.00007 * width, 0.0180, 0.007); 
-                    //window.character.position.y = -1.5
-                }
-                else if(width<400)
+                if(width<400)
                 {
                     window.character.scale.set(0.00007 * width, 0.020, 0.007); 
                     window.character.position.y = -1.5
