@@ -137,10 +137,7 @@ var delta;
       },
 
       onMounted(props, state) {
-        setTimeout(() =>{
-alert(4)
-
-        },100);
+         console.log("hi bakry 9");
 
         var $this = this;
         if(state.isInit)
@@ -216,15 +213,29 @@ princ_Char = $this.state.character ;
 
         }
 
-
+ 
         width = parseInt(width);
         height = parseInt(height);
 
-         
-         if( height > width * 1.3)
-            height = width * 1.3; // keep it . do't change 
-          else
-            width  = height * 0.6;
+         // keep it . do't change 
+         if( height > width * 1.3){
+
+            height = width * 1.3; 
+            width  = height * 0.7; 
+         }
+          else if( width > height *  0.7){
+
+            width  = height * 0.7;
+            height = width * 1.3; 
+
+          }
+
+          
+        width = parseInt(width);
+        height = parseInt(height);
+
+          // else
+          //   width  = height * 0.7;
 
         $($this.root).width(width);
         $($this.root).height(height);
@@ -425,12 +436,13 @@ princ_Char = $this.state.character ;
              width = newWidth;
              height = newHeight;
 
-            if( height > width * 1.3)
-              height = width * 1.3; // keep it . do't change 
-            else
-              width  = height * 0.6;
-
-             //height = newWidth * 1.3; 
+           // keep it . do't change 
+         if( height > width * 1.3)
+            height = width * 1.3; 
+          else if( width > height *  0.7)
+            width  = height * 0.7;
+          // else
+          //   width  = height * 0.7;
 
  
             renderer.setSize(newWidth, newHeight);
@@ -442,13 +454,13 @@ princ_Char = $this.state.character ;
           camera.updateProjectionMatrix();
 
           window.character.position.x = -0.05
-          window.character.position.y = -1.4
+          window.character.position.y = -1.3
 
           console.log(width,height)
 
 
           if (position == 1) { 
-            if (window.ActiveChar== "Sara"){
+            if (window.ActiveChar== "Sara" && false){
                 if(width<400)
                 {
                     window.character.scale.set(0.00009 * width, 0.020, 0.007); 
@@ -465,16 +477,19 @@ princ_Char = $this.state.character ;
                     window.character.position.y = -1.2;
                 }  
             }
-            else{
+            else{  
                 if(width<400)
                 {
-                    window.character.scale.set(0.00007 * width, 0.020, 0.007); 
-                    window.character.position.y = -1.5
+                    window.character.scale.set(0.000068 * width, 0.02, 0.007);  
+                   // window.character.position.y = -1.5
                 } 
-                else if (width>=400 && width<800){
-                    window.character.scale.set(0.000035 * width, 0.02, 0.007);  
+                // else if (width/height > 0.7){ 
+                //     window.character.scale.set(0.000018 * width, 0.019, 0.007);  
+                // }
+                else if ( width<800){
+                    window.character.scale.set(0.000038 * width, 0.02, 0.007);  
                 }
-                else if (width>=800 && width<1200){
+                else if (width<1200){
                     window.character.scale.set(0.000018 * width, 0.020, 0.007);  
                 }
                 else{
