@@ -336,6 +336,8 @@ riot.mount("tamkin-sdk-web-character");
         
         function changeBackgroundColor(color) {
            scene.background = null;
+           
+            $($this.root).removec('background-image','');
 
             if (color) 
               $($this.root).css({
