@@ -1,24 +1,10 @@
 <character>
-  <!--  
-todo  
-1- mobile character full screen
-2- loader
--->
-  <!-- layout -->
-
-  <div id="buttons">
-    <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
-           direction="1" mode="normal" loop autoplay>
-       </lottie-player> -->
+ 
 
     <div class="man-container">
-      <div class="tamkin-three-container"></div>
-      <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
+      <div class="tamkin-three-container"></div> 
     </div>
-  </div>
-<style>
-
-</style>
+ 
   <script>
     // jQuery is now available in all project see webpack.config.js:126
     import $ from 'jquery';
@@ -60,21 +46,12 @@ import * as riot from "riot";
     import pose_animation_Fares from "./player_files/files3D/new_b4_after.glb";
    
 var delta;
-    
-  //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
-
-    
-    // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
-
-
+     
     const componentElementVers = document.querySelector('tamkin-player-sdk');
     let version;
     if (componentElementVers) {
       version = componentElementVers.getAttribute('with-player');
-    }
-    //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
-
-
+    } 
 
     import Stats from 'three/addons/libs/stats.module.js';
 
@@ -97,18 +74,7 @@ var delta;
     }
 
 
-
-    /* let with_player;
-     if (componentElement)
-     {
-     with_player = componentElement.getAttribute('with_player');
-     }
-     else{
-           with_player = 'false';
-           //charWidth =500;
-           //charHeight =500;
-     }*/
-
+ 
 
 
     export default {
@@ -136,16 +102,13 @@ var delta;
         return url;
       },
 
-      onMounted(props, state) {
-         console.log("hi bakry 11");
-
+      onMounted(props, state) { 
+         console.log("hi bakry 16")
         var $this = this;
         if(state.isInit)
         {return false}
         state.isInit = true;
-        componentElement = $this.root;
-        // console.log(componentElement.style.width, "rrrrrrr")
-        // console.log("aaaaaa", componentElement)
+        componentElement = $this.root; 
        
        $this.state.position = parseInt(props.position ??  '1' );
        $this.state.character = props.character ?? state.character;
@@ -178,11 +141,7 @@ var delta;
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
         const url = new URL(window.location.href);
-
-// If you have a specific URL as a string
-// const url = new URL('https://example.com?character=Fares');
-
-// Use URLSearchParams to access query parameters
+ 
 const params = new URLSearchParams(url.search);
 
 // Get the value of the "character" parameter
@@ -192,14 +151,7 @@ princ_Char = params.get('character');
 ;
 }       else{
 princ_Char = $this.state.character ;
-} 
-    //      if (componentElement)
-    //  {
-    //  princ_Char = componentElement.getAttribute('princ_Char');
-    //  }
-     
-    //     princ_Char = princ_Char ? princ_Char : "Fares";
-        
+}  
         if(!width || width == 0 ){
 
           width = $($this.root).parent().width() ;
@@ -216,123 +168,12 @@ princ_Char = $this.state.character ;
  
         width = parseInt(width);
         height = parseInt(height);
-
-         // keep it . do't change 
-        //  if( height > width * 1.3){ 
-        //     height = width * 1.3; 
-        //     width  = height * 0.7; 
-        //  }
-        //   else if( width > height *  0.7){ 
-        //     width  = height * 0.7;
-        //     height = width * 1.3;  
-        //   }
-
-          
-        // width = parseInt(width);
-        // height = parseInt(height);
-
-          // else
-          //   width  = height * 0.7;
-
-        // $($this.root).width(width);
-        // $($this.root).height(height);
-
-        // console.log(width,"width")
-        // console.log(height,"height")
+ 
 
         function changeLanguage(_lang) {
                   lang = _lang;
                   console.log(lang)
-                }
-       /* function changeCharacter(character) {
-          if(window.reeantrant == true){
-            return;
-          }
-          window.reeantrant = true;
-          let ActiveChar = window.ActiveChar;
-          // if (character == "Fares" || character =="Sara")
-          // {
-          //   ActiveChar = 'Qasim'
-          // }
-          // else if (character == "Qasim" || character =="Sara"){
-          //   ActiveChar = 'Fares'
-
-          // }
-          // else if (character == "Qasim" || character == "Fares" ){
-          //   ActiveChar = 'Sara'
-
-          // }
-
-          console.log(ActiveChar);
-          const retrievedACharacter = scene.getObjectByName(ActiveChar);
-          console.log(retrievedACharacter, "aaaaa")
-         // removeCarater(retrievedACharacter);
-          const retrievedCharacter = scene.getObjectByName(character);
-
-          if (!retrievedCharacter) {
-            if (character == "Qasim") {
-
-              loadCharacter(qassem_rigging, "Qasim", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Qasim";
-
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");   
-              default_outfit();
-           });
-
-
-            }
-            else if (character == "Fares") {
-              loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Fares";
-    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-            else if (character == "Sara") {
-              loadCharacter(sarra_rigging, "Sara", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Sara";
-                    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-          else if (character == "Saeed") {
-              loadCharacter(saaied_rigging, "Saeed", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Saeed";
-                    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-
-
-
-
-          }
-          else {
-            window.reeantrant = true;
-            retrievedCharacter.visible = true
-            window.ActiveChar = character;
-            console.log(window.mix[character]);
-            window.mixer = window.mix[character]
-
-            firstanimation(window.mixer)
-
-
-            console.log(window.mixer);
-          }
-
-          default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-          window.reeantrant=false;
-        }*/
+                } 
     async function changeCharacter(character) {
     // Prevent concurrent executions
 
@@ -453,8 +294,8 @@ princ_Char = $this.state.character ;
             height = parseInt(height);
 
 
-          $($this.root).width(width);
-          $($this.root).height(height);
+          // $($this.root).width(width);
+          // $($this.root).height(height);
 
  
             renderer.setSize(width, height);
@@ -469,166 +310,54 @@ princ_Char = $this.state.character ;
           window.character.position.y = -1.05
 
           console.log(width,height)
-
-          //var baseScalVal = width > height
-          if (position == 1) { 
-            if(width<400)
-                {
-                    window.character.scale.set(0.03, 0.020, 0.007);  
-                   // window.character.position.y = -1.5
-                } 
-                // else if (width/height > 0.7){ 
-                //     window.character.scale.set(0.000018 * width, 0.019, 0.007);  
-                // }
-                else if ( width<800){
-                    window.character.scale.set(0.02, 0.018, 0.007);  
-                    window.character.position.y = -0.9
-                }
-                else if (width<1000){
-                    window.character.scale.set(0.03, 0.018, 0.007);  
-                }
-                else if (width<1200){
-                    window.character.scale.set(0.03, 0.020, 0.007);  
-                }
-                else{
-                    window.character.scale.set(0.03, 0.019, 0.007);
-                    window.character.position.y = -1.2;
-                } 
+ 
+          if (position == 1) {  // translate
+              window.character.position.y = -0.95;
+              window.character.scale.set(0.03, 0.018, 0.007);  
           } 
-          if (position == 2) { 
-             window.character.position.y = 0.3;
-                if(width<400)
-                {
-                    window.character.scale.set(0.000075 * width, 0.010, 0.007);  
-                } 
-                else if (width>=400 && width<800){
-                    window.character.scale.set(0.000025 * width, 0.0096, 0.007); 
-                }
-                else if (width>=800 && width<1200){
-                    window.character.scale.set(0.000012 * width, 0.0096, 0.007); 
-                }
-                else{
-                    window.character.scale.set(0.000008 * width, 0.0096, 0.007);  
-                }  
-          }
-          
-          else if (position == 3) { 
-              window.character.position.y = 0.3;
-              if(width<400)
-              {
-                  window.character.scale.set(0.00007 * width, 0.015, 0.007);  
-              } 
-              else if (width>=400 && width<800){
-                  window.character.scale.set(0.000035 * width, 0.015, 0.007);   
-              }
-              else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000018 * width, 0.015, 0.007);   
-              }
-              else{
-                  window.character.scale.set(0.000012 * width, 0.015, 0.007);  
-              }  
+          if (position == 2) {    // full  
+                window.character.position.y = 0.58;
+                window.character.scale.set(0.0195, 0.00950, 0.007);  
           } 
-
-/*
-
-          else if (position == 2) {
-            
-             var bbox ;
-           if(first==0){
-              bbox = new THREE.Box3().setFromObject(window.character);
-
-                size = new THREE.Vector3();
-              bbox.getSize(size);
-              first++;
-           }
-            // Calculate a suitable distance of the camera from the character
-            // This is a bit arbitrary and depends on your scene scale and FOV
-            var distance = size.y * 2.5;
-
-            // Adjust camera position. The Y position is set to half the character's height
-            // to aim at the middle of the character. Adjust Z to move the camera back
-            // a distance calculated above. X is set to 0 assuming the character is centered.
-            camera.position.set(0, size.y / 1.5, distance);
-
-            // Adjust the camera's near and far planes to avoid clipping
-            camera.near = distance * 0.1;
-            camera.far = distance * 10;
-            window.cha.scale.set(width * 0.00013, 0.04, 0.007);
-          
-            camera.updateProjectionMatrix();
-                                          //window.cha.scale.set(0.0119, 0.0119, 0.0119);
-              window.character.position.set(-(width * 0.0025), -1, 0);
-            // If using OrbitControls or similar, you might want to update the target
-           
-            if (controls) {
-              controls.target.set(0, size.y / 3.8, 0);
-              controls.update();
-            }
-
-
-
-
-          }
-
-          */
+          else if (position == 3) { // under
+              window.character.position.y =  0.73; 
+              window.character.scale.set(0.03, 0.0155, 0.007);  
+          } 
+ 
 
 
         }
 
         function mountAll() {
           
-riot.mount("tamkin-sdk-web-character");
-//riot.mount("*");
+riot.mount("tamkin-sdk-web-character"); 
 
         }
-  console.log("version 0.1.1")
+        
         function changeBackgroundColor(color) {
-          if (color == "") {
-            scene.background = null;
+           scene.background = null;
 
-          }
-          else {
-
-            scene.background = new THREE.Color(color); // Replace 0x000000 with your desired color code
-          }
+            if (color) 
+              $($this.root).css({
+                'background-color':color
+              });
 
         }
 
 
         function changeBackgroundImage(urlImage) {
-          if (urlImage == "") {
             scene.background = null;
+           
+            if (urlImage )
+              $($this.root).css('background-image','url('+urlImage+')');
 
-          }
-          else {
-            const loader = new THREE.TextureLoader();
-            loader.load(urlImage, function (texture) {
-              scene.background = texture;
-            });
-          }
+            //$this.root.style.backgroundImage = urlImage;
+            //  $($this.root).css({
+            //     'background-image:':'url('+urlImage+')'
+            //   });
         }
        function removeCarater(retrievedCharacter) {
-  /*if (retrievedCharacter) {
-    console.log(retrievedCharacter, 'Removing character from scene');
-
-    // Stop all actions for the character's mixer
-    const mixer = window.mix[retrievedCharacter];
-    if (mixer) {
-      mixer.stopAllAction();
-      console.log('Stopped all actions for mixer:', retrievedCharacter.name);
-    }
-
-  
-    // Make the character invisible
-    retrievedCharacter.visible = false;
-
-    // Reset global mixer reference if this was the active character
-    if (window.ActiveChar === retrievedCharacter) {
-      window.mixer = null;
-      console.log('Reset global mixer reference for:', retrievedCharacter.name);
-    }
-  }*/
-      // deleteCharacter(retrievedCharacter);
+    
 
 }
 function deleteCharacter(characterName) {
