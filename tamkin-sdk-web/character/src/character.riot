@@ -1,22 +1,10 @@
 <character>
-  <!--  
-todo  
-1- mobile character full screen
-2- loader
--->
-  <!-- layout -->
-
-  <div id="buttons">
-    <!-- <lottie-player id="loader" src={createBlob(state.handload)}  background="transparent" speed="1"
-           direction="1" mode="normal" loop autoplay>
-       </lottie-player> -->
+ 
 
     <div class="man-container">
-      <div class="tamkin-three-container"></div>
-      <!-- <img src={loadFile('/assets/tamkin_website/img/MAN10.png')} class="img-man"> -->
+      <div class="tamkin-three-container"></div> 
     </div>
-  </div>
-
+ 
   <script>
     // jQuery is now available in all project see webpack.config.js:126
     import $ from 'jquery';
@@ -31,7 +19,7 @@ import * as riot from "riot";
     let speedCaracter = 1;
     let controls;
 
-
+    window.speed = 1;
     window.state_animation = "idle";
     window.tmk_trans_background_100 = ("Background 100%");
     window.tmk_trans_background_50 = ("Background 50%");
@@ -58,21 +46,12 @@ import * as riot from "riot";
     import pose_animation_Fares from "./player_files/files3D/new_b4_after.glb";
    
 var delta;
-    
-  //  import pose_animation from "./player_files/files3D/b4_after_animation_fbx.fbx";
-
-    
-    // import pose_animation from "./player_files/files3D/before_after_anim01.fbx";
-
-
+     
     const componentElementVers = document.querySelector('tamkin-player-sdk');
     let version;
     if (componentElementVers) {
       version = componentElementVers.getAttribute('with-player');
-    }
-    //import fares_rigging from "./player_files/files3D/tanslation_pose_body_glb.glb";
-
-
+    } 
 
     import Stats from 'three/addons/libs/stats.module.js';
 
@@ -95,18 +74,7 @@ var delta;
     }
 
 
-
-    /* let with_player;
-     if (componentElement)
-     {
-     with_player = componentElement.getAttribute('with_player');
-     }
-     else{
-           with_player = 'false';
-           //charWidth =500;
-           //charHeight =500;
-     }*/
-
+ 
 
 
     export default {
@@ -134,14 +102,13 @@ var delta;
         return url;
       },
 
-      onMounted(props, state) {
+      onMounted(props, state) { 
+         console.log("hi bakry 16")
         var $this = this;
         if(state.isInit)
         {return false}
         state.isInit = true;
-        componentElement = $this.root;
-        // console.log(componentElement.style.width, "rrrrrrr")
-        // console.log("aaaaaa", componentElement)
+        componentElement = $this.root; 
        
        $this.state.position = parseInt(props.position ??  '1' );
        $this.state.character = props.character ?? state.character;
@@ -173,14 +140,18 @@ var delta;
 
         var width = props.charwidth??    0  ;
         var height = props.charheight?? 0;
-        var  princ_Char = $this.state.character ;
-    //      if (componentElement)
-    //  {
-    //  princ_Char = componentElement.getAttribute('princ_Char');
-    //  }
-     
-    //     princ_Char = princ_Char ? princ_Char : "Fares";
-        height = width * 1.3;
+        const url = new URL(window.location.href);
+ 
+const params = new URLSearchParams(url.search);
+
+// Get the value of the "character" parameter
+var  princ_Char;
+if (params.has('character')) {
+princ_Char = params.get('character');
+;
+}       else{
+princ_Char = $this.state.character ;
+}  
         if(!width || width == 0 ){
 
           width = $($this.root).parent().width() ;
@@ -194,109 +165,15 @@ var delta;
 
         }
 
-
+ 
         width = parseInt(width);
         height = parseInt(height);
-        
-        $($this.root).width(width);
-        $($this.root).height(height);
-
-        console.log(width,"width")
-        console.log(height,"height")
+ 
 
         function changeLanguage(_lang) {
                   lang = _lang;
                   console.log(lang)
-                }
-       /* function changeCharacter(character) {
-          if(window.reeantrant == true){
-            return;
-          }
-          window.reeantrant = true;
-          let ActiveChar = window.ActiveChar;
-          // if (character == "Fares" || character =="Sara")
-          // {
-          //   ActiveChar = 'Qasim'
-          // }
-          // else if (character == "Qasim" || character =="Sara"){
-          //   ActiveChar = 'Fares'
-
-          // }
-          // else if (character == "Qasim" || character == "Fares" ){
-          //   ActiveChar = 'Sara'
-
-          // }
-
-          console.log(ActiveChar);
-          const retrievedACharacter = scene.getObjectByName(ActiveChar);
-          console.log(retrievedACharacter, "aaaaa")
-         // removeCarater(retrievedACharacter);
-          const retrievedCharacter = scene.getObjectByName(character);
-
-          if (!retrievedCharacter) {
-            if (character == "Qasim") {
-
-              loadCharacter(qassem_rigging, "Qasim", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Qasim";
-
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");   
-              default_outfit();
-           });
-
-
-            }
-            else if (character == "Fares") {
-              loadCharacter(fares_rigging, "Fares", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Fares";
-    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-            else if (character == "Sara") {
-              loadCharacter(sarra_rigging, "Sara", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Sara";
-                    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-          else if (character == "Saeed") {
-              loadCharacter(saaied_rigging, "Saeed", function (loadedCharacter) {
-                window.character = loadedCharacter;
-                window.ActiveChar = "Saeed";
-                    default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-              });
-            }
-
-
-
-
-          }
-          else {
-            window.reeantrant = true;
-            retrievedCharacter.visible = true
-            window.ActiveChar = character;
-            console.log(window.mix[character]);
-            window.mixer = window.mix[character]
-
-            firstanimation(window.mixer)
-
-
-            console.log(window.mixer);
-          }
-
-          default_outfit();
-          adjustCameraBasedOnCharacter(post, width, height);
-          console.log("character changed");
-          window.reeantrant=false;
-        }*/
+                } 
     async function changeCharacter(character) {
     // Prevent concurrent executions
 
@@ -391,199 +268,98 @@ var delta;
 
      
         function adjustCameraBasedOnCharacter(position,newWidth,newHeight) {
-            
+           // return;
+          // debugger
            $this.state.position = position;
 
              width = newWidth;
-             height = newWidth * 1.3; 
+             height = newHeight;
+
+        
+        width = parseInt(width);
+        height = parseInt(height);
+
+         // keep it . do't change 
+         if( height > width * 1.3){ 
+            height = width * 1.3; 
+            width  = height * 0.7; 
+         }
+          else if( width > height *  0.7){ 
+            width  = height * 0.7;
+            height = width * 1.3;  
+          }
+
+              
+            width = parseInt(width);
+            height = parseInt(height);
+
+
+          // $($this.root).width(width);
+          // $($this.root).height(height);
+
  
-            renderer.setSize(newWidth, newHeight);
+            renderer.setSize(width, height);
           
           camera = null
-          camera = new THREE.PerspectiveCamera(50, (width / height), 1, 15);
+          camera = new THREE.PerspectiveCamera(50, 1.3, 1, 15);
 
-          camera.position.set(0, 1.13, 2);
+          camera.position.set(0, 1.45, 2);
           camera.updateProjectionMatrix();
 
           window.character.position.x = -0.05
-          window.character.position.y = -1.4
+          window.character.position.y = -1.05
 
           console.log(width,height)
-
-
-          if (position == 1) { 
-            if (window.ActiveChar== "Sara"){
-if(width<400)
-              {
-                  window.character.scale.set(0.00009 * width, 0.020, 0.007); 
-                  window.character.position.y = -1.5
-              } 
-              else if (width>=400 && width<800){
-                   window.character.scale.set(0.000038 * width, 0.02, 0.007);  
-              }
-              else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000020 * width, 0.020, 0.007);  
-              }
-              else{
-                   window.character.scale.set(0.000015 * width, 0.019, 0.007);
-                  window.character.position.y = -1.2
-
-              }  
-            }
-            else{
-              if(width<400)
-              {
-                  window.character.scale.set(0.00007 * width, 0.020, 0.007); 
-                  window.character.position.y = -1.5
-              } 
-              else if (width>=400 && width<800){
-                   window.character.scale.set(0.000035 * width, 0.02, 0.007);  
-              }
-              else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000018 * width, 0.020, 0.007);  
-              }
-              else{
-                   window.character.scale.set(0.000012 * width, 0.019, 0.007);
-                  window.character.position.y = -1.2
-
-              }  
-            }
+ 
+          if (position == 1) {  // translate
+              window.character.position.y = -0.95;
+              window.character.scale.set(0.03, 0.018, 0.007);  
           } 
-          if (position == 2) { 
-             window.character.position.y = 0.3;
-              if(width<400)
-              {
-                  window.character.scale.set(0.000075 * width, 0.010, 0.007);  
-              } 
-              else if (width>=400 && width<800){
-                  window.character.scale.set(0.000025 * width, 0.0096, 0.007); 
-              }
-              else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000012 * width, 0.0096, 0.007); 
-              }
-              else{
-                  window.character.scale.set(0.000008 * width, 0.0096, 0.007);  
-              }  
-          }
-          
-          else if (position == 3) { 
-             window.character.position.y = 0.3;
-              if(width<400)
-              {
-                  window.character.scale.set(0.00007 * width, 0.015, 0.007);  
-              } 
-              else if (width>=400 && width<800){
-                  window.character.scale.set(0.000035 * width, 0.015, 0.007);   
-              }
-              else if (width>=800 && width<1200){
-                  window.character.scale.set(0.000018 * width, 0.015, 0.007);   
-              }
-              else{
-                  window.character.scale.set(0.000012 * width, 0.015, 0.007);  
-
-              }  
+          if (position == 2) {    // full  
+                window.character.position.y = 0.58;
+                window.character.scale.set(0.0195, 0.00950, 0.007);  
           } 
-
-/*
-
-          else if (position == 2) {
-            
-             var bbox ;
-           if(first==0){
-              bbox = new THREE.Box3().setFromObject(window.character);
-
-                size = new THREE.Vector3();
-              bbox.getSize(size);
-              first++;
-           }
-            // Calculate a suitable distance of the camera from the character
-            // This is a bit arbitrary and depends on your scene scale and FOV
-            var distance = size.y * 2.5;
-
-            // Adjust camera position. The Y position is set to half the character's height
-            // to aim at the middle of the character. Adjust Z to move the camera back
-            // a distance calculated above. X is set to 0 assuming the character is centered.
-            camera.position.set(0, size.y / 1.5, distance);
-
-            // Adjust the camera's near and far planes to avoid clipping
-            camera.near = distance * 0.1;
-            camera.far = distance * 10;
-            window.cha.scale.set(width * 0.00013, 0.04, 0.007);
-          
-            camera.updateProjectionMatrix();
-                                          //window.cha.scale.set(0.0119, 0.0119, 0.0119);
-              window.character.position.set(-(width * 0.0025), -1, 0);
-            // If using OrbitControls or similar, you might want to update the target
-           
-            if (controls) {
-              controls.target.set(0, size.y / 3.8, 0);
-              controls.update();
-            }
-
-
-
-
-          }
-
-          */
+          else if (position == 3) { // under
+              window.character.position.y =  0.73; 
+              window.character.scale.set(0.03, 0.0155, 0.007);  
+          } 
+ 
 
 
         }
 
         function mountAll() {
           
-riot.mount("tamkin-sdk-web-character");
-//riot.mount("*");
+riot.mount("tamkin-sdk-web-character"); 
 
         }
-  console.log("version 0.1.1")
+        
         function changeBackgroundColor(color) {
-          if (color == "") {
-            scene.background = null;
+           scene.background = null;
+           
+            $($this.root).css('background-image','');
 
-          }
-          else {
-
-            scene.background = new THREE.Color(color); // Replace 0x000000 with your desired color code
-          }
+            if (color) 
+              $($this.root).css({
+                'background-color':color
+              });
 
         }
 
 
         function changeBackgroundImage(urlImage) {
-          if (urlImage == "") {
             scene.background = null;
+           
+            if (urlImage )
+              $($this.root).css('background-image','url('+urlImage+')');
 
-          }
-          else {
-            const loader = new THREE.TextureLoader();
-            loader.load(urlImage, function (texture) {
-              scene.background = texture;
-            });
-          }
+            //$this.root.style.backgroundImage = urlImage;
+            //  $($this.root).css({
+            //     'background-image:':'url('+urlImage+')'
+            //   });
         }
        function removeCarater(retrievedCharacter) {
-  /*if (retrievedCharacter) {
-    console.log(retrievedCharacter, 'Removing character from scene');
-
-    // Stop all actions for the character's mixer
-    const mixer = window.mix[retrievedCharacter];
-    if (mixer) {
-      mixer.stopAllAction();
-      console.log('Stopped all actions for mixer:', retrievedCharacter.name);
-    }
-
-  
-    // Make the character invisible
-    retrievedCharacter.visible = false;
-
-    // Reset global mixer reference if this was the active character
-    if (window.ActiveChar === retrievedCharacter) {
-      window.mixer = null;
-      console.log('Reset global mixer reference for:', retrievedCharacter.name);
-    }
-  }*/
-      // deleteCharacter(retrievedCharacter);
+    
 
 }
 function deleteCharacter(characterName) {
@@ -722,7 +498,14 @@ function deleteCharacter(characterName) {
 
 
         function changeSpeed(speed) {
-          if (window.action) { window.action.timeScale = speed; }
+          console.log( window.action)
+                    console.log(  window.action.timeScale)
+                    
+          if( window.action){
+                     window.action.timeScale = speed; 
+                     window.speed = speed;
+
+          }
 
 
         }
@@ -878,9 +661,14 @@ let ax = false; // Initialize ax to false
 
 let pendingAnimationParams = null; // Variable to store pending animation parameters
 
-async function getAdAnimate(text, speed, batchSize = 5) {
+async function fnAnimateText(text, lang , speed) {
+  changeLanguage(lang);
+  return getAdAnimate(text, speed ?? 1,  5);
+  }
+async function getAdAnimate(text, speed=1, batchSize = 5) {
     console.log("getAdAnimate called with text:", text, "speed:", speed);
     ax = false;
+    window.speed = speed;
 
     // If already animating, interrupt the current animation sequence
     if (isAnimating) {
@@ -945,7 +733,303 @@ async function getAdAnimate(text, speed, batchSize = 5) {
         console.log("Animation data fetched successfully.");
         const animationData = await response.json();
         const animations = animationData.data;
+        if (animations.length === 0) {
+          console.log("No animations found.");
+            if (window.flutter_inappwebview) {
+                window.flutter_inappwebview.callHandler('onAnimFinished');
+                window.flutter_inappwebview.callHandler('onFinished');
 
+            }
+
+
+         
+
+            isAnimating = false;
+            window.state_animation = "Finished";
+          return;
+        }
+        // Split animations into batches
+        const batches = [];
+        for (let i = 0; i < animations.length; i += batchSize) {
+            batches.push(animations.slice(i, i + batchSize));
+        }
+
+        let currentBatchIndex = 0;
+
+   function loadBatch(batch, login, password) {
+    console.log(`Loading batch ${currentBatchIndex + 1}/${batches.length}:`, batch);
+    
+    // Generate the decryption key from login and password
+    const decryptionKey = "foo123";
+    
+    return Promise.all(
+        batch.map(zipFilename => {
+            // Replace '_animation/files' with '_animation/fileszip' in the zipFilename
+            var updatedZipFilename = zipFilename.replace('_animation/files', '_animation/fileszip'); 
+             updatedZipFilename = updatedZipFilename.replace('_animation/private/files', '_animation/private/fileszip');
+           
+
+            const zipUrl = `https://api.tamkin.app/${updatedZipFilename}`;
+            console.log(`Fetching ZIP from: ${zipUrl}`);
+
+            return fetch(zipUrl)
+                .then(response => {
+                    /*if (!response.ok) {
+                        throw new Error(`Failed to fetch ${zipFilename}: ${response.statusText}`);
+                    }*/
+                    return response.blob(); // Fetch as Blob
+                })
+                .then(blob => {
+                    return new Promise((resolve, reject) => {
+                        // Create a ZipReader with the Blob
+                        const zipReader = new zip.ZipReader(new zip.BlobReader(blob));
+
+                        // Get all entries (files) in the ZIP
+                        zipReader.getEntries().then(entries => {
+                            if (entries.length === 0) {
+                                zipReader.close().then(() => {
+                                    reject(new Error('No entries found in the ZIP file.'));
+                                });
+                                return;
+                            }
+
+                            // Filter out directories and select .glb/.gltf files
+                            const gltfEntries = entries.filter(entry => {
+                                return !entry.directory && (entry.filename.endsWith('.gltf') || entry.filename.endsWith('.glb'));
+                            });
+
+                            if (gltfEntries.length === 0) {
+                                zipReader.close().then(() => {
+                                    reject(new Error('No .glb or .gltf files found in the ZIP.'));
+                                });
+                                return;
+                            }
+
+                            // Load all GLTF files
+                            const loadPromises = gltfEntries.map(entry => {
+                                return entry.getData(new zip.BlobWriter(), {
+                                    password: decryptionKey // Provide the decryption key here
+                                }).then(decryptedBlob => {
+                                    return new Promise((resolve, reject) => {
+                                        const url = URL.createObjectURL(decryptedBlob);
+                                        load.load(
+                                            url,
+                                            gltf => {
+                                                console.log(`Loaded animation: ${entry.filename}`);
+                                                // Add the loaded GLTF model to the scene
+                                                scene.add(gltf.scene);
+                                                resolve(gltf);
+                                                URL.revokeObjectURL(url); // Clean up
+                                            },
+                                            undefined,
+                                            error => {
+                                                console.error(`Error loading animation ${entry.filename}:`, error);
+                                                reject(error);
+                                                URL.revokeObjectURL(url); // Clean up
+                                            }
+                                        );
+                                    });
+                                }).catch(err => {
+                                    console.error(`Failed to extract ${entry.filename}:`, err);
+                                    throw err;
+                                });
+                            });
+
+                            // Wait for all GLTF files to load
+                            Promise.all(loadPromises)
+                                .then(gltfResults => {
+                                    resolve(gltfResults);
+                                    zipReader.close(); // Close the ZIP reader
+                                })
+                                .catch(error => {
+                                    zipReader.close().then(() => {
+                                        reject(error);
+                                    });
+                                });
+                        }).catch(err => {
+                            zipReader.close().then(() => {
+                                reject(err);
+                            });
+                        });
+                    });
+                })
+                .catch(error => {
+                    console.error(`Error processing ${zipFilename}:`, error);
+                   // throw error; // Propagate the error to Promise.all
+                });
+        })
+    )
+    .then(results => {
+        // Flatten the array if each batch returns an array of animations
+        return results.flat();
+    })
+    .catch(error => {
+        console.error('Error loading batch:', error);
+        throw error; // Propagate the error if needed
+    });
+}
+        console.log("here")
+        // Start loading the first batch
+        let currentBatchPromise = loadBatch(batches[currentBatchIndex]);
+        console.log(isAnimating,"here")
+isAnimating = true
+        while (currentBatchIndex < batches.length && isAnimating) {
+            // Wait for the current batch to load fully
+            console.log(`Awaiting batch ${currentBatchIndex + 1} to load...`);
+            const gltfModels = await currentBatchPromise;
+
+            // Check if a new animation was requested during loading
+            if (!isAnimating) {
+                console.log("Animation sequence interrupted during batch loading.");
+                break;
+            }
+
+            // Preload the next batch if it exists
+            let nextBatchPromise = null;
+            if (currentBatchIndex + 1 < batches.length) {
+                nextBatchPromise = loadBatch(batches[currentBatchIndex + 1]);
+            }
+
+            // Animate the current batch sequentially
+            for (let i = 0; i < gltfModels.length; i++) {
+                // If interrupted, stop immediately
+                if (!isAnimating) {
+                    console.log("Animation sequence interrupted during playback.");
+                    break;
+                }
+
+                console.log(`Playing animation ${i + 1} of batch ${currentBatchIndex + 1}`);
+                await playSmoothAnimation(gltfModels[i], speed);
+            }
+
+            currentBatchIndex++;
+            if (nextBatchPromise) {
+                currentBatchPromise = nextBatchPromise;
+            }
+        }
+
+        if (isAnimating) {
+            console.log("All batches played successfully.");
+            if (window.onFinished) {
+                window.onFinished();
+                console.log("All animations finished.");
+            }
+            if (window.flutter_inappwebview) {
+                window.flutter_inappwebview.callHandler('onFinished');
+            }
+
+
+            Init_action.fadeIn(0.17);
+
+            Init_action.reset().play();
+                                 window.action.fadeOut(0.17);
+
+            isAnimating = false;
+            window.state_animation = "Finished";
+
+          
+            console.log("Returned to Init_action.");
+        }
+
+    } catch (error) {
+        if (error.name === "AbortError") {
+            console.log("Animation fetching aborted.");
+
+            // After aborting, check if there are pending animation parameters
+            if (pendingAnimationParams) {
+                const { text: newText, speed: newSpeed, batchSize: newBatchSize } = pendingAnimationParams;
+                console.log("Starting new animation after aborting previous one.");
+                // Clear the stored parameters to prevent repeated calls
+                pendingAnimationParams = null;
+                // Start the new animation
+                getAdAnimate(newText, newSpeed, newBatchSize);
+            }
+        } else {
+            console.error('Error occurred while fetching or loading animations:', error);
+        }
+        isAnimating = false; // Ensure flag is reset on error
+
+        // Reset to Init_action if necessary
+        if (Init_action) {
+            Init_action.reset().play();
+            console.log("Init_action played after error.");
+        }
+    }
+}
+
+
+async function getAdAnimateFromFile(arrayofFile, speed=1, batchSize = 5) {
+    ax = false;
+    window.speed = speed;
+
+    // If already animating, interrupt the current animation sequence
+    if (isAnimating) {
+        console.log("Interrupting current animation sequence...");
+
+        // Store the new animation parameters
+        pendingAnimationParams = { text, speed, batchSize };
+
+        // Abort the current fetch request
+        if (animationAbortController) {
+            animationAbortController.abort();
+        }
+
+        // Reset the animation state
+        window.state_animation = null;
+
+        if (window.action && Init_action) {
+            // Crossfade smoothly back to Init_action instead of abruptly resetting
+            window.action.fadeOut(0.5);
+            Init_action.fadeOut(0.5);
+            Init_action.reset().play();
+        } else if (Init_action) {
+            // If no active animation, simply play Init_action
+            Init_action.fadeOut(0.5).play();
+        }
+
+        console.log("Animation sequence interrupted, transitioned to Init_action.");
+
+        // Set isAnimating to false to allow the new animation to start
+        isAnimating = false;
+
+        // Exit the function; the catch block will handle the pending animation
+        //return;
+    }
+
+    const load = new GLTFLoader();
+    animationAbortController = new AbortController(); // Create a new abort controller
+
+    try {
+        isAnimating = true; // Set animating flag
+
+        // Notify the running state
+        if (window.onRunning) {
+            window.onRunning();
+        }
+        if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onRunning');
+        }
+
+        // Fetch the animation data
+        
+
+        
+        const animations = arrayofFile;
+        if (animations.length === 0) {
+          console.log("No animations found.");
+            if (window.flutter_inappwebview) {
+                window.flutter_inappwebview.callHandler('onAnimFinished');
+                window.flutter_inappwebview.callHandler('onFinished');
+
+            }
+
+
+         
+
+            isAnimating = false;
+            window.state_animation = "Finished";
+          return;
+        }
         // Split animations into batches
         const batches = [];
         for (let i = 0; i < animations.length; i += batchSize) {
@@ -1152,9 +1236,6 @@ isAnimating = true
     }
 }
 
-
-
-
 // Assuming Init_action is defined and initialized elsewhere
 let Init_action; // Initialize this with your initial animation action
 
@@ -1175,13 +1256,16 @@ function playSmoothAnimation(gltf, speed) {
       const clip = animationClips[currentIndex];
       const currentAction = currentMixer.clipAction(clip);
 
-      currentAction.timeScale = speed;
+      currentAction.timeScale = window.speed;
       currentAction.loop = THREE.LoopOnce;
       currentAction.clampWhenFinished = true;
       window.action = currentAction;
       const fadeDuration = 0.3;
       if (window.state_animation !== "Running") {
         window.state_animation = "Running";
+        if (window.flutter_inappwebview) {
+            window.flutter_inappwebview.callHandler('onAnimFinished');
+        }
       }
 
       setTimeout(() => {
@@ -1208,9 +1292,7 @@ function playSmoothAnimation(gltf, speed) {
           currentMixer.removeEventListener('finished', onFinished);
 
           // Notify that the current animation finished
-          if (window.flutter_inappwebview) {
-            window.flutter_inappwebview.callHandler('onAnimFinished');
-          }
+          
           currentAction.fadeOut(0.3);
           previousAction = currentAction;
           currentIndex++;
@@ -1218,8 +1300,8 @@ function playSmoothAnimation(gltf, speed) {
         }
       });
     }
-
-    playNextClip();
+    try{ playNextClip();} catch(e){console.log(e)}
+   
   });
 }
 
@@ -1798,8 +1880,10 @@ function hideLoaders(){
         window.firstanimationStop = firstanimationStop;
         window.changeBackgroundImage = changeBackgroundImage;
         window.getAdAnimate = getAdAnimate;
+        window.fnAnimateText = fnAnimateText;
         window.adjustCameraBasedOnCharacter = adjustCameraBasedOnCharacter;
         window.changeCharacter = changeCharacter;
+        window.getAdAnimateFromFile = getAdAnimateFromFile;
         window.replay = replay;
         window.default_outfit = default_outfit;
         window.without_outfit = without_outfit;
