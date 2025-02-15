@@ -14,6 +14,7 @@
     "@riotjs/compiler": "^9.0.6",
     "@riotjs/register": "^9.0.0",
     "@riotjs/webpack-loader": "^9.0.1",
+    "tamkin-sdk-character": "file:../tamkin-sdk-character",
     "c8": "^8.0.1",
     "chai": "^4.3.10",
     "css-loader": "^6.8.1",

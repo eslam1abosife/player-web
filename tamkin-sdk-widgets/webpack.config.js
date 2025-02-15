@@ -15,7 +15,7 @@ export default {
     clean: true,
     libraryTarget: 'umd',
   },
-  devtool: "source-map",
+  //devtool: "source-map",
   optimization: {
     runtimeChunk: {
       name: "runtime",
@@ -42,13 +42,13 @@ export default {
       },
     },
   },
-  devServer: {
-    hot: true,
-    open: true,
-    historyApiFallback: {
-      index: "index.html",
-    },
-  },
+  // devServer: {
+  //   hot: true,
+  //   open: true,
+  //   historyApiFallback: {
+  //     index: "index.html",
+  //   },
+  // },
   module: {
     rules: [
       {
@@ -125,14 +125,7 @@ export default {
  
   
   plugins: [
-    new webpack.ProvidePlugin({
-        $: 'jquery',
-        jQuery: 'jquery',
-    }),
-    new MiniCssExtractPlugin(),
-    new HtmlWebpackPlugin({
-      template: "index.html",
-    }),
+     
     new webpack.HotModuleReplacementPlugin()
    
   ],

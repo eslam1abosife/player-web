@@ -152,12 +152,7 @@ export default {
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
       template: "test.html",
-    }),
-    // new HtmlWebpackPlugin({
-    //   filename: 'index.html',
-    //   template: 'index.html',
-    //   chunks: ['main']
-    // }),
+    }), 
     new HtmlWebpackPlugin({
       filename: "publish.html",
       template: "publish.html",
@@ -167,6 +162,11 @@ export default {
       filename: "mobile.html",
       template: "mobile.html",
       chunks: ["mobile"],
+    }),
+    new HtmlWebpackPlugin({
+      filename: "test-widgets.html", 
+      template: "test-widgets.html",
+      chunks: ["test-widgets"],
     }),
 
     new webpack.HotModuleReplacementPlugin(),

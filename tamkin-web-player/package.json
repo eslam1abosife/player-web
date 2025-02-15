@@ -31,6 +31,7 @@
         "mocha": "^10.2.0",
         "prettier": "^3.1.0",
         "tamkin-sdk-character": "file:../tamkin-sdk-character",
+        "tamkin-sdk-widgets": "file:../tamkin-sdk-widgets",
         "webpack": "^5.89.0",
         "webpack-cli": "^5.1.4",
         "webpack-dev-server": "^4.15.1"
