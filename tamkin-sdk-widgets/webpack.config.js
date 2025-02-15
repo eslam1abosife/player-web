@@ -5,17 +5,23 @@ import path from "node:path";
 
 export default {
   entry: {
-    app: "./main.js",
+    app: "./index.js",
+  },
+  resolve: {
+    extensions: [".js", ".jsx", ".ts", ".tsx"],
   },
   output: {
     path: path.resolve("./dist"),
-    filename: "[name].[contenthash].bundle.js",
+    //filename: "widget.js",
+    filename: "[name].js",
+    // filename: "[name].[contenthash].bundle.js",
     //publicPath: "/assets/",
-    library: 'MyLibrary',
+    library: "MyLibrary",
     clean: true,
-    libraryTarget: 'umd',
+    libraryTarget: "umd",
+    //publicPath: '/arsha/'
   },
-  //devtool: "source-map",
+  devtool: "source-map",
   optimization: {
     runtimeChunk: {
       name: "runtime",
@@ -42,23 +48,27 @@ export default {
       },
     },
   },
-  // devServer: {
-  //   hot: true,
-  //   open: true,
-  //   historyApiFallback: {
-  //     index: "index.html",
-  //   },
-  // },
+  devServer: {
+    hot: true,
+    open: true,
+    historyApiFallback: {
+      index: "test.html",
+    },
+    static: {
+      // directory: path.resolve("./arsha"),
+      // publicPath: "/arsha",
+    },
+  },
   module: {
     rules: [
       {
-        test: /\.riot$/i,
+        test: /\.riot$/,
         exclude: /node_modules/,
         use: [
           {
             loader: "@riotjs/webpack-loader",
             options: {
-              hot: false,
+              hot: true,
             },
           },
         ],
@@ -69,64 +79,80 @@ export default {
       },
       {
         test: /\.json$/,
-        use: 'json-loader',
-        type: 'javascript/auto'
+        use: "json-loader",
+        type: "javascript/auto",
       },
       {
         test: /\.fbx$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.glb$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.png$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'files3D/'
-            }
-          }
-        ]
+              name: "[name].[ext]",
+              outputPath: "files3D/",
+            },
+          },
+        ],
       },
       {
         test: /\.svg$/,
         use: [
           {
-            loader: 'file-loader',
+            loader: "file-loader",
             options: {
-              name: '[name].[ext]',
-              outputPath: 'images/'
-            }
-          }
-        ]
-      }
+              name: "[name].[ext]",
+              outputPath: "images/",
+            },
+          },
+        ],
+      },
+      {
+        test: /\.(mp3|wav)$/,
+        use: [
+          {
+            loader: "file-loader",
+            options: {
+              name: "[name].[ext]",
+              outputPath: "audio/",
+            },
+          },
+        ],
+      },
     ],
   },
- 
-  
   plugins: [
-     
-    new webpack.HotModuleReplacementPlugin()
-   
+    new webpack.ProvidePlugin({
+      $: "jquery",
+      jQuery: "jquery",
+    }),
+    new HtmlWebpackPlugin({
+      template: "test.html",
+    }),  
+    new MiniCssExtractPlugin(), 
+    new webpack.HotModuleReplacementPlugin(),
   ],
 };

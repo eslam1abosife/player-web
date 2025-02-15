@@ -2,9 +2,7 @@
   "name": "tamkin-sdk-character",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "webpack serve --mode development --hot --port 3000",
+  "scripts": { 
     "build": "webpack --mode production"
   },
   "author": "",

@@ -149,7 +149,6 @@ export default {
       $: "jquery",
       jQuery: "jquery",
     }),
-    new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
       template: "test.html",
     }), 
@@ -168,7 +167,7 @@ export default {
       template: "test-widgets.html",
       chunks: ["test-widgets"],
     }),
-
+    new MiniCssExtractPlugin(), 
     new webpack.HotModuleReplacementPlugin(),
   ],
 };
