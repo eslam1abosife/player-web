@@ -582,6 +582,14 @@ a::before {
   height: 85px;
   background-size: cover;
 }
+#tamkinPlayerApp .tp-accessibility-sidebar-footer a{
+  text-decoration: none;
+}
+#tamkinPlayerApp .tp-accessibility-sidebar-footer a .by{
+  color: #6b6b6b;
+  font-size: 8.5px;
+  text-align: end;
+}
 #tamkinPlayerApp .tp-accessibility-sidebar-body {
   height: calc(100% - 56px - 85px);
   overflow-x: hidden;
