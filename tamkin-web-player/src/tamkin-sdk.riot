@@ -1,18 +1,18 @@
 <tamkin-sdk>
-  <tamkin-sdk-web-character
+  <tamkin-sdk-character-character
     lang="ar"
     device="mobile"
     charwidth="250"
     charheight="400"
     character="{props.charachterType}"
   >
-  </tamkin-sdk-web-character>
+  </tamkin-sdk-character-character>
 
   <script>
     // jQuery is now available in all project see webpack.config.js:126
     // import $ from 'jquery';
     import * as THREE from "three";
-    import { character } from "tamkin-sdk-web";
+    import { character } from "tamkin-sdk-character";
 
     let char;
     let play;
@@ -50,7 +50,7 @@
     }
     export default {
       components: {
-        "tamkin-sdk-web-character": character,
+        "tamkin-sdk-character-character": character,
       },
       state: {
         lang: lang,
