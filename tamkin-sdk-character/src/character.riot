@@ -1,9 +1,9 @@
 <character>
  
 
-    <div class="man-container">
+  <!--  <div class="man-container">
       <div class="tamkin-three-container"></div> 
-    </div>
+    </div> -->
  
   <script>
     // jQuery is now available in all project see webpack.config.js:126
@@ -47,11 +47,7 @@ import * as riot from "riot";
    
 var delta;
      
-    const componentElementVers = document.querySelector('tamkin-player-sdk');
-    let version;
-    if (componentElementVers) {
-      version = componentElementVers.getAttribute('with-player');
-    } 
+ 
 
     import Stats from 'three/addons/libs/stats.module.js';
 
@@ -72,17 +68,11 @@ var delta;
     if (componentElement) {
       lang = componentElement.getAttribute('lang');
     }
-
-
  
 
-
-    export default {
-
+    export default { 
       state: {
-        lang: lang,
-        with_player: version,
-        with_player: version,
+        lang: lang, 
         charWidth: parseInt(charWidth),
         charHeight: parseInt(charHeight),
         isInit : false,
@@ -105,9 +95,9 @@ var delta;
       onMounted(props, state) { 
          console.log("hi bakry 16")
         var $this = this;
-        if(state.isInit)
-        {return false}
+        if(state.isInit)return false;
         state.isInit = true;
+        
         componentElement = $this.root; 
        
        $this.state.position = parseInt(props.position ??  '1' );
@@ -511,9 +501,9 @@ function deleteCharacter(characterName) {
         }
 
         function init(idContainner, callback) {
-          var element = document.getElementById("player-card");
-          var container = $this.$(".tamkin-three-container");
-
+         // var element = document.getElementById("player-card");
+          var container = $this.root;
+ 
           //var width = window.innerWidth ;
           //var height = window.innerHeight ;
         

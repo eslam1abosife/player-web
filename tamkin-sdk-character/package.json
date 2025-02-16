@@ -2,7 +2,7 @@
   "name": "tamkin-sdk-character",
   "version": "1.0.0",
   "description": "",
-  "main": "main.js",
+  "main": "index.js",
   "scripts": {
     "test": "NODE_OPTIONS=\"--loader @riotjs/register\" c8 mocha --require jsdom-global/register src/**/*.spec.js",
     "cov": "c8 report --reporter=text-lcov",
