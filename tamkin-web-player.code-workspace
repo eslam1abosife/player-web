@@ -5,6 +5,27 @@
 		},
 		{
 			"path": "tamkin-sdk-web"
+		},
+		{
+			"path": "tamkin-sdk-accessibility"
+		},
+		{
+			"path": "tamkin-sdk-character"
+		},
+		{
+			"path": "tamkin-sdk-deaf-bot"
+		},
+		{
+			"path": "tamkin-sdk-deaf-call"
+		},
+		{
+			"path": "tamkin-sdk-media"
+		},
+		{
+			"path": "tamkin-sdk-pdf"
+		},
+		{
+			"path": "tamkin-sdk-widgets"
 		}
 	],
 	"settings": {
