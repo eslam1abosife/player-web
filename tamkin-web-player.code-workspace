@@ -1,12 +1,6 @@
 {
 	"folders": [
 		{
-			"path": "tamkin-web-player"
-		},
-		{
-			"path": "tamkin-sdk-web"
-		},
-		{
 			"path": "tamkin-sdk-accessibility"
 		},
 		{
@@ -25,7 +19,7 @@
 			"path": "tamkin-sdk-pdf"
 		},
 		{
-			"path": "tamkin-sdk-widgets"
+			"path": "tamkin-widgets"
 		}
 	],
 	"settings": {

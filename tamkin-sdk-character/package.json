@@ -1,15 +1,20 @@
 {
   "name": "tamkin-sdk-character",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "",
+  "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "webpack serve --mode development --hot --port 3000",
-    "build": "webpack --mode production"
+    "test": "NODE_OPTIONS=\"--loader @riotjs/register\" c8 mocha --require jsdom-global/register src/**/*.spec.js",
+    "cov": "c8 report --reporter=text-lcov",
+    "cov-html": "c8 report --reporter=html",
+    "build": "webpack --mode production",
+    "prepublishOnly": "npm test",
+    "start": "webpack serve --mode development --hot --port 3000",
+    "dev": "webpack serve --mode development --hot --port 3001"
   },
   "author": "",
   "license": "ISC",
-  "description": "",
+  "type": "module",
   "devDependencies": {
     "@riotjs/compiler": "^9.0.6",
     "@riotjs/register": "^9.0.0",
@@ -17,29 +22,32 @@
     "c8": "^8.0.1",
     "chai": "^4.3.10",
     "css-loader": "^6.8.1",
-    "esbuild": "^0.24.0",
     "file-loader": "^6.2.0",
-    "html-webpack-plugin": "^5.6.3",
+    "html-webpack-plugin": "^5.5.3",
     "jsdom": "^23.0.1",
     "jsdom-global": "^3.0.2",
     "json-loader": "^0.5.7",
     "mini-css-extract-plugin": "^2.7.6",
     "mocha": "^10.2.0",
     "prettier": "^3.1.0",
-    "riot-cli": "^5.1.2",
     "webpack": "^5.89.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^4.15.1"
   },
   "dependencies": {
+    "@lottiefiles/lottie-player": "^2.0.3",
     "@riotjs/hot-reload": "^9.0.1",
     "@riotjs/lazy": "^9.0.0",
     "@riotjs/route": "^9.1.2",
-    "@zip.js/zip.js": "^2.7.54",
     "jquery": "^3.7.1",
     "jquery-ui": "^1.13.2",
-    "jszip": "^3.10.1",
+    "js-cookie": "^3.0.5",
+    "keyboard": "^0.0.1",
     "riot": "^9.1.1",
-    "three": "^0.160.0"
+    "three": "^0.160.0",
+    "tinycolor2": "^1.6.0",
+    "virtual-keyboard": "^1.30.4",
+    "vue": "^2.7.16" ,  
+    "@zip.js/zip.js": "^2.7.54"
   }
 }
