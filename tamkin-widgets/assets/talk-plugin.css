@@ -89,7 +89,7 @@
 @font-face {
   font-family: "SignalFont";
   /* Give your font a name */
-  src: url("/src/player_files/signal_font.TTF") format("truetype");
+  src: url("./signal_font.TTF") format("truetype");
   /* Specify the path to your font file */
 }
 
