@@ -22,13 +22,13 @@
 
     window.tamkin_src_base = "";
   
-    import fileAudio from "/src/player_files/audio/open_audio.mp3";
+    import fileAudio from "../assets/audio/open_audio.mp3";
     const sound = window.tamkin_src_base + fileAudio;
 
-    import { Keyboard } from "./libs/jquery.keyboard.js";
+    import { Keyboard } from "../assets/libs/jquery.keyboard.js";
     import "jquery-ui/ui/widgets/draggable";
     import "jquery-ui/ui/position";
-    import "./libs/jquery.ui.touch-punch.js";
+    import "../assets/libs/jquery.ui.touch-punch.js";
 
     const componentElement = document.querySelector("tamkin-player-sdk");
     let lang;
