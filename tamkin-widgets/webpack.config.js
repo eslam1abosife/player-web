@@ -141,6 +141,10 @@ export default {
     ],
   },
   plugins: [ 
+    new webpack.ProvidePlugin({
+      $: "jquery",
+      jQuery: "jquery",
+    }),
     new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
@@ -148,3 +152,4 @@ export default {
     }),   
   ],
 };
+

@@ -1,12 +1,13 @@
-<tamkin-sdk>
-  <tamkin-sdk-charachter
-    lang="ar"
+<tamkin-widgets-character>
+  <tamkin-sdk-character
+    lang="{props.character}"
+    position="{props.position}"
     device="mobile"
     charwidth="250"
     charheight="400"
-    character="{props.charachterType}"
+    character="{props.character}"
   >
-  </tamkin-sdk-charachter>
+  </tamkin-sdk-character>
 
   <script>
     import  characterRiot  from "tamkin-sdk-character";
@@ -36,8 +37,13 @@
       lang = componentElement.getAttribute("lang");
     }
     export default {
+      props: {
+        lang: "ar",
+        position: 1,
+        character: "Fares"
+      },
       components: {
-        "tamkin-sdk-charachter": characterRiot,
+        "tamkin-sdk-character": characterRiot,
       },
       state: {
         lang: lang,
@@ -1148,4 +1154,4 @@
       font-size: 120%;
     }
   </style>
-</tamkin-sdk>
+</tamkin-widgets-character>
