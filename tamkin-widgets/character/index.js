@@ -4,7 +4,7 @@
 import * as riot from "riot";
 
 
-import characterRiot from "tamkin-sdk-character";
-riot.register("tamkin-widgets-charachter", characterRiot);
+import character from "./index.riot";
+riot.register("tamkin-widgets-charachter", character);
 riot.mount("tamkin-widgets-charachter");
  
