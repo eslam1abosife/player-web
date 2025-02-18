@@ -1,0 +1,88 @@
+<tamkin-character>
+<div class="card-character {props.active ? 'active' : ''}">
+  <button onclick={closeCard} type="button" class="icon-close"> 
+    <img src="/images/close.svg" alt="Close"/>
+  </button>
+
+  <tamkin-sdk-character
+    lang="{props.character}"
+    position="{props.position}"
+    charwidth="{props.charwidth}"
+    charheight="{props.charheight}"
+    character="{props.character}"
+  >
+  </tamkin-sdk-character>
+  
+  <controls-card></controls-card>
+</div>
+
+  <script>
+    import { dispatch } from 'riot';
+    import characterRiot from "tamkin-sdk-character";
+    import controls from "./controls.riot";
+    export default {
+      props: {
+        active: false,
+        lang: "ar",
+        position: 1,
+        charwidth: 250,
+        charheight: 400,
+        character: "Fares"
+      },
+      components: {
+        "tamkin-sdk-character": characterRiot,
+        "controls-card": controls,
+      },
+      state: {
+      },
+      closeCard() {
+        const event = new CustomEvent("close-card-char", { bubbles: true }); 
+        this.root.dispatchEvent(event); 
+      }
+
+    };
+  </script>
+
+  <style lang="scss" scoped>
+    .card-character {
+      position: fixed;
+      right: -260px;
+      width: 250px;
+      height: 400px;
+      transition: right 0.35s ease-out;
+      border-radius: 30px 30px 0px 0px;
+      background-color: #f6f6f6;
+      top: 20%;
+      z-index: 9999999;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      &.active {
+        right:0;
+      }
+
+      .icon-close {
+        position: absolute;
+        right: 25px;
+        border: 0;
+        background-color: transparent;
+        filter: invert(59%) sepia(60%) saturate(431%) hue-rotate(126deg) brightness(86%) contrast(98%);
+        z-index: 1000;
+        top: 25px;
+        cursor: pointer;
+        display:block;
+        width: fit-content;
+        height: auto;
+        img {
+          width: 25px;
+          height: auto;
+        }
+      }
+
+      tamkin-sdk-character {
+        display: flex;
+        justify-content: center;
+      }
+    }
+  </style>
+</tamkin-character>

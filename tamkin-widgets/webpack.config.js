@@ -2,6 +2,10 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import webpack from "webpack";
 import path from "node:path";
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 
 export default {
   entry: {
@@ -9,6 +13,9 @@ export default {
   },
   resolve: {
     extensions: [".js", ".jsx", ".ts", ".tsx"],
+    alias: {
+      '@': path.resolve(__dirname, 'public')
+    }
   },
   output: {
     path: path.resolve("./dist"), 
@@ -51,8 +58,7 @@ export default {
       index: "test.html",
     },
     static: {
-      // directory: path.resolve("./arsha"),
-      // publicPath: "/arsha",
+      directory: path.join(__dirname, 'public'),
     },
   },
   module: {
@@ -103,30 +109,6 @@ export default {
         ],
       },
       {
-        test: /\.png$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "files3D/",
-            },
-          },
-        ],
-      },
-      {
-        test: /\.svg$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "images/",
-            },
-          },
-        ],
-      },
-      {
         test: /\.(mp3|wav)$/,
         use: [
           {
@@ -138,13 +120,29 @@ export default {
           },
         ],
       },
+      {
+        test: /\.scss$/,
+        use: [
+          'style-loader',
+          'css-loader', 
+          'sass-loader' 
+        ]
+      },
+      {
+        test: /\.(jpg|jpeg|png|svg|gif)$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[hash].[ext]',
+              outputPath: 'images/',
+            },
+          },
+        ],
+      },
     ],
   },
   plugins: [ 
-    new webpack.ProvidePlugin({
-      $: "jquery",
-      jQuery: "jquery",
-    }),
     new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({

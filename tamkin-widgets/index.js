@@ -1,8 +1,5 @@
-// Tamikn CDN
-window.tamkin_src_base = "";
-if (process.env.NODE_ENV === "production") {
-    window.tamkin_src_base = "https://cdn.tamkin.app";
-}
+// Main Style
+import '@/css/main.scss';
 
 // Components
-import  "./character/index.js";
+import  "./src/signLanguage/index.js";
