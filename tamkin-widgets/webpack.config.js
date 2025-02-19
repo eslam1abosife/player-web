@@ -64,7 +64,7 @@ export default {
   module: {
     rules: [
       {
-        test: /\.riot.html$/,
+        test: /\.(riot|riot.html)$/,
         exclude: /node_modules/,
         use: [
           {
@@ -74,19 +74,7 @@ export default {
             },
           },
         ],
-      },
-      {
-        test: /\.riot$/,
-        exclude: /node_modules/,
-        use: [
-          {
-            loader: "@riotjs/webpack-loader",
-            options: {
-              hot: true,
-            },
-          },
-        ],
-      },
+      }, 
       {
         test: /\.css$/i,
         use: [MiniCssExtractPlugin.loader, "css-loader"],

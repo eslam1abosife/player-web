@@ -1,8 +1,9 @@
 import * as riot from "riot";
+
 import widgetsSignLanguage from "./index.riot.html";
-import controlsCard from "./controls.riot.html";
-import btnOpen from "./btn-open.riot.html";
-import character from "./character.riot.html";
+import controlsCard from "./comp/controls.riot.html";
+import btnOpen from "./comp/btn-open.riot.html";
+import character from "./comp/character.riot.html";
 import characterRiot from "tamkin-sdk-character";
  
 
