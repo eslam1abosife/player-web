@@ -9,7 +9,6 @@
     </div>
     <script>
         import cardStore from '../stores/card.js';
-        import fileAudio from "@/audio/open_audio.mp3";
 
         export default {
             cardStore,
@@ -22,9 +21,16 @@
             cardToggler() {
                 var $this = this;
                 $this.cardStore.cardToggler();
-                $this.update();
-                const audio = new Audio(fileAudio);
-                audio.play();
+                // Watch Loader character
+                if(!$this.cardStore.loaderCharacter) return;
+                const watchLoader = setInterval(() => {
+                    if (window.loaChar) {
+                        setTimeout(() => {
+                            $this.cardStore.doneLoader();
+                        }, 1500);
+                        clearInterval(watchLoader);
+                    }
+                }, 100);
             }
         };
     </script>
