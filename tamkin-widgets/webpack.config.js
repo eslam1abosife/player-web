@@ -12,7 +12,7 @@ export default {
     app: "./index.js",
   },
   resolve: {
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
+    extensions: [".js", ".jsx", ".ts", ".tsx",'.scss'],
     alias: {
       '@': path.resolve(__dirname, 'public')
     }
@@ -71,6 +71,7 @@ export default {
             loader: "@riotjs/webpack-loader",
             options: {
               hot: true,
+              style: "scss" 
             },
           },
         ],
@@ -122,11 +123,7 @@ export default {
       },
       {
         test: /\.scss$/,
-        use: [
-          'style-loader',
-          'css-loader', 
-          'sass-loader' 
-        ]
+        use: ["style-loader", "css-loader", "sass-loader"] 
       },
       {
         test: /\.(jpg|jpeg|png|svg|gif)$/,

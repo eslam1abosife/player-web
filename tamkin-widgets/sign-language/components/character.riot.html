@@ -1,6 +1,6 @@
 <tamkin-character>
-  <div class="card-character {props.active ? 'active' : ''}">
-    <button onclick={closeCard} type="button" class="icon-close">
+  <div class="card-character {cardStore.isOpen ? 'active' : ''}">
+    <button onclick={cardToggler} type="button" class="icon-close">
       <img src="/images/close.svg" alt="Close" />
     </button>
 
@@ -12,28 +12,31 @@
   </div>
 
   <script>
-    import { dispatch } from 'riot';
-    // import characterRiot from "tamkin-sdk-character";
-    // import controls from "./controls.riot.html";
+    import cardStore from '../stores/card.js';
+    import fileAudio from "@/audio/open_audio.mp3";
+
     export default {
+      cardStore,
       props: {
-        active: false,
         lang: "ar",
         position: 1,
         charwidth: 250,
         charheight: 400,
         character: "Fares"
       },
-      /*components: {
-        "tamkin-sdk-character": characterRiot,
-        "controls-card": controls,
-      },*/
-      state: {
+      onMounted() {
+        let $this = this;
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
       },
-      closeCard() {
-        const event = new CustomEvent("tamkin-close-card-char", { bubbles: true });
-        this.root.dispatchEvent(event);
-      }
+      cardToggler() {
+        var $this = this;
+        $this.cardStore.cardToggler();
+        $this.update();
+        const audio = new Audio(fileAudio);
+        audio.play();
+      },
 
     };
   </script>

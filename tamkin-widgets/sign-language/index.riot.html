@@ -1,37 +1,17 @@
 <tamkin-widgets-sign-language>
-    <btn-open onclick={toggleCard}>
+    <btn-open>
     </btn-open>
-    <tamkin-character active={state.active} lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
+    <tamkin-character lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
     </tamkin-character>
 
     <script>
-        //  import character from './character.riot.html';
-        //import btnOpen from './btnOpen.riot.html';
-        import fileAudio from "@/audio/open_audio.mp3";
-
         export default {
-            /* components: {
-                 'tamkin-character': character,
-                 'btn-open': btnOpen,
-             },*/
-            state: {
-                active: false,
-            },
-            toggleCard() {
-                this.update({ active: !this.state.active });
-                const audio = new Audio(fileAudio);
-                audio.play();
-            },
-            onMounted() {
-                var $this = this;
-                
-                $this.root.addEventListener("tamkin-close-card-char", () => {
-                    $this.toggleCard();
-                });
-            }
         }
     </script>
 
     <style lang="scss" scoped>
+        tamkin-widgets-sign-language {
+            font-family: var(--main-font);
+        }
     </style>
 </tamkin-widgets-sign-language>
