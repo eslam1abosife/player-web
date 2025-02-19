@@ -1,25 +1,20 @@
 <tamkin-character>
-<div class="card-character {props.active ? 'active' : ''}">
-  <button onclick={closeCard} type="button" class="icon-close"> 
-    <img src="/images/close.svg" alt="Close"/>
-  </button>
+  <div class="card-character {props.active ? 'active' : ''}">
+    <button onclick={closeCard} type="button" class="icon-close">
+      <img src="/images/close.svg" alt="Close" />
+    </button>
 
-  <tamkin-sdk-character
-    lang="{props.character}"
-    position="{props.position}"
-    charwidth="{props.charwidth}"
-    charheight="{props.charheight}"
-    character="{props.character}"
-  >
-  </tamkin-sdk-character>
-  
-  <controls-card></controls-card>
-</div>
+    <tamkin-sdk-character lang="{props.character}" position="{props.position}" charwidth="{props.charwidth}"
+      charheight="{props.charheight}" character="{props.character}">
+    </tamkin-sdk-character>
+
+    <controls-card></controls-card>
+  </div>
 
   <script>
     import { dispatch } from 'riot';
-    import characterRiot from "tamkin-sdk-character";
-    import controls from "./controls.riot";
+    // import characterRiot from "tamkin-sdk-character";
+    // import controls from "./controls.riot.html";
     export default {
       props: {
         active: false,
@@ -29,15 +24,15 @@
         charheight: 400,
         character: "Fares"
       },
-      components: {
+      /*components: {
         "tamkin-sdk-character": characterRiot,
         "controls-card": controls,
-      },
+      },*/
       state: {
       },
       closeCard() {
-        const event = new CustomEvent("close-card-char", { bubbles: true }); 
-        this.root.dispatchEvent(event); 
+        const event = new CustomEvent("close-card-char", { bubbles: true });
+        this.root.dispatchEvent(event);
       }
 
     };
@@ -57,8 +52,9 @@
       display: flex;
       flex-direction: column;
       justify-content: end;
+
       &.active {
-        right:0;
+        right: 0;
       }
 
       .icon-close {
@@ -70,9 +66,10 @@
         z-index: 1000;
         top: 25px;
         cursor: pointer;
-        display:block;
+        display: block;
         width: fit-content;
         height: auto;
+
         img {
           width: 25px;
           height: auto;

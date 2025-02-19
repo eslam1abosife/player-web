@@ -64,6 +64,18 @@ export default {
   module: {
     rules: [
       {
+        test: /\.riot.html$/,
+        exclude: /node_modules/,
+        use: [
+          {
+            loader: "@riotjs/webpack-loader",
+            options: {
+              hot: true,
+            },
+          },
+        ],
+      },
+      {
         test: /\.riot$/,
         exclude: /node_modules/,
         use: [
