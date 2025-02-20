@@ -1,24 +1,30 @@
 <tamkin-character>
-  <div class="card-character {cardStore.isOpen ? 'active' : ''}">
+  <div class="card-character {cardStore.isOpen ? 'active' : ''} {`desktop-${settingsStore.positionDesktop}`} {`mobile-${settingsStore.positionMobile}`} {settingsStore.mode}">
+    <!-- Button CLose -->
     <button onclick={cardToggler} type="button" class="icon-close">
       <img src="/images/close.svg" alt="Close" />
     </button>
 
+    <!-- Character -->
     <tamkin-sdk-character if={cardStore.activeCharacter} lang="{props.character}" position="{props.position}" charwidth="{props.charwidth}"
       charheight="{props.charheight}" character="{props.character}">
     </tamkin-sdk-character>
 
-    <lottie-player style="{cardStore.loaderCharacter ? 'display:block;' : 'display:none;'}" class="loader" src="/json/handload.json" background="transparent" speed="1" direction="1" mode="normal" loop autoplay>
-    </lottie-player>
+    <!-- Loader -->
+    <lottie-player if="{cardStore.loaderCharacter}" class="loader" src="/json/handload.json" background="transparent" speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
+    
+    <!-- Controls -->
     <controls-card></controls-card>
   </div>
 
   <script>
     import cardStore from '../stores/card.js';
+    import settingsStore from '../stores/settings.js';
     import "@lottiefiles/lottie-player";
 
     export default {
       cardStore,
+      settingsStore,
       props: {
         lang: "ar",
         position: 1,

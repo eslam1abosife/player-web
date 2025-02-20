@@ -1,7 +1,14 @@
 <tamkin-widgets-sign-language>
-    <btn-open>
+    <btn-open if={settingsStore.doneloading}>
     </btn-open>
-    <tamkin-character lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
+    <tamkin-character
+        if={settingsStore.doneloading}
+        lang="ar"
+        position="1"
+        charwidth="250"
+        charheight="400"
+        character="Fares"
+     >
     </tamkin-character>
 
     <script>

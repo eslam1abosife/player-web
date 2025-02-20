@@ -1,5 +1,6 @@
 <btn-open>
-    <div class="btn-open-container">
+    <div
+        class="btn-open-container {`desktop-${settingsStore.positionDesktop}`} {`mobile-${settingsStore.positionMobile}`} {settingsStore.mode}">
         <button onclick={cardToggler} type="button" class="btn-open-icon">
             <img src='/images/btn_sign.svg'>
         </button>
@@ -9,12 +10,17 @@
     </div>
     <script>
         import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
 
         export default {
             cardStore,
+            settingsStore,
             onMounted() {
                 let $this = this;
                 $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
                     $this.update();
                 });
             },
@@ -22,7 +28,7 @@
                 var $this = this;
                 $this.cardStore.cardToggler();
                 // Watch Loader character
-                if(!$this.cardStore.loaderCharacter) return;
+                if (!$this.cardStore.loaderCharacter) return;
                 const watchLoader = setInterval(() => {
                     if (window.loaChar) {
                         setTimeout(() => {
@@ -68,7 +74,7 @@
                 z-index: 9999997;
                 color: white;
                 position: absolute;
-                inset-inline-end: calc(100% + 5px);
+                right: calc(100% + 5px);
                 transform: translateX(calc(100% + 5px));
                 background-color: var(--main-color);
                 border-radius: 4px;
@@ -87,6 +93,22 @@
                 .btn-open-text {
                     transform: translateX(0);
                 }
+            }
+
+            /* Mode Left */
+            &.left {
+                right: unset;
+                left: 0;
+
+                .btn-open-text {
+                    left: calc(100% + 5px);
+                    transform: translateX(calc(-100% - 5px));
+                }
+            }
+
+            /* Mode Hide */
+            &.hide {
+                display: none;
             }
         }
     </style>
