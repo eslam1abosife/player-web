@@ -7,6 +7,7 @@ const settingsStore = {
   positionMobile: "",
   positionDesktop: "",
   mode: "",
+  activeMode: "",
 
   // Methods
   async getData() {
@@ -18,43 +19,41 @@ const settingsStore = {
         throw new Error(`HTTP error! Status: ${res.status}`);
       }
       const data = await res.json();
-      console.log("Data fetched successfully:", data);
       // Set Done Loading
       this.doneloading = true;
 
       // Set Data To State
       this.widgetData = data.data;
-
+      console.log(this.widgetData);
       // Set Position Mobile
-      this.positionMobile = this.widgetData.list.find(
-        (item) =>
-          item.name ===
-          "deaf-customize-button-location-sign-language-button-location-mobile"
-      ).value;
+      this.positionMobile = this.widgetData.features.
+      find(feature => feature.name === "deaf-customize-button-location")
+      ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-mobile");
 
       // Set Position Desktop
-      this.positionDesktop = this.widgetData.list.find(
-        (item) =>
-          item.name ===
-          "deaf-customize-button-location-sign-language-button-location-desktop"
-      ).value;
-      
+      this.positionDesktop = this.widgetData.features.
+      find(feature => feature.name === "deaf-customize-button-location")
+      ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-desktop");
+
       // Set Mode
-      this.mode = this.widgetData.list.find(
-        (item) =>
-          item.name ===
-          "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
-      ).value;
-      
-      console.log(this.mode);
+      this.mode = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-sign-language-mode")
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
+        );
 
-      // Set Position Desktop
-      this.positionDesktop = this.widgetData.list.find(
-        (item) =>
-          item.name ===
-          "deaf-customize-button-location-sign-language-button-location-desktop"
-      ).value;
-      
+        // Set Active Mode
+      this.activeMode = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-sign-language-mode")
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-mode-move-/-hide-sign-language-player-button"
+        ).value;
+
+
     } catch {
       console.log("error", error);
     }

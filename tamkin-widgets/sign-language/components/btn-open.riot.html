@@ -1,7 +1,12 @@
 <btn-open>
     <div
-        class="btn-open-container {`desktop-${settingsStore.positionDesktop}`} {`mobile-${settingsStore.positionMobile}`} {settingsStore.mode}">
-        <button onclick={cardToggler} type="button" class="btn-open-icon">
+        class="
+        btn-open-container
+        {`desktop-${settingsStore.positionDesktop.value}`}
+        {`mobile-${settingsStore.positionMobile.value}`}
+        {settingsStore.activeMode ? settingsStore.mode.value : ''}
+        ">
+        <button if={!cardStore.isOpen} onclick={cardToggler} type="button" class="btn-open-icon">
             <img src='/images/btn_sign.svg'>
         </button>
         <div class="btn-open-text">
@@ -89,13 +94,155 @@
                 transition: 0.2s ease-in-out;
             }
 
-            &:hover {
+            /* Dir With Lang */
+            &:dir(ltr) {
+                right: unset;
+                left: 0;
+
                 .btn-open-text {
-                    transform: translateX(0);
+                    left: calc(100% + 5px);
+                    transform: translateX(calc(-100% - 5px));
+                    right: unset;
                 }
             }
 
-            /* Mode Left */
+            /* Positions Desktop */
+            @media screen and (min-width: 701px) {
+                &.desktop-postion1 {
+                    top: 30%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.desktop-postion2 {
+                    top: 60%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.desktop-postion3 {
+                    top: 90%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.desktop-postion4 {
+                    top: 30%;
+                    right: unset !important;
+                    left: 50% !important;
+                    transform: translateX(-50%) !important;
+
+                    .btn-open-text {
+                        display: none !important;
+                    }
+                }
+
+                &.desktop-postion5 {
+                    top: 90%;
+                    right: unset !important;
+                    left: 50% !important;
+                    transform: translateX(-50%) !important;
+
+                    .btn-open-text {
+                        display: none !important;
+                    }
+                }
+
+                &.desktop-postion6 {
+                    top: 30%;
+                }
+
+                &.desktop-postion7 {
+                    top: 60%;
+                }
+
+                &.desktop-postion8 {
+                    top: 90%;
+                }
+            }
+
+            /* Positions mobile */
+            @media screen and (max-width: 700px) {
+                &.mobile-postion1 {
+                    top: 30%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.mobile-postion2 {
+                    top: 60%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.mobile-postion3 {
+                    top: 90%;
+                    right: unset;
+                    left: 0;
+
+                    .btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.mobile-postion4 {
+                    top: 30%;
+                }
+
+                &.mobile-postion5 {
+                    top: 60%;
+                }
+
+                &.mobile-postion6 {
+                    top: 90%;
+                }
+            }
+
+
+            /* Modes */
+            &.right {
+                right: 0;
+                left: unset;
+
+                .btn-open-text {
+                    right: calc(100% + 5px);
+                    transform: translateX(calc(100% + 5px));
+                    left: unset;
+                }
+            }
+
             &.left {
                 right: unset;
                 left: 0;
@@ -103,13 +250,21 @@
                 .btn-open-text {
                     left: calc(100% + 5px);
                     transform: translateX(calc(-100% - 5px));
+                    right: unset;
                 }
             }
 
-            /* Mode Hide */
             &.hide {
                 display: none;
             }
+
+            /* Hover */
+            &:hover {
+                .btn-open-text {
+                    transform: translateX(0);
+                }
+            }
         }
     </style>
+
 </btn-open>

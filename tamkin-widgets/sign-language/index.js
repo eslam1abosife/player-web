@@ -1,6 +1,3 @@
-// Main Style
-import './css/main.scss';
-
 // Riot
 import * as riot from "riot";
 

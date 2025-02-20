@@ -1,18 +1,25 @@
 <tamkin-character>
-  <div class="card-character {cardStore.isOpen ? 'active' : ''} {`desktop-${settingsStore.positionDesktop}`} {`mobile-${settingsStore.positionMobile}`} {settingsStore.mode}">
+  <div
+    class="card-character
+    {cardStore.isOpen ? 'active' : ''}
+    {`desktop-${settingsStore.positionDesktop.value}`}
+    {`mobile-${settingsStore.positionMobile.value}`}
+    {settingsStore.activeMode ? settingsStore.mode.value : ''}
+      ">
     <!-- Button CLose -->
     <button onclick={cardToggler} type="button" class="icon-close">
       <img src="/images/close.svg" alt="Close" />
     </button>
 
     <!-- Character -->
-    <tamkin-sdk-character if={cardStore.activeCharacter} lang="{props.character}" position="{props.position}" charwidth="{props.charwidth}"
-      charheight="{props.charheight}" character="{props.character}">
+    <tamkin-sdk-character if={cardStore.activeCharacter} lang="{props.character}" position="{props.position}"
+      charwidth="{props.charwidth}" charheight="{props.charheight}" character="{props.character}">
     </tamkin-sdk-character>
 
     <!-- Loader -->
-    <lottie-player if="{cardStore.loaderCharacter}" class="loader" src="/json/handload.json" background="transparent" speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
-    
+    <lottie-player if="{cardStore.loaderCharacter}" class="loader" src="/json/handload.json" background="transparent"
+      speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
+
     <!-- Controls -->
     <controls-card></controls-card>
   </div>
@@ -53,7 +60,7 @@
       right: -260px;
       width: 250px;
       height: 400px;
-      transition: right 0.35s ease-out;
+      transition: 0.35s ease-out;
       border-radius: 30px 30px 0px 0px;
       background-color: #f6f6f6;
       top: 20%;
@@ -100,6 +107,100 @@
         z-index: 2;
         border-radius: 30px 30px 0px 0px;
         border: 1px solid #eeee;
+      }
+
+      /* Dir With Lang */
+      &:dir(ltr) {
+        left: -260px;
+
+        &.active {
+          left: 0;
+          right: unset;
+        }
+      }
+
+      /* Positions Desktop */
+      @media screen and (min-width: 701px) {
+        &.desktop-postion1 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.desktop-postion2 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.desktop-postion3 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+      }
+
+      /* Positions mobile */
+      @media screen and (max-width: 700px) {
+        &.mobile-postion1 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.mobile-postion2 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.mobile-postion3 {
+          left: -260px;
+
+          &.active {
+            left: 0;
+            right: unset;
+          }
+        }
+      }
+
+      /* Modes */
+      &.right {
+        left: unset;
+        right: -260px;
+
+        &.active {
+          left: unset;
+          right: 0;
+        }
+      }
+
+      &.left {
+        left: -260px;
+
+        &.active {
+          left: 0;
+          right: unset;
+        }
+      }
+
+      &.hide {
+        display: none;
       }
     }
   </style>
