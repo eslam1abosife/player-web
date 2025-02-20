@@ -1,13 +1,13 @@
 <btn-open>
     <div
         class="
-        btn-open-container
-        {`desktop-${settingsStore.positionDesktop.value}`}
-        {`mobile-${settingsStore.positionMobile.value}`}
-        {settingsStore.activeMode ? settingsStore.mode.value : ''}
+            btn-open-container
+            {`desktop-${settingsStore.positionDesktop.value}`}
+            {`mobile-${settingsStore.positionMobile.value}`}
+            {settingsStore.activeMode ? settingsStore.mode.value : ''}
         ">
         <button if={!cardStore.isOpen} onclick={cardToggler} type="button" class="btn-open-icon">
-            <img src='/images/btn_sign.svg'>
+            <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
         </button>
         <div class="btn-open-text">
             Sign Language
@@ -20,15 +20,6 @@
         export default {
             cardStore,
             settingsStore,
-            onMounted() {
-                let $this = this;
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
-            },
             cardToggler() {
                 var $this = this;
                 $this.cardStore.cardToggler();
@@ -42,7 +33,16 @@
                         clearInterval(watchLoader);
                     }
                 }, 100);
-            }
+            },
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+            },
         };
     </script>
 
@@ -53,9 +53,11 @@
             top: 30%;
 
             .btn-open-icon {
+                background-image: var(--gradient-color);
                 background-color: var(--main-color);
-                width: 43px;
-                height: 43px;
+                width: fit-content;
+                height: auto;
+                padding: 4px;
                 border-radius: 4px;
                 z-index: 9999998;
                 border: 0;
@@ -67,9 +69,9 @@
                 overflow: hidden;
 
                 img {
-                    width: 35px;
-                    margin: auto;
-                    height: 35px;
+                    vertical-align: middle;
+                    width: var(--size-btn);
+                    height: var(--size-btn);
                 }
             }
 

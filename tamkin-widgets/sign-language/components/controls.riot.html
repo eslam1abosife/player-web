@@ -10,16 +10,16 @@
             <span class="text">1.0</span>
         </button>
         <button class="btn" type="button">
-            <img src="/images/tamkin-icon.svg" class="tamkin">
+            <img src="/images/tamkin-icon.svg" class="tamkin" style="{settingsStore.filterMainColor}">
         </button>
         <button class="btn" type="button">
-            <img src="/images/settings.svg" class="settings">
+            <img src="/images/settings.svg" class="settings" style="{settingsStore.filterMainColor}">
         </button>
     </div>
     <script>
+        import settingsStore from '../stores/settings.js';
         export default {
-            onMounted() {
-            }
+            settingsStore,
         };
     </script>
 
@@ -64,13 +64,7 @@
 
                     &.tamkin {
                         max-height: 25px;
-                        filter: invert(55%) sepia(77%) saturate(376%) hue-rotate(126deg) brightness(90%) contrast(90%);
-                    }
-
-                    &.settings {
-                        filter: invert(55%) sepia(77%) saturate(376%) hue-rotate(126deg) brightness(90%) contrast(90%);
-                    }
-                }
+                    }                }
             }
         }
     </style>

@@ -1,7 +1,11 @@
 import fileAudio from "@/audio/open_audio.mp3";
+import settingsStore from '../stores/settings.js';
+
 const storeName = "cardStore"; 
 
 const cardStore = {
+  settingsStore,
+
   // States
   activeCharacter: false,
   loaderCharacter: true,
@@ -12,8 +16,11 @@ const cardStore = {
     this.isOpen = !this.isOpen;
     this.activeCharacter = true;
     this.eventSubscribe()
-    const audio = new Audio(fileAudio);
-    audio.play();
+    console.log(this.settingsStore.sound);
+    if(this.settingsStore.sound.active == 1 && this.settingsStore.sound.value == 1) {
+      const audio = new Audio(fileAudio);
+      audio.play();
+    }
   },
   doneLoader() {
     this.loaderCharacter = false;

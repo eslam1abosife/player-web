@@ -1,3 +1,5 @@
+import { Color, Solver } from "@/image_color.js";
+
 const storeName = "settingsStore";
 
 const settingsStore = {
@@ -8,6 +10,17 @@ const settingsStore = {
   positionDesktop: "",
   mode: "",
   activeMode: "",
+  activeWidgetDesktop: "",
+  activeWidgetMobile: "",
+  imgBtn: "",
+  mainColor: "",
+  filterMainColor: "",
+  sizeBtn: "",
+  sound: "",
+  contrast: "",
+  activeContrast: "",
+  background: "",
+  backgroundActive: "",
 
   // Methods
   async getData() {
@@ -25,15 +38,24 @@ const settingsStore = {
       // Set Data To State
       this.widgetData = data.data;
       console.log(this.widgetData);
+
       // Set Position Mobile
-      this.positionMobile = this.widgetData.features.
-      find(feature => feature.name === "deaf-customize-button-location")
-      ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-mobile");
+      this.positionMobile = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-button-location")
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-button-location-sign-language-button-location-mobile"
+        );
 
       // Set Position Desktop
-      this.positionDesktop = this.widgetData.features.
-      find(feature => feature.name === "deaf-customize-button-location")
-      ?.features.find(el => el.name == "deaf-customize-button-location-sign-language-button-location-desktop");
+      this.positionDesktop = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-button-location")
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-button-location-sign-language-button-location-desktop"
+        );
 
       // Set Mode
       this.mode = this.widgetData.features
@@ -44,7 +66,7 @@ const settingsStore = {
             "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
         );
 
-        // Set Active Mode
+      // Set Active Mode
       this.activeMode = this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-sign-language-mode")
         ?.features.find(
@@ -53,7 +75,110 @@ const settingsStore = {
             "deaf-customize-sign-language-mode-move-/-hide-sign-language-player-button"
         ).value;
 
+      // Set Active Widget Desktop
+      this.activeWidgetDesktop = this.widgetData.features
+        .find((feature) => feature.name === "deaf-setting-general-settings")
+        ?.features.find(
+          (el) =>
+            el.name ===
+            "deaf-setting-general-settings-player-enabled-on-this-site"
+        );
 
+      // Set Active Widget Mobile
+      this.activeWidgetMobile = this.widgetData.features
+        .find((feature) => feature.name === "deaf-setting-general-settings")
+        ?.features.find(
+          (el) =>
+            el.name ===
+            "deaf-setting-general-settings-player-enabled-on-this-mobile"
+        );
+
+      // Set Image Button
+      this.imgBtn = this.loadFile(
+        this.widgetData.features
+          .find((feature) => feature.name === "deaf-customize-button-type")
+          .features.find(
+            (feature) =>
+              feature.name ===
+              "deaf-customize-button-type-sign-language-button-shape"
+          )
+          .tamkin_option_item_values.find(
+            (el) =>
+              el.value ===
+              data.data.features
+                .find(
+                  (feature) => feature.name === "deaf-customize-button-type"
+                )
+                .features.find(
+                  (feature) =>
+                    feature.name ===
+                    "deaf-customize-button-type-sign-language-button-shape"
+                ).value
+          ).icon
+      );
+
+      // Set Main Color
+      this.mainColor = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-button-color")
+        ?.features.find(
+          (el) =>
+            el.name === "deaf-customize-button-color-sign-language-button-color"
+        );
+      this.filterMainColor = this.convertImgToColor(
+        this.mainColor.value.split(",")[0]
+      );
+
+      // Set Size Btn
+      this.sizeBtn = this.widgetData.features
+        .find((feature) => feature.name === "deaf-customize-button-type")
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-button-type-sign-language-player-button-size"
+        );
+
+      // Set Sund
+      this.sound = this.widgetData.features
+        .find((feature) => feature.name === "deaf-setting-general-settings")
+        ?.features.find(
+          (el) =>
+            el.name === "deaf-setting-general-settings-player-sound-effects"
+        );
+
+      // Set Contrast
+      this.contrast = this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-contrast"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-player-contrast-sign-language-contrast-option"
+        );
+
+      // Set Active Contrast
+      this.activeContrast = this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-contrast"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-player-contrast-sign-language-contrast"
+        );
+
+      // Set Background
+      this.background = this.widgetData.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+      .find(el => el.name == "deaf-customize-sign-language-player-background-sign-language-background-options");
+
+      // Set Active Background
+      this.backgroundActive = this.widgetData.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
+      .find(el => el.name == "deaf-customize-sign-language-background-sign-language-background");
+
+      console.log(this.background);
+      console.log(this.backgroundActive);
     } catch {
       console.log("error", error);
     }
@@ -61,6 +186,35 @@ const settingsStore = {
     this.eventSubscribe();
   },
 
+  loadFile(path) {
+    return "https://tamkin.app" + path;
+  },
+
+  convertImgToColor(color) {
+    let hex = color;
+    const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+    hex = hex.replace(shorthandRegex, (m, r, g, b) => {
+      return r + r + g + g + b + b;
+    });
+    const resultHex = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    const rgb = resultHex
+      ? [
+          parseInt(resultHex[1], 16),
+          parseInt(resultHex[2], 16),
+          parseInt(resultHex[3], 16),
+        ]
+      : null;
+
+    let fin;
+    if (rgb && rgb.length === 3) {
+      const color = new Color(rgb[0], rgb[1], rgb[2]);
+      const solver = new Solver(color);
+      const result = solver.solve();
+
+      fin = result.filter;
+    }
+    return fin;
+  },
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(
