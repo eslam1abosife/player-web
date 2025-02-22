@@ -1,15 +1,19 @@
-<tamkin-widgets-sign-language data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
+<tamkin-widgets-sign-language
+    data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
     <div if='{
-        (window.innerWidth > 700 && settingsStore.activeWidgetDesktop.active == 1 && settingsStore.activeWidgetDesktop.value == 1)
-        ||
-        (window.innerWidth < 700 && settingsStore.activeWidgetMobile.active == 1 && settingsStore.activeWidgetMobile.value == 1)
+        (
+            (window.innerWidth > 700 && settingsStore.activeWidgetDesktop.active == 1 && settingsStore.activeWidgetDesktop.value == 1)
+            ||
+            (window.innerWidth < 700 && settingsStore.activeWidgetMobile.active == 1 && settingsStore.activeWidgetMobile.value == 1)
+        ) 
+        &&
+        settingsStore.doneLoadingSettings
     }' style="
         --main-color:{settingsStore.mainColor.value.split(',')[0]};
         --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
         --size-btn:{settingsStore.sizeBtn.value}px;
-        --background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background.value : '100%'};
+        --background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background : '100%'};
     ">
-        <!-- <div if={settingsStore.doneloading }> -->
         <btn-open>
         </btn-open>
         <tamkin-character lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
@@ -20,9 +24,10 @@
         import settingsStore from './stores/settings.js'
         export default {
             settingsStore,
-            onMounted() {
+            async onMounted() {
                 let $this = this;
-                $this.settingsStore.getData();
+                await $this.settingsStore.getData();
+                $this.settingsStore.getPlayerSettings();
                 $this.settingsStore.subscribe(() => {
                     $this.update();
                 });
@@ -37,24 +42,44 @@
             --main-color: #2dada3;
             --gradient-color: none;
             --main-bg: #f6f6f6;
+            --main-bg-2: #e7e7e7;
+            --main-bg-3: #fff;
             --background-op: 100%;
+
             /* colors Dark */
             &[data-mode="dark"] {
                 --main-bg: #777777;
+                --main-bg-2: #333333;
+                --main-bg-3: #4e4e4e;
             }
+
             /* Fonts */
-            --main-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            --main-font: system-ui,
+            -apple-system,
+            "Segoe UI",
+            Roboto,
+            "Helvetica Neue",
+            "Noto Sans",
+            "Liberation Sans",
+            Arial,
+            sans-serif,
+            "Apple Color Emoji",
+            "Segoe UI Emoji",
+            "Segoe UI Symbol",
+            "Noto Color Emoji";
             /* Sizes */
             --size-btn: 43px;
             /* ================== End Variabels ================== */
 
             /* ================== Start Global Style ================== */
             font-family: var(--main-font);
-            *{
+
+            * {
                 margin: 0;
                 padding: 0;
                 box-sizing: border-box;
             }
+
             /* ================== End Global Style ================== */
         }
     </style>

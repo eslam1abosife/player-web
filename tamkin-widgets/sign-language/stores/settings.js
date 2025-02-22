@@ -4,8 +4,11 @@ const storeName = "settingsStore";
 
 const settingsStore = {
   // States
-  doneloading: false,
+  doneLoading: false,
   widgetData: [],
+  lang: "",
+  doneLoadingSettings: false,
+  playerSettings: "",
   positionMobile: "",
   positionDesktop: "",
   mode: "",
@@ -24,6 +27,7 @@ const settingsStore = {
 
   // Methods
   async getData() {
+    const $this = this;
     try {
       const res = await fetch(
         "https://api.tamkin.app/v1/api/Widget/GetAccessibility"
@@ -33,14 +37,28 @@ const settingsStore = {
       }
       const data = await res.json();
       // Set Done Loading
-      this.doneloading = true;
+      $this.doneLoading = true;
 
       // Set Data To State
-      this.widgetData = data.data;
-      console.log(this.widgetData);
+      $this.widgetData = data.data;
+      console.log($this.widgetData);
+
+      // Set Lang
+      $this.lang = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-language"
+        )
+        ?.features.find(
+          (el) =>
+            el.name == "deaf-customize-sign-language-list-list-sign-language"
+        ).value;
+      if ($this.lang === "auto detect language") {
+        $this.lang = await $this.getLangWeb();
+      }
 
       // Set Position Mobile
-      this.positionMobile = this.widgetData.features
+      $this.positionMobile = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-button-location")
         ?.features.find(
           (el) =>
@@ -49,7 +67,7 @@ const settingsStore = {
         );
 
       // Set Position Desktop
-      this.positionDesktop = this.widgetData.features
+      $this.positionDesktop = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-button-location")
         ?.features.find(
           (el) =>
@@ -58,7 +76,7 @@ const settingsStore = {
         );
 
       // Set Mode
-      this.mode = this.widgetData.features
+      $this.mode = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-sign-language-mode")
         ?.features.find(
           (el) =>
@@ -67,7 +85,7 @@ const settingsStore = {
         );
 
       // Set Active Mode
-      this.activeMode = this.widgetData.features
+      $this.activeMode = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-sign-language-mode")
         ?.features.find(
           (el) =>
@@ -76,7 +94,7 @@ const settingsStore = {
         ).value;
 
       // Set Active Widget Desktop
-      this.activeWidgetDesktop = this.widgetData.features
+      $this.activeWidgetDesktop = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -85,7 +103,7 @@ const settingsStore = {
         );
 
       // Set Active Widget Mobile
-      this.activeWidgetMobile = this.widgetData.features
+      $this.activeWidgetMobile = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -94,8 +112,8 @@ const settingsStore = {
         );
 
       // Set Image Button
-      this.imgBtn = this.loadFile(
-        this.widgetData.features
+      $this.imgBtn = $this.loadFile(
+        $this.widgetData.features
           .find((feature) => feature.name === "deaf-customize-button-type")
           .features.find(
             (feature) =>
@@ -118,18 +136,18 @@ const settingsStore = {
       );
 
       // Set Main Color
-      this.mainColor = this.widgetData.features
+      $this.mainColor = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-button-color")
         ?.features.find(
           (el) =>
             el.name === "deaf-customize-button-color-sign-language-button-color"
         );
-      this.filterMainColor = this.convertImgToColor(
-        this.mainColor.value.split(",")[0]
+      $this.filterMainColor = $this.convertImgToColor(
+        $this.mainColor.value.split(",")[0]
       );
 
       // Set Size Btn
-      this.sizeBtn = this.widgetData.features
+      $this.sizeBtn = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-button-type")
         ?.features.find(
           (el) =>
@@ -138,7 +156,7 @@ const settingsStore = {
         );
 
       // Set Sund
-      this.sound = this.widgetData.features
+      $this.sound = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -146,7 +164,7 @@ const settingsStore = {
         );
 
       // Set Contrast
-      this.contrast = this.widgetData.features
+      $this.contrast = $this.widgetData.features
         .find(
           (feature) =>
             feature.name === "deaf-customize-sign-language-player-contrast"
@@ -158,7 +176,7 @@ const settingsStore = {
         );
 
       // Set Active Contrast
-      this.activeContrast = this.widgetData.features
+      $this.activeContrast = $this.widgetData.features
         .find(
           (feature) =>
             feature.name === "deaf-customize-sign-language-player-contrast"
@@ -170,15 +188,31 @@ const settingsStore = {
         );
 
       // Set Background
-      this.background = this.widgetData.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-      .find(el => el.name == "deaf-customize-sign-language-player-background-sign-language-background-options");
+      const resBackground = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-background"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-player-background-sign-language-background-options"
+        );
+      $this.background = resBackground.tamkin_option_item_values.find(
+        (item) => item.value == resBackground.value
+      ).title;
 
       // Set Active Background
-      this.backgroundActive = this.widgetData.features.find(feature => feature.name === 'deaf-customize-sign-language-player-background')?.features
-      .find(el => el.name == "deaf-customize-sign-language-background-sign-language-background");
-
-      console.log(this.background);
-      console.log(this.backgroundActive);
+      $this.backgroundActive = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-background"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-background-sign-language-background"
+        );
     } catch {
       console.log("error", error);
     }
@@ -215,6 +249,59 @@ const settingsStore = {
     }
     return fin;
   },
+
+  async getLangWeb() {
+    try {
+      const res = await fetch(
+        "https://api.tamkin.app/v1/api/Widget/LanguageDetector",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            text:
+              document.title ||
+              document.querySelector('meta[name="description"]')?.content ||
+              document.querySelector("h1")?.textContent ||
+              document.querySelector("h2")?.textContent ||
+              document.querySelector("div")?.textContent,
+          }),
+        }
+      );
+      if (!res.ok) {
+        throw new Error(`HTTP error! Status: ${res.status}`);
+      }
+      const data = await res.json();
+      return data.data;
+    } catch (error) {
+      console.log("error", error);
+    }
+  },
+
+  async getPlayerSettings() {
+    try {
+      const res = await fetch(
+        `https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${this.lang}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      if (!res.ok) {
+        throw new Error(`HTTP error! Status: ${res.status}`);
+      }
+      const data = await res.json();
+      this.doneLoadingSettings = true;
+      this.playerSettings = data.data;
+    } catch (error) {
+      console.log("error", error);
+    }
+    this.eventSubscribe();
+  },
+  
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

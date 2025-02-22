@@ -6,11 +6,11 @@
             {`mobile-${settingsStore.positionMobile.value}`}
             {settingsStore.activeMode ? settingsStore.mode.value : ''}
         ">
-        <button if={!cardStore.isOpen} onclick={cardToggler} type="button" class="btn-open-icon">
+        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="btn-open-icon">
             <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
         </button>
         <div class="btn-open-text">
-            Sign Language
+            {settingsStore.playerSettings.icon_text}
         </div>
     </div>
     <script>
