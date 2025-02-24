@@ -85,22 +85,23 @@
 
                 // Select Inputs
                 let inputs = document.querySelectorAll('input:not([type="password"]), textarea');
+                let lastInpOut = null;
                 inputs.forEach((inp) => {
                     inp.classList.add('tamkin-input-keyboard');
                     inp.addEventListener("focus", function () {
                         inp.classList.add('tamkin-active-keyboard-input')
                     });
                     inp.addEventListener("blur", function (event) {
-                        document.addEventListener('click', function (eventClick) {
-                            if(eventClick.target.closest('.simple-keyboard')) {
-                                event.preventDefault();
-                                inp.focus();
-                                return;
-                            }
-                        })
                         inp.classList.remove('tamkin-active-keyboard-input')
+                        lastInpOut = inp;
                     });
-
+                })
+                document.addEventListener('click', function (event) {
+                    console.log(lastInpOut)
+                    if (event.target.closest('.simple-keyboard') && lastInpOut != null) {
+                        lastInpOut.focus();
+                        lastInpOut.classList.add('tamkin-active-keyboard-input')
+                    }
                 })
 
                 function onKeyPress(button) {
