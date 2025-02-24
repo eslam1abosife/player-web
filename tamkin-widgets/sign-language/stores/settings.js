@@ -1,9 +1,9 @@
 import { Color, Solver } from "@/image_color.js";
-
+import api from "../../api.js";
 const storeName = "settingsStore";
 
 const settingsStore = {
-  // States
+  /*================= States ================ */
   doneLoading: false,
   widgetData: [],
   lang: "",
@@ -12,9 +12,9 @@ const settingsStore = {
   positionMobile: "",
   positionDesktop: "",
   mode: "",
-  activeMode: "",
-  activeWidgetDesktop: "",
-  activeWidgetMobile: "",
+  modeActive: "",
+  widgetDesktopActive: "",
+  WidgetMobileActive: "",
   imgBtn: "",
   mainColor: "",
   filterMainColor: "",
@@ -24,24 +24,24 @@ const settingsStore = {
   activeContrast: "",
   background: "",
   backgroundActive: "",
+  keyboardActive: "",
+  speed: JSON.parse(window.localStorage.getItem("speed")) || 1,
 
-  // Methods
+  /*================= Methods ================ */
+  // Get Data From Api
   async getData() {
     const $this = this;
     try {
-      const res = await fetch(
-        "https://api.tamkin.app/v1/api/Widget/GetAccessibility"
+      const res = await api(
+        `/GetAccessibility`
       );
-      if (!res.ok) {
-        throw new Error(`HTTP error! Status: ${res.status}`);
-      }
-      const data = await res.json();
-      // Set Done Loading
-      $this.doneLoading = true;
 
       // Set Data To State
-      $this.widgetData = data.data;
+      $this.widgetData = res.data;
       console.log($this.widgetData);
+
+      // Set Done Loading
+      $this.doneLoading = true;
 
       // Set Lang
       $this.lang = $this.widgetData.features
@@ -76,25 +76,29 @@ const settingsStore = {
         );
 
       // Set Mode
-      $this.mode = $this.widgetData.features
+        if(JSON.parse(window.localStorage.getItem("mode"))) {
+          $this.mode = JSON.parse(window.localStorage.getItem("mode"));
+        } else {
+          $this.mode = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-sign-language-mode")
         ?.features.find(
           (el) =>
             el.name ==
             "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
         );
+        }
 
       // Set Active Mode
-      $this.activeMode = $this.widgetData.features
+      $this.modeActive = $this.widgetData.features
         .find((feature) => feature.name === "deaf-customize-sign-language-mode")
         ?.features.find(
           (el) =>
             el.name ==
             "deaf-customize-sign-language-mode-move-/-hide-sign-language-player-button"
-        ).value;
+        );
 
       // Set Active Widget Desktop
-      $this.activeWidgetDesktop = $this.widgetData.features
+      $this.widgetDesktopActive = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -103,7 +107,7 @@ const settingsStore = {
         );
 
       // Set Active Widget Mobile
-      $this.activeWidgetMobile = $this.widgetData.features
+      $this.WidgetMobileActive = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -123,7 +127,7 @@ const settingsStore = {
           .tamkin_option_item_values.find(
             (el) =>
               el.value ===
-              data.data.features
+              $this.widgetData.features
                 .find(
                   (feature) => feature.name === "deaf-customize-button-type"
                 )
@@ -164,16 +168,20 @@ const settingsStore = {
         );
 
       // Set Contrast
-      $this.contrast = $this.widgetData.features
-        .find(
-          (feature) =>
-            feature.name === "deaf-customize-sign-language-player-contrast"
-        )
-        ?.features.find(
-          (el) =>
-            el.name ==
-            "deaf-customize-sign-language-player-contrast-sign-language-contrast-option"
-        );
+      if(JSON.parse(window.localStorage.getItem("contrast"))) {
+        $this.contrast = JSON.parse(window.localStorage.getItem("contrast"));
+      } else {
+        $this.contrast = $this.widgetData.features
+          .find(
+            (feature) =>
+              feature.name === "deaf-customize-sign-language-player-contrast"
+          )
+          ?.features.find(
+            (el) =>
+              el.name ==
+              "deaf-customize-sign-language-player-contrast-sign-language-contrast-option"
+          );
+      }
 
       // Set Active Contrast
       $this.activeContrast = $this.widgetData.features
@@ -188,19 +196,20 @@ const settingsStore = {
         );
 
       // Set Background
-      const resBackground = $this.widgetData.features
-        .find(
-          (feature) =>
-            feature.name === "deaf-customize-sign-language-player-background"
-        )
-        ?.features.find(
-          (el) =>
-            el.name ==
-            "deaf-customize-sign-language-player-background-sign-language-background-options"
-        );
-      $this.background = resBackground.tamkin_option_item_values.find(
-        (item) => item.value == resBackground.value
-      ).title;
+      if(JSON.parse(window.localStorage.getItem("background"))) {
+        $this.background = JSON.parse(window.localStorage.getItem("background"))
+      } else {
+        $this.background = $this.widgetData.features
+          .find(
+            (feature) =>
+              feature.name === "deaf-customize-sign-language-player-background"
+          )
+          ?.features.find(
+            (el) =>
+              el.name ==
+              "deaf-customize-sign-language-player-background-sign-language-background-options"
+          );
+      }
 
       // Set Active Background
       $this.backgroundActive = $this.widgetData.features
@@ -213,17 +222,59 @@ const settingsStore = {
             el.name ==
             "deaf-customize-sign-language-background-sign-language-background"
         );
-    } catch {
-      console.log("error", error);
+
+      // Set Active Keyboard
+      $this.keyboardActive = $this.widgetData.features.find(feature => feature.name === "deaf-customize-sign-language-player-keyboard")?.features
+      .find(el => el.name == "deaf-customize-sign-language-player-keyboard-sign-language-keyboard");
+    } catch(error) {
+      console.log(error);
     }
 
     this.eventSubscribe();
   },
 
+  // Get Content From Api
+  async getPlayerSettings() {
+    try {
+      const res = await api(
+        `/playerSettings?lang=${this.lang}`);
+      this.doneLoadingSettings = true;
+      this.playerSettings = res.data;
+    } catch (error) {
+      console.log(error);
+    }
+    this.eventSubscribe();
+  },
+
+  // Get Languege From Api
+  async getLangWeb() {
+    try {
+      const res = await api(
+        `/LanguageDetector`,
+        {
+          method: "POST",
+          body: {
+            text:
+              document.title ||
+              document.querySelector('meta[name="description"]')?.content ||
+              document.querySelector("h1")?.textContent ||
+              document.querySelector("h2")?.textContent ||
+              document.querySelector("div")?.textContent,
+          },
+        }
+      );
+      return res.data;
+    } catch (error) {
+      console.log( error);
+    }
+  },
+
+  // Get File From Api
   loadFile(path) {
     return "https://tamkin.app" + path;
   },
 
+  // Convert Color Image
   convertImgToColor(color) {
     let hex = color;
     const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
@@ -250,58 +301,41 @@ const settingsStore = {
     return fin;
   },
 
-  async getLangWeb() {
-    try {
-      const res = await fetch(
-        "https://api.tamkin.app/v1/api/Widget/LanguageDetector",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            text:
-              document.title ||
-              document.querySelector('meta[name="description"]')?.content ||
-              document.querySelector("h1")?.textContent ||
-              document.querySelector("h2")?.textContent ||
-              document.querySelector("div")?.textContent,
-          }),
-        }
-      );
-      if (!res.ok) {
-        throw new Error(`HTTP error! Status: ${res.status}`);
-      }
-      const data = await res.json();
-      return data.data;
-    } catch (error) {
-      console.log("error", error);
-    }
-  },
-
-  async getPlayerSettings() {
-    try {
-      const res = await fetch(
-        `https://api.tamkin.app/v1/api/Widget/playerSettings?lang=${this.lang}`,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      if (!res.ok) {
-        throw new Error(`HTTP error! Status: ${res.status}`);
-      }
-      const data = await res.json();
-      this.doneLoadingSettings = true;
-      this.playerSettings = data.data;
-    } catch (error) {
-      console.log("error", error);
-    }
+  // Toggle Speed
+  toggleSpeed() {
+    this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
+    window.localStorage.setItem("speed", JSON.stringify(this.speed));
+    console.log(this.speed)
     this.eventSubscribe();
   },
-  
+
+  // Toggle Contrast
+  toggleContrast() {
+    this.contrast.value === 'dark' ? (this.contrast.value = 'light') : (this.contrast.value = 'dark');
+    window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
+    this.eventSubscribe();
+  },
+
+  // Toggle Background
+  toggleBackground() {
+    if (this.background.value === 'option1') {
+      this.background.value = 'option2';
+    } else if (this.background.value === 'option2') {
+      this.background.value = 'option3';
+    } else {
+      this.background.value = 'option1';
+    }
+    window.localStorage.setItem("background", JSON.stringify(this.background));
+    this.eventSubscribe();
+  },
+
+  // Toggle Mode
+  toggleMode() {
+    this.mode.value === 'right' ? (this.mode.value = 'left') : (this.mode.value = 'right');
+    window.localStorage.setItem("mode", JSON.stringify(this.mode));
+    this.eventSubscribe();
+  },
+
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

@@ -2,9 +2,9 @@
   <div class="
       card-character
       {cardStore.isOpen ? 'active' : ''}
-      {`desktop-${settingsStore.positionDesktop.value}`}
-      {`mobile-${settingsStore.positionMobile.value}`}
-      {settingsStore.activeMode ? settingsStore.mode.value : ''}
+      {`desktop-${settingsStore.positionDesktop?.value}`}
+      {`mobile-${settingsStore.positionMobile?.value}`}
+      {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? settingsStore?.mode?.value : ''}
       ">
     <!-- Button CLose -->
     <button onclick={cardToggler} type="button" class="icon-close">
@@ -22,6 +22,9 @@
 
     <!-- Controls -->
     <controls-card></controls-card>
+
+    <!-- Btns Settings -->
+     <btns-settings></btns-settings>
   </div>
 
   <script>
@@ -113,7 +116,7 @@
         width: 100%;
         height: 100%;
         background-color: white;
-        z-index: 2;
+        z-index: 3;
         border-radius: 30px 30px 0px 0px;
         border: 1px solid #eeee;
       }

@@ -2,9 +2,9 @@
     <div
         class="
             btn-open-container
-            {`desktop-${settingsStore.positionDesktop.value}`}
-            {`mobile-${settingsStore.positionMobile.value}`}
-            {settingsStore.activeMode ? settingsStore.mode.value : ''}
+            {`desktop-${settingsStore.positionDesktop?.value}`}
+            {`mobile-${settingsStore.positionMobile?.value}`}
+            {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? settingsStore?.mode?.value : ''}
         ">
         <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="btn-open-icon">
             <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>

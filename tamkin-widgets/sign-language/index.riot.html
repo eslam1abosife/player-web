@@ -1,23 +1,35 @@
-<tamkin-widgets-sign-language
-    data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
+<tamkin-widgets-sign-language data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
     <div if='{
         (
-            (window.innerWidth > 700 && settingsStore.activeWidgetDesktop.active == 1 && settingsStore.activeWidgetDesktop.value == 1)
+            (window.innerWidth > 700 && settingsStore.widgetDesktopActive.active == 1 && settingsStore.widgetDesktopActive.value == 1)
             ||
-            (window.innerWidth < 700 && settingsStore.activeWidgetMobile.active == 1 && settingsStore.activeWidgetMobile.value == 1)
+            (window.innerWidth < 700 && settingsStore.WidgetMobileActive.active == 1 && settingsStore.WidgetMobileActive.value == 1)
         ) 
+        &&
+        settingsStore.doneLoading
         &&
         settingsStore.doneLoadingSettings
     }' style="
         --main-color:{settingsStore.mainColor.value.split(',')[0]};
         --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
         --size-btn:{settingsStore.sizeBtn.value}px;
-        --background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background : '100%'};
+        --background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background.tamkin_option_item_values?.find((item) => item.value == settingsStore.background.value)?.title : '100%'};
     ">
-        <btn-open>
-        </btn-open>
-        <tamkin-character lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
+        <!-- Btn Open  -->
+        <btn-open></btn-open>
+
+        <!-- Character -->
+        <tamkin-character
+            lang="ar"
+            position="1"
+            charwidth="250"
+            charheight="400"
+            character="Fares"
+        >
         </tamkin-character>
+
+        <!-- Keyboard -->
+         <keyboard-card></keyboard-card>
     </div>
 
     <script>
@@ -44,6 +56,7 @@
             --main-bg: #f6f6f6;
             --main-bg-2: #e7e7e7;
             --main-bg-3: #fff;
+            --main-text: black;
             --background-op: 100%;
 
             /* colors Dark */
@@ -51,6 +64,7 @@
                 --main-bg: #777777;
                 --main-bg-2: #333333;
                 --main-bg-3: #4e4e4e;
+                --main-text: white;
             }
 
             /* Fonts */

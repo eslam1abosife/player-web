@@ -1,25 +1,71 @@
 <controls-card>
     <div class="controls-card">
+        <!-- Btn Play -->
         <button class="btn" type="button">
-            <img if="{settingsStore.playerSettings.play_grey_icon}" src="{settingsStore.loadFile(settingsStore.playerSettings.play_grey_icon)}" style="{settingsStore.filterMainColor}">
+            <img if="{settingsStore.playerSettings.play_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+                style="{settingsStore.filterMainColor}">
         </button>
+
+        <!-- Btn Rate -->
         <button class="btn" type="button">
-            <img if="{settingsStore.playerSettings.rate_grey_icon}" src="{settingsStore.loadFile(settingsStore.playerSettings.rate_grey_icon)}" style="{settingsStore.filterMainColor}" class="like">
+            <img if="{settingsStore.playerSettings.rate_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings.rate_icon)}"
+                style="{settingsStore.filterMainColor}" class="like">
         </button>
-        <button class="btn" type="button">
-            <span class="text">1.0</span>
+
+        <!-- Btn Speed -->
+        <button onclick={toggleSpeed} class="btn" type="button">
+            <span class="text">
+                {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
+            </span>
+            <span class="text-hover">
+                <span>
+                    {settingsStore.playerSettings.translation_tutorial.find((item)=> item.idx == 4).title}:
+                </span>
+                {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
+            </span>
         </button>
-        <button class="btn" type="button">
-            <img if="{settingsStore.playerSettings.learn_icon}" src="{settingsStore.loadFile(settingsStore.playerSettings.learn_icon)}" class="tamkin" style="{settingsStore.filterMainColor}">
-        </button>
-        <button class="btn" type="button">
-            <img if="{settingsStore.playerSettings.settings_icon}" src="{settingsStore.loadFile(settingsStore.playerSettings.settings_icon)}" class="settings" style="{settingsStore.filterMainColor}">
+
+        <!-- Btn Tamkin -->
+        <a href="https://tamkin.app/" target="_blank" class="btn" type="button">
+            <img if="{settingsStore.playerSettings.learn_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings.learn_icon)}" class="tamkin"
+                style="{settingsStore.filterMainColor}">
+        </a>
+
+        <!-- Btn Settings -->
+        <button onclick={settingsToggler} class="btn" type="button">
+            <img if="{settingsStore.playerSettings.settings_icon || settingsStore.playerSettings.close_icon}"
+                src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings.close_icon : settingsStore.playerSettings.settings_icon)}" class="settings"
+                style="{settingsStore.filterMainColor}">
         </button>
     </div>
     <script>
         import settingsStore from '../stores/settings.js';
+        import cardStore from '../stores/card.js';
         export default {
             settingsStore,
+            cardStore,
+
+            toggleSpeed() {
+                this.settingsStore.toggleSpeed()
+            },
+            settingsToggler() {
+                this.cardStore.settingsToggler()
+            },
+
+            onMounted() {
+                let $this = this;
+                // Subscribe to the settingsStore
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+                // Subscribe to the cardStore
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+            },
         };
     </script>
 
@@ -31,8 +77,8 @@
             justify-content: flex-end;
             display: flex;
             gap: 9px;
-            z-index: 1;
             position: relative;
+            z-index: 2;
             &::before {
                 content: '';
                 position: absolute;
@@ -45,6 +91,7 @@
                 opacity: var(--background-op);
                 z-index: -1;
             }
+
             .btn {
                 width: 38px;
                 height: 38px;
@@ -61,9 +108,25 @@
                 color: var(--main-color);
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
                 border: 1px solid transparent;
+                position: relative;
 
-                &:hover {
-                    border: 1px solid var(--main-color);
+                .text-hover {
+                    background-color: var(--main-bg-2);
+                    border-radius: 30px;
+                    position: absolute;
+                    bottom: calc(100% + 1.2rem);
+                    font-size: 15px;
+                    padding: 12px 20px;
+                    font-weight: 400;
+                    line-height: 20px;
+                    text-align: center;
+                    color: var(--main-text);
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+                    justify-content: center;
+                    visibility: hidden;
+                    z-index: 2;
                 }
 
                 img {
@@ -76,7 +139,15 @@
 
                     &.tamkin {
                         max-height: 25px;
-                    }                }
+                    }
+                }
+                
+                &:hover {
+                    border: 1px solid var(--main-color);
+                    .text-hover {
+                        visibility:visible;
+                    }
+                }
             }
         }
     </style>

@@ -1,0 +1,152 @@
+<keyboard-card>
+    <div>
+        <input class="input" placeholder="Tap on the virtual keyboard to start" />
+        <div class="simple-keyboard"></div>
+    </div>
+    <script>
+        // Import Keyboard
+        import Keyboard from "simple-keyboard";
+        import "simple-keyboard/build/css/index.css";
+        import LayoutAR from "simple-keyboard-layouts/build/layouts/arabic";
+        import LayoutEN from "simple-keyboard-layouts/build/layouts/english";
+
+        // Import Stores
+        import settingsStore from '../stores/settings.js';
+        import cardStore from '../stores/card.js';
+        export default {
+            settingsStore,
+            cardStore,
+
+            onMounted() {
+                let $this = this;
+                // Subscribe to the settingsStore
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+                // Subscribe to the cardStore
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+
+                // Keyboard
+                // Add Btn Lang
+                let layoutAR = LayoutAR;
+                let layoutEN = LayoutEN;
+                layoutEN.layout.default[3] = layoutEN.layout.default[3] + " 🌐";
+                layoutEN.layout.shift[3] = layoutEN.layout.shift[3] + " 🌐";
+                layoutAR.layout.default[3] = layoutAR.layout.default[3] + " 🌐";
+                layoutAR.layout.shift[3] = layoutAR.layout.shift[3] + " 🌐";
+
+                // Current Lang
+                const layout = this.settingsStore.lang == 'ar' ? layoutAR : layoutEN;
+                let currentLayout = this.settingsStore.lang == 'ar' ? 'arabic' : 'english';
+
+                // Init Keyboard
+                let keyboard = new Keyboard({
+                    onChange: input => onChange(input),
+                    onKeyPress: button => onKeyPress(button),
+                    excludeFromLayout: {
+                        default: [".com"],
+                        shift: [".com"]
+                    },
+                    ...layout,
+                });
+
+                document.querySelector(".input").addEventListener("input", event => {
+                    keyboard.setInput(event.target.value);
+                });
+
+                function onChange(input) {
+                    if (input.includes("🌐")) {
+                        keyboard.setInput(input.replace("🌐", ""));
+                        return;
+                    }
+                    document.querySelector(".input").value = input;
+                }
+
+                function onKeyPress(button) {
+                    // Toggle Lang
+                    if (button === "🌐") {
+                        if (currentLayout === 'arabic') {
+                            currentLayout = 'english';
+                            keyboard.setOptions({
+                                ...layoutEN
+                            });
+                        } else {
+                            currentLayout = 'arabic';
+                            keyboard.setOptions({
+                                ...layoutAR
+                            });
+                        }
+                    }
+                    if (button === "{shift}" || button === "{lock}") handleShift();
+                }
+
+                function handleShift() {
+                    let currentLayout = keyboard.options.layoutName;
+                    let shiftToggle = currentLayout === "default" ? "shift" : "default";
+
+                    keyboard.setOptions({
+                        layoutName: shiftToggle
+                    });
+                }
+
+                // Darg Keyboard
+                let isDragging = false;
+                let offsetX, offsetY;
+
+                let keyboardElement = document.querySelector(".simple-keyboard");
+                keyboardElement.addEventListener("mousedown", startDragging);
+                keyboardElement.addEventListener("touchstart", startDragging);
+
+                function startDragging(e) {
+                    isDragging = true;
+
+                    let clientX = e.clientX || e.touches[0].clientX;
+                    let clientY = e.clientY || e.touches[0].clientY;
+
+                    offsetX = clientX - keyboardElement.getBoundingClientRect().left;
+                    offsetY = clientY - keyboardElement.getBoundingClientRect().top;
+
+                    document.addEventListener("mousemove", drag);
+                    document.addEventListener("touchmove", drag);
+                    document.addEventListener("mouseup", stopDragging);
+                    document.addEventListener("touchend", stopDragging);
+                }
+
+                function drag(e) {
+                    if (!isDragging) return;
+
+                    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
+                    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
+
+                    if (clientX === undefined || clientY === undefined) return;
+
+                    keyboardElement.style.position = "absolute";
+                    keyboardElement.style.left = clientX - offsetX + "px";
+                    keyboardElement.style.top = clientY - offsetY + "px";
+                }
+
+                function stopDragging() {
+                    isDragging = false;
+                    document.removeEventListener("mousemove", drag);
+                    document.removeEventListener("touchmove", drag);
+                }
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .simple-keyboard {
+            position: fixed;
+            top: 0;
+            inset-inline-start: 0;
+            width: 800px;
+            max-width: 100%;
+            box-shadow: 0 0 8px 0 #00000038;
+            padding: 12px;
+            background-color: var(--main-bg);
+            cursor: all-scroll;
+        }
+    </style>
+</keyboard-card>
