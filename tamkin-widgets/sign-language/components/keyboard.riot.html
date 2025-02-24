@@ -1,14 +1,13 @@
 <keyboard-card>
     <div>
-        <input class="input" placeholder="Tap on the virtual keyboard to start" />
         <div class="simple-keyboard"></div>
     </div>
     <script>
         // Import Keyboard
         import Keyboard from "simple-keyboard";
         import "simple-keyboard/build/css/index.css";
-        import LayoutAR from "simple-keyboard-layouts/build/layouts/arabic";
-        import LayoutEN from "simple-keyboard-layouts/build/layouts/english";
+        import kLayoutAR from "simple-keyboard-layouts/build/layouts/arabic";
+        import kLayoutEN from "simple-keyboard-layouts/build/layouts/english";
 
         // Import Stores
         import settingsStore from '../stores/settings.js';
@@ -16,7 +15,8 @@
         export default {
             settingsStore,
             cardStore,
-
+            keyboardInstance: null,
+            
             onMounted() {
                 let $this = this;
                 // Subscribe to the settingsStore
@@ -29,9 +29,9 @@
                 });
 
                 /* ====================== Keyboard ======================*/
-                let layoutAR = LayoutAR;
-                let layoutEN = LayoutEN;
-
+                let layoutAR = JSON.parse(JSON.stringify(kLayoutAR));
+                let layoutEN = JSON.parse(JSON.stringify(kLayoutEN));
+                console.log(layoutAR)
                 // Duplicate letters
                 function wrapDuplicateInSpan(key) {
                     if (key.startsWith("{") && key.endsWith("}")) {
@@ -67,7 +67,7 @@
                 let currentLayout = arabicCodes.includes(this.settingsStore.lang.toLowerCase()) ? 'arabic' : 'english';
 
                 // Init Keyboard
-                let keyboard = new Keyboard({
+                $this.keyboardInstance = new Keyboard({
                     onKeyPress: button => onKeyPress(button),
                     excludeFromLayout: {
                         default: [".com<span>.com</span>", "@<span>@</span>"],
@@ -84,7 +84,7 @@
                 });
 
                 // Select Inputs
-                let inputs = document.querySelectorAll('input:not([type="password"]), textarea');
+                let inputs = document.querySelectorAll('input, textarea');
                 let lastInpOut = null;
                 inputs.forEach((inp) => {
                     inp.classList.add('tamkin-input-keyboard');
@@ -97,7 +97,6 @@
                     });
                 })
                 document.addEventListener('click', function (event) {
-                    console.log(lastInpOut)
                     if (event.target.closest('.simple-keyboard') && lastInpOut != null) {
                         lastInpOut.focus();
                         lastInpOut.classList.add('tamkin-active-keyboard-input')
@@ -110,12 +109,12 @@
                     if (button === "🌐") {
                         if (currentLayout === 'arabic') {
                             currentLayout = 'english';
-                            keyboard.setOptions({
+                            $this.keyboardInstance.setOptions({
                                 ...layoutEN
                             });
                         } else {
                             currentLayout = 'arabic';
-                            keyboard.setOptions({
+                            $this.keyboardInstance.setOptions({
                                 ...layoutAR
                             });
                         }
@@ -130,10 +129,10 @@
 
 
                 function handleShift() {
-                    let currentLayout = keyboard.options.layoutName;
+                    let currentLayout = $this.keyboardInstance.options.layoutName;
                     let shiftToggle = currentLayout === "default" ? "shift" : "default";
 
-                    keyboard.setOptions({
+                    $this.keyboardInstance.setOptions({
                         layoutName: shiftToggle
                     });
                 }

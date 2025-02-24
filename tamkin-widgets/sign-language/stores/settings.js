@@ -26,6 +26,7 @@ const settingsStore = {
   background: "",
   backgroundActive: "",
   keyboardActive: "",
+  openKeyboard: false,
   speed: JSON.parse(window.localStorage.getItem("speed")) || 1,
 
   /*================= Methods ================ */
@@ -33,9 +34,7 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-      const res = await api(
-        `/GetAccessibility`
-      );
+      const res = await api(`/GetAccessibility`);
 
       // Set Data To State
       $this.widgetData = res.data;
@@ -77,17 +76,19 @@ const settingsStore = {
         );
 
       // Set Mode
-        if(JSON.parse(window.localStorage.getItem("mode"))) {
-          $this.mode = JSON.parse(window.localStorage.getItem("mode"));
-        } else {
-          $this.mode = $this.widgetData.features
-        .find((feature) => feature.name === "deaf-customize-sign-language-mode")
-        ?.features.find(
-          (el) =>
-            el.name ==
-            "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
-        );
-        }
+      if (JSON.parse(window.localStorage.getItem("mode"))) {
+        $this.mode = JSON.parse(window.localStorage.getItem("mode"));
+      } else {
+        $this.mode = $this.widgetData.features
+          .find(
+            (feature) => feature.name === "deaf-customize-sign-language-mode"
+          )
+          ?.features.find(
+            (el) =>
+              el.name ==
+              "deaf-customize-sign-language-mode-move-/-hide-sign-language-player"
+          );
+      }
 
       // Set Active Mode
       $this.modeActive = $this.widgetData.features
@@ -150,7 +151,9 @@ const settingsStore = {
       $this.filterMainColor = $this.convertImgToColor(
         $this.mainColor.value.split(",")[0]
       );
-      $this.valueFilterMainColor = $this.filterMainColor.replace(/filter:\s*/g, '').replace(/;\s*$/, '')
+      $this.valueFilterMainColor = $this.filterMainColor
+        .replace(/filter:\s*/g, "")
+        .replace(/;\s*$/, "");
 
       // Set Size Btn
       $this.sizeBtn = $this.widgetData.features
@@ -170,7 +173,7 @@ const settingsStore = {
         );
 
       // Set Contrast
-      if(JSON.parse(window.localStorage.getItem("contrast"))) {
+      if (JSON.parse(window.localStorage.getItem("contrast"))) {
         $this.contrast = JSON.parse(window.localStorage.getItem("contrast"));
       } else {
         $this.contrast = $this.widgetData.features
@@ -198,8 +201,10 @@ const settingsStore = {
         );
 
       // Set Background
-      if(JSON.parse(window.localStorage.getItem("background"))) {
-        $this.background = JSON.parse(window.localStorage.getItem("background"))
+      if (JSON.parse(window.localStorage.getItem("background"))) {
+        $this.background = JSON.parse(
+          window.localStorage.getItem("background")
+        );
       } else {
         $this.background = $this.widgetData.features
           .find(
@@ -226,9 +231,17 @@ const settingsStore = {
         );
 
       // Set Active Keyboard
-      $this.keyboardActive = $this.widgetData.features.find(feature => feature.name === "deaf-customize-sign-language-player-keyboard")?.features
-      .find(el => el.name == "deaf-customize-sign-language-player-keyboard-sign-language-keyboard");
-    } catch(error) {
+      $this.keyboardActive = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-keyboard"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ==
+            "deaf-customize-sign-language-player-keyboard-sign-language-keyboard"
+        );
+    } catch (error) {
       console.log(error);
     }
 
@@ -238,8 +251,7 @@ const settingsStore = {
   // Get Content From Api
   async getPlayerSettings() {
     try {
-      const res = await api(
-        `/playerSettings?lang=${this.lang}`);
+      const res = await api(`/playerSettings?lang=${this.lang}`);
       this.doneLoadingSettings = true;
       this.playerSettings = res.data;
     } catch (error) {
@@ -251,23 +263,20 @@ const settingsStore = {
   // Get Languege From Api
   async getLangWeb() {
     try {
-      const res = await api(
-        `/LanguageDetector`,
-        {
-          method: "POST",
-          body: {
-            text:
-              document.title ||
-              document.querySelector('meta[name="description"]')?.content ||
-              document.querySelector("h1")?.textContent ||
-              document.querySelector("h2")?.textContent ||
-              document.querySelector("div")?.textContent,
-          },
-        }
-      );
+      const res = await api(`/LanguageDetector`, {
+        method: "POST",
+        body: {
+          text:
+            document.title ||
+            document.querySelector('meta[name="description"]')?.content ||
+            document.querySelector("h1")?.textContent ||
+            document.querySelector("h2")?.textContent ||
+            document.querySelector("div")?.textContent,
+        },
+      });
       return res.data;
     } catch (error) {
-      console.log( error);
+      console.log(error);
     }
   },
 
@@ -307,25 +316,27 @@ const settingsStore = {
   toggleSpeed() {
     this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
     window.localStorage.setItem("speed", JSON.stringify(this.speed));
-    console.log(this.speed)
+    console.log(this.speed);
     this.eventSubscribe();
   },
 
   // Toggle Contrast
   toggleContrast() {
-    this.contrast.value === 'dark' ? (this.contrast.value = 'light') : (this.contrast.value = 'dark');
+    this.contrast.value === "dark"
+      ? (this.contrast.value = "light")
+      : (this.contrast.value = "dark");
     window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
     this.eventSubscribe();
   },
 
   // Toggle Background
   toggleBackground() {
-    if (this.background.value === 'option1') {
-      this.background.value = 'option2';
-    } else if (this.background.value === 'option2') {
-      this.background.value = 'option3';
+    if (this.background.value === "option1") {
+      this.background.value = "option2";
+    } else if (this.background.value === "option2") {
+      this.background.value = "option3";
     } else {
-      this.background.value = 'option1';
+      this.background.value = "option1";
     }
     window.localStorage.setItem("background", JSON.stringify(this.background));
     this.eventSubscribe();
@@ -333,8 +344,24 @@ const settingsStore = {
 
   // Toggle Mode
   toggleMode() {
-    this.mode.value === 'right' ? (this.mode.value = 'left') : (this.mode.value = 'right');
+    this.mode.value === "right"
+      ? (this.mode.value = "left")
+      : (this.mode.value = "right");
     window.localStorage.setItem("mode", JSON.stringify(this.mode));
+    this.eventSubscribe();
+  },
+
+  // Toggle Keyboard
+  toggleKeyboard() {
+    this.openKeyboard = !this.openKeyboard;
+    if (
+      this.openKeyboard === false &&
+      document.querySelectorAll(".tamkin-input-keyboard")
+    ) {
+      document
+        .querySelectorAll(".tamkin-input-keyboard")
+        .forEach((inp) => inp.classList.remove("tamkin-input-keyboard"));
+    }
     this.eventSubscribe();
   },
 

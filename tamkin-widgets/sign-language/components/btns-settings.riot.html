@@ -40,7 +40,7 @@
         </button>
 
         <!-- Btn Keyboard -->
-        <button onclick="{toggleMode}" class="btn" type="button" if="{settingsStore.keyboardActive?.value == 1 && settingsStore.keyboardActive?.active == 1}">
+        <button onclick="{toggleKeyboard}" class="btn" type="button" if="{settingsStore.keyboardActive?.value == 1 && settingsStore.keyboardActive?.active == 1}">
             <span class="icon">
                 <img
                     if="{settingsStore.keyboardActive.icon}"
@@ -66,6 +66,9 @@
             },
             toggleMode() {
                 this.settingsStore.toggleMode()
+            },
+            toggleKeyboard() {
+                this.settingsStore.toggleKeyboard()
             },
 
             onMounted() {
