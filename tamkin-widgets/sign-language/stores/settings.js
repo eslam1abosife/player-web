@@ -18,6 +18,7 @@ const settingsStore = {
   imgBtn: "",
   mainColor: "",
   filterMainColor: "",
+  valueFilterMainColor: "",
   sizeBtn: "",
   sound: "",
   contrast: "",
@@ -149,6 +150,7 @@ const settingsStore = {
       $this.filterMainColor = $this.convertImgToColor(
         $this.mainColor.value.split(",")[0]
       );
+      $this.valueFilterMainColor = $this.filterMainColor.replace(/filter:\s*/g, '').replace(/;\s*$/, '')
 
       // Set Size Btn
       $this.sizeBtn = $this.widgetData.features

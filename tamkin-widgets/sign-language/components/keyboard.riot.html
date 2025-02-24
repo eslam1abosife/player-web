@@ -28,44 +28,84 @@
                     $this.update();
                 });
 
-                // Keyboard
-                // Add Btn Lang
+                /* ====================== Keyboard ======================*/
                 let layoutAR = LayoutAR;
                 let layoutEN = LayoutEN;
-                layoutEN.layout.default[3] = layoutEN.layout.default[3] + " 🌐";
-                layoutEN.layout.shift[3] = layoutEN.layout.shift[3] + " 🌐";
-                layoutAR.layout.default[3] = layoutAR.layout.default[3] + " 🌐";
-                layoutAR.layout.shift[3] = layoutAR.layout.shift[3] + " 🌐";
+
+                // Duplicate letters
+                function wrapDuplicateInSpan(key) {
+                    if (key.startsWith("{") && key.endsWith("}")) {
+                        return key;
+                    }
+                    return `${key}<span>${key}</span>`;
+                }
+                layoutAR.layout.default = layoutAR.layout.default.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutAR.layout.shift = layoutAR.layout.shift.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutEN.layout.default = layoutEN.layout.default.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutEN.layout.shift = layoutEN.layout.shift.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+
+                // Add Btn Lang
+                layoutEN.layout.default[4] = "🌐 " + layoutEN.layout.default[4] + " 🌐";
+                layoutEN.layout.shift[4] = "🌐 " + layoutEN.layout.shift[4] + " 🌐";
+                layoutAR.layout.default[4] = "🌐 " + layoutAR.layout.default[4] + " 🌐";
+                layoutAR.layout.shift[4] = "🌐 " + layoutAR.layout.shift[4] + " 🌐";
 
                 // Current Lang
-                const layout = this.settingsStore.lang == 'ar' ? layoutAR : layoutEN;
-                let currentLayout = this.settingsStore.lang == 'ar' ? 'arabic' : 'english';
+                const arabicCodes = [
+                    "ar", "sa", "eg", "ae", "sy", "lb", "jo", "iq", "ma", "dz",
+                    "tn", "sd", "ye", "ly", "om", "bh", "qa", "kw"
+                ];
+                const layout = arabicCodes.includes(this.settingsStore.lang.toLowerCase()) ? layoutAR : layoutEN;
+                let currentLayout = arabicCodes.includes(this.settingsStore.lang.toLowerCase()) ? 'arabic' : 'english';
 
                 // Init Keyboard
                 let keyboard = new Keyboard({
-                    onChange: input => onChange(input),
                     onKeyPress: button => onKeyPress(button),
                     excludeFromLayout: {
-                        default: [".com"],
-                        shift: [".com"]
+                        default: [".com<span>.com</span>", "@<span>@</span>"],
+                        shift: [".com<span>.com</span>", "@<span>@</span>"]
                     },
                     ...layout,
                 });
 
-                document.querySelector(".input").addEventListener("input", event => {
-                    keyboard.setInput(event.target.value);
+                // Add Class Lang
+                document.querySelectorAll(".hg-button").forEach(button => {
+                    if (button.innerText.includes("🌐")) {
+                        button.classList.add("lang-btn");
+                    }
                 });
 
-                function onChange(input) {
-                    if (input.includes("🌐")) {
-                        keyboard.setInput(input.replace("🌐", ""));
-                        return;
-                    }
-                    document.querySelector(".input").value = input;
-                }
+                // Select Inputs
+                let inputs = document.querySelectorAll('input:not([type="password"]), textarea');
+                inputs.forEach((inp) => {
+                    inp.classList.add('tamkin-input-keyboard');
+                    inp.addEventListener("focus", function () {
+                        inp.classList.add('tamkin-active-keyboard-input')
+                    });
+                    inp.addEventListener("blur", function (event) {
+                        document.addEventListener('click', function (eventClick) {
+                            if(eventClick.target.closest('.simple-keyboard')) {
+                                event.preventDefault();
+                                inp.focus();
+                                return;
+                            }
+                        })
+                        inp.classList.remove('tamkin-active-keyboard-input')
+                    });
+
+                })
 
                 function onKeyPress(button) {
-                    // Toggle Lang
+                    const blockedKeys = ["{shift}", "{lock}", "{tab}", "{enter}", "{bksp}"];
+                    const inputSelected = document.querySelector('.tamkin-active-keyboard-input');
                     if (button === "🌐") {
                         if (currentLayout === 'arabic') {
                             currentLayout = 'english';
@@ -78,9 +118,15 @@
                                 ...layoutAR
                             });
                         }
+                    } else if (button === "{space}" && inputSelected) {
+                        inputSelected.value += " ";
+                    } else if (!blockedKeys.includes(button) && inputSelected) {
+                        inputSelected.value += button.split('<span')[0];
                     }
+
                     if (button === "{shift}" || button === "{lock}") handleShift();
                 }
+
 
                 function handleShift() {
                     let currentLayout = keyboard.options.layoutName;
@@ -91,11 +137,12 @@
                     });
                 }
 
-                // Darg Keyboard
+
+                /* ====================== Darg Keyboard ======================*/
                 let isDragging = false;
                 let offsetX, offsetY;
-
                 let keyboardElement = document.querySelector(".simple-keyboard");
+
                 keyboardElement.addEventListener("mousedown", startDragging);
                 keyboardElement.addEventListener("touchstart", startDragging);
 
@@ -141,18 +188,41 @@
             position: fixed;
             top: 0;
             inset-inline-start: 0;
-            width: 800px;
+            width: 850px;
             max-width: 100%;
             box-shadow: 0 0 8px 0 #00000038;
             padding: 12px;
             background-color: var(--main-bg-3);
             border: 1px solid var(--main-bg-2);
             cursor: all-scroll;
-        }
-        .hg-theme-default .hg-button {
-            background: var(--main-bg-2) !important;
-            color: var(--main-text) !important;
-            border: 0 !important;
+
+            .hg-button {
+                background: var(--main-bg-2) !important;
+                color: var(--main-text) !important;
+                border: 0 !important;
+
+                &.hg-button-space {
+                    width: 70% !important;
+                }
+
+                span {
+                    display: flex !important;
+                    align-items: end !important;
+                    gap: 6px !important;
+
+                    span {
+                        font-size: 21px !important;
+                        display: inline-block;
+                        font-family: "SignalFont", sans-serif;
+                    }
+                }
+
+                /* &.hg-button.lang-btn {
+                    span {
+                        filter: var(--filter-main-color) !important;
+                    }
+                } */
+            }
         }
     </style>
 </keyboard-card>
