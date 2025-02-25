@@ -1,9 +1,9 @@
 <controls-card>
     <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
         <!-- Btn Play -->
-        <button class="tamkin-btn" type="button">
+        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
             <img if="{settingsStore.playerSettings.play_icon}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
                 style="{settingsStore.filterMainColor}">
         </button>
 
@@ -61,6 +61,9 @@
             },
             settingsToggler() {
                 this.cardStore.settingsToggler()
+            },
+            toggleStopPlayer() {
+                this.cardStore.toggleStopPlayer()
             },
 
             onMounted() {
@@ -157,6 +160,12 @@
                     .tamkin-text-hover {
                         visibility: visible;
                     }
+                }
+
+                &.disabled {
+                    cursor: not-allowed;
+                    opacity: 0.5;
+                    pointer-events: none;
                 }
             }
 

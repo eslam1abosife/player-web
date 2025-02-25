@@ -140,45 +140,62 @@
 
                 /* ====================== Darg Keyboard ======================*/
                 let isDragging = false;
-                let offsetX, offsetY;
-                let keyboardElement = document.querySelector(".simple-keyboard");
+let offsetX, offsetY;
+let startX, startY;
+let keyboardElement = document.querySelector(".simple-keyboard");
 
-                keyboardElement.addEventListener("mousedown", startDragging);
-                keyboardElement.addEventListener("touchstart", startDragging);
+// تخزين الإزاحة الحالية
+let currentX = 0, currentY = 0;
 
-                function startDragging(e) {
-                    isDragging = true;
+keyboardElement.addEventListener("mousedown", startDragging);
+keyboardElement.addEventListener("touchstart", startDragging);
 
-                    let clientX = e.clientX || e.touches[0].clientX;
-                    let clientY = e.clientY || e.touches[0].clientY;
+function startDragging(e) {
+    isDragging = true;
 
-                    offsetX = clientX - keyboardElement.getBoundingClientRect().left;
-                    offsetY = clientY - keyboardElement.getBoundingClientRect().top;
+    let clientX = e.clientX || e.touches[0].clientX;
+    let clientY = e.clientY || e.touches[0].clientY;
 
-                    document.addEventListener("mousemove", drag);
-                    document.addEventListener("touchmove", drag);
-                    document.addEventListener("mouseup", stopDragging);
-                    document.addEventListener("touchend", stopDragging);
-                }
+    startX = clientX;
+    startY = clientY;
 
-                function drag(e) {
-                    if (!isDragging) return;
+    // حفظ الموضع الحالي للوحة المفاتيح
+    let transform = window.getComputedStyle(keyboardElement).transform;
+    if (transform !== "none") {
+        let matrix = new DOMMatrix(transform);
+        currentX = matrix.m41;
+        currentY = matrix.m42;
+    }
 
-                    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
-                    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
+    document.addEventListener("mousemove", drag);
+    document.addEventListener("touchmove", drag);
+    document.addEventListener("mouseup", stopDragging);
+    document.addEventListener("touchend", stopDragging);
+}
 
-                    if (clientX === undefined || clientY === undefined) return;
+function drag(e) {
+    if (!isDragging) return;
 
-                    keyboardElement.style.position = "absolute";
-                    keyboardElement.style.left = clientX - offsetX + "px";
-                    keyboardElement.style.top = clientY - offsetY + "px";
-                }
+    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
+    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
 
-                function stopDragging() {
-                    isDragging = false;
-                    document.removeEventListener("mousemove", drag);
-                    document.removeEventListener("touchmove", drag);
-                }
+    if (clientX === undefined || clientY === undefined) return;
+
+    let deltaX = clientX - startX;
+    let deltaY = clientY - startY;
+
+    // استخدام transform بدلاً من left/top
+    keyboardElement.style.transform = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
+}
+
+function stopDragging() {
+    isDragging = false;
+    document.removeEventListener("mousemove", drag);
+    document.removeEventListener("touchmove", drag);
+    document.removeEventListener("mouseup", stopDragging);
+    document.removeEventListener("touchend", stopDragging);
+}
+
             },
         };
     </script>
@@ -194,6 +211,7 @@
             padding: 12px;
             background-color: var(--main-bg-3);
             border: 1px solid var(--main-bg-2);
+            z-index: 9999999;
             cursor: all-scroll;
 
             .hg-button {

@@ -11,7 +11,9 @@ const cardStore = {
   loaderCharacter: true,
   isOpen: false,
   isOpenSettings: false,
-  loaddingTranslate: true,
+  loaddingTranslate: false,
+  stop: false,
+  running: false,
 
   // Methods
   cardToggler() {
@@ -35,9 +37,32 @@ const cardStore = {
     this.loaderCharacter = false;
     this.eventSubscribe();
   },
-  handleTextClick(e) {
-    var $el = e.target;
-    console.log($el)
+  handleTextClick(text) {
+    window.getAdAnimate(text, this.settingsStore.speed);
+    this.loaddingTranslate = true;
+    window.state_animation = "Read Running";
+    const checkplayAnimate = setInterval(() => {
+      if (window.state_animation === "Running") {
+        this.loaddingTranslate = false;
+        this.running = true;
+        this.eventSubscribe();
+      } else if (window.state_animation === "Read Running") {
+        this.eventSubscribe();
+      } else {
+        this.running = false;
+        clearInterval(checkplayAnimate);
+      }
+    }, 100);
+    this.eventSubscribe();
+  },
+  toggleStopPlayer() {
+    if (this.stop) {
+      window.changeSpeed(this.settingsStore.speed);
+    } else {
+      window.changeSpeed(0);
+    }
+    this.stop = !this.stop;
+    this.eventSubscribe();
   },
   attachPlayerListeners() {
     var $this = this;
@@ -68,7 +93,12 @@ const cardStore = {
             });
 
           // Set Classes Hover
-          if (el.textContent.trim() !== "" && el.tagName !== "INPUT" && !el.closest("input") && !el.closest("tamkin-widgets-sign-language")) {
+          if (
+            el.textContent.trim() !== "" &&
+            el.tagName !== "INPUT" &&
+            !el.closest("input") &&
+            !el.closest("tamkin-widgets-sign-language")
+          ) {
             el.classList.add("selector_highlight-tamkin");
             el.classList.add("translatable-tamkin");
 
@@ -104,8 +134,11 @@ const cardStore = {
     // Click Selects
     document.body.addEventListener("click", function (e) {
       var $el = e.target;
-      if ($el.matches(textSelector) && $el.classList.contains('translatable-tamkin')) {
-        $this.handleTextClick(e);
+      if (
+        $el.matches(textSelector) &&
+        $el.classList.contains("translatable-tamkin")
+      ) {
+        $this.handleTextClick($el.textContent);
       }
     });
 

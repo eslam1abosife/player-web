@@ -44,7 +44,7 @@
             <span class="tamkin-icon">
                 <img
                     if="{settingsStore.keyboardActive.icon}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings?.keyboard_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.openKeyboard ? settingsStore.playerSettings.close_icon : settingsStore.playerSettings.keyboard_icon)}"
                     style="{settingsStore.filterMainColor}"
                 >
             </span>
