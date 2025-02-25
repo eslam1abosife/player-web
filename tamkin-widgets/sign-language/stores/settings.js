@@ -27,6 +27,8 @@ const settingsStore = {
   backgroundActive: "",
   keyboardActive: "",
   openKeyboard: false,
+  openKeyboard: false,
+  checkplayerHighlight: "",
   speed: JSON.parse(window.localStorage.getItem("speed")) || 1,
 
   /*================= Methods ================ */
@@ -240,6 +242,18 @@ const settingsStore = {
           (el) =>
             el.name ==
             "deaf-customize-sign-language-player-keyboard-sign-language-keyboard"
+        );
+
+      // Set Check Player Highlight
+      $this.checkplayerHighlight = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-language"
+        )
+        ?.features.find(
+          (el) =>
+            el.name ===
+            "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget"
         );
     } catch (error) {
       console.log(error);

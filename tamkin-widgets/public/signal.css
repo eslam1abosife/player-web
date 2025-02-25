@@ -1,8 +1,0 @@
-@font-face {
-    font-family: "SignalFont";
-    src: url("../public/signal_font.TTF") format("truetype");
-}
-
-.tamkin-input-keyboard {
-    font-family: "SignalFont", sans-serif;
-}

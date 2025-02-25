@@ -1,0 +1,38 @@
+/* Font */
+@font-face {
+    font-family: "SignalFont";
+    src: url("../public/signal_font.TTF") format("truetype");
+}
+
+/* Vars */
+:root {
+    --cursor-text: url("https://tamkin.app/assets/tamkin_website/img/player/Hand translation.svg");
+    --cursor-non-text: url("https://tamkin.app/assets/tamkin_website/img/player/icon-warning.svg");
+  }
+
+/* Set Font Keyboard */
+.tamkin-input-keyboard {
+    font-family: "SignalFont", sans-serif;
+}
+
+/* Translate */
+body {
+    // Success Hover Text
+        .translatable-tamkin {
+            &:not(tamkin-widgets-sign-language *) {
+                cursor: var(--cursor-text), auto !important;
+                text-decoration: underline !important;
+            }
+        }
+        // Danger Hover Text
+        .non-translatable-tamkin{
+            &:not(tamkin-widgets-sign-language *) {
+                cursor: var(--cursor-non-text), auto !important;
+              }
+        }
+
+        // Color Hover Text
+        .selector_highlight-tamkin {
+            background-color: #d0f0fd !important;
+        }
+}

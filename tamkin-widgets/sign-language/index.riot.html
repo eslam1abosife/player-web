@@ -21,7 +21,7 @@
         <btn-open></btn-open>
 
         <!-- Character -->
-        <tamkin-character lang="ar" position="1" charwidth="250" charheight="400" character="Fares">
+        <tamkin-character position="{props.position}" charwidth="{props.charwidth}" charheight="{props.charheight}" character="props.character">
         </tamkin-character>
 
         <!-- Keyboard -->
@@ -30,9 +30,15 @@
 
     <script>
         import settingsStore from './stores/settings.js'
-        import '../public/signal.css';
+        import './global.scss';
         export default {
             settingsStore,
+            props:{
+                character:'',
+                position:'',
+                charwidth:'',
+                charheight:'',
+            },
             async onMounted() {
                 let $this = this;
                 await $this.settingsStore.getData();
@@ -56,14 +62,6 @@
             --filter-main-color: none;
             --background-op: 100%;
 
-            /* colors Dark */
-            &[data-mode="dark"] {
-                --main-bg: #777777;
-                --main-bg-2: #333333;
-                --main-bg-3: #4e4e4e;
-                --main-text: white;
-            }
-
             /* Fonts */
             --main-font: system-ui,
             -apple-system,
@@ -78,8 +76,17 @@
             "Segoe UI Emoji",
             "Segoe UI Symbol",
             "Noto Color Emoji";
+
             /* Sizes */
             --size-btn: 43px;
+
+            /* colors Dark */
+            &[data-mode="dark"] {
+                --main-bg: #777777;
+                --main-bg-2: #333333;
+                --main-bg-3: #4e4e4e;
+                --main-text: white;
+            }
             /* ================== End Variabels ================== */
 
             /* ================== Start Global Style ================== */

@@ -1,15 +1,15 @@
 <btn-open>
     <div
         class="
-            btn-open-container
-            {`desktop-${settingsStore.positionDesktop?.value}`}
-            {`mobile-${settingsStore.positionMobile?.value}`}
-            {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? settingsStore?.mode?.value : ''}
+            tamkin-btn-open-container
+            {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
+            {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
+            {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
         ">
-        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="btn-open-icon">
+        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
             <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
         </button>
-        <div class="btn-open-text">
+        <div class="tamkin-btn-open-text">
             {settingsStore.playerSettings.icon_text}
         </div>
     </div>
@@ -28,7 +28,10 @@
                 const watchLoader = setInterval(() => {
                     if (window.loaChar) {
                         setTimeout(() => {
+                            // Set Done Loader Character
                             $this.cardStore.doneLoader();
+                            // Run Player Translate
+                            $this.cardStore.attachPlayerListeners();
                         }, 1500);
                         clearInterval(watchLoader);
                     }
@@ -47,12 +50,12 @@
     </script>
 
     <style lang="scss" scoped>
-        .btn-open-container {
+        .tamkin-btn-open-container {
             position: fixed;
             right: 0;
             top: 30%;
-
-            .btn-open-icon {
+            z-index: 9999999;
+            .tamkin-btn-open-icon {
                 background-image: var(--gradient-color);
                 background-color: var(--main-color);
                 width: fit-content;
@@ -75,7 +78,7 @@
                 }
             }
 
-            .btn-open-text {
+            .tamkin-btn-open-text {
                 height: 100%;
                 font-size: 16px;
                 z-index: 9999997;
@@ -101,7 +104,7 @@
                 right: unset;
                 left: 0;
 
-                .btn-open-text {
+                .tamkin-btn-open-text {
                     left: calc(100% + 5px);
                     transform: translateX(calc(-100% - 5px));
                     right: unset;
@@ -110,159 +113,159 @@
 
             /* Positions Desktop */
             @media screen and (min-width: 701px) {
-                &.desktop-postion1 {
+                &.tamkin-desktop-postion1 {
                     top: 30%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.desktop-postion2 {
+                &.tamkin-desktop-postion2 {
                     top: 60%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.desktop-postion3 {
+                &.tamkin-desktop-postion3 {
                     top: 90%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.desktop-postion4 {
+                &.tamkin-desktop-postion4 {
                     top: 30%;
                     right: unset !important;
                     left: 50% !important;
                     transform: translateX(-50%) !important;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         display: none !important;
                     }
                 }
 
-                &.desktop-postion5 {
+                &.tamkin-desktop-postion5 {
                     top: 90%;
                     right: unset !important;
                     left: 50% !important;
                     transform: translateX(-50%) !important;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         display: none !important;
                     }
                 }
 
-                &.desktop-postion6 {
+                &.tamkin-desktop-postion6 {
                     top: 30%;
                 }
 
-                &.desktop-postion7 {
+                &.tamkin-desktop-postion7 {
                     top: 60%;
                 }
 
-                &.desktop-postion8 {
+                &.tamkin-desktop-postion8 {
                     top: 90%;
                 }
             }
 
             /* Positions mobile */
             @media screen and (max-width: 700px) {
-                &.mobile-postion1 {
+                &.tamkin-mobile-postion1 {
                     top: 30%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.mobile-postion2 {
+                &.tamkin-mobile-postion2 {
                     top: 60%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.mobile-postion3 {
+                &.tamkin-mobile-postion3 {
                     top: 90%;
                     right: unset;
                     left: 0;
 
-                    .btn-open-text {
+                    .tamkin-btn-open-text {
                         left: calc(100% + 5px);
                         transform: translateX(calc(-100% - 5px));
                         right: unset;
                     }
                 }
 
-                &.mobile-postion4 {
+                &.tamkin-mobile-postion4 {
                     top: 30%;
                 }
 
-                &.mobile-postion5 {
+                &.tamkin-mobile-postion5 {
                     top: 60%;
                 }
 
-                &.mobile-postion6 {
+                &.tamkin-mobile-postion6 {
                     top: 90%;
                 }
             }
 
 
             /* Modes */
-            &.right {
+            &.tamkin-right {
                 right: 0;
                 left: unset;
 
-                .btn-open-text {
+                .tamkin-btn-open-text {
                     right: calc(100% + 5px);
                     transform: translateX(calc(100% + 5px));
                     left: unset;
                 }
             }
 
-            &.left {
+            &.tamkin-left {
                 right: unset;
                 left: 0;
 
-                .btn-open-text {
+                .tamkin-btn-open-text {
                     left: calc(100% + 5px);
                     transform: translateX(calc(-100% - 5px));
                     right: unset;
                 }
             }
 
-            &.hide {
+            &.tamkin-hide {
                 display: none;
             }
 
             /* Hover */
             &:hover {
-                .btn-open-text {
+                .tamkin-btn-open-text {
                     transform: translateX(0);
                 }
             }

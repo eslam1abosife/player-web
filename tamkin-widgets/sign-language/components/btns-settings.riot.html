@@ -1,8 +1,8 @@
 <btns-settings>
-    <div class="btns-settings" style="{cardStore.isOpenSettings ? 'opacity:1; pointer-events:unset;' : ''}">
+    <div class="tamkin-btns-settings" style="{cardStore.isOpenSettings ? 'opacity:1; pointer-events:unset;' : ''}">
         <!-- Btn Dark Mode -->
-        <button onclick="{toggleContrast}" class="btn" type="button" if="{settingsStore.activeContrast?.active == 1 && settingsStore.activeContrast?.value == 1}">
-            <span class="icon">
+        <button onclick="{toggleContrast}" class="tamkin-btn" type="button" if="{settingsStore.activeContrast?.active == 1 && settingsStore.activeContrast?.value == 1}">
+            <span class="tamkin-icon">
                 <img
                     if="{settingsStore.contrast?.tamkin_option_item_values?.find((item) => item.value == 'dark').icon || settingsStore.contrast?.tamkin_option_item_values?.find((item) => item.value == 'light').icon}"
                     src="{settingsStore.loadFile(settingsStore.contrast?.value == 'dark' ? settingsStore.contrast.tamkin_option_item_values?.find((item) => item.value == 'dark').icon : settingsStore.contrast.tamkin_option_item_values?.find((item) => item.value == 'light').icon)}"
@@ -13,8 +13,8 @@
         </button>
 
         <!-- Btn Background -->
-        <button onclick="{toggleBackground}" class="btn" type="button" if="{settingsStore.backgroundActive?.value == 1 && settingsStore.backgroundActive?.active == 1}">
-            <span class="icon">
+        <button onclick="{toggleBackground}" class="tamkin-btn" type="button" if="{settingsStore.backgroundActive?.value == 1 && settingsStore.backgroundActive?.active == 1}">
+            <span class="tamkin-icon">
                 <img
                     if="{settingsStore.backgroundActive?.icon}"
                     src="{settingsStore.loadFile(settingsStore.backgroundActive?.icon)}"
@@ -22,14 +22,14 @@
                     >
             </span>
             {settingsStore.playerSettings?.view_text}
-            <span class="text-hover">
+            <span class="tamkin-text-hover">
                 {settingsStore.playerSettings?.view_text}: {settingsStore.background?.tamkin_option_item_values?.find((item) => item.value == settingsStore.background?.value).title}
             </span>
         </button>
 
         <!-- Btn Mode -->
-        <button onclick="{toggleMode}" class="btn" type="button" if="{settingsStore.modeActive.value == 1 && settingsStore.modeActive?.active == 1}">
-            <span class="icon">
+        <button onclick="{toggleMode}" class="tamkin-btn" type="button" if="{settingsStore.modeActive.value == 1 && settingsStore.modeActive?.active == 1}">
+            <span class="tamkin-icon">
                 <img
                 if="{settingsStore.mode?.tamkin_option_item_values?.find((item) => item.value == 'left').icon || settingsStore.mode?.tamkin_option_item_values?.find((item) => item.value == 'right').icon}"
                 src="{settingsStore.loadFile(settingsStore.mode?.value == 'left' ? settingsStore.mode.tamkin_option_item_values?.find((item) => item.value == 'right').icon : settingsStore.mode.tamkin_option_item_values?.find((item) => item.value == 'left').icon)}"
@@ -40,8 +40,8 @@
         </button>
 
         <!-- Btn Keyboard -->
-        <button onclick="{toggleKeyboard}" class="btn" type="button" if="{settingsStore.keyboardActive?.value == 1 && settingsStore.keyboardActive?.active == 1}">
-            <span class="icon">
+        <button onclick="{toggleKeyboard}" class="tamkin-btn" type="button" if="{settingsStore.keyboardActive?.value == 1 && settingsStore.keyboardActive?.active == 1}">
+            <span class="tamkin-icon">
                 <img
                     if="{settingsStore.keyboardActive.icon}"
                     src="{settingsStore.loadFile(settingsStore.playerSettings?.keyboard_icon)}"
@@ -86,7 +86,7 @@
     </script>
 
     <style lang="scss" scoped>
-        .btns-settings {
+        .tamkin-btns-settings {
             padding: 15px;
             border-radius: 30px;
             display: flex;
@@ -114,7 +114,7 @@
                 z-index: -1;
             }
 
-            .btn {
+            .tamkin-btn {
                 background-color: transparent;
                 border: 0;
                 outline: 0;
@@ -129,7 +129,7 @@
                 color: var(--main-text);
                 cursor: pointer;
 
-                .icon {
+                .tamkin-icon {
                     width: 38px;
                     height: 38px;
                     font-size: 16px;
@@ -152,7 +152,7 @@
                     }
                 }
 
-                .text-hover {
+                .tamkin-text-hover {
                     background-color: var(--main-bg-2);
                     border-radius: 30px;
                     position: absolute;
@@ -172,11 +172,11 @@
                 }
 
                 &:hover {
-                    .icon {
+                    .tamkin-icon {
                         border: 1px solid var(--main-color);
                     }
 
-                    .text-hover {
+                    .tamkin-text-hover {
                         visibility: visible;
                     }
                 }
