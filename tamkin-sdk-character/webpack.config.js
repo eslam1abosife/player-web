@@ -11,11 +11,11 @@ export default {
     extensions: [".js", ".jsx", ".ts", ".tsx"],
   },
   output: {
-    path: path.resolve("./dist"), 
-    filename: "[name].js", 
+    path: path.resolve("./dist"),
+    filename: "[name].js",
     library: "MyLibrary",
     clean: true,
-    libraryTarget: "umd", 
+    libraryTarget: "umd",
   },
   devtool: "source-map",
   optimization: {
@@ -58,7 +58,7 @@ export default {
   module: {
     rules: [
       {
-        test: /\.riot$/,
+        test: /\.(riot|riot.html)$/,
         exclude: /node_modules/,
         use: [
           {
@@ -148,7 +148,7 @@ export default {
     new MiniCssExtractPlugin(),
     new HtmlWebpackPlugin({
       template: "test.html",
-    }),   
+    }),
     new webpack.HotModuleReplacementPlugin(),
   ],
 };
