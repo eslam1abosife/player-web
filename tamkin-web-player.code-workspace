@@ -20,6 +20,12 @@
 		},
 		{
 			"path": "tamkin-widgets"
+		},
+		{
+			"path": "tamkin-sdk-keyboard"
+		},
+		{
+			"path": "tamkin-sdk-starter"
 		}
 	],
 	"settings": {
