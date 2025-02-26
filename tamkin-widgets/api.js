@@ -3,19 +3,19 @@ export default async function api(url, options = {}) {
   const baseUrl = process.env.API_URL;
 
   // Get User IP
-  let ipUser = "";
-  if(!ipUser) {
-    await fetch("https://api64.ipify.org?format=json")
-    .then((response) => response.json())
-    .then((data) => (ipUser = data.ip))
-    .catch((error) => console.error("Error fetching IP:", error));
-  }
+  // let ipUser = "";
+  // if(!ipUser) {
+  //   await fetch("https://api64.ipify.org?format=json")
+  //   .then((response) => response.json())
+  //   .then((data) => (ipUser = data.ip))
+  //   .catch((error) => console.error("Error fetching IP:", error));
+  // }
   
   // Default Headers
   const defaultHeaders = {
     "Content-Type": "application/json",
-    Referer: location.href,
-    user_id: ipUser,
+    page_path: location.href,
+    // user_ip: ipUser,
   };
 
   const config = {

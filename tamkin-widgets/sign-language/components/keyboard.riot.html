@@ -9,29 +9,17 @@
         import kLayoutAR from "simple-keyboard-layouts/build/layouts/arabic";
         import kLayoutEN from "simple-keyboard-layouts/build/layouts/english";
 
-        // Import Stores
-        import settingsStore from '../stores/settings.js';
-        import cardStore from '../stores/card.js';
         export default {
-            settingsStore,
-            cardStore,
+            props:{
+                lang:'en',
+            },
             keyboardInstance: null,
-            
+
             onMounted() {
                 let $this = this;
-                // Subscribe to the settingsStore
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
-                // Subscribe to the cardStore
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-
                 /* ====================== Keyboard ======================*/
                 let layoutAR = JSON.parse(JSON.stringify(kLayoutAR));
                 let layoutEN = JSON.parse(JSON.stringify(kLayoutEN));
-                console.log(layoutAR)
                 // Duplicate letters
                 function wrapDuplicateInSpan(key) {
                     if (key.startsWith("{") && key.endsWith("}")) {
@@ -63,8 +51,8 @@
                     "ar", "sa", "eg", "ae", "sy", "lb", "jo", "iq", "ma", "dz",
                     "tn", "sd", "ye", "ly", "om", "bh", "qa", "kw"
                 ];
-                const layout = arabicCodes.includes(this.settingsStore.lang.toLowerCase()) ? layoutAR : layoutEN;
-                let currentLayout = arabicCodes.includes(this.settingsStore.lang.toLowerCase()) ? 'arabic' : 'english';
+                const layout = arabicCodes.includes($this.props.lang.toLowerCase()) ? layoutAR : layoutEN;
+                let currentLayout = arabicCodes.includes($this.props.lang.toLowerCase()) ? 'arabic' : 'english';
 
                 // Init Keyboard
                 $this.keyboardInstance = new Keyboard({
@@ -140,61 +128,61 @@
 
                 /* ====================== Darg Keyboard ======================*/
                 let isDragging = false;
-let offsetX, offsetY;
-let startX, startY;
-let keyboardElement = document.querySelector(".simple-keyboard");
+                let offsetX, offsetY;
+                let startX, startY;
+                let keyboardElement = document.querySelector(".simple-keyboard");
 
-// تخزين الإزاحة الحالية
-let currentX = 0, currentY = 0;
+                // تخزين الإزاحة الحالية
+                let currentX = 0, currentY = 0;
 
-keyboardElement.addEventListener("mousedown", startDragging);
-keyboardElement.addEventListener("touchstart", startDragging);
+                keyboardElement.addEventListener("mousedown", startDragging);
+                keyboardElement.addEventListener("touchstart", startDragging, { passive: true }); // ✅ إضافة passive
 
-function startDragging(e) {
-    isDragging = true;
+                function startDragging(e) {
+                    isDragging = true;
 
-    let clientX = e.clientX || e.touches[0].clientX;
-    let clientY = e.clientY || e.touches[0].clientY;
+                    let clientX = e.clientX || e.touches[0].clientX;
+                    let clientY = e.clientY || e.touches[0].clientY;
 
-    startX = clientX;
-    startY = clientY;
+                    startX = clientX;
+                    startY = clientY;
 
-    // حفظ الموضع الحالي للوحة المفاتيح
-    let transform = window.getComputedStyle(keyboardElement).transform;
-    if (transform !== "none") {
-        let matrix = new DOMMatrix(transform);
-        currentX = matrix.m41;
-        currentY = matrix.m42;
-    }
+                    // حفظ الموضع الحالي للوحة المفاتيح
+                    let transform = window.getComputedStyle(keyboardElement).transform;
+                    if (transform !== "none") {
+                        let matrix = new DOMMatrix(transform);
+                        currentX = matrix.m41;
+                        currentY = matrix.m42;
+                    }
 
-    document.addEventListener("mousemove", drag);
-    document.addEventListener("touchmove", drag);
-    document.addEventListener("mouseup", stopDragging);
-    document.addEventListener("touchend", stopDragging);
-}
+                    document.addEventListener("mousemove", drag);
+                    document.addEventListener("touchmove", drag);
+                    document.addEventListener("mouseup", stopDragging);
+                    document.addEventListener("touchend", stopDragging);
+                }
 
-function drag(e) {
-    if (!isDragging) return;
+                function drag(e) {
+                    if (!isDragging) return;
 
-    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
-    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
+                    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
+                    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
 
-    if (clientX === undefined || clientY === undefined) return;
+                    if (clientX === undefined || clientY === undefined) return;
 
-    let deltaX = clientX - startX;
-    let deltaY = clientY - startY;
+                    let deltaX = clientX - startX;
+                    let deltaY = clientY - startY;
 
-    // استخدام transform بدلاً من left/top
-    keyboardElement.style.transform = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
-}
+                    // استخدام transform بدلاً من left/top
+                    keyboardElement.style.transform = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
+                }
 
-function stopDragging() {
-    isDragging = false;
-    document.removeEventListener("mousemove", drag);
-    document.removeEventListener("touchmove", drag);
-    document.removeEventListener("mouseup", stopDragging);
-    document.removeEventListener("touchend", stopDragging);
-}
+                function stopDragging() {
+                    isDragging = false;
+                    document.removeEventListener("mousemove", drag);
+                    document.removeEventListener("touchmove", drag);
+                    document.removeEventListener("mouseup", stopDragging);
+                    document.removeEventListener("touchend", stopDragging);
+                }
 
             },
         };

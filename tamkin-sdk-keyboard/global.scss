@@ -1,0 +1,50 @@
+/* Font */
+@font-face {
+    font-family: "SignalFont";
+    src: url("./signal_font.TTF") format("truetype");
+}
+
+/* Set Font Keyboard */
+.tamkin-input-keyboard {
+    font-family: "SignalFont", sans-serif;
+}
+
+// Style Keyboard
+.tamkin-keyboard {
+    .simple-keyboard {
+        position: fixed;
+        top: 0;
+        inset-inline-start: 0;
+        width: 850px;
+        max-width: 100%;
+        box-shadow: 0 0 8px 0 #00000018;
+        padding: 12px;
+        background-color: white;
+        border: 1px solid #c5c5c5;
+        z-index: 9999999;
+        cursor: all-scroll;
+
+        .hg-button {
+            border: 1px solid #c5c5c5 !important;
+            background: #f6f6f6 !important;
+            font-weight: 400 !important;
+            color: #454545 !important;
+
+            &.hg-button-space {
+                width: 70% !important;
+            }
+
+            span {
+                display: flex !important;
+                align-items: end !important;
+                gap: 6px !important;
+
+                span {
+                    font-size: 21px !important;
+                    display: inline-block;
+                    font-family: "SignalFont", sans-serif;
+                }
+            }
+        }
+    }
+}

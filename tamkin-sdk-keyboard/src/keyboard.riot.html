@@ -1,11 +1,191 @@
 <tamkin-keyboard>
-
-    <h1>keyboard 1 123</h1>
+    <div class="tamkin-keyboard">
+        <div class="simple-keyboard"></div>
+    </div>
     <script>
+        // Import Keyboard
+        import Keyboard from "simple-keyboard";
+        import "simple-keyboard/build/css/index.css";
+        import "../global.scss";
+        import kLayoutAR from "simple-keyboard-layouts/build/layouts/arabic";
+        import kLayoutEN from "simple-keyboard-layouts/build/layouts/english";
+
         export default {
+            props:{
+                lang:'en',
+            },
+            keyboardInstance: null,
+
             onMounted() {
                 let $this = this;
-            }
-        }
+                /* ====================== Keyboard ======================*/
+                let layoutAR = JSON.parse(JSON.stringify(kLayoutAR));
+                let layoutEN = JSON.parse(JSON.stringify(kLayoutEN));
+                // Duplicate letters
+                function wrapDuplicateInSpan(key) {
+                    if (key.startsWith("{") && key.endsWith("}")) {
+                        return key;
+                    }
+                    return `${key}<span>${key}</span>`;
+                }
+                layoutAR.layout.default = layoutAR.layout.default.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutAR.layout.shift = layoutAR.layout.shift.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutEN.layout.default = layoutEN.layout.default.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+                layoutEN.layout.shift = layoutEN.layout.shift.map(row =>
+                    row.split(" ").map(wrapDuplicateInSpan).join(" ")
+                );
+
+                // Add Btn Lang
+                layoutEN.layout.default[4] = "🌐 " + layoutEN.layout.default[4] + " 🌐";
+                layoutEN.layout.shift[4] = "🌐 " + layoutEN.layout.shift[4] + " 🌐";
+                layoutAR.layout.default[4] = "🌐 " + layoutAR.layout.default[4] + " 🌐";
+                layoutAR.layout.shift[4] = "🌐 " + layoutAR.layout.shift[4] + " 🌐";
+
+                // Current Lang
+                const arabicCodes = [
+                    "ar", "sa", "eg", "ae", "sy", "lb", "jo", "iq", "ma", "dz",
+                    "tn", "sd", "ye", "ly", "om", "bh", "qa", "kw"
+                ];
+                const layout = arabicCodes.includes($this.props.lang.toLowerCase()) ? layoutAR : layoutEN;
+                let currentLayout = arabicCodes.includes($this.props.lang.toLowerCase()) ? 'arabic' : 'english';
+
+                // Init Keyboard
+                $this.keyboardInstance = new Keyboard({
+                    onKeyPress: button => onKeyPress(button),
+                    excludeFromLayout: {
+                        default: [".com<span>.com</span>", "@<span>@</span>"],
+                        shift: [".com<span>.com</span>", "@<span>@</span>"]
+                    },
+                    ...layout,
+                });
+
+                // Add Class Lang
+                document.querySelectorAll(".hg-button").forEach(button => {
+                    if (button.innerText.includes("🌐")) {
+                        button.classList.add("lang-btn");
+                    }
+                });
+
+                // Select Inputs
+                let inputs = document.querySelectorAll('input, textarea');
+                let lastInpOut = null;
+                inputs.forEach((inp) => {
+                    inp.classList.add('tamkin-input-keyboard');
+                    inp.addEventListener("focus", function () {
+                        inp.classList.add('tamkin-active-keyboard-input')
+                    });
+                    inp.addEventListener("blur", function (event) {
+                        inp.classList.remove('tamkin-active-keyboard-input')
+                        lastInpOut = inp;
+                    });
+                })
+                document.addEventListener('click', function (event) {
+                    if (event.target.closest('.simple-keyboard') && lastInpOut != null) {
+                        lastInpOut.focus();
+                        lastInpOut.classList.add('tamkin-active-keyboard-input')
+                    }
+                })
+
+                function onKeyPress(button) {
+                    const blockedKeys = ["{shift}", "{lock}", "{tab}", "{enter}", "{bksp}"];
+                    const inputSelected = document.querySelector('.tamkin-active-keyboard-input');
+                    if (button === "🌐") {
+                        if (currentLayout === 'arabic') {
+                            currentLayout = 'english';
+                            $this.keyboardInstance.setOptions({
+                                ...layoutEN
+                            });
+                        } else {
+                            currentLayout = 'arabic';
+                            $this.keyboardInstance.setOptions({
+                                ...layoutAR
+                            });
+                        }
+                    } else if (button === "{space}" && inputSelected) {
+                        inputSelected.value += " ";
+                    } else if (!blockedKeys.includes(button) && inputSelected) {
+                        inputSelected.value += button.split('<span')[0];
+                    }
+
+                    if (button === "{shift}" || button === "{lock}") handleShift();
+                }
+
+
+                function handleShift() {
+                    let currentLayout = $this.keyboardInstance.options.layoutName;
+                    let shiftToggle = currentLayout === "default" ? "shift" : "default";
+
+                    $this.keyboardInstance.setOptions({
+                        layoutName: shiftToggle
+                    });
+                }
+
+
+                /* ====================== Darg Keyboard ======================*/
+                let isDragging = false;
+                let offsetX, offsetY;
+                let startX, startY;
+                let keyboardElement = document.querySelector(".simple-keyboard");
+
+                // تخزين الإزاحة الحالية
+                let currentX = 0, currentY = 0;
+
+                keyboardElement.addEventListener("mousedown", startDragging);
+                keyboardElement.addEventListener("touchstart", startDragging, { passive: true }); // ✅ إضافة passive
+
+                function startDragging(e) {
+                    isDragging = true;
+
+                    let clientX = e.clientX || e.touches[0].clientX;
+                    let clientY = e.clientY || e.touches[0].clientY;
+
+                    startX = clientX;
+                    startY = clientY;
+
+                    // حفظ الموضع الحالي للوحة المفاتيح
+                    let transform = window.getComputedStyle(keyboardElement).transform;
+                    if (transform !== "none") {
+                        let matrix = new DOMMatrix(transform);
+                        currentX = matrix.m41;
+                        currentY = matrix.m42;
+                    }
+
+                    document.addEventListener("mousemove", drag);
+                    document.addEventListener("touchmove", drag);
+                    document.addEventListener("mouseup", stopDragging);
+                    document.addEventListener("touchend", stopDragging);
+                }
+
+                function drag(e) {
+                    if (!isDragging) return;
+
+                    let clientX = e.clientX ?? e.touches?.[0]?.clientX;
+                    let clientY = e.clientY ?? e.touches?.[0]?.clientY;
+
+                    if (clientX === undefined || clientY === undefined) return;
+
+                    let deltaX = clientX - startX;
+                    let deltaY = clientY - startY;
+
+                    // استخدام transform بدلاً من left/top
+                    keyboardElement.style.transform = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
+                }
+
+                function stopDragging() {
+                    isDragging = false;
+                    document.removeEventListener("mousemove", drag);
+                    document.removeEventListener("touchmove", drag);
+                    document.removeEventListener("mouseup", stopDragging);
+                    document.removeEventListener("touchend", stopDragging);
+                }
+
+            },
+        };
     </script>
 </tamkin-keyboard>

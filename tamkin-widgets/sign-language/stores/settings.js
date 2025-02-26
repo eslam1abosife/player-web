@@ -36,7 +36,7 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-      const res = await api(`/GetAccessibility`);
+      const res = await api(`/Widget/GetAccessibility`);
 
       // Set Data To State
       $this.widgetData = res.data;
@@ -265,7 +265,7 @@ const settingsStore = {
   // Get Content From Api
   async getPlayerSettings() {
     try {
-      const res = await api(`/playerSettings?lang=${this.lang}`);
+      const res = await api(`/Widget/playerSettings?lang=${this.lang}`);
       this.doneLoadingSettings = true;
       this.playerSettings = res.data;
     } catch (error) {
@@ -277,7 +277,7 @@ const settingsStore = {
   // Get Languege From Api
   async getLangWeb() {
     try {
-      const res = await api(`/LanguageDetector`, {
+      const res = await api(`/Widget/LanguageDetector`, {
         method: "POST",
         body: {
           text:
@@ -329,9 +329,9 @@ const settingsStore = {
   // Toggle Speed
   toggleSpeed() {
     this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
-    window.localStorage.setItem("speed", JSON.stringify(this.speed));
-    console.log(this.speed);
+    window.changeSpeed(this.speed);
     this.eventSubscribe();
+    window.localStorage.setItem("speed", JSON.stringify(this.speed));
   },
 
   // Toggle Contrast
@@ -340,6 +340,7 @@ const settingsStore = {
       ? (this.contrast.value = "light")
       : (this.contrast.value = "dark");
     window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
+    this.reqStatistic("deaf-customize-sign-language-player-contrast-sign-language-contrast", 1)
     this.eventSubscribe();
   },
 
@@ -353,6 +354,7 @@ const settingsStore = {
       this.background.value = "option1";
     }
     window.localStorage.setItem("background", JSON.stringify(this.background));
+    this.reqStatistic("deaf-customize-sign-language-background-sign-language-background", 1)
     this.eventSubscribe();
   },
 
@@ -362,12 +364,22 @@ const settingsStore = {
       ? (this.mode.value = "left")
       : (this.mode.value = "right");
     window.localStorage.setItem("mode", JSON.stringify(this.mode));
+    this.reqStatistic("deaf-customize-sign-language-mode-move-/-hide-sign-language-player", 1)
     this.eventSubscribe();
   },
 
   // Toggle Keyboard
   toggleKeyboard() {
     this.openKeyboard = !this.openKeyboard;
+
+    // Send Requst Statistic
+    if(this.openKeyboard) {
+      this.reqStatistic('deaf-customize-sign-language-player-keyboard-sign-language-keyboard', 1)
+    }else {
+      this.reqStatistic('deaf-customize-sign-language-player-keyboard-sign-language-keyboard', 0)
+    }
+
+    // Remove Classes Font Keyboard In Inputs
     if (
       this.openKeyboard === false &&
       document.querySelectorAll(".tamkin-input-keyboard")
@@ -379,6 +391,33 @@ const settingsStore = {
     this.eventSubscribe();
   },
 
+  // Toggle Keyboard
+  async reqStatistic(feature, enable) {
+    try {
+        const res = await api(`/Statistic/increaseAccessibility`, {
+        method: "POST",
+        body: {
+          feature: feature,
+          enable: enable,
+        },
+      });
+    } catch (error) {
+      console.log(error)
+    }
+  },
+
+  // Method Set Lang
+  setLang(val) {
+      this.lang = val;
+      this.getPlayerSettings();
+  },
+
+  // Method Set Speed
+  setSpeed(val) {
+      this.speed = val;
+      console.log(this.speed)
+      this.getPlayerSettings();
+  },
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

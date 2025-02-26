@@ -51,6 +51,7 @@ const cardStore = {
       } else {
         this.running = false;
         clearInterval(checkplayAnimate);
+        this.eventSubscribe();
       }
     }, 100);
     this.eventSubscribe();

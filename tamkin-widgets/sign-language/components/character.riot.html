@@ -17,7 +17,7 @@
 
     <!-- Character -->
     <tamkin-sdk-character if={cardStore.activeCharacter} position="{props.position}" charwidth="{props.charwidth}"
-      charheight="{props.charheight}" charachterType="{props.charachterType}">
+      charheight="{props.charheight}" character="{props.character}">
     </tamkin-sdk-character>
 
     <!-- Controls -->
@@ -36,7 +36,7 @@
       cardStore,
       settingsStore,
       props: {
-        charachterType: "",
+        character: "",
         position: "",
         charwidth: "",
         charheight: "",

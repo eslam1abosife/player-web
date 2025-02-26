@@ -21,11 +21,16 @@
         <btn-open></btn-open>
 
         <!-- Character -->
-        <tamkin-character position="{props.position}" charwidth="{props.charwidth}" charheight="{props.charheight}" charachterType="{props.character}">
+        <tamkin-character
+            character="{props.character}"
+            position="{props.position}"
+            charwidth="{props.charwidth}"
+            charheight="{props.charheight}"
+        >
         </tamkin-character>
 
         <!-- Keyboard -->
-        <keyboard-card if="{settingsStore.openKeyboard}"></keyboard-card>
+        <tamkin-sdk-keyboard lang="{settingsStore.lang}" if="{settingsStore.openKeyboard}"></tamkin-sdk-keyboard>
     </div>
 
     <script>
@@ -38,16 +43,33 @@
                 position:'',
                 charwidth:'',
                 charheight:'',
+                lang_widget:'',
+                speed:'',
             },
             async onMounted() {
+                // Component Scope
                 let $this = this;
-                await $this.settingsStore.getData();
-                $this.settingsStore.getPlayerSettings();
+                // Update Store Settings
                 $this.settingsStore.subscribe(() => {
                     $this.update();
                 });
+
+                // Get All DAta
+                await $this.settingsStore.getData();
+                // Get Content With Lang
+                if($this.props.lang_widget) {
+                    // Set Lamg In Props
+                    $this.settingsStore.setLang($this.props.lang_widget);
+                } else {
+                    $this.settingsStore.getPlayerSettings();
+                }
+
+                // Set Speed In Props
+                if(!JSON.parse(window.localStorage.getItem("speed"))) {
+                    $this.settingsStore.setSpeed($this.props.speed);
+                }
             },
-        }
+            }
     </script>
     <style lang="scss" scoped>
         tamkin-widgets-sign-language {

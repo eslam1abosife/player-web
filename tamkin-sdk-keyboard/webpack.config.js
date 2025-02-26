@@ -7,9 +7,9 @@ export default {
   entry: {
     app: "./index.js",
   },
-  resolve: {
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
-  },
+    resolve: {
+      extensions: [".js", ".jsx", ".ts", ".tsx",'.scss'],
+    },
   output: {
     path: path.resolve("./dist"),
     filename: "[name].js",
@@ -65,13 +65,18 @@ export default {
             loader: "@riotjs/webpack-loader",
             options: {
               hot: true,
+              style: "scss" 
             },
           },
         ],
-      },
+      }, 
       {
         test: /\.css$/i,
         use: [MiniCssExtractPlugin.loader, "css-loader"],
+      },
+      {
+        test: /\.scss$/,
+        use: ["style-loader", "css-loader", "sass-loader"] 
       },
       {
         test: /\.json$/,

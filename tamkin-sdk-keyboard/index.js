@@ -1,7 +1,7 @@
 import * as riot from "riot";
 
-import keyboardRiot from "./src/keyboard.riot.html";
-riot.register("tamkin-sdk-keyboard", keyboardRiot);
+import tamkinKeyboard from "./src/keyboard.riot.html";
+riot.register("tamkin-sdk-keyboard", tamkinKeyboard);
 riot.mount("tamkin-sdk-keyboard");
 
-export default keyboardRiot;
+export default tamkinKeyboard;

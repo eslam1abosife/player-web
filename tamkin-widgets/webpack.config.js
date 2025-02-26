@@ -143,7 +143,7 @@ export default {
     new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
     new webpack.DefinePlugin({
-      'process.env.API_URL': JSON.stringify('https://api.tamkin.app/v1/api/Widget')
+      'process.env.API_URL': JSON.stringify('https://api.tamkin.app/v1/api')
     }),
     new HtmlWebpackPlugin({
       template: "test.html",
