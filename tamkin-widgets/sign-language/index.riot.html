@@ -4,7 +4,7 @@
         (
             (window.innerWidth > 700 && settingsStore.widgetDesktopActive.active == 1 && settingsStore.widgetDesktopActive.value == 1)
             ||
-            (window.innerWidth < 700 && settingsStore.WidgetMobileActive.active == 1 && settingsStore.WidgetMobileActive.value == 1)
+            (window.innerWidth < 700 && settingsStore.widgetMobileActive.active == 1 && settingsStore.widgetMobileActive.value == 1)
         ) 
         &&
         settingsStore.doneLoading
@@ -21,12 +21,8 @@
         <btn-open></btn-open>
 
         <!-- Character -->
-        <tamkin-character
-            character="{props.character}"
-            position="{props.position}"
-            charwidth="{props.charwidth}"
-            charheight="{props.charheight}"
-        >
+        <tamkin-character character="{settingsStore.character.charachter}" position="{props.position}"
+            charwidth="{props.charwidth}" charheight="{props.charheight}">
         </tamkin-character>
 
         <!-- Keyboard -->
@@ -38,13 +34,25 @@
         import './global.scss';
         export default {
             settingsStore,
-            props:{
-                character:'',
-                position:'',
-                charwidth:'',
-                charheight:'',
-                lang_widget:'',
-                speed:'',
+            props: {
+                account: '',
+                character: '',
+                position: '',
+                charwidth: '',
+                charheight: '',
+                lang_widget: '',
+                speed: '',
+                sound_active: '',
+                desktop_active: '',
+                mobile_active: '',
+                position_desktop: '',
+                position_mobile: '',
+                position_mode: '',
+                keyboard_active: '',
+                color: '',
+                btn_size: '',
+                theme: '',
+                opacity: '',
             },
             async onMounted() {
                 // Component Scope
@@ -54,10 +62,17 @@
                     $this.update();
                 });
 
-                // Get All DAta
+                // Set Account In Props
+                $this.settingsStore.setAccount($this.props.account);
+
+                // Set character In Props
+                $this.settingsStore.setCharacter($this.props.character);
+
+                // Get All Data
                 await $this.settingsStore.getData();
+
                 // Get Content With Lang
-                if($this.props.lang_widget) {
+                if ($this.props.lang_widget) {
                     // Set Lamg In Props
                     $this.settingsStore.setLang($this.props.lang_widget);
                 } else {
@@ -65,11 +80,51 @@
                 }
 
                 // Set Speed In Props
-                if(!JSON.parse(window.localStorage.getItem("speed"))) {
+                if (!JSON.parse(window.localStorage.getItem("speed"))) {
                     $this.settingsStore.setSpeed($this.props.speed);
                 }
-            },
-            }
+
+                // Set position Mode In Props
+                if (!JSON.parse(window.localStorage.getItem("mode"))) {
+                    $this.settingsStore.setPositionMode($this.props.position_mode);
+                }
+                
+                // Set position Desktop In Props
+                $this.settingsStore.setPositionDesktop($this.props.position_desktop);
+
+                // Set position Mobile In Props
+                $this.settingsStore.setPositionMobile($this.props.position_mobile);
+
+                // Set Widget Desktop Active In Props
+                $this.settingsStore.setWidgetDesktopActive($this.props.desktop_active);
+
+                // Set Widget Mobile Active In Props
+                $this.settingsStore.setWidgetMobileActive($this.props.mobile_active);
+                
+                // Set Sound Active In Props
+                $this.settingsStore.setSoundActive($this.props.sound_active);
+                
+                // Set Keyboard Active In Props
+                $this.settingsStore.setKeyboardActive($this.props.keyboard_active);
+                
+                // Set color In Props
+                $this.settingsStore.setColor($this.props.color);
+                
+                // Set Btn Size In Props
+                $this.settingsStore.setBtnSize($this.props.btn_size);
+                
+                // Set Contrast In Props
+                if (!JSON.parse(window.localStorage.getItem("contrast"))) {
+                    $this.settingsStore.setContrast($this.props.theme);
+                }
+                
+                // Set background In Props
+                if (!JSON.parse(window.localStorage.getItem("background"))) {
+                    $this.settingsStore.setBackground($this.props.opacity);
+                }
+
+        },
+        }
     </script>
     <style lang="scss" scoped>
         tamkin-widgets-sign-language {
@@ -86,18 +141,18 @@
 
             /* Fonts */
             --main-font: system-ui,
-            -apple-system,
-            "Segoe UI",
-            Roboto,
-            "Helvetica Neue",
-            "Noto Sans",
-            "Liberation Sans",
-            Arial,
-            sans-serif,
-            "Apple Color Emoji",
-            "Segoe UI Emoji",
-            "Segoe UI Symbol",
-            "Noto Color Emoji";
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                "Helvetica Neue",
+                "Noto Sans",
+                "Liberation Sans",
+                Arial,
+                sans-serif,
+                "Apple Color Emoji",
+                "Segoe UI Emoji",
+                "Segoe UI Symbol",
+                "Noto Color Emoji";
 
             /* Sizes */
             --size-btn: 43px;
@@ -109,6 +164,7 @@
                 --main-bg-3: #4e4e4e;
                 --main-text: white;
             }
+
             /* ================== End Variabels ================== */
 
             /* ================== Start Global Style ================== */

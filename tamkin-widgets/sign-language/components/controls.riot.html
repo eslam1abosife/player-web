@@ -1,14 +1,14 @@
 <controls-card>
     <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
         <!-- Btn Play -->
-        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
+        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !settingsStore.stop ? 'disabled' : ''}" type="button">
             <img if="{settingsStore.playerSettings.play_icon}"
-                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+                src="{cardStore.running && !settingsStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
                 style="{settingsStore.filterMainColor}">
         </button>
 
         <!-- Btn Rate -->
-        <button class="tamkin-btn" type="button">
+        <button onclick="{rateToggler}" class="tamkin-btn {!cardStore.doneFirstTranslate ? 'disabled' : ''}" type="button">
             <img if="{settingsStore.playerSettings.rate_icon}"
                 src="{settingsStore.loadFile(settingsStore.playerSettings.rate_icon)}"
                 style="{settingsStore.filterMainColor}" class="like">
@@ -63,7 +63,10 @@
                 this.cardStore.settingsToggler()
             },
             toggleStopPlayer() {
-                this.cardStore.toggleStopPlayer()
+                this.settingsStore.toggleStopPlayer()
+            },
+            rateToggler() {
+                this.cardStore.rateToggler()
             },
 
             onMounted() {

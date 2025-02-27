@@ -1,0 +1,292 @@
+<tamkin-rate>
+    <!-- Button CLose -->
+    <button onclick={rateToggler} type="button" class="tamkin-icon-close">
+        <img style="{settingsStore.filterMainColor}" src="/images/close.svg" alt="Close" />
+    </button>
+
+    <!-- Logo -->
+    <div class="tamkin-logo">
+        <img if="{settingsStore.loadFile(settingsStore.playerSettings.rating_top_icon)}"
+            src="{settingsStore.loadFile(settingsStore.playerSettings.rating_top_icon)}"
+            style="{settingsStore.filterMainColor}" alt="Logo" />
+    </div>
+
+    <!-- Content -->
+    <h3 class="tamkin-title">
+        {settingsStore.playerSettings?.rating_title}
+    </h3>
+    <p class="tamkin-description">
+        {settingsStore.playerSettings?.rating_description}
+    </p>
+
+    <!-- Btns -->
+    <div class="check-rate">
+        <!-- Poor -->
+        <div class="item">
+            <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off">
+            <label class="btn" for="option1">
+                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}">
+                <img style="{settingsStore.filterMainColor}" class="rate-hover"
+                    if="{settingsStore.loadFile(settingsStore.playerSettings.poor_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings.poor_icon)}">
+
+                <p> {settingsStore.playerSettings?.poor_text}</p>
+            </label>
+        </div>
+
+        <!-- Good -->
+        <div class="item">
+            <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
+            <label class="btn" for="option2">
+                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}">
+                <img style="{settingsStore.filterMainColor}" class="rate-hover"
+                    if="{settingsStore.loadFile(settingsStore.playerSettings.good_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings.good_icon)}">
+                <p>{settingsStore.playerSettings?.good_text}</p>
+            </label>
+        </div>
+    </div>
+
+    <!-- Send -->
+    <button onclick="{send}" class="tamkin-send">
+        {settingsStore.playerSettings?.rating_button_text}
+    </button>
+
+    <!-- Loader -->
+    <div class="loader-finish-rate">
+        <lottie-player src='/json/hearts.json' background="transparent" speed="1" direction="1" mode="normal" loop
+            autoplay></lottie-player>
+    </div>
+
+    <!-- Finish Rate -->
+    <div class="finish-rate">
+        <p>{settingsStore.playerSettings?.rating_thanks_text}</p>
+    </div>
+
+    <script>
+        import "@lottiefiles/lottie-player";
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+
+        export default {
+            settingsStore,
+            cardStore,
+            rateToggler() {
+                this.cardStore.rateToggler()
+            },
+            send() {
+                const loader = document.querySelector('.loader-finish-rate');
+                const finish = document.querySelector('.finish-rate');
+                loader.classList.add('active'); 
+                setTimeout(() => {
+                    finish.classList.add('active');
+                }, 3000);
+                setTimeout(() => {
+                    this.rateToggler();
+                    finish.classList.remove('active');
+                    loader.classList.remove('active');
+                }, 6000);
+            },
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        tamkin-rate {
+            padding: 30px;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            border-radius: 30px 30px 0px 0px;
+            background-color: var(--main-bg);
+            top: 0;
+            transition: 300ms;
+            left: 0;
+            z-index: 9999998;
+
+            .tamkin-icon-close {
+                position: absolute;
+                right: 25px;
+                border: 0;
+                background-color: transparent;
+                z-index: 1000;
+                top: 25px;
+                cursor: pointer;
+                display: block;
+                width: fit-content;
+                height: auto;
+                transition: 500ms;
+                img {
+                    width: 25px;
+                    height: auto;
+                }
+            }
+
+            .tamkin-logo {
+                width: 48px;
+                height: 48px;
+                background-color: var(--main-bg-3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 1em;
+                border-radius: 50%;
+                position: relative;
+                top: -13px;
+                left: -13px;
+
+                img {
+                    width: auto;
+                    height: 34px;
+                    max-height: 33px;
+                    vertical-align: middle;
+                }
+            }
+
+            .tamkin-title {
+                font-size: 24px;
+                font-weight: 600;
+                margin-bottom: 0.2em;
+                line-height: 29px;
+                color: var(--main-text);
+            }
+
+            .tamkin-description {
+                font-size: 20px;
+                font-weight: 400;
+                line-height: 24px;
+                margin-bottom: 0.5rem;
+                color: var(--main-text);
+            }
+
+
+            .check-rate {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .check-rate .item {
+                cursor: pointer;
+            }
+
+            .check-rate .item img {
+                width: auto;
+                height: 30px;
+                margin-bottom: 15px;
+            }
+
+            .check-rate .item img.rate-hover {
+                display: none;
+            }
+
+            .check-rate .item p {
+                font-size: 16px;
+                font-weight: 400;
+                margin-bottom: 0;
+                line-height: 19px;
+                color: var(--main-text);
+            }
+
+            .check-rate .item .btn-check:checked+.btn {
+                border: none;
+                outline: none;
+                box-shadow: none;
+            }
+
+            .check-rate .item .btn-check:checked+.btn .rate-un {
+                display: none;
+            }
+
+            .check-rate .item:hover .rate-un {
+                display: none;
+            }
+
+            .check-rate .item .btn-check:checked+.btn .rate-hover {
+                display: block;
+            }
+
+            .check-rate .item:hover .rate-hover {
+                display: block;
+            }
+
+            .tamkin-send {
+                background-color: var(--main-color);
+                margin-top: 1rem;
+                color: #fff;
+                font-size: 18px;
+                font-weight: 400;
+                line-height: 24px;
+                border-radius: 16px;
+                width: 100%;
+                padding: 6px 12px;
+            }
+
+            .loader-finish-rate {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                border-radius: 30px 30px 0px 0px;
+                justify-content: center;
+                position: absolute;
+                background-color: var(--main-bg);
+                top: 0;
+                right: 0;
+                left: 0;
+                opacity: 0;
+                pointer-events: none;
+                transition: 500ms;
+                &.active {
+                    opacity: 1;
+                    pointer-events: all;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .finish-rate {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 30px 30px 0px 0px;
+                background-color: var(--main-bg);
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                opacity: 0;
+                pointer-events: none;
+                transition: 500ms;
+                
+                &.active {
+                    opacity: 1;
+                    pointer-events: all;
+                }
+
+                p {
+                    margin-bottom: 0;
+                    color: var(--main-color);
+                    font-size: 24px;
+                    font-weight: 600;
+                    line-height: 29px;
+                    text-align: center;
+                }
+            }
+
+
+        }
+    </style>
+
+</tamkin-rate>

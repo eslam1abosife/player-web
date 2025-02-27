@@ -5,6 +5,7 @@ import * as riot from "riot";
 import widgetsSignLanguage from "./index.riot.html";
 import controlsCard from "./components/controls.riot.html";
 import btnsSettings from "./components/btns-settings.riot.html";
+import rate from "./components/rate.riot.html";
 import btnOpen from "./components/btn-open.riot.html";
 import character from "./components/character.riot.html";
 import characterRiot from "tamkin-sdk-character";
@@ -16,6 +17,7 @@ riot.register("tamkin-sdk-keyboard", tamkinKeyboard);
 riot.register("tamkin-character", character);
 riot.register("btn-open", btnOpen);
 riot.register("btns-settings", btnsSettings);
+riot.register("tamkin-rate", rate);
 riot.register("controls-card", controlsCard);
 riot.register("tamkin-widgets-sign-language", widgetsSignLanguage);
 
