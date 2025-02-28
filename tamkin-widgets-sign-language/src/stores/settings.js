@@ -1,4 +1,4 @@
-import { Color, Solver } from "@/image_color.js";
+import { Color, Solver } from "../image_color.js";
 import api from "../api.js";
 const storeName = "settingsStore";
 

@@ -1,1 +1,1 @@
-import  "./sign-language/index.js";
+import "tamkin-widgets-sign-language";
