@@ -1,36 +1,47 @@
 {
 	"folders": [
 		{
+			"name": "tamkin-sdk-accessibility",
 			"path": "tamkin-sdk-accessibility"
 		},
 		{
+			"name": "tamkin-sdk-character",
 			"path": "tamkin-sdk-character"
 		},
 		{
+			"name": "tamkin-sdk-deaf-bot",
 			"path": "tamkin-sdk-deaf-bot"
 		},
 		{
+			"name": "tamkin-sdk-deaf-call",
 			"path": "tamkin-sdk-deaf-call"
 		},
 		{
+			"name": "tamkin-sdk-media",
 			"path": "tamkin-sdk-media"
 		},
 		{
+			"name": "tamkin-sdk-pdf",
 			"path": "tamkin-sdk-pdf"
 		},
 		{
-			"path": "tamkin-widgets"
-		},
-		{
+			"name": "tamkin-sdk-keyboard",
 			"path": "tamkin-sdk-keyboard"
 		},
 		{
+			"name": "tamkin-sdk-starter",
 			"path": "tamkin-sdk-starter"
 		},
 		{
+			"name": "tamkin-widgets",
+			"path": "tamkin-widgets"
+		},
+		{
+			"name": "tamkin-widget-accessibility",
 			"path": "tamkin-widget-accessibility"
 		},
 		{
+			"name": "tamkin-widget-sign-language",
 			"path": "tamkin-widget-sign-language"
 		}
 	],
