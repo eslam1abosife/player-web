@@ -1,4 +1,4 @@
-import fileAudio from "../assists/audio/open_audio.mp3";
+import fileAudio from "@/audio/open_audio.mp3";
 import settingsStore from "../stores/settings.js";
 
 const storeName = "cardStore";
