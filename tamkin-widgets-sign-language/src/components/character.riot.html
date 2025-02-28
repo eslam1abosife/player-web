@@ -1,0 +1,220 @@
+<tamkin-character>
+  <div class="
+      tamkin-card-character
+      {cardStore.isOpen ? 'tamkin-active' : ''}
+      {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
+      {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
+      {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
+      ">
+    <!-- Button CLose -->
+    <button onclick={cardToggler} type="button" class="tamkin-icon-close">
+      <img style="{settingsStore.filterMainColor}" src="/images/close.svg" alt="Close" />
+    </button>
+
+    <!-- Loader -->
+    <lottie-player if="{cardStore.loaderCharacter}" class="tamkin-loader" src="/json/handload.json"
+      background="transparent" speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
+
+    <!-- Character -->
+    <tamkin-sdk-character if={cardStore.activeCharacter} position="{props.position}" charwidth="{props.charwidth}"
+      charheight="{props.charheight}" character="{props.character}">
+    </tamkin-sdk-character>
+
+    <!-- Controls -->
+    <controls-card></controls-card>
+
+    <!-- Btns Settings -->
+    <btns-settings></btns-settings>
+  </div>
+
+  <script>
+    import cardStore from '../stores/card.js';
+    import settingsStore from '../stores/settings.js';
+    import "@lottiefiles/lottie-player";
+
+    export default {
+      cardStore,
+      settingsStore,
+      props: {
+        character: "",
+        position: "",
+        charwidth: "",
+        charheight: "",
+      },
+      cardToggler() {
+        var $this = this;
+        $this.cardStore.cardToggler();
+      },
+      onMounted() {
+        let $this = this;
+
+        // Subscribe to the cardStore
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+      },
+    };
+  </script>
+
+  <style lang="scss" scoped>
+    .tamkin-card-character {
+      position: fixed;
+      right: -260px;
+      width: 250px;
+      height: 400px;
+      transition: 0.35s ease-out;
+      border-radius: 30px 30px 0px 0px;
+      top: 20%;
+      z-index: 9999999;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+
+      &::before {
+        content: "";
+        z-index: -1;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--main-bg);
+        border-radius: 30px 30px 0px 0px;
+        opacity: var(--background-op);
+      }
+
+      &.tamkin-active {
+        right: 0;
+      }
+
+      .tamkin-icon-close {
+        position: absolute;
+        right: 25px;
+        border: 0;
+        background-color: transparent;
+        z-index: 1000;
+        top: 25px;
+        cursor: pointer;
+        display: block;
+        width: fit-content;
+        height: auto;
+
+        img {
+          width: 25px;
+          height: auto;
+        }
+      }
+
+      tamkin-sdk-character {
+        display: flex;
+        justify-content: center;
+      }
+
+      .tamkin-loader {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: white;
+        z-index: 3;
+        border-radius: 30px 30px 0px 0px;
+        border: 1px solid #eeee;
+      }
+
+      /* Dir With Lang */
+      &:dir(ltr) {
+        left: -260px;
+
+        &.tamkin-active {
+          left: 0;
+          right: unset;
+        }
+      }
+
+      /* Positions Desktop */
+      @media screen and (min-width: 701px) {
+        &.tamkin-desktop-postion1 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.tamkin-desktop-postion2 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.tamkin-desktop-postion3 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+      }
+
+      /* Positions mobile */
+      @media screen and (max-width: 700px) {
+        &.tamkin-mobile-postion1 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.tamkin-mobile-postion2 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+
+        &.tamkin-mobile-postion3 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
+      }
+
+      /* Modes */
+      &.tamkin-right {
+        left: unset;
+        right: -260px;
+
+        &.tamkin-active {
+          left: unset;
+          right: 0;
+        }
+      }
+
+      &.tamkin-left {
+        left: -260px;
+
+        &.tamkin-active {
+          left: 0;
+          right: unset;
+        }
+      }
+
+      &.tamkin-hide {
+        display: none;
+      }
+    }
+  </style>
+</tamkin-character>

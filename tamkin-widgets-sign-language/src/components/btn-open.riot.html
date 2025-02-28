@@ -1,0 +1,275 @@
+<btn-open>
+    <div
+        class="
+            tamkin-btn-open-container
+            {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
+            {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
+            {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
+        ">
+        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
+            <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
+        </button>
+        <div class="tamkin-btn-open-text">
+            {settingsStore.playerSettings.icon_text}
+        </div>
+    </div>
+    <script>
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+
+        export default {
+            cardStore,
+            settingsStore,
+            cardToggler() {
+                var $this = this;
+                $this.cardStore.cardToggler();
+                // Watch Loader character
+                if (!$this.cardStore.loaderCharacter) return;
+                const watchLoader = setInterval(() => {
+                    if (window.loaChar) {
+                        setTimeout(() => {
+                            // Set Done Loader Character
+                            $this.cardStore.doneLoader();
+                            // Run Player Translate
+                            $this.cardStore.attachPlayerListeners();
+                        }, 1500);
+                        clearInterval(watchLoader);
+                    }
+                }, 100);
+            },
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-btn-open-container {
+            position: fixed;
+            right: 0;
+            top: 30%;
+            z-index: 9999999;
+            .tamkin-btn-open-icon {
+                background-image: var(--gradient-color);
+                background-color: var(--main-color);
+                width: fit-content;
+                height: auto;
+                padding: 4px;
+                border-radius: 4px;
+                z-index: 9999998;
+                border: 0;
+                display: flex;
+                position: relative;
+                cursor: pointer;
+                align-items: center;
+                justify-items: center;
+                overflow: hidden;
+
+                img {
+                    vertical-align: middle;
+                    width: var(--size-btn);
+                    height: var(--size-btn);
+                }
+            }
+
+            .tamkin-btn-open-text {
+                height: 100%;
+                font-size: 16px;
+                z-index: 9999997;
+                color: white;
+                position: absolute;
+                right: calc(100% + 5px);
+                transform: translateX(calc(100% + 5px));
+                background-color: var(--main-color);
+                border-radius: 4px;
+                width: fit-content;
+                padding: 0 9px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                white-space: nowrap;
+                top: 0;
+                text-transform: uppercase;
+                transition: 0.2s ease-in-out;
+            }
+
+            /* Dir With Lang */
+            &:dir(ltr) {
+                right: unset;
+                left: 0;
+
+                .tamkin-btn-open-text {
+                    left: calc(100% + 5px);
+                    transform: translateX(calc(-100% - 5px));
+                    right: unset;
+                }
+            }
+
+            /* Positions Desktop */
+            @media screen and (min-width: 701px) {
+                &.tamkin-desktop-postion1 {
+                    top: 30%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-desktop-postion2 {
+                    top: 60%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-desktop-postion3 {
+                    top: 90%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-desktop-postion4 {
+                    top: 30%;
+                    right: unset !important;
+                    left: 50% !important;
+                    transform: translateX(-50%) !important;
+
+                    .tamkin-btn-open-text {
+                        display: none !important;
+                    }
+                }
+
+                &.tamkin-desktop-postion5 {
+                    top: 90%;
+                    right: unset !important;
+                    left: 50% !important;
+                    transform: translateX(-50%) !important;
+
+                    .tamkin-btn-open-text {
+                        display: none !important;
+                    }
+                }
+
+                &.tamkin-desktop-postion6 {
+                    top: 30%;
+                }
+
+                &.tamkin-desktop-postion7 {
+                    top: 60%;
+                }
+
+                &.tamkin-desktop-postion8 {
+                    top: 90%;
+                }
+            }
+
+            /* Positions mobile */
+            @media screen and (max-width: 700px) {
+                &.tamkin-mobile-postion1 {
+                    top: 30%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-mobile-postion2 {
+                    top: 60%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-mobile-postion3 {
+                    top: 90%;
+                    right: unset;
+                    left: 0;
+
+                    .tamkin-btn-open-text {
+                        left: calc(100% + 5px);
+                        transform: translateX(calc(-100% - 5px));
+                        right: unset;
+                    }
+                }
+
+                &.tamkin-mobile-postion4 {
+                    top: 30%;
+                }
+
+                &.tamkin-mobile-postion5 {
+                    top: 60%;
+                }
+
+                &.tamkin-mobile-postion6 {
+                    top: 90%;
+                }
+            }
+
+
+            /* Modes */
+            &.tamkin-right {
+                right: 0;
+                left: unset;
+
+                .tamkin-btn-open-text {
+                    right: calc(100% + 5px);
+                    transform: translateX(calc(100% + 5px));
+                    left: unset;
+                }
+            }
+
+            &.tamkin-left {
+                right: unset;
+                left: 0;
+
+                .tamkin-btn-open-text {
+                    left: calc(100% + 5px);
+                    transform: translateX(calc(-100% - 5px));
+                    right: unset;
+                }
+            }
+
+            &.tamkin-hide {
+                display: none;
+            }
+
+            /* Hover */
+            &:hover {
+                .tamkin-btn-open-text {
+                    transform: translateX(0);
+                }
+            }
+        }
+    </style>
+
+</btn-open>

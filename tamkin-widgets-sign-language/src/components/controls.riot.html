@@ -1,0 +1,201 @@
+<controls-card>
+    <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
+        <!-- Btn Play -->
+        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
+            <img if="{settingsStore.playerSettings.play_icon}"
+                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+                style="{settingsStore.filterMainColor}">
+        </button>
+
+        <!-- Btn Rate -->
+        <button class="tamkin-btn" type="button">
+            <img if="{settingsStore.playerSettings.rate_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings.rate_icon)}"
+                style="{settingsStore.filterMainColor}" class="like">
+        </button>
+
+        <!-- Btn Speed -->
+        <button onclick={toggleSpeed} class="tamkin-btn" type="button">
+            <span class="text">
+                {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
+            </span>
+            <span class="tamkin-text-hover">
+                <span>
+                    {settingsStore.playerSettings.translation_tutorial.find((item)=> item.idx == 4).title}:
+                </span>
+                {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
+            </span>
+        </button>
+
+        <!-- Btn Tamkin -->
+        <a href="https://tamkin.app/" target="_blank" class="tamkin-btn" type="button">
+            <img if="{settingsStore.playerSettings.learn_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings.learn_icon)}" class="tamkin"
+                style="{settingsStore.filterMainColor}">
+        </a>
+
+        <!-- Btn Settings -->
+        <button onclick={settingsToggler} class="tamkin-btn" type="button">
+            <img if="{settingsStore.playerSettings.settings_icon || settingsStore.playerSettings.close_icon}"
+                src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings.close_icon : settingsStore.playerSettings.settings_icon)}"
+                class="settings" style="{settingsStore.filterMainColor}">
+        </button>
+
+
+        <!-- Loader Get Translation -->
+        <div if="{cardStore.loaddingTranslate}" class="loader-get-translation">
+            <lottie-player src="/json/loading.json" background="transparent" speed="1" direction="1" mode="normal" loop
+                autoplay></lottie-player>
+        </div>
+    </div>
+    <script>
+        import settingsStore from '../stores/settings.js';
+        import cardStore from '../stores/card.js';
+        import "@lottiefiles/lottie-player";
+        export default {
+            settingsStore,
+            cardStore,
+
+            toggleSpeed() {
+                this.settingsStore.toggleSpeed()
+            },
+            settingsToggler() {
+                this.cardStore.settingsToggler()
+            },
+            toggleStopPlayer() {
+                this.cardStore.toggleStopPlayer()
+            },
+
+            onMounted() {
+                let $this = this;
+                // Subscribe to the settingsStore
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+                // Subscribe to the cardStore
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-controls-card {
+            padding: 12px;
+            border-radius: 30px 30px 0px 0px;
+            align-items: center;
+            justify-content: flex-end;
+            display: flex;
+            gap: 9px;
+            position: relative;
+            z-index: 2;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: var(--main-bg-2);
+                border-radius: 30px 30px 0px 0px;
+                opacity: var(--background-op);
+                z-index: -1;
+            }
+
+            .tamkin-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+                font-weight: 700;
+                line-height: 38px;
+                text-align: center;
+                border-radius: 50%;
+                background-color: var(--main-bg-3);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                color: var(--main-color);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
+                border: 1px solid transparent;
+                position: relative;
+
+                .tamkin-text-hover {
+                    background-color: var(--main-bg-2);
+                    border-radius: 30px;
+                    position: absolute;
+                    bottom: calc(100% + 1.2rem);
+                    font-size: 15px;
+                    padding: 12px 20px;
+                    font-weight: 400;
+                    line-height: 20px;
+                    text-align: center;
+                    color: var(--main-text);
+                    display: flex;
+                    align-items: center;
+                    flex-direction: column;
+                    justify-content: center;
+                    visibility: hidden;
+                    z-index: 2;
+                }
+
+                img {
+                    max-width: 100%;
+
+                    &.like {
+                        width: 23.17px;
+                        height: 19.86px;
+                    }
+
+                    &.tamkin {
+                        max-height: 25px;
+                    }
+                }
+
+                &:hover {
+                    border: 1px solid var(--main-color);
+
+                    .tamkin-text-hover {
+                        visibility: visible;
+                    }
+                }
+
+                &.disabled {
+                    cursor: not-allowed;
+                    opacity: 0.5;
+                    pointer-events: none;
+                }
+            }
+
+            &.tamkin-btns-none {
+                .tamkin-btn{
+                    visibility: hidden;
+                    pointer-events: none;
+                }
+            }
+            .loader-get-translation {
+                left: 0;
+                bottom: 0;
+                background-color: inherit;
+                position: absolute;
+                width: 100%;
+                border-radius: 30px 30px 0px 0px;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                lottie-player {
+                    transform: scale(1.8);
+                }
+
+                img {
+                    width: 100px;
+                    height: 60px;
+                }
+            }
+        }
+    </style>
+</controls-card>

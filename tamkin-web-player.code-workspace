@@ -41,12 +41,14 @@
 			"path": "tamkin-widgets"
 		},
 		{
-			"name": "tamkin-widget-accessibility",
-			"path": "tamkin-widget-accessibility"
-		},
-		{
 			"name": "tamkin-widget-sign-language",
 			"path": "tamkin-widget-sign-language"
+		},
+		{
+			"path": "tamkin-widgets-accessibility"
+		},
+		{
+			"path": "tamkin-widgets-sign-language"
 		}
 	],
 	"settings": {
