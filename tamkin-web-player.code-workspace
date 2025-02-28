@@ -26,6 +26,12 @@
 		},
 		{
 			"path": "tamkin-sdk-starter"
+		},
+		{
+			"path": "tamkin-widget-accessibility"
+		},
+		{
+			"path": "tamkin-widget-sign-language"
 		}
 	],
 	"settings": {
