@@ -33,6 +33,10 @@
 			"path": "tamkin-sdk-starter"
 		},
 		{
+			"name": "tamkin-sdk-api",
+			"path": "tamkin-sdk-api"
+		},
+		{
 			"name": "tamkin-widgets",
 			"path": "tamkin-widgets"
 		},
