@@ -1,7 +1,9 @@
-import * as riot from "riot";
+import Contrast from "./sdk/Contrast/Contrast.js";
+import SmartContrast from "./sdk/SmartContrast/SmartContrast.js";
 
-// import startRiot from "./src/tamkin-sdk-accessibility.riot.html";
-// riot.register("tamkin-sdk-accessibility", startRiot);
-// riot.mount("tamkin-sdk-accessibility");
+const TamkinSDKAccessibility = {
+  Contrast: new Contrast(),
+  SmartContrast: new SmartContrast(),
+};
 
-// export default startRiot;
+export default TamkinSDKAccessibility;
