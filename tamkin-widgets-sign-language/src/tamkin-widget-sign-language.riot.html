@@ -1,0 +1,123 @@
+<tamkin-widgets-sign-language
+    data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
+    <div if='{
+        (
+            (window.innerWidth > 700 && settingsStore.widgetDesktopActive.active == 1 && settingsStore.widgetDesktopActive.value == 1)
+            ||
+            (window.innerWidth < 700 && settingsStore.WidgetMobileActive.active == 1 && settingsStore.WidgetMobileActive.value == 1)
+        ) 
+        &&
+        settingsStore.doneLoading
+        &&
+        settingsStore.doneLoadingSettings
+    }' style="
+        --main-color:{settingsStore.mainColor.value.split(',')[0]};
+        --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
+        --size-btn:{settingsStore.sizeBtn.value}px;
+        --filter-main-color:{settingsStore.valueFilterMainColor};
+        --background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background.tamkin_option_item_values?.find((item) => item.value == settingsStore.background.value)?.title : '100%'};
+    ">
+        <!-- Btn Open  -->
+        <btn-open></btn-open>
+
+        <!-- Character -->
+        <tamkin-character character="{props.character}" position="{props.position}" charwidth="{props.charwidth}"
+            charheight="{props.charheight}">
+        </tamkin-character>
+
+        <!-- Keyboard -->
+        <tamkin-sdk-keyboard lang="{settingsStore.lang}" if="{settingsStore.openKeyboard}"></tamkin-sdk-keyboard>
+    </div>
+
+    <script>
+        import settingsStore from './stores/settings.js'
+        import './global.scss';
+        export default {
+            settingsStore,
+            props: {
+                character: '',
+                position: '',
+                charwidth: '',
+                charheight: '',
+                lang_widget: '',
+                speed: '',
+            },
+            async onMounted() {
+                // Component Scope
+                let $this = this;
+                // Update Store Settings
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+
+                // Get All DAta
+                await $this.settingsStore.getData();
+                // Get Content With Lang
+                if ($this.props.lang_widget) {
+                    // Set Lamg In Props
+                    $this.settingsStore.setLang($this.props.lang_widget);
+                } else {
+                    $this.settingsStore.getPlayerSettings();
+                }
+
+                // Set Speed In Props
+                if (!JSON.parse(window.localStorage.getItem("speed"))) {
+                    $this.settingsStore.setSpeed($this.props.speed);
+                }
+            },
+        }
+    </script>
+    <style lang="scss" scoped>
+        tamkin-widgets-sign-language {
+            /* ================== Start Variabels ================== */
+            /* colors */
+            --main-color: #2dada3;
+            --gradient-color: none;
+            --main-bg: #f6f6f6;
+            --main-bg-2: #e7e7e7;
+            --main-bg-3: #fff;
+            --main-text: black;
+            --filter-main-color: none;
+            --background-op: 100%;
+
+            /* Fonts */
+            --main-font: system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                "Helvetica Neue",
+                "Noto Sans",
+                "Liberation Sans",
+                Arial,
+                sans-serif,
+                "Apple Color Emoji",
+                "Segoe UI Emoji",
+                "Segoe UI Symbol",
+                "Noto Color Emoji";
+
+            /* Sizes */
+            --size-btn: 43px;
+
+            /* colors Dark */
+            &[data-mode="dark"] {
+                --main-bg: #777777;
+                --main-bg-2: #333333;
+                --main-bg-3: #4e4e4e;
+                --main-text: white;
+            }
+
+            /* ================== End Variabels ================== */
+
+            /* ================== Start Global Style ================== */
+            font-family: var(--main-font);
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            /* ================== End Global Style ================== */
+        }
+    </style>
+</tamkin-widgets-sign-language>

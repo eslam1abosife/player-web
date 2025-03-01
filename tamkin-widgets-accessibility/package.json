@@ -1,0 +1,37 @@
+{
+  "name": "tamkin-widgets-accessibility",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "NODE_OPTIONS=\"--loader @riotjs/register\" c8 mocha --require jsdom-global/register src/**/*.spec.js",
+    "cov": "c8 report --reporter=text-lcov",
+    "cov-html": "c8 report --reporter=html",
+    "build": "webpack --mode production",
+    "prepublishOnly": "npm test",
+    "start": "webpack serve --mode development --hot --port 3000",
+    "dev": "webpack serve --mode development --hot --port 3001"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@riotjs/compiler": "^9.0.6",
+    "@riotjs/register": "^9.0.0",
+    "@riotjs/webpack-loader": "^9.0.1",
+    "@riotjs/hot-reload": "^9.0.1",
+    "@riotjs/lazy": "^9.0.0",
+    "html-webpack-plugin": "^5.5.3",
+    "mini-css-extract-plugin": "^2.7.6",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1",
+    "sass": "^1.85.0",
+    "sass-loader": "^16.0.5",
+    "style-loader": "^4.0.0",
+    "css-loader": "^6.11.0",
+    "file-loader": "^6.2.0",
+    "riot": "^9.1.1"
+  },
+  "dependencies": {}
+}

@@ -1,14 +1,21 @@
 import HtmlWebpackPlugin from "html-webpack-plugin";
+import FileManagerPlugin from "filemanager-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import webpack from "webpack";
 import path from "node:path";
+import { fileURLToPath } from "url";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export default {
   entry: {
     app: "./index.js",
   },
   resolve: {
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
+    extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],
+    alias: {
+      "@": path.resolve(__dirname, "assets"),
+    },
   },
   output: {
     path: path.resolve("./dist"),
@@ -50,10 +57,13 @@ export default {
     historyApiFallback: {
       index: "test.html",
     },
-    static: {
-      // directory: path.resolve("./arsha"),
-      // publicPath: "/arsha",
-    },
+    static: [
+      path.join(__dirname, "public"),
+      {
+        directory: path.join(__dirname, "assets"),
+        publicPath: "/assets/",
+      },
+    ],
   },
   module: {
     rules: [
@@ -65,6 +75,7 @@ export default {
             loader: "@riotjs/webpack-loader",
             options: {
               hot: true,
+              style: "scss",
             },
           },
         ],
@@ -79,49 +90,13 @@ export default {
         type: "javascript/auto",
       },
       {
-        test: /\.fbx$/,
+        test: /\.(fbx|glb)$/,
         use: [
           {
             loader: "file-loader",
             options: {
               name: "[name].[ext]",
               outputPath: "files3D/",
-            },
-          },
-        ],
-      },
-      {
-        test: /\.glb$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "files3D/",
-            },
-          },
-        ],
-      },
-      {
-        test: /\.png$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "files3D/",
-            },
-          },
-        ],
-      },
-      {
-        test: /\.svg$/,
-        use: [
-          {
-            loader: "file-loader",
-            options: {
-              name: "[name].[ext]",
-              outputPath: "images/",
             },
           },
         ],
@@ -138,13 +113,39 @@ export default {
           },
         ],
       },
+      {
+        test: /\.scss$/,
+        use: ["style-loader", "css-loader", "sass-loader"],
+      },
+      {
+        test: /\.(jpg|jpeg|png|svg|gif)$/,
+        use: [
+          {
+            loader: "file-loader",
+            options: {
+              name: "[name].[hash].[ext]",
+              outputPath: "images/",
+            },
+          },
+        ],
+      },
     ],
   },
   plugins: [
+    new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
+    new FileManagerPlugin({
+      events: {
+        onEnd: {
+          copy: [{ source: "assets", destination: "dist/assets/" }],
+        },
+      },
+    }),
+    new webpack.DefinePlugin({
+      "process.env.API_URL": JSON.stringify("https://api.tamkin.app/v1/api"),
+    }),
     new HtmlWebpackPlugin({
       template: "test.html",
     }),
-    new webpack.HotModuleReplacementPlugin(),
   ],
 };

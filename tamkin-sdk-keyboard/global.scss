@@ -22,6 +22,7 @@
         background-color: white;
         border: 1px solid #c5c5c5;
         z-index: 9999999;
+        font-size: 16px !important;
         cursor: all-scroll;
 
         .hg-button {
@@ -40,7 +41,7 @@
                 gap: 6px !important;
 
                 span {
-                    font-size: 21px !important;
+                    font-size: 24px !important;
                     display: inline-block;
                     font-family: "SignalFont", sans-serif;
                 }
