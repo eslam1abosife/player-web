@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 export default {
   entry: {
-    app: "./index.js",
+    app: "./main.js",
   },
   resolve: {
     extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],
