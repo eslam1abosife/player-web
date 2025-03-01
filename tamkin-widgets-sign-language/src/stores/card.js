@@ -16,7 +16,7 @@ const cardStore = {
   loaddingTranslate: false,
   running: false,
   doneFirstTranslate: false,
-  lastTranslatetTExt: '',
+  lastTranslatetText: '',
 
   // Methods
   cardToggler() {
@@ -58,7 +58,7 @@ const cardStore = {
       } else {
         this.running = false;
         this.doneFirstTranslate = true;
-        this.lastTranslatetTExt = text;
+        this.lastTranslatetText = text;
         clearInterval(checkplayAnimate);
         this.eventSubscribe();
       }
@@ -198,7 +198,7 @@ const cardStore = {
             method: "POST",
             body: {
               rate: rate,
-              text: this.lastTranslatetTExt,
+              text: this.lastTranslatetText,
             },
           });
         } catch (error) {
