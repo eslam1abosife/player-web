@@ -37,6 +37,7 @@
   "dependencies": {
     "@lottiefiles/lottie-player": "^2.0.3",
     "tamkin-sdk-character": "file:../tamkin-sdk-character",
-    "tamkin-sdk-keyboard": "file:../tamkin-sdk-keyboard"
+    "tamkin-sdk-keyboard": "file:../tamkin-sdk-keyboard",
+    "tamkin-sdk-api": "file:../tamkin-sdk-api"
   }
 }
