@@ -1,5 +1,5 @@
 import HtmlWebpackPlugin from "html-webpack-plugin";
-import FileManagerPlugin from "filemanager-webpack-plugin";
+// import FileManagerPlugin from "filemanager-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import webpack from "webpack";
 import path from "node:path";
@@ -13,9 +13,9 @@ export default {
   },
   resolve: {
     extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],
-    alias: {
-      "@": path.resolve(__dirname, "assets"),
-    },
+    // alias: {
+    //   "@": path.resolve(__dirname, "assets"),
+    // },
   },
   output: {
     path: path.resolve("./dist"),
@@ -59,10 +59,10 @@ export default {
     },
     static: [
       path.join(__dirname, "public"),
-      {
-        directory: path.join(__dirname, "assets"),
-        publicPath: "/assets/",
-      },
+      // {
+      //   directory: path.join(__dirname, "assets"),
+      //   publicPath: "/assets/",
+      // },
     ],
   },
   module: {
@@ -134,13 +134,13 @@ export default {
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
-    new FileManagerPlugin({
-      events: {
-        onEnd: {
-          copy: [{ source: "assets", destination: "dist/assets/" }],
-        },
-      },
-    }),
+    // new FileManagerPlugin({
+    //   events: {
+    //     onEnd: {
+    //       copy: [{ source: "assets", destination: "dist/assets/" }],
+    //     },
+    //   },
+    // }),
     new webpack.DefinePlugin({
       "process.env.API_URL": JSON.stringify("https://api.tamkin.app/v1/api"),
     }),

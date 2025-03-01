@@ -1,7 +1,6 @@
 import { Color, Solver } from "../image_color.js";
-import api from "../api.js";
+import { apiGetAccessibility, apiGetLanguageDetector, apiGetPlayerSettings, apiPostIncreaseAccessibility } from "tamkin-sdk-api";
 const storeName = "settingsStore";
-
 const settingsStore = {
   /*================= States ================ */
   doneLoading: false,
@@ -36,11 +35,10 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-      const res = await api(`/Widget/GetAccessibility`);
+      const res = await apiGetAccessibility();
 
       // Set Data To State
       $this.widgetData = res.data;
-      console.log($this.widgetData);
 
       // Set Done Loading
       $this.doneLoading = true;
@@ -265,7 +263,7 @@ const settingsStore = {
   // Get Content From Api
   async getPlayerSettings() {
     try {
-      const res = await api(`/Widget/playerSettings?lang=${this.lang}`);
+      const res = await apiGetPlayerSettings(this.lang);
       this.doneLoadingSettings = true;
       this.playerSettings = res.data;
     } catch (error) {
@@ -277,7 +275,7 @@ const settingsStore = {
   // Get Languege From Api
   async getLangWeb() {
     try {
-      const res = await api(`/Widget/LanguageDetector`, {
+      const res = await apiGetLanguageDetector({
         method: "POST",
         body: {
           text:
@@ -288,7 +286,7 @@ const settingsStore = {
             document.querySelector("div")?.textContent,
         },
       });
-      return res.data;
+      return res.data.toLowerCase();
     } catch (error) {
       console.log(error);
     }
@@ -409,7 +407,7 @@ const settingsStore = {
   // Toggle Keyboard
   async reqStatistic(feature, enable) {
     try {
-      const res = await api(`/Statistic/increaseAccessibility`, {
+      const res = await apiPostIncreaseAccessibility({
         method: "POST",
         body: {
           feature: feature,

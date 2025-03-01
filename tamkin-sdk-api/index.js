@@ -1,1 +1,15 @@
-export default "./api.js";
+// Imports
+import apiGetAccessibility from "./src/get_accessibility.js";
+import apiPostIncreaseAccessibility from "./src/increase_accessibility.js";
+import apiGetLanguageDetector from "./src/language_detector.js";
+import apiGetPlayerSettings from "./src/player_settings.js";
+import apiPostTranslationData from "./src/translation_data.js";
+
+// Exports
+export {
+    apiGetAccessibility,
+    apiGetPlayerSettings,
+    apiGetLanguageDetector,
+    apiPostIncreaseAccessibility,
+    apiPostTranslationData,
+}

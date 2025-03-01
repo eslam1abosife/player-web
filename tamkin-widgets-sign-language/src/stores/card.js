@@ -1,5 +1,6 @@
-import fileAudio from "@/audio/open_audio.mp3";
+import fileAudio from "../../assets/audio/open_audio.mp3";
 import settingsStore from "../stores/settings.js";
+import { apiPostTranslationData } from "tamkin-sdk-api";
 
 const storeName = "cardStore";
 
@@ -15,6 +16,7 @@ const cardStore = {
   loaddingTranslate: false,
   running: false,
   doneFirstTranslate: false,
+  lastTranslatetTExt: '',
 
   // Methods
   cardToggler() {
@@ -56,6 +58,7 @@ const cardStore = {
       } else {
         this.running = false;
         this.doneFirstTranslate = true;
+        this.lastTranslatetTExt = text;
         clearInterval(checkplayAnimate);
         this.eventSubscribe();
       }
@@ -188,6 +191,19 @@ const cardStore = {
         }
       }
     });
+  },
+  async rateText(rate) {
+        try {
+          const res = await apiPostTranslationData({
+            method: "POST",
+            body: {
+              rate: rate,
+              text: this.lastTranslatetTExt,
+            },
+          });
+        } catch (error) {
+          console.log(error);
+        }
   },
 
   /*================= Update State ================ */

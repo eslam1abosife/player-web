@@ -3,10 +3,10 @@ import * as riot from "riot";
 
 // Components
 import widgetsSignLanguage from "./tamkin-widget-sign-language.riot.html";
-import controlsCard from "./components/controls.riot.html";
+import controlsCard from "./components/controls-card.riot.html";
 import btnsSettings from "./components/btns-settings.riot.html";
 import btnOpen from "./components/btn-open.riot.html";
-import character from "./components/character.riot.html";
+import character from "./components/tamkin-character.riot.html";
 import characterRiot from "tamkin-sdk-character";
 import tamkinKeyboard from "tamkin-sdk-keyboard";
 

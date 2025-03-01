@@ -31,7 +31,7 @@
                             // Set Done Loader Character
                             $this.cardStore.doneLoader();
                             // Set Clothes
-                            if($this.settingsStore.character.character_skins) {
+                            if($this.settingsStore.character?.character_skins) {
                                 window.without_outfit()
                                 $this.settingsStore.character.character_skins.forEach(skin => {
                                     window.showClothesVisibility(skin.skin_item)
