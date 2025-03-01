@@ -11,9 +11,10 @@ const cardStore = {
   loaderCharacter: true,
   isOpen: false,
   isOpenSettings: false,
+  isOpenRate: false,
   loaddingTranslate: false,
-  stop: false,
   running: false,
+  doneFirstTranslate: false,
 
   // Methods
   cardToggler() {
@@ -30,8 +31,12 @@ const cardStore = {
   },
   settingsToggler() {
     this.isOpenSettings = !this.isOpenSettings;
-    console.log(this.isOpenSettings);
     this.eventSubscribe();
+  },
+  rateToggler() {
+    this.isOpenRate = !this.isOpenRate;
+    this.eventSubscribe();
+    console.log(this.isOpenRate);
   },
   doneLoader() {
     this.loaderCharacter = false;
@@ -50,19 +55,11 @@ const cardStore = {
         this.eventSubscribe();
       } else {
         this.running = false;
+        this.doneFirstTranslate = true;
         clearInterval(checkplayAnimate);
         this.eventSubscribe();
       }
     }, 100);
-    this.eventSubscribe();
-  },
-  toggleStopPlayer() {
-    if (this.stop) {
-      window.changeSpeed(this.settingsStore.speed);
-    } else {
-      window.changeSpeed(0);
-    }
-    this.stop = !this.stop;
     this.eventSubscribe();
   },
   attachPlayerListeners() {

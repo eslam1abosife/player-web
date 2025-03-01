@@ -1,11 +1,13 @@
 import { Color, Solver } from "@/image_color.js";
 import api from "../../api.js";
-const storeName = "settingsStore";
 
+const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
   doneLoading: false,
   widgetData: [],
+  account: "",
+  character: "",
   lang: "",
   doneLoadingSettings: false,
   playerSettings: "",
@@ -14,7 +16,7 @@ const settingsStore = {
   mode: "",
   modeActive: "",
   widgetDesktopActive: "",
-  WidgetMobileActive: "",
+  widgetMobileActive: "",
   imgBtn: "",
   mainColor: "",
   filterMainColor: "",
@@ -27,9 +29,9 @@ const settingsStore = {
   backgroundActive: "",
   keyboardActive: "",
   openKeyboard: false,
-  openKeyboard: false,
   checkplayerHighlight: "",
   speed: JSON.parse(window.localStorage.getItem("speed")) || 1,
+  stop: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -111,7 +113,7 @@ const settingsStore = {
         );
 
       // Set Active Widget Mobile
-      $this.WidgetMobileActive = $this.widgetData.features
+      $this.widgetMobileActive = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -329,9 +331,22 @@ const settingsStore = {
   // Toggle Speed
   toggleSpeed() {
     this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
-    window.changeSpeed(this.speed);
+    if(!this.stop) {
+      window.changeSpeed(this.speed);
+    }
     this.eventSubscribe();
     window.localStorage.setItem("speed", JSON.stringify(this.speed));
+  },
+
+  // Toggle Stop
+  toggleStopPlayer() {
+    if (this.stop) {
+      window.changeSpeed(this.speed);
+    } else {
+      window.changeSpeed(0);
+    }
+    this.stop = !this.stop;
+    this.eventSubscribe();
   },
 
   // Toggle Contrast
@@ -340,7 +355,10 @@ const settingsStore = {
       ? (this.contrast.value = "light")
       : (this.contrast.value = "dark");
     window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
-    this.reqStatistic("deaf-customize-sign-language-player-contrast-sign-language-contrast", 1)
+    this.reqStatistic(
+      "deaf-customize-sign-language-player-contrast-sign-language-contrast",
+      1
+    );
     this.eventSubscribe();
   },
 
@@ -354,7 +372,10 @@ const settingsStore = {
       this.background.value = "option1";
     }
     window.localStorage.setItem("background", JSON.stringify(this.background));
-    this.reqStatistic("deaf-customize-sign-language-background-sign-language-background", 1)
+    this.reqStatistic(
+      "deaf-customize-sign-language-background-sign-language-background",
+      1
+    );
     this.eventSubscribe();
   },
 
@@ -364,7 +385,10 @@ const settingsStore = {
       ? (this.mode.value = "left")
       : (this.mode.value = "right");
     window.localStorage.setItem("mode", JSON.stringify(this.mode));
-    this.reqStatistic("deaf-customize-sign-language-mode-move-/-hide-sign-language-player", 1)
+    this.reqStatistic(
+      "deaf-customize-sign-language-mode-move-/-hide-sign-language-player",
+      1
+    );
     this.eventSubscribe();
   },
 
@@ -373,10 +397,16 @@ const settingsStore = {
     this.openKeyboard = !this.openKeyboard;
 
     // Send Requst Statistic
-    if(this.openKeyboard) {
-      this.reqStatistic('deaf-customize-sign-language-player-keyboard-sign-language-keyboard', 1)
-    }else {
-      this.reqStatistic('deaf-customize-sign-language-player-keyboard-sign-language-keyboard', 0)
+    if (this.openKeyboard) {
+      this.reqStatistic(
+        "deaf-customize-sign-language-player-keyboard-sign-language-keyboard",
+        1
+      );
+    } else {
+      this.reqStatistic(
+        "deaf-customize-sign-language-player-keyboard-sign-language-keyboard",
+        0
+      );
     }
 
     // Remove Classes Font Keyboard In Inputs
@@ -394,7 +424,7 @@ const settingsStore = {
   // Toggle Keyboard
   async reqStatistic(feature, enable) {
     try {
-        const res = await api(`/Statistic/increaseAccessibility`, {
+      const res = await api(`/Statistic/increaseAccessibility`, {
         method: "POST",
         body: {
           feature: feature,
@@ -402,24 +432,138 @@ const settingsStore = {
         },
       });
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
   },
 
   // Method Set Lang
   setLang(val) {
+    if (val) {
       this.lang = val;
       this.getPlayerSettings();
+    }
   },
 
   // Method Set Speed
   setSpeed(val) {
+    if (val) {
       this.speed = val;
-      console.log(this.speed)
-      this.getPlayerSettings();
+    }
   },
-  /*================= Update State ================ */
-  eventSubscribe() {
+
+  // Method Set Account
+  setAccount(val) {
+    if (val) {
+      this.account = val;
+    }
+  },
+
+  // Method Set Character
+  async setCharacter(val) {
+    if (val) {
+      try {
+        const res = await api(`/Widget/GetPlayer?player_name=${val}`);
+        this.character = res.data;
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  },
+
+  // Method Set Position Desktop
+  setPositionDesktop(val) {
+    if (val) {
+      this.positionDesktop.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Position Mobile
+  setPositionMobile(val) {
+    if (val) {
+      this.positionMobile.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Position Mode
+  setPositionMode(val) {
+    if (val) {
+      this.mode.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set widget Desktop Active
+  setWidgetDesktopActive(val) {
+    if (val) {
+      this.widgetDesktopActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set widget Mobile Active
+  setWidgetMobileActive(val) {
+    if (val) {
+      this.widgetMobileActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Sound Active
+  setSoundActive(val) {
+    if (val) {
+      this.sound.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set keyboard Active
+  setKeyboardActive(val) {
+    if (val) {
+      this.keyboardActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+  
+  // Method Set Colro
+  setColor(val) {
+    if (val) {
+      this.mainColor.value = val;
+      this.filterMainColor = this.convertImgToColor(
+        this.mainColor.value.split(",")[0]
+      );
+      this.valueFilterMainColor = this.filterMainColor
+        .replace(/filter:\s*/g, "")
+        .replace(/;\s*$/, "");
+      }
+    },
+    
+      // Method Set Btn Size 
+      setBtnSize(val) {
+        if (val) {
+          this.sizeBtn.value = val;
+          this.eventSubscribe();
+        }
+      },
+    
+      // Method Set contrast
+      setContrast(val) {
+        if (val) {
+          this.contrast.value = val;
+          this.eventSubscribe();
+        }
+      },
+    
+      // Method Set Background
+      setBackground(val) {
+        if (val) {
+          this.background.value = val;
+          this.eventSubscribe();
+        }
+      },
+    /*================= Update State ================ */
+    eventSubscribe() {
     document.dispatchEvent(
       new CustomEvent(`tamkin-update-${storeName}`, { bubbles: true })
     );
