@@ -20,3 +20,11 @@ riot.register("controls-card", controlsCard);
 riot.register("tamkin-widgets-sign-language", widgetsSignLanguage);
 
 riot.mount("tamkin-widgets-sign-language");
+
+import SignLanguageSDK from "./sdk.js";
+
+const TamkinSDKSignLanguage = {
+  SignLanguage: new SignLanguageSDK(),
+};
+
+window.TamkinSDKSignLanguage = TamkinSDKSignLanguage;
