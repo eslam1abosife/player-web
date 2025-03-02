@@ -1,0 +1,10 @@
+body {
+    &[tamkin-hide-images="true"] {
+        img {
+            visibility: hidden !important;
+        }
+        *{
+            background-image: none !important;
+        }
+    }
+}

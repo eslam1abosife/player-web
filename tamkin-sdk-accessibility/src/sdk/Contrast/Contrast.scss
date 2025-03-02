@@ -1,13 +1,32 @@
 body {
     &[tamkin-acc-contrast="invert-colors"] {
-        background-color: red;
+        filter: invert(100%);
+        -webkit-filter: invert(100%);
     }
-
+    
     &[tamkin-acc-contrast="dark-contrast"] {
-        background-color: darkblue;
+        *:not(img):not(a):not(button) {
+            background-color: rgb(0, 0, 0) !important;
+            border-color: rgb(255, 255, 255) !important;
+            color: rgb(80, 208, 160) !important;
+        }
+        a, button{
+            background-color: rgb(0, 0, 0) !important;
+            border-color: rgb(255, 255, 255) !important;
+            color: rgb(252, 255, 60) !important;
+        }
     }
-
+    
     &[tamkin-acc-contrast="light-contrast"] {
-        background-color: pink;
+        *:not(img):not(a):not(button) {
+            background-color: rgb(255, 255, 255) !important;
+            border-color: rgb(0, 0, 0) !important;
+            color: rgb(0, 0, 0) !important;
+        }
+        a, button{
+            background-color: rgb(255, 255, 255) !important;
+            border-color: rgb(0, 0, 0) !important;
+            color: rgb(0, 0, 211) !important;
+        }
     }
 }

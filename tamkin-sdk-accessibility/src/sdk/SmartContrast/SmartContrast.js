@@ -3,22 +3,78 @@ import "./SmartContrast.scss";
 class SmartContrast {
   constructor() {
     this.tag_name = "tamkin-acc-smart-contrast";
+    this.tag = document.querySelector(`body`);
+    this.classEnable = "tamkin-light-contrast";
+  }
+
+  #getBrightness(r, g, b) {
+    return (r * 299 + g * 587 + b * 114) / 1000;
+  }
+
+  #getEffectiveBackgroundColor(element) {
+    let bgColor;
+    while (element && element !== document.documentElement) {
+      const style = getComputedStyle(element);
+      bgColor = style.backgroundColor;
+
+      const match = bgColor.match(/\d+/g);
+      if (match && match.length >= 3) {
+        const alpha = match.length === 4 ? parseFloat(match[3]) : 1;
+        if (alpha > 0) {
+          return match.map(Number);
+        }
+      }
+
+      element = element.parentElement;
+    }
+
+    return [255, 255, 255];
   }
 
   ChangeAttr(val) {
-    const slct = document.querySelector(`body`);
-
-    slct.setAttribute(`${this.tag_name}`, val);
+    this.tag.setAttribute(this.tag_name, val);
   }
 
   Disable() {
-    const slct = document.querySelector(`body`);
-    if (slct.hasAttribute(`${this.tag_name}`)) {
-      slct.removeAttribute(`${this.tag_name}`);
+    if (this.tag.hasAttribute(this.tag_name)) {
+      document.querySelectorAll(`.${this.classEnable}`).forEach((element) => {
+        // Remove Class Eable
+        element.classList.remove(this.classEnable);
+        // Remove Class White Text
+        if (element.classList.contains("tamkin-text-white")) {
+          element.classList.remove("tamkin-text-white");
+        }
+        // Remove Class Black Text
+        if (element.classList.contains("tamkin-text-black")) {
+          element.classList.remove("tamkin-text-black");
+        }
+      });
+      // Remove Value Smart Contrast
+      this.tag.removeAttribute(this.tag_name);
     }
   }
+
   Enable() {
-    this.ChangeAttr("light-contrast");
+    document
+      .querySelectorAll("body *:not(script):not(style)")
+      .forEach((element) => {
+        const [r, g, b] = this.#getEffectiveBackgroundColor(element);
+        const brightness = this.#getBrightness(r, g, b);
+
+          // Add Class Enable
+          element.classList.add(this.classEnable);
+          // Add Class Coloe
+          element.style.color = brightness < 128
+              ? element.classList.add("tamkin-text-white")
+              : element.classList.add("tamkin-text-black");
+      });
+
+    // Add Value Smart Contrast
+    this.ChangeAttr("true");
+  }
+
+  CurrantValue() {
+    return this.tag.getAttribute(this.tag_name);
   }
 }
 

@@ -1,0 +1,13 @@
+body {
+    &[tamkin-acc-line-height="line-height-1"] * {
+        line-height: 33px !important;
+    }
+
+    &[tamkin-acc-line-height="line-height-2"] * {
+        line-height: 38.5px !important;
+    }
+
+    &[tamkin-acc-line-height="line-height-3"] * {
+        line-height: 44px !important;
+    }
+}

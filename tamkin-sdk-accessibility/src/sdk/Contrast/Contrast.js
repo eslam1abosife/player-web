@@ -3,18 +3,16 @@ import "./Contrast.scss";
 class Contrast {
   constructor() {
     this.tag_name = "tamkin-acc-contrast";
+    this.tag = document.querySelector(`body`);
   }
 
   ChangeAttr(val) {
-    const slct = document.querySelector(`body`);
-
-    slct.setAttribute(`${this.tag_name}`, val);
+    this.tag.setAttribute(`${this.tag_name}`, val);
   }
 
   Disable() {
-    const slct = document.querySelector(`body`);
-    if (slct.hasAttribute(`${this.tag_name}`)) {
-      slct.removeAttribute(`${this.tag_name}`);
+    if (this.tag.hasAttribute(`${this.tag_name}`)) {
+      this.tag.removeAttribute(`${this.tag_name}`);
     }
   }
 
@@ -28,6 +26,10 @@ class Contrast {
 
   LightContrast() {
     this.ChangeAttr("light-contrast");
+  }
+  
+  CurrantValue() {
+    return this.tag.getAttribute(this.tag_name);
   }
 }
 

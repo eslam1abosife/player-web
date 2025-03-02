@@ -1,13 +1,8 @@
 body {
-    &[tamkin-acc-contrast="invert-colors"] {
-        background-color: red;
+    .tamkin-text-white {
+        color: white !important;
     }
-
-    &[tamkin-acc-contrast="dark-contrast"] {
-        background-color: darkblue;
-    }
-
-    &[tamkin-acc-contrast="light-contrast"] {
-        background-color: pink;
+    .tamkin-text-black {
+        color: black !important;
     }
 }
