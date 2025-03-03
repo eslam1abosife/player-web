@@ -4,7 +4,9 @@ class SmartContrast {
   constructor() {
     this.tag_name = "tamkin-acc-smart-contrast";
     this.tag = document.querySelector(`body`);
-    this.classEnable = "tamkin-light-contrast";
+                  
+    // Load Value In Loacalstorge
+    this.#getLocalStorge();
   }
 
   #getBrightness(r, g, b) {
@@ -36,10 +38,11 @@ class SmartContrast {
   }
 
   Disable() {
-    if (this.tag.hasAttribute(this.tag_name)) {
-      document.querySelectorAll(`.${this.classEnable}`).forEach((element) => {
-        // Remove Class Eable
-        element.classList.remove(this.classEnable);
+    const elements = document.querySelectorAll(
+      `.tamkin-text-white ,.tamkin-text-black`
+    );
+    if (elements) {
+      elements.forEach((element) => {
         // Remove Class White Text
         if (element.classList.contains("tamkin-text-white")) {
           element.classList.remove("tamkin-text-white");
@@ -49,8 +52,12 @@ class SmartContrast {
           element.classList.remove("tamkin-text-black");
         }
       });
-      // Remove Value Smart Contrast
-      this.tag.removeAttribute(this.tag_name);
+    }
+
+    // Remove Value Smart Contrast
+    if (this.tag.hasAttribute(`${this.tag_name}`)) {
+      this.tag.removeAttribute(`${this.tag_name}`);
+      localStorage.removeItem(this.tag_name);
     }
   }
 
@@ -60,21 +67,29 @@ class SmartContrast {
       .forEach((element) => {
         const [r, g, b] = this.#getEffectiveBackgroundColor(element);
         const brightness = this.#getBrightness(r, g, b);
-
-          // Add Class Enable
-          element.classList.add(this.classEnable);
-          // Add Class Coloe
-          element.style.color = brightness < 128
-              ? element.classList.add("tamkin-text-white")
-              : element.classList.add("tamkin-text-black");
+        // Add Class Coloe
+        element.style.color =
+          brightness < 128
+            ? element.classList.add("tamkin-text-white")
+            : element.classList.add("tamkin-text-black");
       });
 
     // Add Value Smart Contrast
     this.ChangeAttr("true");
+    this.#addLocalStorge('true');
   }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);
+  }
+          
+  #addLocalStorge(contentTag) {
+    localStorage.setItem(this.tag_name, contentTag);
+  }
+
+  #getLocalStorge() {
+    if (!localStorage.getItem(this.tag_name)) return;
+    this.Enable();
   }
 }
 

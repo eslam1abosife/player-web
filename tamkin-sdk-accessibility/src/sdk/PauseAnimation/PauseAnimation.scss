@@ -1,0 +1,12 @@
+body {
+    &[tamkin-pause-animation="true"] {
+        * {
+            transition-timing-function: step-end !important;
+            transition-duration: 0s !important;
+            animation-timing-function: step-end !important;
+            animation-iteration-count: 1 !important;
+            animation-duration: 0s !important;
+            animation: none !important;
+        }
+    }
+}
