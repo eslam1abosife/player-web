@@ -9,6 +9,8 @@ import Saturation from "./sdk/Saturation/Saturation.js";
 import BiggerText from "./sdk/BiggerText/BiggerText.js";
 import Dyslexia from "./sdk/Dyslexia/Dyslexia.js";
 import PauseAnimation from "./sdk/PauseAnimation/PauseAnimation.js";
+import TextAlign from "./sdk/TextAlign/TextAlign.js";
+import ReadingMode from "./sdk/ReadingMode/ReadingMode.js";
 
 // Set Features In Object SDK
 const TamkinSDKAccessibility = {
@@ -22,6 +24,8 @@ const TamkinSDKAccessibility = {
   BiggerText: new BiggerText(),
   Dyslexia: new Dyslexia(),
   PauseAnimation: new PauseAnimation(),
+  TextAlign: new TextAlign(),
+  ReadingMode: new ReadingMode(),
 };
 
 export default TamkinSDKAccessibility;

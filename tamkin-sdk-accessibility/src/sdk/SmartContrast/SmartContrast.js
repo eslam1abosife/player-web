@@ -1,12 +1,14 @@
 import "./SmartContrast.scss";
+import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class SmartContrast {
   constructor() {
     this.tag_name = "tamkin-acc-smart-contrast";
     this.tag = document.querySelector(`body`);
-                  
-    // Load Value In Loacalstorge
-    this.#getLocalStorge();
+    this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+    this.localStorageHelper.get({
+      "true": () => this.Enable(),
+    });
   }
 
   #getBrightness(r, g, b) {
@@ -57,8 +59,9 @@ class SmartContrast {
     // Remove Value Smart Contrast
     if (this.tag.hasAttribute(`${this.tag_name}`)) {
       this.tag.removeAttribute(`${this.tag_name}`);
-      localStorage.removeItem(this.tag_name);
     }
+
+    this.localStorageHelper.remove();
   }
 
   Enable() {
@@ -75,21 +78,13 @@ class SmartContrast {
       });
 
     // Add Value Smart Contrast
-    this.ChangeAttr("true");
-    this.#addLocalStorge('true');
+    const val = "true";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);
-  }
-          
-  #addLocalStorge(contentTag) {
-    localStorage.setItem(this.tag_name, contentTag);
-  }
-
-  #getLocalStorge() {
-    if (!localStorage.getItem(this.tag_name)) return;
-    this.Enable();
   }
 }
 

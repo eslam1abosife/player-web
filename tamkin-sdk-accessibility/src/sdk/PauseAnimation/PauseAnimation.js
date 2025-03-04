@@ -1,12 +1,14 @@
 import "./PauseAnimation.scss";
+import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class PauseAnimation {
   constructor() {
     this.tag_name = "tamkin-pause-animation";
     this.tag = document.querySelector(`body`);
-                
-    // Load Value In Loacalstorge
-    this.#getLocalStorge();
+    this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+    this.localStorageHelper.get({
+      "true": () => this.Enable(),
+    });
   }
 
   ChangeAttr(val) {
@@ -16,27 +18,18 @@ class PauseAnimation {
   Disable() {
     if (this.tag.hasAttribute(this.tag_name)) {
       this.tag.removeAttribute(this.tag_name);
-      localStorage.removeItem(this.tag_name);
     }
+    this.localStorageHelper.remove()
   }
 
   Enable() {
-    this.ChangeAttr("true");
-    this.#addLocalStorge("true");
+    const val = "true"
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);
-  }
-
-    
-  #addLocalStorge(contentTag) {
-    localStorage.setItem(this.tag_name, contentTag);
-  }
-
-  #getLocalStorge() {
-    if (!localStorage.getItem(this.tag_name)) return;
-    this.Enable();
   }
 }
 

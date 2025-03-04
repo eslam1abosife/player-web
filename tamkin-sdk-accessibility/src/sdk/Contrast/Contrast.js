@@ -1,12 +1,16 @@
 import "./Contrast.scss";
+import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class Contrast {
   constructor() {
     this.tag_name = "tamkin-acc-contrast";
     this.tag = document.querySelector(`body`);
-    
-    // Load Value In Loacalstorge
-    this.#getLocalStorge();
+    this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+    this.localStorageHelper.get({
+      "invert-colors": () => this.InvertColors(),
+      "dark-contrast": () => this.DarkContrast(),
+      "light-contrast": () => this.LightContrast(),
+    });
   }
 
   ChangeAttr(val) {
@@ -16,42 +20,30 @@ class Contrast {
   Disable() {
     if (this.tag.hasAttribute(`${this.tag_name}`)) {
       this.tag.removeAttribute(`${this.tag_name}`);
-      localStorage.removeItem(this.tag_name);
     }
+    this.localStorageHelper.remove()
   }
 
   InvertColors() {
-    this.ChangeAttr("invert-colors");
-    this.#addLocalStorge("invert-colors");
+    const val = "invert-colors";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   DarkContrast() {
-    this.ChangeAttr("dark-contrast");
-    this.#addLocalStorge("dark-contrast");
+    const val = "dark-contrast";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   LightContrast() {
-    this.ChangeAttr("light-contrast");
-    this.#addLocalStorge("light-contrast");
-  }
-  
-  CurrantValue() {
-    return this.tag.getAttribute(this.tag_name);
-  }
-  
-  #addLocalStorge(contentTag) {
-    localStorage.setItem(this.tag_name, contentTag);
+    const val = "light-contrast";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
-  #getLocalStorge() {
-    if (!localStorage.getItem(this.tag_name)) return;
-    if (localStorage.getItem(this.tag_name) === "invert-colors") {
-      this.InvertColors();
-    } else if (localStorage.getItem(this.tag_name) === "dark-contrast") {
-      this.DarkContrast();
-    } else if (localStorage.getItem(this.tag_name) === "light-contrast") {
-      this.LightContrast();
-    }
+  CurrantValue() {
+    return this.tag.getAttribute(this.tag_name);
   }
 }
 

@@ -1,12 +1,16 @@
 import "./Saturation.scss";
+import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class Saturation {
   constructor() {
     this.tag_name = "tamkin-acc-Saturation";
     this.tag = document.querySelector(`body`);
-                  
-    // Load Value In Loacalstorge
-    this.#getLocalStorge();
+    this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+    this.localStorageHelper.get({
+      "low-saturation": () => this.LowSaturation(),
+      "high-saturation": () => this.HighSaturation(),
+      "desaturate": () => this.Desaturate(),
+    });
   }
 
   ChangeAttr(val) {
@@ -16,42 +20,30 @@ class Saturation {
   Disable() {
     if (this.tag.hasAttribute(`${this.tag_name}`)) {
       this.tag.removeAttribute(`${this.tag_name}`);
-      localStorage.removeItem(this.tag_name);
     }
+    this.localStorageHelper.remove();
   }
 
   LowSaturation() {
-    this.ChangeAttr("low-saturation");
-    this.#addLocalStorge("low-saturation");
+    const val = "low-saturation";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   HighSaturation() {
-    this.ChangeAttr("high-saturation");
-    this.#addLocalStorge("high-saturation");
+    const val = "high-saturation";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   Desaturate() {
-    this.ChangeAttr("desaturate");
-    this.#addLocalStorge("desaturate");
+    const val = "desaturate";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);
-  }
-        
-  #addLocalStorge(contentTag) {
-    localStorage.setItem(this.tag_name, contentTag);
-  }
-
-  #getLocalStorge() {
-    if (!localStorage.getItem(this.tag_name)) return;
-    if (localStorage.getItem(this.tag_name) === "low-saturation") {
-      this.LowSaturation();
-    } else if (localStorage.getItem(this.tag_name) === "high-saturation") {
-      this.HighSaturation();
-    } else if (localStorage.getItem(this.tag_name) === "desaturate") {
-      this.Desaturate();
-    }
   }
 }
 

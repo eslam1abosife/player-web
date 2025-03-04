@@ -1,7 +1,7 @@
 body {
     &[tamkin-acc-contrast="invert-colors"] {
-        filter: invert(100%);
-        -webkit-filter: invert(100%);
+        filter: invert(100%) !important;
+        -webkit-filter: invert(100%) !important;
     }
     
     &[tamkin-acc-contrast="dark-contrast"] {

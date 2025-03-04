@@ -1,0 +1,17 @@
+body {
+    &[tamkin-acc-text-align="left"] * {
+        text-align: left !important;
+    }
+
+    &[tamkin-acc-text-align="right"] * {
+        text-align: right !important;
+    }
+
+    &[tamkin-acc-text-align="center"] * {
+        text-align: center !important;
+    }
+
+    &[tamkin-acc-text-align="justify"] * {
+        text-align: justify !important;
+    }
+}

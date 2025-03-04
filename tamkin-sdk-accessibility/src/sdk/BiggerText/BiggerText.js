@@ -1,12 +1,17 @@
 import "./BiggerText.scss";
+import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class BiggerText {
   constructor() {
     this.tag_name = "tamkin-acc-bigger-text";
     this.tag = document.querySelector(`body`);
-
-    // Load Value In Loacalstorge
-    this.#getLocalStorge();
+    this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+    this.localStorageHelper.get({
+      "bigger-text-1": () => this.BiggerText1(),
+      "bigger-text-2": () => this.BiggerText2(),
+      "bigger-text-3": () => this.BiggerText3(),
+      "bigger-text-4": () => this.BiggerText4()
+    });
   }
 
   ChangeAttr(val) {
@@ -16,49 +21,36 @@ class BiggerText {
   Disable() {
     if (this.tag.hasAttribute(`${this.tag_name}`)) {
       this.tag.removeAttribute(`${this.tag_name}`);
-      localStorage.removeItem(this.tag_name);
     }
+    this.localStorageHelper.remove();
   }
 
   BiggerText1() {
-    this.ChangeAttr("bigger-text-1");
-    this.#addLocalStorge("bigger-text-1");
+    const val = "bigger-text-1"
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   BiggerText2() {
-    this.ChangeAttr("bigger-text-2");
-    this.#addLocalStorge("bigger-text-2");
+    const val = "bigger-text-2"
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   BiggerText3() {
-    this.ChangeAttr("bigger-text-3");
-    this.#addLocalStorge("bigger-text-3");
+    const val = "bigger-text-3"
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   BiggerText4() {
-    this.ChangeAttr("bigger-text-4");
-    this.#addLocalStorge("bigger-text-4");
+    const val = "bigger-text-4"
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
   }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);
-  }
-
-  #addLocalStorge(contentTag) {
-    localStorage.setItem(this.tag_name, contentTag);
-  }
-
-  #getLocalStorge() {
-    if (!localStorage.getItem(this.tag_name)) return;
-    if (localStorage.getItem(this.tag_name) === "bigger-text-1") {
-      this.BiggerText1();
-    } else if (localStorage.getItem(this.tag_name) === "bigger-text-2") {
-      this.BiggerText2();
-    } else if (localStorage.getItem(this.tag_name) === "bigger-text-3") {
-      this.BiggerText3();
-    } else if (localStorage.getItem(this.tag_name) === "bigger-text-4") {
-      this.BiggerText4();
-    }
   }
 }
 
