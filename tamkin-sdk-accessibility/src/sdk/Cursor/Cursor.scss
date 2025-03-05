@@ -1,0 +1,70 @@
+body {
+    &[tamkin-acc-cursor="white-big-cursor"] {
+        cursor: url(https://cdn.tamkin.app/images/arrow-large.svg), auto !important;
+    }
+
+    &[tamkin-acc-cursor="black-big-cursor"] {
+        cursor: url(https://cdn.tamkin.app/images/arrow-large-black.svg), auto !important;
+    }
+
+    // Tamkin Rading Mask
+    .tamkin-reading-mask {
+        position: fixed;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.85);
+        z-index: 10000;
+
+        &#tamkin-top-mask {
+            top: 0;
+            border-bottom: 10px solid darkblue;
+        }
+
+        &#tamkin-bottom-mask {
+            bottom: 0;
+        }
+    }
+
+    // Tamkin Reading Guide
+    .tamkin-reading-guide {
+        position: fixed;
+        background-color: black;
+        height: 10px;
+        border: 3px solid yellow;
+        border-radius: 10px;
+        max-width: 100%;
+        width: 530px;
+        pointer-events: none;
+        z-index: 10000;
+        .tamkin-marker {
+            position: fixed;
+            pointer-events: none;
+            &::before {
+                content: "";
+                bottom: 100%;
+                left: 50%;
+                border: solid transparent;
+                height: 0;
+                width: 0;
+                position: absolute;
+                pointer-events: none;
+                border-bottom-color: #fff300;
+                border-width: 17px;
+                margin-left: -17px;
+            }
+            &::after {
+                content: "";
+                bottom: 100%;
+                left: 50%;
+                border: solid transparent;
+                height: 0;
+                width: 0;
+                position: absolute;
+                pointer-events: none;
+                border-bottom-color: #000;
+                border-width: 14px;
+                margin-left: -14px;
+            }
+        }
+    }
+}

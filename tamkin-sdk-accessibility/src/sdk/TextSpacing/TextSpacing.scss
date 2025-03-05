@@ -1,0 +1,16 @@
+body {
+    &[tamkin-acc-text-spacing="light-spacing"] * {
+        word-spacing: 0.16em !important;
+        letter-spacing: 0.12em !important;
+    }
+
+    &[tamkin-acc-text-spacing="moderate-spacing"] * {
+        word-spacing: 0.32em !important;
+        letter-spacing: 0.24em !important;
+    }
+
+    &[tamkin-acc-text-spacing="heavy-spacing"] * {
+        word-spacing: 0.48em !important;
+        letter-spacing: 0.36em !important;
+    }
+}

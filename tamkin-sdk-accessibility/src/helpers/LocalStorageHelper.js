@@ -37,5 +37,12 @@ export default class LocalStorageHelper {
         localStorage.setItem(this.storageKey, JSON.stringify(storageData));
       }
     }
+  
+    // Remove All In Local Storge
+    removeAll() {
+      if (!localStorage.getItem(this.storageKey)) return;
+  
+      localStorage.removeItem(this.storageKey)
+    }
   }
   
