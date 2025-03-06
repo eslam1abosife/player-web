@@ -1,0 +1,18 @@
+body {
+    .tamkin-tooltip {
+        position: absolute !important;
+        z-index: 999999999 !important;
+        background-color: #333333 !important;
+        color: white !important;
+        border: 1px solid white !important;
+        border-radius: 4px !important;
+        padding: 7.5px 16px !important;
+        font-size: 16px !important;
+        white-space: wrap !important;
+        word-break: break-word !important;
+        max-width: 300px !important;
+        @media (max-width:400px) {
+            max-width: 200px !important;
+        }
+    }
+}

@@ -12,7 +12,10 @@ import PauseAnimation from "./sdk/PauseAnimation/PauseAnimation.js";
 import TextAlign from "./sdk/TextAlign/TextAlign.js";
 import ReadingMode from "./sdk/ReadingMode/ReadingMode.js";
 import Cursor from "./sdk/Cursor/Cursor.js";
+import ReadingMask from "./sdk/ReadingMask/ReadingMask.js";
 import TextSpacing from "./sdk/TextSpacing/TextSpacing.js";
+import Tooltip from "./sdk/Tooltip/Tooltip.js";
+import Dictionary from "./sdk/Dictionary/Dictionary.js";
 
 // Set Features In Object SDK
 const TamkinSDKAccessibility = {
@@ -29,7 +32,10 @@ const TamkinSDKAccessibility = {
   TextAlign: new TextAlign(),
   ReadingMode: new ReadingMode(),
   Cursor: new Cursor(),
+  ReadingMask: new ReadingMask(),
   TextSpacing: new TextSpacing(),
+  Tooltip: new Tooltip(),
+  Dictionary: new Dictionary(),
 
   // Reseat All
   reset() {

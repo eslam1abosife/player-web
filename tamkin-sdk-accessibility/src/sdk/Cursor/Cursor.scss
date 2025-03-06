@@ -7,24 +7,6 @@ body {
         cursor: url(https://cdn.tamkin.app/images/arrow-large-black.svg), auto !important;
     }
 
-    // Tamkin Rading Mask
-    .tamkin-reading-mask {
-        position: fixed;
-        left: 0;
-        right: 0;
-        background-color: rgba(0, 0, 0, 0.85);
-        z-index: 10000;
-
-        &#tamkin-top-mask {
-            top: 0;
-            border-bottom: 10px solid darkblue;
-        }
-
-        &#tamkin-bottom-mask {
-            bottom: 0;
-        }
-    }
-
     // Tamkin Reading Guide
     .tamkin-reading-guide {
         position: fixed;
