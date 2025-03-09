@@ -43,7 +43,7 @@ class Dictionary {
     });
   }
 
-  async ClickEvent(lang) {
+  async ClickEvent(lang = 'ar') {
     const selectedText = window.getSelection().toString().trim();
     if (selectedText) {
       try {
