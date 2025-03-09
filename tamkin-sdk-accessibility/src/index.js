@@ -16,6 +16,8 @@ import ReadingMask from "./sdk/ReadingMask/ReadingMask.js";
 import TextSpacing from "./sdk/TextSpacing/TextSpacing.js";
 import Tooltip from "./sdk/Tooltip/Tooltip.js";
 import Dictionary from "./sdk/Dictionary/Dictionary.js";
+import ScreenReader from "./sdk/ScreenReader/ScreenReader.js";
+import Translate from "./sdk/Translate/Translate.js";
 
 // Set Features In Object SDK
 const TamkinSDKAccessibility = {
@@ -36,6 +38,8 @@ const TamkinSDKAccessibility = {
   TextSpacing: new TextSpacing(),
   Tooltip: new Tooltip(),
   Dictionary: new Dictionary(),
+  ScreenReader: new ScreenReader(),
+  Translate: new Translate(),
 
   // Reseat All
   reset() {

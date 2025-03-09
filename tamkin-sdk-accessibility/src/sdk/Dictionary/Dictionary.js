@@ -33,22 +33,24 @@ class Dictionary {
     document.removeEventListener("mouseup", this.ClickEvent);
   }
 
-  Enable() {
+  Enable(lang) {
     const val = "true";
     this.ChangeAttr(val);
     this.localStorageHelper.add(val);
 
-    document.addEventListener("mouseup", this.ClickEvent);
+    document.addEventListener("mouseup", ()=>{
+      this.ClickEvent(lang)
+    });
   }
 
-  async ClickEvent() {
+  async ClickEvent(lang) {
     const selectedText = window.getSelection().toString().trim();
     if (selectedText) {
       try {
         const res = await apiGetLanguageDictionary({
           method: "POST",
           body: {
-            lang: 'ar',
+            lang: lang,
             text: selectedText,
           },
         });
