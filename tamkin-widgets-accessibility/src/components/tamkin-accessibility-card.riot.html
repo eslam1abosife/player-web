@@ -1,0 +1,1283 @@
+<tamkin-accessibility-card>
+  <style lang="scss" scoped>
+    .tamkin-accessibility-card {
+      --height_header: 56px;
+      --height_footer: 85px;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 450px;
+      transition: 0.35s ease-out;
+      right: -450px;
+      background-color: var(--main-bg);
+      height: 100vh;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+      z-index: 9999999;
+
+      @media (max-width: 668px) {
+        width: 100%;
+      }
+      &.tamkin-active {
+        right: 0;
+      }
+      .tamkin-accessibility-card-header {
+        border-radius: 0 0 12px 12px;
+        background-color:  var(--main-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: var(--height_header);
+        .tamkin-accessibility-card-container-header {
+          width: 500px;
+
+
+          @media (max-width: 668px) {
+            width: 100%;
+          }
+
+          .tamkin-accessibility-card-sidebar-header {
+            color: white;
+            padding: 13.5px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            p {
+              font-size: 16px;
+              font-weight: 600;
+            }
+
+            .tamkin-accessibility-card-sidebar-close {
+              display: block;
+              border-radius: 50%;
+              img {
+                width: 25px !important;
+                height: auto !important;
+                filter: invert(1) !important;
+              }
+            }
+          }
+        }
+      }
+
+      .tamkin-accessibility-card-sidebar-body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: black;
+        height: calc( 100% - var(--height_header) - var(--height_footer));
+        .tamkin-accessibility-card-container {
+          padding-inline: 8px;
+          padding-block: 10px;
+          height: 100%;
+          overflow-y: auto;
+
+          .tamkin-accessibility-card-accordion {
+            width: 100%;
+
+            .tamkin-accessibility-card-accordion-item {
+              background-color: white;
+              border-radius: 1rem;
+
+              .tamkin-accessibility-card-accordion-button {
+                padding: 8px 16px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                text-decoration: none;
+                color: inherit;
+                width: 100%;
+                cursor: pointer;
+                border-radius: 1rem;
+                background-color: white;
+
+                @media (max-width: 668px) {
+                  width: 98%;
+                }
+
+                .tamkin-accessibility-card-lang-container {
+                  display: flex;
+                  align-items: center;
+
+                  .tamkin-accessibility-card-icon-circle {
+                    border-radius: 50%;
+                    width: 40px;
+                    height: 40px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    font-size: 12px;
+                    background-color: var(--main-color);
+
+                    span {
+                      color: white !important;
+                    }
+                  }
+
+                  .tamkin-accessibility-card-lang-text {
+                    padding-left: 0.5rem;
+                    font-size: 16px;
+                    font-weight: 400;
+
+                  }
+                }
+
+                .tamkin-accessibility-card-arrow-container {
+                  .fa-chevron-right {
+                    transition: transform 0.3s ease;
+                  }
+                }
+
+                &.active {
+                  .fa-chevron-right {
+                    transform: rotate(90deg);
+                  }
+                }
+              }
+            }
+
+            .tamkin-accessibility-card-collapse-lang {
+              max-height: 350px;
+              overflow: hidden;
+              display: none;
+              padding: 0.5rem;
+              margin-top: 0.5rem;
+              background-color: white;
+              border-radius: 1rem;
+
+              &.open {
+                display: block; 
+              }
+
+              .tamkin-accessibility-card-search-group {
+                margin-bottom: 0.75rem;
+
+                .tamkin-accessibility-card-search-container {
+                  position: relative;
+                  display: inline-block;
+                  width: 97%; 
+                  margin-left: 10px;
+                  margin-right: 10px;
+                  margin-top: 0.5rem;
+
+                  .fa-magnifying-glass {
+                    position: absolute;
+                    left: 10px;
+                    top: 50%; 
+                    transform: translateY(-50%); 
+                    font-size: 19px;
+                    color: #b9b8b8;
+                  }
+
+                  input {
+                    width: 100%;
+                    padding: 8px 8px 8px 35px;
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    font-size: 14px;
+                    box-sizing: border-box;
+                    outline: none;
+                  }
+                }
+              }
+
+              hr {
+                margin: 0.5rem 0;
+                opacity: 0.2;
+              }
+
+              .tamkin-accessibility-card-list-group {
+                .tamkin-accessibility-card-list-item {
+                  padding: 0.5rem;
+                  display: flex;
+                  align-items: center;
+                  text-decoration: none;
+                  color: inherit;
+
+                  .tamkin-accessibility-card-lang-container {
+                    display: flex;
+                    align-items: center;
+
+                    .tamkin-accessibility-card-icon-circle {
+                      border-radius: 50%;
+                      width: 40px;
+                      height: 40px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      background-color: var(--main-color);
+
+                      span {
+                        color: white !important;
+                        font-size: 16px;
+                      }
+                    }
+
+                    .tamkin-accessibility-card-lang-text {
+                      padding-left: 0.5rem;
+                      font-size: 16px;
+                      font-weight: 400;
+                    }
+                  }
+
+                  &:hover {
+                    background-color: #e0e0e0;
+                  }
+                }
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-profiles-section {
+            background-color: white;
+            border-radius: 1rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            cursor: pointer; 
+
+            .tamkin-accessibility-card-profile-button {
+              padding: 8px 16px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              text-decoration: none;
+              color: inherit;
+              width: 100%;
+
+              @media (max-width: 668px) {
+                width: 98%;
+              }
+
+              .tamkin-accessibility-card-profile-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 95%;
+
+                .tamkin-accessibility-card-profile-cir {
+                  display: flex;
+                  align-items: center;
+                }
+
+                .tamkin-accessibility-card-icon-circle {
+                  border-radius: 50%;
+                  width: 40px;
+                  height: 40px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background-color: var(--main-color); 
+
+                  img {
+                    width: 20px;
+                  }
+                }
+
+                .tamkin-accessibility-card-profile-text {
+                  padding-left: 0.5rem;
+                  font-size: 16px;
+                  font-weight: 400;
+                }
+              }
+
+              .tamkin-accessibility-card-arrow-container {
+                .fa-chevron-right {
+                  transition: transform 0.3s ease;
+                }
+              }
+            }
+
+            &.active {
+              .fa-chevron-right {
+                transform: rotate(90deg); 
+              }
+            }
+
+            &.tamkin-accessibility-card-collapse-profile {
+              display: none; 
+              padding: 0.5rem;
+              width: 97%;
+
+              &.open {
+                display: block; 
+              }
+
+              .tamkin-accessibility-card-profile-list {
+                display: flex;
+
+                @media (max-width: 668px) {
+                  flex-direction: column;
+                }
+
+                .tamkin-accessibility-card-profile-item {
+                  padding: 2px;
+                  flex: 1;
+
+                  .tamkin-accessibility-card-profile-content {
+                    display: flex;
+                    align-items: center;
+                    background-color: var(--main-color);
+                    border-radius: 10px;
+
+                    .tamkin-accessibility-card-icon-circle {
+                      border-radius: 50%;
+                      width: 40px;
+                      height: 40px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+
+                      img {
+                        width: 30px;
+                      }
+                    }
+
+                    .tamkin-accessibility-card-profile-text {
+                      padding-left: 0.5rem;
+                      font-size: 14px;
+                      font-weight: 400;
+                      white-space: nowrap;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-widget-section {
+            background-color: white;
+            margin-top: 0.5rem;
+            border-radius: 1rem;
+            width: 100%;
+            padding: 8px 16px;
+            .tamkin-accessibility-card-widget-content {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              .tamkin-accessibility-card-widget-text {
+                padding-left: 0.5rem;
+                font-size: 16px;
+                font-weight: 400;
+                margin-bottom: 0;
+                white-space: nowrap;
+              }
+
+              .tamkin-accessibility-card-nav-pills {
+                display: flex;
+                justify-content: space-between;
+                list-style: none;
+                width: 100px;
+                padding-right: 1.5rem;
+
+                .tamkin-accessibility-card-nav-item {
+                  background: var(--main-color);
+                  color: white;
+                  width: 70px;
+                  height: 35px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  border-radius: 5px;
+
+                  &.active {
+                    background: #f2f2f2;
+
+                    .tamkin-accessibility-card-nav-link {
+                      width: 50px;
+                      color: #363434 !important;
+
+                      text-align: center;
+                    }
+                  }
+
+                  .tamkin-accessibility-card-nav-link {
+                    width: 50px;
+                    color: white;
+
+                    text-align: center;
+                  }
+                }
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-controls-section {
+            margin-top: 0.5rem;
+
+            .tamkin-accessibility-card-cards-container {
+              border-radius: 1rem;
+              
+
+              .tamkin-accessibility-card-controls-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px; 
+
+                .tamkin-accessibility-card-accessibility-item {
+                  width: calc(33.33% - 5.333px);
+                  box-sizing: border-box; 
+
+                  .tamkin-accessibility-card-inner-item {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    user-select: none;
+                    padding: 0.5rem;
+                    background-color: white;
+                    border-radius: 0.5rem;
+
+                    .tamkin-accessibility-card-icon-circle {
+                      border-radius: 50%;
+                      width: 50px;
+                      height: 50px;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+
+                      img {
+                        width: 30px;
+                      }
+
+                      i {
+                        font-size: 24px;
+                      }
+                    }
+
+                    .tamkin-accessibility-card-feature-title {
+                      font-size: 11px;
+                      font-weight: 500;
+                      margin-top: 0.25rem;
+                      text-align: center;
+                      white-space: nowrap;
+                    }
+
+                    .tamkin-accessibility-card-feature-levels {
+                      margin-top: 0.25rem;
+
+
+                    }
+                  }
+
+                  &[style*="background-color: transparent"] {
+                    background-color: transparent;
+                  }
+                }
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-voice-nav-modal {
+            .tamkin-accessibility-card-voice-nav-header {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              .tamkin-accessibility-card-header-left {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+
+                button {
+                  img {
+                    width: 40px;
+                    height: 40px;
+                  }
+                }
+
+                p {
+                  margin: 0;
+                }
+              }
+
+              .tamkin-accessibility-card-listening-text {
+                display: none;
+              }
+
+              .tamkin-accessibility-card-header-right {
+                display: flex;
+                gap: 15px;
+              }
+            }
+
+            .tamkin-accessibility-card-loading {
+              display: none;
+              text-align: center;
+
+              h3 {
+                margin: 0.5rem 0;
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-reset-section {
+            margin-top: 0.5rem;
+
+            .tamkin-accessibility-card-reset-button {
+              padding: 0.5rem;
+              width: 100%;
+              border-radius: 1rem;
+              background-color: var(--main-color);
+              color: white;
+              border: none;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+
+              .tamkin-accessibility-card-close-btn-content {
+                display: flex;
+                align-items: center;
+
+                svg {
+                  height: 20px;
+                  margin-right: 0.5rem;
+                }
+              }
+
+              .tamkin-accessibility-card-reset-spinner {
+                display: none;
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-position-item {
+            background-color: white;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 1rem;
+            cursor: pointer; 
+
+            .tamkin-accessibility-card-position-button {
+              padding: 8px 16px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              text-decoration: none;
+              color: inherit;
+              width: 100%;
+
+              @media (max-width: 668px) {
+                width: 98%;
+              }
+
+              .tamkin-accessibility-card-position-container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                width: 95%;
+
+                .tamkin-accessibility-card-position-cir {
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                }
+
+                .tamkin-accessibility-card-icon-circle {
+                  border-radius: 50%;
+                  width: 40px;
+                  height: 40px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  background-color: var(--main-color);
+
+                  img {
+                    width: 20px;
+                  }
+                }
+
+                .tamkin-accessibility-card-position-text {
+                  padding-left: 0.5rem;
+                  font-size: 16px;
+                  font-weight: 400;
+                }
+              }
+
+              .tamkin-accessibility-card-arrow-container {
+                .fa-chevron-right {
+                  transition: transform 0.3s ease;
+                }
+              }
+            }
+
+            &.active {
+              .fa-chevron-right {
+                transform: rotate(90deg);
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-collapse-position {
+            display: none; 
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: white;
+            border-radius: 1rem;
+
+            &.open {
+              display: block;
+            }
+
+            .tamkin-accessibility-card-position-list {
+              .tamkin-accessibility-card-position-item {
+                padding: 0.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: default; 
+
+                .tamkin-accessibility-card-position-text {
+                  padding-left: 0.5rem;
+                  font-size: 16px;
+                  font-weight: 400;
+                }
+
+                input[type="radio"] {
+                  margin: 0;
+                }
+              }
+            }
+          }
+
+          .tamkin-accessibility-card-collapse-hideCheck {
+            display: none; 
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background-color: white;
+            border-radius: 1rem;
+
+            &.open {
+              display: block;
+            }
+
+            .tamkin-accessibility-card-position-list {
+              .tamkin-accessibility-card-position-item {
+                padding: 0.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: default;
+
+                .tamkin-accessibility-card-position-text {
+                  padding-left: 0.5rem;
+                  font-size: 16px;
+                  font-weight: 400;
+                }
+
+                input[type="radio"] {
+                  margin: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .tamkin-accessibility-card-footer {
+        width: 100%;
+        height: var(--height_footer);
+        padding: 12px;
+        background: linear-gradient(176.04deg, rgba(255, 255, 255, 0.6) 3.24%, rgba(255, 255, 255, 0.1) 107.88);
+        box-shadow: 0px 0px 15.7px 0px #0000001f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+        .tamkin-accessibility-card-con-fot {
+          width: 85%;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          @media (max-width: 668px) {
+            width: 90%;
+            padding-right: 30px;
+          }
+
+          .tamkin-accessibility-card-img-by {
+            display: flex;
+            flex-direction: column;
+
+            img {
+              width: 70px;
+              height: auto;
+            }
+
+            p {
+              margin-top: -2px;
+              margin-left: 10px;
+              font-size: 8px;
+            }
+          }
+
+          .tamkin-accessibility-card-img-by-2 {
+            display: flex;
+            flex-direction: column;
+
+            .footer-brand {
+              color: gray;
+            }
+
+            button {
+              background-color: var(--main-color);
+              outline: none;
+              border: none;
+              color: white;
+              padding: 8px;
+              margin-top: 10px;
+            }
+
+          }
+        }
+
+        .tamkin-accessibility-card-footer-text {
+          font-weight: 400;
+          font-size: 11px;
+          text-align: center;
+          color: #000000ad;
+        }
+
+        .tamkin-accessibility-card-footer-brand {
+          font-weight: 600;
+          font-size: 11px;
+          line-height: 14.26px;
+          text-align: center;
+          color: #000000;
+        }
+      }
+    }
+  </style>
+
+  <div class="tamkin-accessibility-card">
+    <!-- Header -->
+    <div class="tamkin-accessibility-card-header">
+      <div class="tamkin-accessibility-card-container-header">
+        <div class="tamkin-accessibility-card-sidebar-header">
+          <p>Accessibility Menu (CTRL+U)</p>
+          <a class="tamkin-accessibility-card-sidebar-close" href="javascript:void(0)"><img class="tamkin-accessibility-card-feature-img" alt="Close"
+              src="{close}" style="{settingsStore.filterMainColor}" /></a>
+        </div>
+      </div>
+    </div>
+    <!-- Body -->
+    <div class="tamkin-accessibility-card-sidebar-body">
+      <div class="tamkin-accessibility-card-container">
+        <div class="tamkin-accessibility-card-accordion">
+          <div class="tamkin-accessibility-card-accordion-item">
+            <a href="#" class="tamkin-accessibility-card-accordion-button" id="g-lang-active">
+              <div class="tamkin-accessibility-card-lang-container">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <span>SW</span>
+                </div>
+                <span class="tamkin-accessibility-card-lang-text">kiswahili (Swahili)</span>
+              </div>
+              <div class="tamkin-accessibility-card-arrow-container">
+                <i class="fa-solid fa-chevron-right"></i>
+              </div>
+            </a>
+          </div>
+          <div class="tamkin-accessibility-card-collapse-lang" id="collapseLang"
+            style="max-height: 350px; overflow-y: auto">
+            <div class="tamkin-accessibility-card-search-group" id="tp-search-gp">
+              <div class="tamkin-accessibility-card-search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="tp-search" placeholder="Search by Keyword..." />
+              </div>
+            </div>
+            <hr />
+            <div class="tamkin-accessibility-card-list-group">
+              <a href="javascript:void(0)" id="g-lang-en" class="tamkin-accessibility-card-list-item">
+                <div class="tamkin-accessibility-card-lang-container">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <span>EN</span>
+                  </div>
+                  <span class="tamkin-accessibility-card-lang-text">English (English)</span>
+                </div>
+              </a>
+              <a href="javascript:void(0)" id="g-lang-af" class="tamkin-accessibility-card-list-item">
+                <div class="tamkin-accessibility-card-lang-container">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <span>AF</span>
+                  </div>
+                  <span class="tamkin-accessibility-card-lang-text">Afrikaans (African)</span>
+                </div>
+              </a>
+              <a href="javascript:void(0)" id="g-lang-sq" class="tamkin-accessibility-card-list-item">
+                <div class="tamkin-accessibility-card-lang-container">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <span>SQ</span>
+                  </div>
+                  <span class="tamkin-accessibility-card-lang-text">Shqipëria (Albanian)</span>
+                </div>
+              </a>
+              <a href="javascript:void(0)" id="g-lang-sw" class="tamkin-accessibility-card-list-item active">
+                <div class="tamkin-accessibility-card-lang-container">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <span>SW</span>
+                  </div>
+                  <span class="tamkin-accessibility-card-lang-text">kiswahili (Swahili)</span>
+                </div>
+              </a>
+              <a href="javascript:void(0)" id="g-lang-sw" class="tamkin-accessibility-card-list-item active">
+                <div class="tamkin-accessibility-card-lang-container">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <span>AR</span>
+                  </div>
+                  <span class="tamkin-accessibility-card-lang-text">العربيه (AR)</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="tamkin-accessibility-card-profiles-section" id="profile-toggle">
+          <a href="#" class="tamkin-accessibility-card-profile-button">
+            <div class="tamkin-accessibility-card-profile-container">
+              <div class="tamkin-accessibility-card-profile-cir">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img alt="" src="/imgs/accessibility-profiles.svg" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Accessibility Profiles</span>
+              </div>
+              <div class="tamkin-accessibility-card-arrow-container">
+                <i class="fa-solid fa-chevron-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="tamkin-accessibility-card-profiles-section tamkin-accessibility-card-collapse-profile"
+          id="collapseProfile">
+          <div class="tamkin-accessibility-card-profile-list">
+            <div class="tamkin-accessibility-card-profile-item" id="profile-acc-addons-accessibility-profiles-adhd">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (24).svg" alt="ADHD" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">ADHD</span>
+              </div>
+            </div>
+            <div class="tamkin-accessibility-card-profile-item"
+              id="profile-acc-addons-accessibility-profiles-motor-impaired">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (17).svg" alt="Motor impaired" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Motor impaired</span>
+              </div>
+            </div>
+          </div>
+          <div class="tamkin-accessibility-card-profile-list">
+            <div class="tamkin-accessibility-card-profile-item" id="profile-acc-addons-accessibility-profiles-adhd">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="/imgs/language sign (18).svg" alt="Color blind" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Color blind</span>
+              </div>
+            </div>
+            <div class="tamkin-accessibility-card-profile-item"
+              id="profile-acc-addons-accessibility-profiles-motor-impaired">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (19).svg" alt="Visually impaired" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Visually impaired</span>
+              </div>
+            </div>
+          </div>
+          <div class="tamkin-accessibility-card-profile-list">
+            <div class="tamkin-accessibility-card-profile-item" id="profile-acc-addons-accessibility-profiles-adhd">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (20).svg" alt="seizure and Epileptic" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">seizure and Epileptic</span>
+              </div>
+            </div>
+            <div class="tamkin-accessibility-card-profile-item"
+              id="profile-acc-addons-accessibility-profiles-motor-impaired">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (21).svg" alt="Blind" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Blind</span>
+              </div>
+            </div>
+          </div>
+          <div class="tamkin-accessibility-card-profile-list">
+            <div class="tamkin-accessibility-card-profile-item" id="profile-acc-addons-accessibility-profiles-adhd">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (22).svg" alt="Dyslexia" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Dyslexia</span>
+              </div>
+            </div>
+            <div class="tamkin-accessibility-card-profile-item"
+              id="profile-acc-addons-accessibility-profiles-motor-impaired">
+              <div class="tamkin-accessibility-card-profile-content">
+                <div class="tamkin-accessibility-card-icon-circle">
+                  <img src="./imgs/language sign (23).svg" alt="Motor impaired" />
+                </div>
+                <span class="tamkin-accessibility-card-profile-text">Cognitive and Learning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tamkin-accessibility-card-widget-section">
+          <div class="tamkin-accessibility-card-widget-content">
+            <span class="tamkin-accessibility-card-widget-text">XL oversized widget</span>
+            <ul class="tamkin-accessibility-card-nav-pills" id="xlTabs">
+              <li class="tamkin-accessibility-card-nav-item">
+                <a href="#no" class="tamkin-accessibility-card-nav-link">No</a>
+              </li>
+              <li class="tamkin-accessibility-card-nav-item active">
+                <a href="#yes" class="tamkin-accessibility-card-nav-link">Yes</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="tamkin-accessibility-card-controls-section">
+          <div class="tamkin-accessibility-card-cards-container">
+            <div class="tamkin-accessibility-card-controls-list">
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/screen-reader-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Screen Reader</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/page-structure-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Page Structure</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/hide-images-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Hide Images</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/smart-contrast-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Smart Contrast</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/dictionary-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Dictionary</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/highlight-links-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Highlight Links</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/line-height-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Line Height</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/saturation-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Saturation</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/bigger-text-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Bigger Text</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">DF</div>
+                  <div class="tamkin-accessibility-card-feature-title">Dyslexia</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/pause-animation-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Pause Animation</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/text-align-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Text Align</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/reading-mode-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Reading Mode</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/tooltip-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Tooltip</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/cursor-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Cursor</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-screen-reader">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <i class="fa-solid fa-arrows-left-right"></i>
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Text Spacing</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tamkin-accessibility-card-accessibility-item" id="acc-addons-main-menu-page-structure">
+                <div class="tamkin-accessibility-card-inner-item" style="user-select: none">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/contrast-0.svg" />
+                  </div>
+                  <div class="tamkin-accessibility-card-feature-title">Contrast</div>
+                  <div class="tamkin-accessibility-card-feature-levels">
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tamkin-accessibility-card-reset-section">
+          <button class="tamkin-accessibility-card-reset-button" id="closeAccBtn">
+            <span class="tamkin-accessibility-card-close-btn-content">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
+                <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84">
+                  <path
+                    d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001">
+                  </path>
+                  <path stroke-linejoin="round"
+                    d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694">
+                  </path>
+                </g>
+              </svg>
+              <span>Reset All Accessibility Settings</span>
+            </span>
+            <div class="tamkin-accessibility-card-reset-spinner" style="display: none"></div>
+          </button>
+        </div>
+        <div class="tamkin-accessibility-card-position-section">
+          <div class="tamkin-accessibility-card-position-item" id="position-toggle">
+            <a class="tamkin-accessibility-card-position-button" id="hideshow">
+              <div class="tamkin-accessibility-card-position-container">
+                <div class="tamkin-accessibility-card-position-cir">
+                  <div class="tamkin-accessibility-card-icon-circle">
+                    <img alt="" src="./imgs/settings.svg" />
+                  </div>
+                  <span class="tamkin-accessibility-card-position-text">Move / Hide Accessibility</span>
+                </div>
+                <div class="tamkin-accessibility-card-arrow-container">
+                  <i class="fa-solid fa-chevron-right"></i>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="tamkin-accessibility-card-collapse-position" id="collapsePosition">
+            <div class="tamkin-accessibility-card-position-list">
+              <label class="tamkin-accessibility-card-position-item" for="rightCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">Right Side</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="right" id="rightCheck" checked />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" for="leftCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">Left Side</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="left" id="leftCheck" />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" id="position-hideChecktoggle" for="hideCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">Hide</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="hide" id="hideCheck" />
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="tamkin-accessibility-card-collapse-hideCheck" id="collapsehideCheck">
+            <div class="tamkin-accessibility-card-position-list">
+              <p>Hide Period</p>
+              <label class="tamkin-accessibility-card-position-item" for="rightCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">Current Session</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="right" id="rightCheck" checked />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" for="leftCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">One Day</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="left" id="leftCheck" />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" for="hideCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">One Week</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="hide" id="hideCheck" />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" for="hideCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">One Month</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="hide" id="hideCheck" />
+                </div>
+              </label>
+              <label class="tamkin-accessibility-card-position-item" for="hideCheck">
+                <div>
+                  <span class="tamkin-accessibility-card-position-text">Always</span>
+                </div>
+                <div>
+                  <input type="radio" name="acc-position" value="hide" id="hideCheck" />
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="tamkin-accessibility-card-footer">
+      <div class="tamkin-accessibility-card-con-fot">
+        <div class="tamkin-accessibility-card-img-by">
+          <img src="imgs/Tamkin Visual identity 43434177ba8.png" alt="User Icon" class="icon" />
+          <p class="tamkin-accessibility-card-footer-text">Accessibility by</p>
+        </div>
+        <div class="tamkin-accessibility-card-img-by-2">
+          <span class="tamkin-accessibility-card-footer-brand">Report a problem</span>
+          <button>Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import close from '../../assets/images/close.svg';
+    import cardStore from '../stores/card.js';
+    import settingsStore from '../stores/settings.js';
+
+    export default {
+      close,
+      cardStore,
+      settingsStore,
+      cardToggler() {
+        var $this = this;
+        $this.cardStore.cardToggler();
+      },
+      onMounted() {
+        let $this = this;
+        // Subscribe to the cardStore
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+      },
+    };
+  </script>
+</tamkin-accessibility-card>
