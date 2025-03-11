@@ -9,16 +9,17 @@
         settingsStore.doneLoading
         &&
         settingsStore.doneLoadingSettings
-    }' 
-    style="
+    }' style="
         --main-color:{settingsStore.mainColor.value.split(',')[0]};
         --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
         --size-btn:{settingsStore.sizeBtn.value}px;
         --filter-main-color:{settingsStore.valueFilterMainColor};
-    "
-    >
-    <tamkin-accessibility-card></tamkin-accessibility-card>
-</div>
+    ">
+        <!-- Btn Open -->
+        <btn-open></btn-open>
+        <!-- Card -->
+        <tamkin-accessibility-card></tamkin-accessibility-card>
+    </div>
     <script>
         import settingsStore from './stores/settings.js';
         export default {
@@ -26,9 +27,9 @@
             props: {
                 lang_widget: '',
             },
-             async onMounted() {
+            async onMounted() {
                 const $this = this;
-                
+
                 // Update Store Settings
                 $this.settingsStore.subscribe(() => {
                     $this.update();
@@ -46,57 +47,60 @@
             }
         }
     </script>
-        <style lang="scss" scoped>
-            tamkin-widget-accessibility {
-                /* ================== Start Variabels ================== */
-                /* colors */
-                --main-color: #2dada3;
-                --gradient-color: none;
-                --main-bg: #F2F2F2;
-                --main-bg-2: #e7e7e7;
-                --main-bg-3: #fff;
-                --main-text: black;
-                --filter-main-color: none;
-                --background-op: 100%;
-    
-                /* Fonts */
-                --main-font: system-ui,
-                    -apple-system,
-                    "Segoe UI",
-                    Roboto,
-                    "Helvetica Neue",
-                    "Noto Sans",
-                    "Liberation Sans",
-                    Arial,
-                    sans-serif,
-                    "Apple Color Emoji",
-                    "Segoe UI Emoji",
-                    "Segoe UI Symbol",
-                    "Noto Color Emoji";
-    
-                /* Sizes */
-                --size-btn: 43px;
-    
-                /* colors Dark */
-                &[data-mode="dark"] {
-                    --main-bg: #777777;
-                    --main-bg-2: #333333;
-                    --main-bg-3: #4e4e4e;
-                    --main-text: white;
-                }
-    
-                /* ================== End Variabels ================== */
-    
-                /* ================== Start Global Style ================== */
-                font-family: var(--main-font);
-    
-                * {
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-    
-                /* ================== End Global Style ================== */
+    <style lang="scss" scoped>
+        tamkin-widget-accessibility {
+            /* ================== Start Variabels ================== */
+            /* colors */
+            --main-color: #2dada3;
+            --gradient-color: none;
+            --main-bg: #F2F2F2;
+            --main-bg-2: #e7e7e7;
+            --main-bg-3: #fff;
+            --main-text: black;
+            --filter-main-color: none;
+            --background-op: 100%;
+
+            /* Fonts */
+            --main-font: system-ui,
+                -apple-system,
+                "Segoe UI",
+                Roboto,
+                "Helvetica Neue",
+                "Noto Sans",
+                "Liberation Sans",
+                Arial,
+                sans-serif,
+                "Apple Color Emoji",
+                "Segoe UI Emoji",
+                "Segoe UI Symbol",
+                "Noto Color Emoji";
+
+            /* Sizes */
+            --size-btn: 43px;
+
+            /* colors Dark */
+            &[data-mode="dark"] {
+                --main-bg: #777777;
+                --main-bg-2: #333333;
+                --main-bg-3: #4e4e4e;
+                --main-text: white;
             }
-        </style>
+
+            /* ================== End Variabels ================== */
+
+            /* ================== Start Global Style ================== */
+            font-family: var(--main-font);
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            a {
+                text-decoration: none !important;
+            }
+
+            /* ================== End Global Style ================== */
+        }
+    </style>
 </tamkin-widget-accessibility>

@@ -1,12 +1,12 @@
 <btn-open>
-    <div
-        class="
+    <div class="
             tamkin-acc-btn-open-container
             {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
             {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
             {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
         ">
-        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
+        <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
+            class="tamkin-btn-open-icon">
             <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
         </button>
         <div class="tamkin-btn-open-text">
@@ -23,26 +23,6 @@
             cardToggler() {
                 var $this = this;
                 $this.cardStore.cardToggler();
-                // Watch Loader character
-                if (!$this.cardStore.loaderCharacter) return;
-                const watchLoader = setInterval(() => {
-                    if (window.loaChar) {
-                        setTimeout(() => {
-                            // Set Done Loader Character
-                            $this.cardStore.doneLoader();
-                            // Set Clothes
-                            if($this.settingsStore.character?.character_skins) {
-                                window.without_outfit()
-                                $this.settingsStore.character.character_skins.forEach(skin => {
-                                    window.showClothesVisibility(skin.skin_item)
-                                });
-                            }
-                            // Run Player Translate
-                            $this.cardStore.attachPlayerListeners();
-                        }, 1500);
-                        clearInterval(watchLoader);
-                    }
-                }, 100);
             },
             onMounted() {
                 let $this = this;
@@ -60,8 +40,9 @@
         .tamkin-acc-btn-open-container {
             position: fixed;
             right: 0;
-            top: 30%;
+            top: 20%;
             z-index: 9999999;
+
             .tamkin-btn-open-icon {
                 background-image: var(--gradient-color);
                 background-color: var(--main-color);
@@ -121,7 +102,7 @@
             /* Positions Desktop */
             @media screen and (min-width: 701px) {
                 &.tamkin-desktop-postion1 {
-                    top: 30%;
+                    top: 20%;
                     right: unset;
                     left: 0;
 
@@ -133,7 +114,7 @@
                 }
 
                 &.tamkin-desktop-postion2 {
-                    top: 60%;
+                    top: 50%;
                     right: unset;
                     left: 0;
 
@@ -145,7 +126,7 @@
                 }
 
                 &.tamkin-desktop-postion3 {
-                    top: 90%;
+                    top: 80%;
                     right: unset;
                     left: 0;
 
@@ -157,10 +138,9 @@
                 }
 
                 &.tamkin-desktop-postion4 {
-                    top: 30%;
+                    top: 20%;
                     right: unset !important;
-                    left: 50% !important;
-                    transform: translateX(-50%) !important;
+                    left: 48% !important;
 
                     .tamkin-btn-open-text {
                         display: none !important;
@@ -168,9 +148,9 @@
                 }
 
                 &.tamkin-desktop-postion5 {
-                    top: 90%;
+                    top: 80%;
                     right: unset !important;
-                    left: 50% !important;
+                    left: 48% !important;
                     transform: translateX(-50%) !important;
 
                     .tamkin-btn-open-text {
@@ -179,22 +159,22 @@
                 }
 
                 &.tamkin-desktop-postion6 {
-                    top: 30%;
+                    top: 20%;
                 }
 
                 &.tamkin-desktop-postion7 {
-                    top: 60%;
+                    top: 50%;
                 }
 
                 &.tamkin-desktop-postion8 {
-                    top: 90%;
+                    top: 80%;
                 }
             }
 
             /* Positions mobile */
             @media screen and (max-width: 700px) {
                 &.tamkin-mobile-postion1 {
-                    top: 30%;
+                    top: 20%;
                     right: unset;
                     left: 0;
 
@@ -206,7 +186,7 @@
                 }
 
                 &.tamkin-mobile-postion2 {
-                    top: 60%;
+                    top: 50%;
                     right: unset;
                     left: 0;
 
@@ -218,7 +198,7 @@
                 }
 
                 &.tamkin-mobile-postion3 {
-                    top: 90%;
+                    top: 80%;
                     right: unset;
                     left: 0;
 
@@ -230,15 +210,15 @@
                 }
 
                 &.tamkin-mobile-postion4 {
-                    top: 30%;
+                    top: 20%;
                 }
 
                 &.tamkin-mobile-postion5 {
-                    top: 60%;
+                    top: 50%;
                 }
 
                 &.tamkin-mobile-postion6 {
-                    top: 90%;
+                    top: 80%;
                 }
             }
 

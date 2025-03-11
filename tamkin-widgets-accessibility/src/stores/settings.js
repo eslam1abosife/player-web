@@ -25,6 +25,7 @@ const settingsStore = {
   valueFilterMainColor: "",
   sizeBtn: "",
   sound: "",
+  activeOversized: "",
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -81,7 +82,7 @@ const settingsStore = {
             el.name ===
             "acc-customize-accessibility-mode-move-/-hide-accessibility"
         );
-
+        
       // Set Active Mode
       $this.modeActive = $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-accessibility-mode")
@@ -99,8 +100,8 @@ const settingsStore = {
             el.name ===
             "acc-setting-general-settings-widget-enabled-on-this-site"
         );
-console.log($this.widgetDesktopActive);
-      // Set Active Widget Mobile
+
+        // Set Active Widget Mobile
       $this.WidgetMobileActive = $this.widgetData.features
       .find(feature => feature.name === 'acc-setting-general-settings')?.features
       .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-mobile');
@@ -146,12 +147,17 @@ console.log($this.widgetDesktopActive);
       // Set Size Btn
       $this.sizeBtn = $this.widgetData.features
       .find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size')
-      console.log($this.sizeBtn);
+       
       // Set Sund
       $this.sound = $this.widgetData.features
       .find(feature => feature.name === 'acc-setting-general-settings')?.features
       .find(el => el.name === 'acc-setting-general-settings-sound-effects');
-      console.log($this.sound);
+       
+      // Set Sund
+      $this.activeOversized = $this.widgetData.features
+      .find(feature => feature.name === "acc-customize-widget-customization-")?.features
+      .find(el => el.name === "acc-customize-widget-customization--oversized-widget");
+       console.log($this.activeOversized)
     } catch (error) {
       console.log(error);
     }
@@ -225,87 +231,8 @@ console.log($this.widgetDesktopActive);
     return fin;
   },
 
-  // Toggle Speed
-  toggleSpeed() {
-    this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
-    window.changeSpeed(this.speed);
-    this.eventSubscribe();
-    window.localStorage.setItem("speed", JSON.stringify(this.speed));
-  },
 
-  // Toggle Contrast
-  toggleContrast() {
-    this.contrast.value === "dark"
-      ? (this.contrast.value = "light")
-      : (this.contrast.value = "dark");
-    window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
-    this.reqStatistic(
-      "deaf-customize-sign-language-player-contrast-sign-language-contrast",
-      1
-    );
-    this.eventSubscribe();
-  },
-
-  // Toggle Background
-  toggleBackground() {
-    if (this.background.value === "option1") {
-      this.background.value = "option2";
-    } else if (this.background.value === "option2") {
-      this.background.value = "option3";
-    } else {
-      this.background.value = "option1";
-    }
-    window.localStorage.setItem("background", JSON.stringify(this.background));
-    this.reqStatistic(
-      "deaf-customize-sign-language-background-sign-language-background",
-      1
-    );
-    this.eventSubscribe();
-  },
-
-  // Toggle Mode
-  toggleMode() {
-    this.mode.value === "right"
-      ? (this.mode.value = "left")
-      : (this.mode.value = "right");
-    window.localStorage.setItem("mode", JSON.stringify(this.mode));
-    this.reqStatistic(
-      "deaf-customize-sign-language-mode-move-/-hide-sign-language-player",
-      1
-    );
-    this.eventSubscribe();
-  },
-
-  // Toggle Keyboard
-  toggleKeyboard() {
-    this.openKeyboard = !this.openKeyboard;
-
-    // Send Requst Statistic
-    if (this.openKeyboard) {
-      this.reqStatistic(
-        "deaf-customize-sign-language-player-keyboard-sign-language-keyboard",
-        1
-      );
-    } else {
-      this.reqStatistic(
-        "deaf-customize-sign-language-player-keyboard-sign-language-keyboard",
-        0
-      );
-    }
-
-    // Remove Classes Font Keyboard In Inputs
-    if (
-      this.openKeyboard === false &&
-      document.querySelectorAll(".tamkin-input-keyboard")
-    ) {
-      document
-        .querySelectorAll(".tamkin-input-keyboard")
-        .forEach((inp) => inp.classList.remove("tamkin-input-keyboard"));
-    }
-    this.eventSubscribe();
-  },
-
-  // Toggle Keyboard
+  // Statistic
   async reqStatistic(feature, enable) {
     try {
       const res = await apiPostIncreaseAccessibility({
@@ -326,12 +253,6 @@ console.log($this.widgetDesktopActive);
     this.getPlayerSettings();
   },
 
-  // Method Set Speed
-  setSpeed(val) {
-    this.speed = val;
-    console.log(this.speed);
-    this.getPlayerSettings();
-  },
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(
