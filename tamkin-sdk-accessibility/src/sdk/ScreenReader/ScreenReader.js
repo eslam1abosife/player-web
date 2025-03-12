@@ -6,10 +6,16 @@ class ScreenReader {
     this.tag_name = "tamkin-acc-screen-reader";
     this.tag = document.querySelector(`body`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+
+    this.speed = 1;
+    this.lang = 'en';
+
+    this.ClickEvent = this.ClickEvent.bind(this);
+
     this.localStorageHelper.get({
-      "normal": () => this.Normal(false,true),
-      "fast": () => this.Fast(false,true),
-      "slow": () => this.Slow(false,true),
+      normal: () => this.Normal(false, true),
+      fast: () => this.Fast(false, true),
+      slow: () => this.Slow(false, true),
     });
   }
 
@@ -22,74 +28,62 @@ class ScreenReader {
       this.tag.removeAttribute(`${this.tag_name}`);
     }
     this.localStorageHelper.remove();
-    document.removeEventListener("mouseup", this.ClickEvent);
+    document.removeEventListener("click", this.ClickEvent);
   }
 
   Normal(lang, local) {
-    const val = "normal";
-    this.ChangeAttr(val);
-    this.localStorageHelper.add(val);
-    const speed = 1;
-    if(!local) {
-      this.speakText(lang, speed, "Tamkin screen reader normal speed");
-    }
-    document.addEventListener("mouseup", ()=> {
-      this.ClickEvent(lang, speed)
-    });
-}
-
-  Fast(lang, local) {
-    const val = "fast";
-    this.ChangeAttr(val);
-    this.localStorageHelper.add(val);
-    const speed = 2;
-    if(!local) {
-      this.speakText(lang, speed, "Tamkin screen reader fast speed");
-    }
-    document.addEventListener("mouseup", ()=> {
-      this.ClickEvent(lang, speed)
-    });
-}
-
-  Slow(lang, local) {
-    const val = "slow";
-    this.ChangeAttr(val);
-    this.localStorageHelper.add(val);
-    const speed = 0.5;
-    if(!local) {
-      this.speakText(lang, speed, "Tamkin screen reader slow speed");
-    }
-    document.addEventListener("mouseup", ()=> {
-      this.ClickEvent(lang, speed)
-    });
-}
-
-speakText(lang, speed = 1, text,) {
-    const utterance = new SpeechSynthesisUtterance(text);
-
-    speechSynthesis.onvoiceschanged = () => {
-        const voices = speechSynthesis.getVoices();
-        utterance.voice = voices.find((voice) => voice.lang.startsWith(lang)) || null;
-        utterance.rate = speed;
-        speechSynthesis.speak(utterance);
-    };
-
-    if (speechSynthesis.getVoices().length > 0) {
-        const voices = speechSynthesis.getVoices();
-        utterance.voice = voices.find((voice) => voice.lang.startsWith(lang)) || null;
-        utterance.rate = speed;
-        speechSynthesis.speak(utterance);
-    }
-}
-
-async ClickEvent(lang, speed) {
-    const selectedText = window.getSelection().toString().trim();
-    if (selectedText) {
-      this.speakText(lang, speed, selectedText);
-
-    }
+    this.ChangeSpeed(lang, 1, "Tamkin screen reader normal speed", local);
   }
 
+  Fast(lang, local) {
+    this.ChangeSpeed(lang, 2, "Tamkin screen reader fast speed", local);
+  }
+
+  Slow(lang, local) {
+    this.ChangeSpeed(lang, 0.5, "Tamkin screen reader slow speed", local);
+  }
+
+  ChangeSpeed(lang, speed, message, local) {
+    this.lang = lang;
+    this.speed = speed;
+    this.ChangeAttr(speed === 1 ? "normal" : speed === 2 ? "fast" : "slow");
+    this.localStorageHelper.add(speed === 1 ? "normal" : speed === 2 ? "fast" : "slow");
+
+    if (!local) {
+      this.speakText(message);
+    }
+
+    document.removeEventListener("click", this.ClickEvent);
+    document.addEventListener("click", this.ClickEvent);
+  }
+
+  speakText(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = speechSynthesis.getVoices();
+    utterance.voice = voices.find((voice) => voice.lang.startsWith(this.lang)) || null;
+    utterance.rate = this.speed;
+    speechSynthesis.speak(utterance);
+
+    utterance.onend = () => {
+      const highlightedElement = document.querySelectorAll(".tamkin-acc-lang-highlight");
+      if (highlightedElement) {
+        highlightedElement.forEach(el=>el.classList.remove("tamkin-acc-lang-highlight"));
+      }
+    };
+  }
+
+  async ClickEvent(event) {
+    speechSynthesis.cancel();
+
+    const element = event.target;
+    if (!element) return;
+
+    const text = element.textContent?.trim() || element.value?.trim() || element.alt?.trim();
+    if (!text) return;
+
+    element.classList.add("tamkin-acc-lang-highlight");
+    this.speakText(text);
+  }
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);

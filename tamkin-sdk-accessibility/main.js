@@ -1,3 +1,2 @@
-import TamkinSDKAccessibility from "./src/index.js";
-
-window.TamkinSDKAccessibility = TamkinSDKAccessibility;
+import "./src/index.js";
+export default "./src/index.js";

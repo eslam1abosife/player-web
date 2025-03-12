@@ -1,3 +1,6 @@
+// Import Store
+import settingsStore from "../stores/settings.js";
+
 // Imports Features
 import Contrast from "./sdk/Contrast/Contrast.js";
 import SmartContrast from "./sdk/SmartContrast/SmartContrast.js";
@@ -19,36 +22,40 @@ import Dictionary from "./sdk/Dictionary/Dictionary.js";
 import ScreenReader from "./sdk/ScreenReader/ScreenReader.js";
 import Translate from "./sdk/Translate/Translate.js";
 
-// Set Features In Object SDK
-const TamkinSDKAccessibility = {
-  Contrast: new Contrast(),
-  SmartContrast: new SmartContrast(),
-  PageStructure: new PageStructure(),
-  HideImages: new HideImages(),
-  HighlightLinks: new HighlightLinks(),
-  LineHeight: new LineHeight(),
-  Saturation: new Saturation(),
-  BiggerText: new BiggerText(),
-  Dyslexia: new Dyslexia(),
-  PauseAnimation: new PauseAnimation(),
-  TextAlign: new TextAlign(),
-  ReadingMode: new ReadingMode(),
-  Cursor: new Cursor(),
-  ReadingMask: new ReadingMask(),
-  TextSpacing: new TextSpacing(),
-  Tooltip: new Tooltip(),
-  Dictionary: new Dictionary(),
-  ScreenReader: new ScreenReader(),
-  Translate: new Translate(),
+(async () => {
+  await settingsStore.getData(); // Get All Data In Api
+  
+  // Set Features In Object SDK
+  const TamkinSDKAccessibility = {
+    Contrast: new Contrast(),
+    SmartContrast: new SmartContrast(),
+    PageStructure: new PageStructure(),
+    HideImages: new HideImages(),
+    HighlightLinks: new HighlightLinks(),
+    LineHeight: new LineHeight(),
+    Saturation: new Saturation(),
+    BiggerText: new BiggerText(),
+    Dyslexia: new Dyslexia(),
+    PauseAnimation: new PauseAnimation(),
+    TextAlign: new TextAlign(),
+    ReadingMode: new ReadingMode(),
+    Cursor: new Cursor(),
+    ReadingMask: new ReadingMask(),
+    TextSpacing: new TextSpacing(),
+    Tooltip: new Tooltip(),
+    Dictionary: new Dictionary(),
+    ScreenReader: settingsStore.activeScreenReader ? new ScreenReader() : null,
+    Translate: new Translate(),
 
-  // Reseat All
-  reset() {
-    Object.values(this).forEach((feature) => {
-      if (feature && typeof feature.Disable === "function") {
-        feature.Disable();
-      }
-    });
-  },
-};
+    // Reset All
+    reset() {
+      Object.values(this).forEach((feature) => {
+        if (feature && typeof feature.Disable === "function") {
+          feature.Disable();
+        }
+      });
+    },
+  };
 
-export default TamkinSDKAccessibility;
+  window.TamkinSDKAccessibility = TamkinSDKAccessibility;
+})();
