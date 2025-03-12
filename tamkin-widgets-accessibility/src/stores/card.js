@@ -7,7 +7,7 @@ const cardStore = {
   settingsStore,
 
   // States
-  isOpen: false,
+  isOpen: true,
   oversized: localStorage.getItem('tamkin-acc-oversized') ? JSON.parse(localStorage.getItem('tamkin-acc-oversized')) : false,
 
   // Methods

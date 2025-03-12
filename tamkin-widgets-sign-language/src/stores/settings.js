@@ -35,7 +35,15 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-      const res = await apiGetAccessibility();
+      var res = "";
+      if (sessionStorage.getItem("tamkin-all-data-widget")) {
+        res = await JSON.parse(
+          sessionStorage.getItem("tamkin-all-data-widget")
+        );
+      } else {
+        res = await apiGetAccessibility();
+        sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
+      }
 
       // Set Data To State
       $this.widgetData = res.data;

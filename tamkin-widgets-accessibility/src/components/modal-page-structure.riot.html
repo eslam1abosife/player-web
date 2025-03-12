@@ -1,0 +1,22 @@
+<modal-page-structure>
+<div>
+    Test Moadal
+</div>
+    <script>
+        import settingsStore from '../stores/settings.js';
+
+        export default {
+            settingsStore,
+            onMounted() {
+                let $this = this;
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+    </style>
+
+</modal-page-structure>

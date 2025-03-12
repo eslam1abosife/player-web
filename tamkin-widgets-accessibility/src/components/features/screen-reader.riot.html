@@ -1,0 +1,78 @@
+<screen-reader style="{window.TamkinSDKAccessibility.ScreenReader ? '' : 'display: none;'}">
+  <button if="{window.TamkinSDKAccessibility.ScreenReader}" onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{
+              !state.val ? img1 :
+              state.val === 'normal' ? img2 :
+              state.val === 'fast' ? img3 :
+              img4
+            }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !state.val ? 'Screen Reader' :
+      state.val === 'normal' ? 'Read Normal' :
+      state.val === 'fast' ? 'Read Fast' :
+      'Read Slow'
+      }
+    </div>
+    <div if="{state.val}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{state.val === 'normal' ? 'tamkin-active' : ''}"></div>
+      <div class="{state.val === 'fast' ? 'tamkin-active' : ''}"></div>
+      <div class="{state.val === 'slow' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/screen-reader-0.svg';
+    import img2 from '../../../assets/images/screen-reader-1.svg';
+    import img3 from '../../../assets/images/screen-reader-2.svg';
+    import img4 from '../../../assets/images/screen-reader-3.svg';
+    import settingsStore from '../../stores/settings.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      settingsStore,
+
+      state: {
+        val: localStorage.getItem('tamkin-acc') ? JSON.parse(localStorage.getItem('tamkin-acc'))['tamkin-acc-screen-reader'] : null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+      },
+      toggleFeature() {
+        let $this = this;
+        if (!$this.state.val) {
+          window.TamkinSDKAccessibility.ScreenReader.Normal($this.settingsStore.lang);
+          $this.update({
+            val: 'normal'
+          })
+        } else if ($this.state.val === 'normal') {
+          window.TamkinSDKAccessibility.ScreenReader.Fast($this.settingsStore.lang);
+          $this.update({
+            val: 'fast'
+          })
+        } else if ($this.state.val === 'fast') {
+          window.TamkinSDKAccessibility.ScreenReader.Slow($this.settingsStore.lang);
+          $this.update({
+            val: 'slow'
+          })
+        } else {
+          window.TamkinSDKAccessibility.ScreenReader.Disable();
+          $this.state.val = null;
+          $this.update({
+            val: null
+          })
+        }
+      }
+    };
+  </script>
+</screen-reader>
