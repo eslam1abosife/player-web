@@ -1,10 +1,10 @@
-import { apiGetAccessibility } from "tamkin-sdk-api";
+import { apiGetAccessibility, apiGetLanguageDetector } from "tamkin-sdk-api";
 
-const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
   doneLoading: false,
   widgetData: [],
+  lang: "",
   addons: null,
   screenReader: null,
   activeScreenReader: false,
@@ -29,6 +29,16 @@ const settingsStore = {
 
       // Set Done Loading
       $this.doneLoading = true;
+      
+      // Set Lang
+      $this.lang = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-language")
+        ?.features.find(
+          (el) => el.name === "acc-customize-language-list-of-languages"
+        ).value;
+      if ($this.lang === "auto detect language") {
+        $this.lang = await $this.getLangWeb();
+      }
 
       // Set Data Adons
       $this.addons = $this.widgetData.features
@@ -48,6 +58,26 @@ const settingsStore = {
       console.log(error);
     }
   },
+
+    // Get Languege From Api
+    async getLangWeb() {
+      try {
+        const res = await apiGetLanguageDetector({
+          method: "POST",
+          body: {
+            text:
+              document.title ||
+              document.querySelector('meta[name="description"]')?.content ||
+              document.querySelector("h1")?.textContent ||
+              document.querySelector("h2")?.textContent ||
+              document.querySelector("div")?.textContent,
+          },
+        });
+        return res.data.toLowerCase();
+      } catch (error) {
+        console.log(error);
+      }
+    },
 };
 
 export default settingsStore;

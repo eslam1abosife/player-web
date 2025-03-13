@@ -7,7 +7,7 @@ class Translate {
     this.tag = document.querySelector(`body`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
-      true: () => this.Enable(),
+      'true': () => this.Enable(),
     });
   }
 

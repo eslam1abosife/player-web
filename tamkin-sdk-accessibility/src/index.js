@@ -21,6 +21,7 @@ import Tooltip from "./sdk/Tooltip/Tooltip.js";
 import Dictionary from "./sdk/Dictionary/Dictionary.js";
 import ScreenReader from "./sdk/ScreenReader/ScreenReader.js";
 import Translate from "./sdk/Translate/Translate.js";
+import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
 
 (async () => {
   await settingsStore.getData(); // Get All Data In Api
@@ -46,6 +47,7 @@ import Translate from "./sdk/Translate/Translate.js";
     Dictionary: new Dictionary(),
     ScreenReader: settingsStore.activeScreenReader ? new ScreenReader() : null,
     Translate: new Translate(),
+    VoiceNavigation: new VoiceNavigation(),
 
     // Reset All
     reset() {

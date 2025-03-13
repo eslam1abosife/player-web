@@ -1,5 +1,6 @@
 import "./ScreenReader.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
+import settingsStore from "../../../stores/settings.js";
 
 class ScreenReader {
   constructor() {
@@ -8,14 +9,14 @@ class ScreenReader {
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
 
     this.speed = 1;
-    this.lang = 'en';
+    this.lang = settingsStore.lang;
 
     this.ClickEvent = this.ClickEvent.bind(this);
 
     this.localStorageHelper.get({
-      normal: () => this.Normal(false, true),
-      fast: () => this.Fast(false, true),
-      slow: () => this.Slow(false, true),
+      normal: () => this.Normal(null, true),
+      fast: () => this.Fast(null, true),
+      slow: () => this.Slow(null, true),
     });
   }
 
@@ -59,8 +60,7 @@ class ScreenReader {
 
   speakText(text) {
     const utterance = new SpeechSynthesisUtterance(text);
-    const voices = speechSynthesis.getVoices();
-    utterance.voice = voices.find((voice) => voice.lang.startsWith(this.lang)) || null;
+    utterance.lang = this.lang;
     utterance.rate = this.speed;
     speechSynthesis.speak(utterance);
 
