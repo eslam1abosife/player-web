@@ -3,8 +3,9 @@ class PageStructure {
     this.tag = document.querySelector(`body`);
   }
 
-  GetData() {
+  GetData = ()=> {
     // Get Links Data
+    console.log(this.tag)
     const links = Array.from(this.tag.querySelectorAll("a")).map((item) => {
       return {
         ele: item,

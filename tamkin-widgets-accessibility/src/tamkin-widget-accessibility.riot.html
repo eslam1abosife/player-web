@@ -9,6 +9,8 @@
         settingsStore.doneLoading
         &&
         settingsStore.doneLoadingSettings
+        &&
+        state.loadingSdk
     }' style="
         --main-color:{settingsStore.mainColor.value.split(',')[0]};
         --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
@@ -29,6 +31,9 @@
             props: {
                 lang_widget: '',
             },
+            state: {
+                loadingSdk: false,
+            },
             async onMounted() {
                 const $this = this;
 
@@ -46,6 +51,16 @@
                 } else {
                     $this.settingsStore.getPlayerSettings();
                 }
+
+                // Set Loading SDK
+                const checkLoadingSdk = setInterval(() => {
+                    if (window.TamkinSDKAccessibility) {
+                        $this.update({
+                            loadingSdk: true,
+                        })
+                        clearInterval(checkLoadingSdk)
+                    }
+                }, 100);
             }
         }
     </script>
@@ -98,6 +113,7 @@
                 padding: 0;
                 box-sizing: border-box;
             }
+
             a {
                 text-decoration: none !important;
             }

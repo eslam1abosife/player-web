@@ -13,8 +13,7 @@
         <div class="tamkin-accessibility-card-sidebar-header">
           <p>Accessibility Menu (CTRL+U)</p>
           <button type="button" onclick="{cardToggler}" class="tamkin-accessibility-card-sidebar-close"><img
-              class="tamkin-accessibility-card-feature-img" alt="Close" src="{close}"
-              style="{settingsStore.filterMainColor}" /></button>
+              class="tamkin-accessibility-card-feature-img" alt="Close" src="{close}" /></button>
         </div>
       </div>
     </div>
@@ -202,10 +201,10 @@
           <div class="tamkin-accessibility-card-cards-container">
             <div class="tamkin-accessibility-card-controls-list">
               <!-- screen reader -->
-              <screen-reader></screen-reader>
+              <screen-reader if="{window.TamkinSDKAccessibility.ScreenReader}"></screen-reader>
 
               <!-- page structure -->
-              <page-structure></page-structure>
+              <page-structure if="{window.TamkinSDKAccessibility.PageStructure}"></page-structure>
             </div>
           </div>
         </div>
@@ -486,6 +485,7 @@
 
       .tamkin-accessibility-card-header {
         border-radius: 0 0 12px 12px;
+        background-image: var(--gradient-color);
         background-color: var(--main-color);
         display: flex;
         justify-content: center;

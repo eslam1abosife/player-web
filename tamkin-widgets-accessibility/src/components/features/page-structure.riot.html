@@ -1,8 +1,8 @@
 <page-structure>
   <button onclick="{toggleFeature}" type="button"
-    class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
+    class="tamkin-accessibility-card-accessibility-item {cardStore.pageStructure ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
-      <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{img1}" />
+      <img alt="features" style="{cardStore.pageStructure ? settingsStore.filterMainColor : ''}" src="{img1}" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       Page Structure
@@ -10,18 +10,20 @@
   </button>
 
   <!-- Modal -->
-  <modal-page-structure if="{state.val}"></modal-page-structure>
+  <modal-page-structure if="{cardStore.pageStructure}"></modal-page-structure>
 
   <script>
     import img1 from '../../../assets/images/page-structure-0.svg';
     import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
 
     export default {
       img1,
       settingsStore,
+      cardStore,
 
       state: {
-        val: null,
+        sdk: null,
       },
 
       onMounted() {
@@ -30,15 +32,13 @@
         $this.settingsStore.subscribe(() => {
           $this.update();
         });
+        
+        // Set Sdk
+        $this.state.sdk = window.TamkinSDKAccessibility.PageStructure;
       },
       toggleFeature() {
         let $this = this;
-        if($this.state.val) {
-          $this.state.val = null;
-        } else {
-          $this.state.val = window.TamkinSDKAccessibility.PageStructure.GetData();
-        }
-        $this.update();
+        $this.cardStore.togglePageStructure($this.state.sdk.GetData);
       }
     };
   </script>

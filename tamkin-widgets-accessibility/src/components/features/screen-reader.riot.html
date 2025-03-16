@@ -1,5 +1,5 @@
-<screen-reader style="{window.TamkinSDKAccessibility.ScreenReader ? '' : 'display: none;'}">
-  <button if="{window.TamkinSDKAccessibility.ScreenReader}" onclick="{toggleFeature}" type="button"
+<screen-reader>
+  <button onclick="{toggleFeature}" type="button"
     class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
       <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{
@@ -38,6 +38,7 @@
       settingsStore,
 
       state: {
+        sdk: null,
         val: localStorage.getItem('tamkin-acc') ? JSON.parse(localStorage.getItem('tamkin-acc'))['tamkin-acc-screen-reader'] : null,
       },
 
@@ -47,26 +48,31 @@
         $this.settingsStore.subscribe(() => {
           $this.update();
         });
+
+        // Set Sdk
+        $this.state.sdk = window.TamkinSDKAccessibility.ScreenReader;
       },
+
+
       toggleFeature() {
         let $this = this;
         if (!$this.state.val) {
-          window.TamkinSDKAccessibility.ScreenReader.Normal($this.settingsStore.lang);
+          $this.state.sdk.Normal($this.settingsStore.lang);
           $this.update({
             val: 'normal'
           })
         } else if ($this.state.val === 'normal') {
-          window.TamkinSDKAccessibility.ScreenReader.Fast($this.settingsStore.lang);
+          $this.state.sdk.Fast($this.settingsStore.lang);
           $this.update({
             val: 'fast'
           })
         } else if ($this.state.val === 'fast') {
-          window.TamkinSDKAccessibility.ScreenReader.Slow($this.settingsStore.lang);
+          $this.state.sdk.Slow($this.settingsStore.lang);
           $this.update({
             val: 'slow'
           })
         } else {
-          window.TamkinSDKAccessibility.ScreenReader.Disable();
+          $this.state.sdk.Disable();
           $this.state.val = null;
           $this.update({
             val: null

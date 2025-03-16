@@ -8,21 +8,16 @@ const settingsStore = {
   addons: null,
   screenReader: null,
   activeScreenReader: false,
+  pageStructure: null,
+  activePageStructure: false,
 
   /*================= Methods ================ */
   // Get Data From Api
   async getData() {
     const $this = this;
     try {
-      var res = "";
-      if (sessionStorage.getItem("tamkin-all-data-widget")) {
-        res = await JSON.parse(
-          sessionStorage.getItem("tamkin-all-data-widget")
-        );
-      } else {
-        res = await apiGetAccessibility();
+        const res = await apiGetAccessibility();
         sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
-      }
 
       // Set Data To State
       $this.widgetData = res.data;
@@ -53,6 +48,13 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-screen-reader"
       );
       $this.activeScreenReader = $this.screenReader.value == 1 && $this.screenReader.active == 1 ? true : false;
+
+      // Set Active Page Structure
+      $this.pageStructure = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-page-structure"
+      );
+      $this.activePageStructure = $this.pageStructure.value == 1 && $this.pageStructure.active == 1 ? true : false;
       
     } catch (error) {
       console.log(error);

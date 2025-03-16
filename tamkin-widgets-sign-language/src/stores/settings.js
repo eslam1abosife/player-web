@@ -35,15 +35,19 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-      var res = "";
-      if (sessionStorage.getItem("tamkin-all-data-widget")) {
-        res = await JSON.parse(
-          sessionStorage.getItem("tamkin-all-data-widget")
-        );
-      } else {
-        res = await apiGetAccessibility();
-        sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
-      }
+      // var res = "";
+      // if (sessionStorage.getItem("tamkin-all-data-widget")) {
+      //   res = await JSON.parse(
+      //     sessionStorage.getItem("tamkin-all-data-widget")
+      //   );
+      // } else {
+      //   res = await apiGetAccessibility();
+      //   sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
+      // }
+
+      const res = await JSON.parse(
+        sessionStorage.getItem("tamkin-all-data-widget")
+      );
 
       // Set Data To State
       $this.widgetData = res.data;

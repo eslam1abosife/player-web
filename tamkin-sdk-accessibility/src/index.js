@@ -30,7 +30,7 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
   const TamkinSDKAccessibility = {
     Contrast: new Contrast(),
     SmartContrast: new SmartContrast(),
-    PageStructure: new PageStructure(),
+    PageStructure: settingsStore.activePageStructure ? new PageStructure() : null,
     HideImages: new HideImages(),
     HighlightLinks: new HighlightLinks(),
     LineHeight: new LineHeight(),
@@ -50,7 +50,7 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
     VoiceNavigation: new VoiceNavigation(),
 
     // Reset All
-    reset() {
+    Reset() {
       Object.values(this).forEach((feature) => {
         if (feature && typeof feature.Disable === "function") {
           feature.Disable();
