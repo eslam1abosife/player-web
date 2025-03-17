@@ -1,4 +1,4 @@
-<page-structure>
+<tamkin-page-structure>
   <button onclick="{toggleFeature}" type="button"
     class="tamkin-accessibility-card-accessibility-item {cardStore.pageStructure ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
@@ -10,7 +10,7 @@
   </button>
 
   <!-- Modal -->
-  <modal-page-structure if="{cardStore.pageStructure}"></modal-page-structure>
+  <tamkin-modal-page-structure></tamkin-modal-page-structure>
 
   <script>
     import img1 from '../../../assets/images/page-structure-0.svg';
@@ -32,9 +32,11 @@
         $this.settingsStore.subscribe(() => {
           $this.update();
         });
-        
+
         // Set Sdk
-        $this.state.sdk = window.TamkinSDKAccessibility.PageStructure;
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.PageStructure
+        })
       },
       toggleFeature() {
         let $this = this;
@@ -42,4 +44,4 @@
       }
     };
   </script>
-</page-structure>
+</tamkin-page-structure>

@@ -1,6 +1,7 @@
 import "./VoiceNavigation.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 import settingsStore from "../../../stores/settings.js";
+import {notSelectChildTamkin} from '../../helpers/Globals.js'
 
 class VoiceNavigation {
   constructor() {
@@ -139,7 +140,6 @@ class VoiceNavigation {
   }
 
   StartVoiceNavigation() {
-    console.log("HIIIIIIIIIIIIIIIII")
     this.state.paused = 0;
     this.state.text = "Tamkin is listening";
   }
@@ -203,7 +203,7 @@ class VoiceNavigation {
       command === "ازل" ||
       command === "إزل"
     ) {
-      document.querySelectorAll("input").forEach((el) => {
+      notSelectChildTamkin(document.querySelectorAll("input")).forEach((el) => {
         el.value = "";
       });
     } else if (
@@ -423,9 +423,9 @@ class VoiceNavigation {
       command.startsWith("إضغط") ||
       command.startsWith("أضغط")
     ) {
-      const links = document.querySelectorAll(
+      const links = notSelectChildTamkin(document.querySelectorAll(
         'a, button, input[type="submit"]'
-      );
+      )); 
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -433,7 +433,7 @@ class VoiceNavigation {
       const number = parseInt(command.split(" ")[1], 10);
 
       if (!isNaN(number)) {
-        const element = document.querySelector(`[data-index="${number}"]`);
+        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
 
         if (element) {
           element.click();
@@ -451,9 +451,9 @@ class VoiceNavigation {
       command.startsWith("أظهر") ||
       command.startsWith("اظهر")
     ) {
-      const links = document.querySelectorAll(
+      const links = notSelectChildTamkin(document.querySelectorAll(
         'a, button, input[type="submit"]'
-      );
+      ));
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -461,7 +461,7 @@ class VoiceNavigation {
       const number = parseInt(command.split(" ")[1], 10);
 
       if (!isNaN(number)) {
-        const element = document.querySelector(`[data-index="${number}"]`);
+        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
 
         if (element) {
           element.focus();
@@ -470,9 +470,9 @@ class VoiceNavigation {
         }
       }
     } else if (/\d /.test(command) || /[\d\u0660-\u0669]/.test(command)) {
-      const links = document.querySelectorAll(
+      const links = notSelectChildTamkin(document.querySelectorAll(
         'a, button, input[type="submit"]'
-      );
+      ));
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -480,7 +480,7 @@ class VoiceNavigation {
       const number = parseInt(command, 10);
 
       if (!isNaN(number)) {
-        const element = document.querySelector(`[data-index="${number}"]`);
+        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
 
         if (element) {
           element.click();
@@ -500,7 +500,7 @@ class VoiceNavigation {
     ) {
       const focusableElements =
         'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const elements = Array.from(document.querySelectorAll(focusableElements));
+      const elements = notSelectChildTamkin(document.querySelectorAll(focusableElements));
       const currentIndex = elements.indexOf(document.activeElement);
 
       let nextIndex = currentIndex + 1;
@@ -521,7 +521,7 @@ class VoiceNavigation {
     ) {
       const focusableElements =
         'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const elements = Array.from(document.querySelectorAll(focusableElements));
+      const elements = notSelectChildTamkin(document.querySelectorAll(focusableElements));
       const currentIndex = elements.indexOf(document.activeElement);
 
       let previousIndex = currentIndex - 1;
@@ -559,8 +559,9 @@ class VoiceNavigation {
   }
 
   ShowNumbers() {
+    notSelectChildTamkin(
     document
-      .querySelectorAll('a, button, input[type="submit"]')
+      .querySelectorAll('a, button, input[type="submit"]'))
       .forEach((element, index) => {
         if (
           element.style.position === "fixed" ||
@@ -586,10 +587,11 @@ class VoiceNavigation {
   }
 
   HideNumbers() {
+    notSelectChildTamkin(
     document
       .querySelectorAll(
-        'a:not(#tamkinPlayerApp *), button:not(#tamkinPlayerApp *), input[type="submit"]:not(#tamkinPlayerApp *)'
-      )
+        'a, button, input[type="submit"]'
+      ))
       .forEach((element) => {
         element.querySelector(".tamkin-acc-num-tooltip")?.remove();
         element.querySelector(".tamkin-acc-wrapper")?.remove();

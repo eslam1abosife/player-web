@@ -1,4 +1,4 @@
-<screen-reader>
+<tamkin-screen-reader>
   <button onclick="{toggleFeature}" type="button"
     class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
@@ -50,7 +50,9 @@
         });
 
         // Set Sdk
-        $this.state.sdk = window.TamkinSDKAccessibility.ScreenReader;
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.ScreenReader
+        })
       },
 
 
@@ -81,4 +83,4 @@
       }
     };
   </script>
-</screen-reader>
+</tamkin-screen-reader>

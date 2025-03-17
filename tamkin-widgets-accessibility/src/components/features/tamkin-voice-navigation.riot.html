@@ -1,0 +1,52 @@
+<tamkin-voice-navigation>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{img}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      Voice Navigation
+    </div>
+  </button>
+  <tamkin-modal-voice-navigation></tamkin-modal-voice-navigation>
+  <script>
+    import img from '../../../assets/images/voice-navigation.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.VoiceNavigation
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if ($this.cardStore.voiceNavigation) {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleVoiceNavigation();
+        } else {
+          $this.state.sdk.Enable();
+          $this.cardStore.toggleVoiceNavigation();
+        } 
+      }
+    };
+  </script>
+</tamkin-voice-navigation>

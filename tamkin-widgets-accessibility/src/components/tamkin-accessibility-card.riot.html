@@ -201,10 +201,13 @@
           <div class="tamkin-accessibility-card-cards-container">
             <div class="tamkin-accessibility-card-controls-list">
               <!-- screen reader -->
-              <screen-reader if="{window.TamkinSDKAccessibility.ScreenReader}"></screen-reader>
+              <tamkin-screen-reader if="{window.TamkinSDKAccessibility.ScreenReader}"></tamkin-screen-reader>
 
               <!-- page structure -->
-              <page-structure if="{window.TamkinSDKAccessibility.PageStructure}"></page-structure>
+              <tamkin-page-structure if="{window.TamkinSDKAccessibility.PageStructure}"></tamkin-page-structure>
+
+              <!-- voice navigation -->
+              <tamkin-voice-navigation if="{window.TamkinSDKAccessibility.VoiceNavigation}"></tamkin-voice-navigation>
             </div>
           </div>
         </div>

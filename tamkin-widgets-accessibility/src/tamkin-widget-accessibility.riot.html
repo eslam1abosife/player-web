@@ -1,4 +1,4 @@
-<tamkin-widget-accessibility>
+<tamkin-widget-accessibility class="tamkin-widget">
     <div if='{
         (
             (window.innerWidth > 700 && settingsStore.widgetDesktopActive.active == 1 && settingsStore.widgetDesktopActive.value == 1)
@@ -18,7 +18,7 @@
         --filter-main-color:{settingsStore.valueFilterMainColor};
     ">
         <!-- Btn Open -->
-        <btn-open></btn-open>
+        <tamkin-btn-open></tamkin-btn-open>
         <!-- Card -->
         <tamkin-accessibility-card></tamkin-accessibility-card>
     </div>

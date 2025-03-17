@@ -1,0 +1,267 @@
+<tamkin-modal-page-structure>
+    <div class="tamkin-acc-popup {cardStore.pageStructure ? 'tamkin-active' : ''}">
+        <!-- Header -->
+        <div class="tamkin-acc-popup-header">
+            <div class="tamkin-acc-sidebar-header">
+                <p>Page Structure</p>
+                <button onclick="{toggleFeature}" type="button" class="tamkin-acc-sidebar-close">
+                    <img class="tamkin-accessibility-card-feature-img" alt="Close" src="{close}" />
+                </button>
+            </div>
+        </div>
+
+        <!-- Nav -->
+        <div class="tamkin-acc-tabs">
+            <button type="button" onclick="{()=>changeTab('headings')}"
+                class="tamkin-acc-tab {state.tab === 'headings' ? 'tamkin-active' : ''}">Headings</button>
+            <button type="button" onclick="{()=>changeTab('landmarks')}"
+                class="tamkin-acc-tab {state.tab === 'landmarks' ? 'tamkin-active' : ''}">Landmarks</button>
+            <button type="button" onclick="{()=>changeTab('links')}"
+                class="tamkin-acc-tab {state.tab === 'links' ? 'tamkin-active' : ''}">Links</button>
+        </div>
+
+        <!-- Body -->
+        <div class="tamkin-acc-sidebar-body">
+            <div class="tamkin-acc-container">
+                <!-- Headings -->
+                <div class="tamkin-acc-list-group {state.tab === 'headings' ? 'tamkin-active' : ''}">
+                    <button each='{ (item,i) in cardStore?.pageStructure?.headings }' key='{ i }'
+                        onclick="{()=> scrollEle(item.ele)}" type="button" class="tamkin-acc-list-item">
+                        <div class="tamkin-acc-icon">{item.tagName}</div>
+                        <span class="tamkin-acc-item-text">{item.text}</span>
+                    </button>
+                </div>
+
+                <!-- Landmarks -->
+                <div class="tamkin-acc-list-group {state.tab === 'landmarks' ? 'tamkin-active' : ''}">
+                    <button each='{ (item,i) in cardStore?.pageStructure?.landmarks }' key='{ i }'
+                        onclick="{()=> scrollEle(item.ele)}" type="button" class="tamkin-acc-list-item">
+                        <img src="{landmark}" alt="Landmark">
+                        <span class="tamkin-acc-item-text">
+                            <b>{item.tagName}:</b> {item.text}
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Links -->
+                <div class="tamkin-acc-list-group {state.tab === 'links' ? 'tamkin-active' : ''}">
+                    <button each='{ (item,i) in cardStore?.pageStructure?.links }' key='{ i }'
+                        onclick="{()=> scrollEle(item.ele)}" type="button" class="tamkin-acc-list-item">
+                        <img src="{link}" alt="Link">
+                        <span class="tamkin-acc-item-text">
+                            {item.text}
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        import landmark from '../../assets/images/landmark.svg';
+        import link from '../../assets/images/link.svg';
+        import close from '../../assets/images/close.svg';
+        import settingsStore from '../stores/settings.js';
+        import cardStore from '../stores/card.js';
+
+        export default {
+            landmark,
+            link,
+            close,
+            settingsStore,
+            cardStore,
+
+            state: {
+                tab: 'headings',
+            },
+
+            onMounted() {
+                let $this = this;
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+
+            toggleFeature() {
+                this.cardStore.togglePageStructure();
+            },
+
+            changeTab(val) {
+                let $this = this;
+                $this.update({
+                    tab: val
+                })
+                console.log(this.state.tab);
+            },
+
+            scrollEle(ele) {
+                this.toggleFeature();
+                this.cardStore.cardToggler();
+                ele.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-acc-popup {
+            position: fixed;
+            transform: translate(-50%, -100%);
+            top: 0%;
+            left: 50%;
+            width: 650px;
+            max-width: calc(100% - 24px);
+            max-height: 100vh;
+            transition: 300ms;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            flex-direction: column;
+            z-index: 9999999;
+            font-family: "Poppins", sans-serif;
+            overflow: hidden;
+            &.tamkin-active {
+                transform: translate(-50%, -50%);
+                top: 50%;
+            }
+            .tamkin-acc-popup-header {
+                padding: 1rem;
+                height: 73px;
+                display: flex;
+                align-items: center;
+                border-bottom: 1px solid #e0e0e0;
+                background-color: var(--main-color);
+                color: white;
+                border-radius: 0 0 12px 12px;
+
+                .tamkin-acc-sidebar-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 100%;
+
+                    p {
+                        margin: 0;
+                        font-size: 18px;
+                        font-weight: 600;
+                    }
+
+                    .tamkin-acc-sidebar-close {
+                        display: block !important;
+                        text-decoration: none !important;
+                        cursor: pointer;
+                        background-color: transparent !important;
+                        border: 0 !important;
+                        outline: 0 !important;
+
+                        img {
+                            width: 25px !important;
+                            height: auto !important;
+                            filter: invert(1) !important;
+                        }
+                    }
+                }
+
+            }
+
+            .tamkin-acc-tabs {
+                padding-inline: 15px !important;
+                display: flex !important;
+                border-bottom: 1px solid #e0e0e0 !important;
+                background-color: var(--main-bg) !important;
+                gap: 15px !important;
+
+                .tamkin-acc-tab {
+                    flex: 1 !important;
+                    text-align: center !important;
+                    padding: 24px 16px 16px !important;
+                    cursor: pointer !important;
+                    font-size: 17px !important;
+                    border: 0 !important;
+                    border-bottom: 3px solid transparent !important;
+                    color: #666 !important;
+                    background-color: transparent !important;
+                    outline: 0 !important;
+                    transition-duration: 300ms !important;
+                    transition-property: color, border-color !important;
+
+                    &.tamkin-active {
+                        color: var(--main-color) !important;
+                        border-color: var(--main-color) !important;
+                        font-weight: 700 !important;
+                    }
+                }
+            }
+            
+                    .tamkin-acc-sidebar-body {
+                        flex: 1;
+                        background-color: var(--main-bg);
+                        overflow-y: auto;
+                        padding: 1rem 0 0;
+                        max-height: calc(100vh - 200px);
+            
+                        .tamkin-acc-container {
+                            width: 100%;
+            
+            
+                            .tamkin-acc-list-group {
+                                display: none;
+            
+                                &.tamkin-active {
+                                    display: block;
+                                }
+            
+                                padding: 0 !important;
+            
+                                .tamkin-acc-list-item {
+                                    display: flex !important;
+                                    align-items: center !important;
+                                    cursor: pointer !important;
+                                    padding: 15px 18px !important;
+                                    transition: 300ms !important;
+                                    background-color: transparent !important;
+                                    border: 0 !important;
+                                    outline: 0 !important;
+                                    width: 100% !important;
+                                    
+                                    &:hover {
+                                        background-color: rgba(235, 235, 235, 0.953) !important;
+                                        ;
+                                    }
+            
+                                    .tamkin-acc-icon {
+                                        padding: 6px 5px;
+                                        margin-inline-end: 10px;
+                                        border-radius: 5px;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        background-color: var(--main-color);
+                                        color: white;
+                                        font-size: 16px;
+                                        text-transform: capitalize;
+                                    }
+                                    img {
+                                        width: 25px;
+                                        height: auto;
+                                        margin-inline-end: 10px;
+                                    }
+                                    .tamkin-acc-item-text {
+                                        white-space: nowrap;
+                                        overflow: hidden !important;
+                                        text-overflow: ellipsis !important;
+                                        width: 100% !important;
+                                        font-size: 16px !important;
+                                        color: var(--main-color) !important;
+                                        text-align: start;
+                                    }
+                                }
+                            }
+                        }
+                    }
+        }
+
+    </style>
+</tamkin-modal-page-structure>
