@@ -1,5 +1,6 @@
 import fileAudio from "../../assets/audio/open_audio.mp3";
 import settingsStore from "../stores/settings.js";
+const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc")) || {};
 
 const storeName = "cardStore";
 
@@ -7,16 +8,17 @@ const cardStore = {
   settingsStore,
 
   // States
-  isOpen: false,
+  isOpen: true,
   oversized: localStorage.getItem("tamkin-acc-oversized")
     ? JSON.parse(localStorage.getItem("tamkin-acc-oversized"))
     : false,
   pageStructure: null,
-  voiceNavigation: localStorage.getItem("tamkin-acc-voice-navigation")
-    ? true
-    : false,
   stopVoiceNavigation: false,
-
+  tamkinAcc: tamkinAcc,
+  enables: {
+    screenReader: tamkinAcc["tamkin-acc-screen-reader"] || null,
+    voiceNavigation: tamkinAcc["tamkin-acc-voice-navigation"] ? true : false,
+  },
   // Methods
   cardToggler() {
     this.isOpen = !this.isOpen;
@@ -36,6 +38,13 @@ const cardStore = {
       "tamkin-acc-oversized",
       JSON.stringify(this.oversized)
     );
+    this.eventSubscribe();
+  },
+  
+  resetEnables() {
+    for (let key in this.enables) {
+      this.enables[key] = null;
+    }
     this.eventSubscribe();
   },
 
@@ -79,8 +88,18 @@ const cardStore = {
     this.eventSubscribe();
   },
 
+  toggleScreenReader(val) {
+    this.enables.screenReader = val;
+    this.eventSubscribe();
+  },
+
+  toggleStopVoiceNavigation(val) {
+    this.stopVoiceNavigation = val;
+    this.eventSubscribe();
+  },
+
   toggleVoiceNavigation() {
-    this.voiceNavigation = !this.voiceNavigation;
+    this.enables.voiceNavigation = !this.enables.voiceNavigation;
     this.eventSubscribe();
   },
   /*================= Update State ================ */

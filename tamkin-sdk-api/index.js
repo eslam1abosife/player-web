@@ -5,6 +5,7 @@ import apiGetLanguageDetector from "./src/language_detector.js";
 import apiGetLanguageDictionary from "./src/language_dictionary.js";
 import apiGetPlayerSettings from "./src/player_settings.js";
 import apiPostTranslationData from "./src/translation_data.js";
+import apiGetVoiceCommands from "./src/voice_commands.js";
 
 // Exports
 export {
@@ -14,4 +15,5 @@ export {
     apiPostIncreaseAccessibility,
     apiPostTranslationData,
     apiGetLanguageDictionary,
+    apiGetVoiceCommands,
 }

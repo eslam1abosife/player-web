@@ -60,14 +60,12 @@
         import landmark from '../../assets/images/landmark.svg';
         import link from '../../assets/images/link.svg';
         import close from '../../assets/images/close.svg';
-        import settingsStore from '../stores/settings.js';
         import cardStore from '../stores/card.js';
 
         export default {
             landmark,
             link,
             close,
-            settingsStore,
             cardStore,
 
             state: {
@@ -76,7 +74,7 @@
 
             onMounted() {
                 let $this = this;
-                $this.settingsStore.subscribe(() => {
+                $this.cardStore.subscribe(() => {
                     $this.update();
                 });
             },

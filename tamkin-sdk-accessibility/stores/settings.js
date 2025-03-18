@@ -10,6 +10,8 @@ const settingsStore = {
   activeScreenReader: false,
   pageStructure: null,
   activePageStructure: false,
+  voiceNavigation: null,
+  activeVoiceNavigation: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -55,6 +57,13 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-page-structure"
       );
       $this.activePageStructure = $this.pageStructure.value == 1 && $this.pageStructure.active == 1 ? true : false;
+
+      // Set Active Voice Navigation
+      $this.voiceNavigation = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-voice-navigation"
+      );
+      $this.activeVoiceNavigation = $this.voiceNavigation.value == 1 && $this.voiceNavigation.active == 1 ? true : false;
       
     } catch (error) {
       console.log(error);

@@ -1,19 +1,21 @@
 <tamkin-modal-voice-navigation>
-    <div class="tamkin-acc-modal-voice-navigation {cardStore.voiceNavigation ? 'tamkin-active' : ''}">
+    <div class="tamkin-acc-modal-voice-navigation {cardStore.enables.voiceNavigation ? 'tamkin-active' : ''}">
+        <!-- Header -->
         <div class="tamkin-acc-modal-voice-navigation-header">
             <div class="tamkin-acc-modal-voice-navigation-header-title">
-                <button type="button" class="tamkin-acc-btn-voice tamkin-active">
+                <button onclick="{toggleStop}" type="button"
+                    class="tamkin-acc-btn-voice {!cardStore.stopVoiceNavigation ? 'tamkin-active' : ''}">
                     <img src="{imgMic}" alt="Voice">
                 </button>
                 <h3>
-                    Tamkin is listening
+                    {!cardStore.stopVoiceNavigation ? 'Tamkin is listening' : 'Tamkin is paused'}
                 </h3>
             </div>
             <div class="tamkin-acc-modal-voice-navigation-header-btns">
-                <span>
+                <span if="{cardStore.stopVoiceNavigation}">
                     Say "Start" or click on microphone to continue!
                 </span>
-                <button type="button" class="tamkin-acc-btn-plus">
+                <button onclick="{toggleCommands}" type="button" class="tamkin-acc-btn-plus">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                         <g clip-path="url(#clip0_3_9)">
                             <path
@@ -38,39 +40,100 @@
                 </button>
             </div>
         </div>
+
+        <!-- Body -->
+        <div if="{state.loadDataCommands === 'show' && state.dataCommands}"
+            class="tamkin-acc-modal-voice-navigation-body">
+            <div class="tamkin-acc-modal-voice-navigation-body-container">
+                <div each="{(command ,index) in state.dataCommands}" key="{index}"
+                    class="tamkin-acc-modal-voice-command-items">
+                    <div><span class="tamkin-acc-modal-voice-title">{command.description}</span></div>
+                    <div class="tamkin-acc-modal-voice-command-items-container">
+                        <div each="{(item ,index) in command.words_list}" key="{index}"
+                            class="tamkin-acc-modal-voice-command-item">{item.word}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div if="{state.loadDataCommands === 'load'}" class="tamkin-acc-load-commands">
+            <div class="tamkin-acc-spinner"></div>
+            <h3>Searching </h3>
+            <p>Please wait while we retrieve the definition for you...</p>
+        </div>
     </div>
     <script>
         import imgMic from '../../assets/images/mic.svg';
         import close from '../../assets/images/closebtn.svg';
-        import settingsStore from '../stores/settings.js';
         import cardStore from '../stores/card.js';
-
+        import settingsStore from '../stores/settings.js';
+        import { apiGetVoiceCommands } from "tamkin-sdk-api";
         export default {
             imgMic,
             close,
-            settingsStore,
             cardStore,
+            settingsStore,
 
 
             state: {
                 sdk: null,
+                loadDataCommands: null,
+                dataCommands: null,
             },
 
             onMounted() {
                 let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
                 $this.settingsStore.subscribe(() => {
                     $this.update();
                 });
-                
+
                 // Set Sdk
                 $this.update({
                     sdk: window.TamkinSDKAccessibility.VoiceNavigation
                 })
+
+                // Listener Stop Voice
+                document.addEventListener('tamkin-acc-stop-voice', function (e) {
+                    $this.cardStore.toggleStopVoiceNavigation(e.detail.val)
+                });
+
+                // Listener Show Help
+                document.addEventListener('tamkin-acc-help', function () {
+                    if ($this.state.loadDataCommands === null) {
+                        $this.toggleCommands();
+                    }
+                });
+
+                // Listener Hide Help
+                document.addEventListener('tamkin-acc-hide-help', function () {
+                    if ($this.state.loadDataCommands === 'show') {
+                        $this.toggleCommands();
+                    }
+                });
+
+                // Listener Hide widget
+                document.addEventListener('tamkin-acc-hide-widget', function () {
+                    if ($this.cardStore.isOpen) {
+                        cardStore.cardToggler();
+                    }
+                });
+
+                // Listener Exit Voice
+                document.addEventListener('tamkin-acc-exit-voice', function () {
+                    if ($this.cardStore.enables.voiceNavigation) {
+                        window.TamkinSDKAccessibility.VoiceNavigation.Disable();
+                        $this.cardStore.toggleVoiceNavigation();
+                    }
+                });
             },
 
             toggleFeature() {
                 let $this = this;
-                if ($this.cardStore.voiceNavigation) {
+                if ($this.cardStore.enables.voiceNavigation) {
                     $this.state.sdk.Disable();
                     $this.cardStore.toggleVoiceNavigation();
                 } else {
@@ -82,9 +145,35 @@
             toggleStop() {
                 let $this = this;
                 if ($this.cardStore.stopVoiceNavigation) {
-                    $this.state.sdk.StopVoiceNavigation();
-                } else {
                     $this.state.sdk.StartVoiceNavigation();
+                } else {
+                    $this.state.sdk.StopVoiceNavigation();
+                }
+            },
+            toggleCommands() {
+                if (this.state.loadDataCommands === 'show') {
+                    this.update({
+                        loadDataCommands: null,
+                    })
+                } else if (this.state.loadDataCommands === null) {
+                    this.getCommands();
+                }
+            },
+            async getCommands() {
+                try {
+                    this.update({
+                        loadDataCommands: 'load',
+                    })
+                    const res = await apiGetVoiceCommands(settingsStore.lang)
+                    this.update({
+                        dataCommands: res.data,
+                    })
+                } catch (error) {
+                    console.log(error)
+                } finally {
+                    this.update({
+                        loadDataCommands: 'show',
+                    })
                 }
             }
         };
@@ -107,12 +196,14 @@
             pointer-events: none !important;
             z-index: 0 !important;
 
+            /* Is active */
             &.tamkin-active {
                 opacity: 1 !important;
                 pointer-events: unset !important;
                 z-index: 9999999 !important;
             }
 
+            /* Header */
             .tamkin-acc-modal-voice-navigation-header {
                 display: flex !important;
                 align-items: center !important;
@@ -132,6 +223,7 @@
                     }
 
                     .tamkin-acc-btn-voice {
+                        cursor: pointer;
                         border-radius: 50% !important;
                         width: 50px !important;
                         height: 50px !important;
@@ -213,6 +305,108 @@
                     }
                 }
             }
+
+            /* Body */
+            .tamkin-acc-modal-voice-navigation-body {
+                padding-top: 14px;
+                margin-top: 14px;
+                border-top: 1px solid #A6A6A6;
+
+                .tamkin-acc-modal-voice-navigation-body-container {
+                    max-height: 300px;
+                    overflow-y: auto;
+
+                    /* Scroll Bar */
+                    scrollbar-color: transparent transparent;
+                    scrollbar-width: thin;
+                    transition: scrollbar-color 0.3s ease;
+
+                    &::-webkit-scrollbar {
+                        background-color: transparent;
+                        transition: background-color 0.3s ease;
+                        width: 10px;
+                    }
+
+                    &::-webkit-scrollbar-thumb {
+                        background-color: transparent;
+                        border-radius: 6px;
+                        border: 2px solid transparent;
+                        background-clip: padding-box;
+                    }
+
+                    &:hover {
+                        scrollbar-color: var(--main-color) #e8e8e8;
+                    }
+
+                    .tamkin-acc-modal-voice-command-items {
+                        .tamkin-acc-modal-voice-title {
+                            font-weight: 600;
+                            font-size: 16px;
+                            color: #000;
+                        }
+
+                        .tamkin-acc-modal-voice-command-items-container {
+                            display: flex;
+                            gap: 10px;
+                            flex-wrap: wrap;
+                            margin: 10px 0px;
+
+                            .tamkin-acc-modal-voice-command-item {
+                                padding: 8px 12px;
+                                border: 2px solid var(--main-color);
+                                font-weight: 600;
+                                font-size: 14px;
+                                color: var(--main-color);
+                                border-radius: 8px;
+                            }
+                        }
+                    }
+                }
+            }
+
+            /* Loading */
+            .tamkin-acc-load-commands {
+                position: absolute;
+                padding: 5px;
+                top: 0px;
+                left: 0px;
+                width: 100%;
+                height: 100%;
+                background-color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-direction: column;
+
+                .tamkin-acc-spinner {
+                    width: 22px;
+                    height: 22px;
+                    border: 3.91px solid transparent;
+                    border-top-color: var(--main-color);
+                    border-right-color: var(--main-color);
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                    background-origin: border-box;
+                    background-clip: border-box;
+                }
+
+                h3 {
+                    font-size: 20px;
+                    margin-top: 0;
+                    margin-bottom: 0;
+                    font-weight: 500;
+                    line-height: 1.2;
+                }
+
+                p {
+                    font-size: 10px;
+                    font-weight: 400;
+                    line-height: 15px;
+                    margin-bottom: 0;
+                    letter-spacing: 0.30000001192092896px;
+                    text-align: center;
+                }
+            }
         }
 
 
@@ -245,6 +439,16 @@
             100% {
                 transform: scale(1.5);
                 opacity: 0;
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
             }
         }
     </style>

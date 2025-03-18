@@ -1,7 +1,7 @@
 import "./ScreenReader.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 import settingsStore from "../../../stores/settings.js";
-
+import {notSelectChildTamkin} from '../../helpers/Globals.js'
 class ScreenReader {
   constructor() {
     this.tag_name = "tamkin-acc-screen-reader";
@@ -75,7 +75,8 @@ class ScreenReader {
   async ClickEvent(event) {
     speechSynthesis.cancel();
 
-    const element = event.target;
+    const element = notSelectChildTamkin(event.target);
+    console.log(element)
     if (!element) return;
 
     const text = element.textContent?.trim() || element.value?.trim() || element.alt?.trim();

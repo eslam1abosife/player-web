@@ -1,26 +1,26 @@
 <tamkin-screen-reader>
   <button onclick="{toggleFeature}" type="button"
-    class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.screenReader ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
-      <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{
-              !state.val ? img1 :
-              state.val === 'normal' ? img2 :
-              state.val === 'fast' ? img3 :
+      <img alt="features" style="{cardStore.enables.screenReader ? settingsStore.filterMainColor : ''}" src="{
+              !cardStore.enables.screenReader ? img1 :
+              cardStore.enables.screenReader === 'normal' ? img2 :
+              cardStore.enables.screenReader === 'fast' ? img3 :
               img4
             }" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !state.val ? 'Screen Reader' :
-      state.val === 'normal' ? 'Read Normal' :
-      state.val === 'fast' ? 'Read Fast' :
+      !cardStore.enables.screenReader ? 'Screen Reader' :
+      cardStore.enables.screenReader === 'normal' ? 'Read Normal' :
+      cardStore.enables.screenReader === 'fast' ? 'Read Fast' :
       'Read Slow'
       }
     </div>
-    <div if="{state.val}" class="tamkin-accessibility-card-feature-levels">
-      <div class="{state.val === 'normal' ? 'tamkin-active' : ''}"></div>
-      <div class="{state.val === 'fast' ? 'tamkin-active' : ''}"></div>
-      <div class="{state.val === 'slow' ? 'tamkin-active' : ''}"></div>
+    <div if="{cardStore.enables.screenReader}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.screenReader === 'normal' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.screenReader === 'fast' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.screenReader === 'slow' ? 'tamkin-active' : ''}"></div>
     </div>
   </button>
   <script>
@@ -29,6 +29,7 @@
     import img3 from '../../../assets/images/screen-reader-2.svg';
     import img4 from '../../../assets/images/screen-reader-3.svg';
     import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
 
     export default {
       img1,
@@ -36,16 +37,19 @@
       img3,
       img4,
       settingsStore,
+      cardStore,
 
       state: {
         sdk: null,
-        val: localStorage.getItem('tamkin-acc') ? JSON.parse(localStorage.getItem('tamkin-acc'))['tamkin-acc-screen-reader'] : null,
       },
 
       onMounted() {
         let $this = this;
         // Stores
         $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
           $this.update();
         });
 
@@ -58,27 +62,18 @@
 
       toggleFeature() {
         let $this = this;
-        if (!$this.state.val) {
+        if (!$this.cardStore.enables.screenReader) {
           $this.state.sdk.Normal($this.settingsStore.lang);
-          $this.update({
-            val: 'normal'
-          })
-        } else if ($this.state.val === 'normal') {
+          $this.cardStore.toggleScreenReader('normal')
+        } else if ($this.cardStore.enables.screenReader === 'normal') {
           $this.state.sdk.Fast($this.settingsStore.lang);
-          $this.update({
-            val: 'fast'
-          })
-        } else if ($this.state.val === 'fast') {
+          $this.cardStore.toggleScreenReader('fast')
+        } else if ($this.cardStore.enables.screenReader === 'fast') {
           $this.state.sdk.Slow($this.settingsStore.lang);
-          $this.update({
-            val: 'slow'
-          })
+          $this.cardStore.toggleScreenReader('slow')
         } else {
           $this.state.sdk.Disable();
-          $this.state.val = null;
-          $this.update({
-            val: null
-          })
+          $this.cardStore.toggleScreenReader(null)
         }
       }
     };

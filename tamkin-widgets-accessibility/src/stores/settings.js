@@ -1,6 +1,5 @@
 import { Color, Solver } from "../image_color.js";
 import {
-  apiGetAccessibility,
   apiGetLanguageDetector,
   apiGetPlayerSettings,
   apiPostIncreaseAccessibility,

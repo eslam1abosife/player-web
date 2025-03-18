@@ -1,8 +1,8 @@
 <tamkin-voice-navigation>
   <button onclick="{toggleFeature}" type="button"
-    class="tamkin-accessibility-card-accessibility-item {state.val ? 'tamkin-active' : ''}">
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.voiceNavigation ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
-      <img alt="features" style="{state.val ? settingsStore.filterMainColor : ''}" src="{img}" />
+      <img alt="features" style="{cardStore.enables.voiceNavigation ? settingsStore.filterMainColor : ''}" src="{img}" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       Voice Navigation
@@ -29,6 +29,9 @@
         $this.settingsStore.subscribe(() => {
           $this.update();
         });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
 
         // Set Sdk
         $this.update({
@@ -39,7 +42,7 @@
 
       toggleFeature() {
         let $this = this;
-        if ($this.cardStore.voiceNavigation) {
+        if ($this.cardStore.enables.voiceNavigation) {
           $this.state.sdk.Disable();
           $this.cardStore.toggleVoiceNavigation();
         } else {

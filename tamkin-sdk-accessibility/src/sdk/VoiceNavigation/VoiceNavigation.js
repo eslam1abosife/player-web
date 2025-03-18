@@ -1,17 +1,18 @@
 import "./VoiceNavigation.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 import settingsStore from "../../../stores/settings.js";
-import {notSelectChildTamkin} from '../../helpers/Globals.js'
+import { notSelectChildTamkin } from "../../helpers/Globals.js";
 
 class VoiceNavigation {
   constructor() {
     this.tag_name = "tamkin-acc-voice-navigation";
     this.tag = document.querySelector(`body`);
-    
+
     this.state = {
       text: "",
       commands: [],
       recognition: null,
+      recognizing: false,
       paused: 0,
       lang: settingsStore.lang,
     };
@@ -29,7 +30,9 @@ class VoiceNavigation {
 
   Disable() {
     this.HideNumbers();
-    this.state.recognition.stop();
+    if (this.state.recognition) {
+      this.state.recognition.stop();
+    }
     this.state.recognition = null;
     if (this.tag.hasAttribute(this.tag_name)) {
       this.tag.removeAttribute(this.tag_name);
@@ -49,15 +52,17 @@ class VoiceNavigation {
       .catch((error) => {
         console.error("Microphone access denied:", error);
       });
-      this.state.recognition = window.SpeechRecognition ? new SpeechRecognition() : new webkitSpeechRecognition();
-      if(local) {
-        setTimeout(() => {
-          this.ShowNumbers();
-        }, 3000);
-      } else {
+    this.state.recognition = window.SpeechRecognition
+      ? new SpeechRecognition()
+      : new webkitSpeechRecognition();
+    if (local) {
+      setTimeout(() => {
         this.ShowNumbers();
-      }
-      this.InitRec(local);
+      }, 3000);
+    } else {
+      this.ShowNumbers();
+    }
+    this.InitRec(local);
 
     const val = "true";
     this.ChangeAttr(val);
@@ -69,84 +74,96 @@ class VoiceNavigation {
   }
 
   InitRec(local) {
-    if (this.state.recognition) {
+    if (this.state.recognition && !this.state.recognizing) {
       this.state.text = "Tamkin is listening";
+      this.state.recognition.start();
+      this.state.recognizing = true;
+      const speech = new SpeechSynthesisUtterance("listening");
+      speech.lang = this.state.lang;
+      speech.rate = 1.0;
+      if (!local) {
+        window.speechSynthesis.speak(speech);
+      }
 
-        this.state.recognition.start();
+      speech.onend = () => {
+        window.speechSynthesis.cancel();
+      };
 
-        const speech = new SpeechSynthesisUtterance("listening");
-        speech.lang = this.state.lang;
-        speech.rate = 1.0;
-        if(!local) {
-          window.speechSynthesis.speak(speech);
+      this.state.recognition.lang = this.state.lang;
+
+      this.state.recognition.onresult = (event) => {
+        if (this.state.recognition) {
+          const transcript =
+            event.results[event.results.length - 1][0].transcript;
+          this.state.text = transcript;
+          if (this.state.text) {
+            if (this.state.paused === 0) {
+              console.log("another");
+              this.HandleCommand(this.state.text);
+            } else {
+              console.log("elsee");
+              this.HandleStartCommand(this.state.text);
+            }
+          }
+        }
+      };
+
+      this.state.recognition.onerror = (event) => {
+        console.error("Speech Recognition Error:", event.error);
+
+        if (event.error === "network") {
+          console.error(
+            "Network error occurred. Please check your internet connection."
+          );
+        } else if (event.error === "no-speech") {
+          console.error("No speech detected. Please try again.");
+        } else if (event.error === "not-allowed") {
+          console.error(
+            "Microphone access denied. Please allow microphone access."
+          );
+        } else {
+          console.error("An unknown error occurred.");
         }
 
-        speech.onend = () => {
-          window.speechSynthesis.cancel();
-        };
+        this.state.text = "Tamkin is paused";
+      };
 
+      this.state.recognition.onstart = () => {
+        this.state.recognizing = true;
+      };
 
-        this.state.recognition.lang = this.state.lang;
-
-        this.state.recognition.onresult = (event) => {
-          if(this.state.recognition) {
-            const transcript =
-              event.results[event.results.length - 1][0].transcript;
-            this.state.text = transcript;
-            if (this.state.text) {
-              if (this.state.paused === 0) {
-                console.log("another");
-                this.HandleCommand(this.state.text);
-              } else {
-                console.log("elsee");
-                this.HandleStartCommand(this.state.text);
-              }
-            } 
-          }
-        };
-
-        this.state.recognition.onerror = (event) => {
-          console.error("Speech Recognition Error:", event.error);
-
-          if (event.error === "network") {
-            console.error(
-              "Network error occurred. Please check your internet connection."
-            );
-          } else if (event.error === "no-speech") {
-            console.error("No speech detected. Please try again.");
-          } else if (event.error === "not-allowed") {
-            console.error(
-              "Microphone access denied. Please allow microphone access."
-            );
-          } else {
-            console.error("An unknown error occurred.");
-          }
-
-          this.state.text = "Tamkin is paused";
-        };
-
-        this.state.recognition.onend = () => {
-          if(this.state.recognition) {
-            this.state.recognition.start();
-          }
-        };
-
+      this.state.recognition.onend = () => {
+        this.state.recognizing = false;
+        if (this.state.recognition && !this.state.recognizing) {
+          this.state.recognition.start();
+        }
+      };
     }
   }
 
   StopVoiceNavigation() {
     this.state.paused = 1;
     this.state.text = "Tamkin is paused";
+    document.dispatchEvent(
+      new CustomEvent("tamkin-acc-stop-voice", {
+        detail: { val: true},
+      })
+    );
   }
 
   StartVoiceNavigation() {
     this.state.paused = 0;
     this.state.text = "Tamkin is listening";
+    document.dispatchEvent(
+      new CustomEvent("tamkin-acc-stop-voice", {
+        detail: { val: false},
+      })
+    );
   }
 
   HandleStartCommand(str) {
-    const command = str.replace(/[.!?,]/g, '').toLowerCase();
-    console.log(command)
+    const command = str.replace(/[.!?,]/g, "").toLowerCase();
+    console.log(command);
     if (
       command.toLowerCase() === "start" ||
       command.toLowerCase() === "ابدا" ||
@@ -160,8 +177,8 @@ class VoiceNavigation {
   }
 
   HandleCommand(str) {
-    const command = str.replace(/[.!?,]/g, '').toLowerCase();
-    console.log(command)
+    const command = str.replace(/[.!?,]/g, "").toLowerCase();
+    console.log(command);
     if (
       command === "help me" ||
       command === "show commands" ||
@@ -180,7 +197,9 @@ class VoiceNavigation {
       command === "مساعده" ||
       command === "أظهر الاوامر"
     ) {
-      // .......
+      document.dispatchEvent(
+        new CustomEvent("tamkin-acc-help")
+      );
     } else if (
       command === "hide help" ||
       command === "hide commands" ||
@@ -190,7 +209,9 @@ class VoiceNavigation {
       command === "إخفاء الاوامر" ||
       command === "إخفاء المساعده"
     ) {
-      // .......
+      document.dispatchEvent(
+        new CustomEvent("tamkin-acc-hide-help")
+      );
     } else if (
       command === "clear input" ||
       command === "erase" ||
@@ -324,7 +345,9 @@ class VoiceNavigation {
       command === "اخفاء الاداه" ||
       command === "إخفاء الاداه"
     ) {
-      // .......
+      document.dispatchEvent(
+        new CustomEvent("tamkin-acc-hide-widget")
+      );
     } else if (
       command === "move up" ||
       command === "up" ||
@@ -384,7 +407,9 @@ class VoiceNavigation {
         behavior: "smooth",
       });
     } else if (command === "exit" || command === "خروج") {
-      // .......
+      document.dispatchEvent(
+        new CustomEvent("tamkin-acc-exit-voice")
+      );
     } else if (
       command === "show numbers" ||
       command === "display numbers" ||
@@ -423,9 +448,9 @@ class VoiceNavigation {
       command.startsWith("إضغط") ||
       command.startsWith("أضغط")
     ) {
-      const links = notSelectChildTamkin(document.querySelectorAll(
-        'a, button, input[type="submit"]'
-      )); 
+      const links = notSelectChildTamkin(
+        document.querySelectorAll('a, button, input[type="submit"]')
+      );
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -433,7 +458,9 @@ class VoiceNavigation {
       const number = parseInt(command.split(" ")[1], 10);
 
       if (!isNaN(number)) {
-        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
+        const element = notSelectChildTamkin(
+          document.querySelector(`[data-index="${number}"]`)
+        );
 
         if (element) {
           element.click();
@@ -451,9 +478,9 @@ class VoiceNavigation {
       command.startsWith("أظهر") ||
       command.startsWith("اظهر")
     ) {
-      const links = notSelectChildTamkin(document.querySelectorAll(
-        'a, button, input[type="submit"]'
-      ));
+      const links = notSelectChildTamkin(
+        document.querySelectorAll('a, button, input[type="submit"]')
+      );
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -461,7 +488,9 @@ class VoiceNavigation {
       const number = parseInt(command.split(" ")[1], 10);
 
       if (!isNaN(number)) {
-        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
+        const element = notSelectChildTamkin(
+          document.querySelector(`[data-index="${number}"]`)
+        );
 
         if (element) {
           element.focus();
@@ -470,9 +499,9 @@ class VoiceNavigation {
         }
       }
     } else if (/\d /.test(command) || /[\d\u0660-\u0669]/.test(command)) {
-      const links = notSelectChildTamkin(document.querySelectorAll(
-        'a, button, input[type="submit"]'
-      ));
+      const links = notSelectChildTamkin(
+        document.querySelectorAll('a, button, input[type="submit"]')
+      );
       links.forEach((link, index) => {
         link.setAttribute("data-index", index + 1);
       });
@@ -480,7 +509,9 @@ class VoiceNavigation {
       const number = parseInt(command, 10);
 
       if (!isNaN(number)) {
-        const element = notSelectChildTamkin(document.querySelector(`[data-index="${number}"]`));
+        const element = notSelectChildTamkin(
+          document.querySelector(`[data-index="${number}"]`)
+        );
 
         if (element) {
           element.click();
@@ -500,7 +531,9 @@ class VoiceNavigation {
     ) {
       const focusableElements =
         'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const elements = notSelectChildTamkin(document.querySelectorAll(focusableElements));
+      const elements = notSelectChildTamkin(
+        document.querySelectorAll(focusableElements)
+      );
       const currentIndex = elements.indexOf(document.activeElement);
 
       let nextIndex = currentIndex + 1;
@@ -521,7 +554,9 @@ class VoiceNavigation {
     ) {
       const focusableElements =
         'a, button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
-      const elements = notSelectChildTamkin(document.querySelectorAll(focusableElements));
+      const elements = notSelectChildTamkin(
+        document.querySelectorAll(focusableElements)
+      );
       const currentIndex = elements.indexOf(document.activeElement);
 
       let previousIndex = currentIndex - 1;
@@ -560,42 +595,38 @@ class VoiceNavigation {
 
   ShowNumbers() {
     notSelectChildTamkin(
-    document
-      .querySelectorAll('a, button, input[type="submit"]'))
-      .forEach((element, index) => {
-        if (
-          element.style.position === "fixed" ||
-          element.style.position === "static" ||
-          element.style.position === "absolute"
-        ) {
-          element.querySelector(".tamkin-acc-wrapper")?.remove();
-          element.insertAdjacentHTML(
-            "beforeend",
-            `<span class='tamkin-acc-wrapper' style='position:relative'>
+      document.querySelectorAll('a, button, input[type="submit"]')
+    ).forEach((element, index) => {
+      if (
+        element.style.position === "fixed" ||
+        element.style.position === "static" ||
+        element.style.position === "absolute"
+      ) {
+        element.querySelector(".tamkin-acc-wrapper")?.remove();
+        element.insertAdjacentHTML(
+          "beforeend",
+          `<span class='tamkin-acc-wrapper' style='position:relative'>
               <span class="tamkin-acc-num-tooltip">${index + 1}</span>
           </span>`
-          );
-        } else {
-          element.style.position = "relative";
-          element.querySelector(".tamkin-acc-num-tooltip")?.remove();
-          element.insertAdjacentHTML(
-            "beforeend",
-            `<span class="tamkin-acc-num-tooltip">${index + 1}</span>`
-          );
-        }
-      });
+        );
+      } else {
+        element.style.position = "relative";
+        element.querySelector(".tamkin-acc-num-tooltip")?.remove();
+        element.insertAdjacentHTML(
+          "beforeend",
+          `<span class="tamkin-acc-num-tooltip">${index + 1}</span>`
+        );
+      }
+    });
   }
 
   HideNumbers() {
     notSelectChildTamkin(
-    document
-      .querySelectorAll(
-        'a, button, input[type="submit"]'
-      ))
-      .forEach((element) => {
-        element.querySelector(".tamkin-acc-num-tooltip")?.remove();
-        element.querySelector(".tamkin-acc-wrapper")?.remove();
-      });
+      document.querySelectorAll('a, button, input[type="submit"]')
+    ).forEach((element) => {
+      element.querySelector(".tamkin-acc-num-tooltip")?.remove();
+      element.querySelector(".tamkin-acc-wrapper")?.remove();
+    });
   }
 }
 export default VoiceNavigation;

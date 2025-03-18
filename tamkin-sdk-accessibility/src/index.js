@@ -47,7 +47,7 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
     Dictionary: new Dictionary(),
     ScreenReader: settingsStore.activeScreenReader ? new ScreenReader() : null,
     Translate: new Translate(),
-    VoiceNavigation: new VoiceNavigation(),
+    VoiceNavigation: settingsStore.activeVoiceNavigation ? new VoiceNavigation() : null,
 
     // Reset All
     Reset() {

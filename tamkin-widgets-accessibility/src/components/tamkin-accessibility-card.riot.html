@@ -211,25 +211,9 @@
             </div>
           </div>
         </div>
+        <!-- Reset -->
+        <tamkin-reset></tamkin-reset>
 
-        <div class="tamkin-accessibility-card-reset-section">
-          <button class="tamkin-accessibility-card-reset-button" id="closeAccBtn">
-            <span class="tamkin-accessibility-card-close-btn-content">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
-                <g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-width="1.84">
-                  <path
-                    d="M16.20106 8c0 .9667-.189683 1.8872-.5324673 2.7251-.3427843.8372-.8386698 1.5911-1.4517524 2.2246-.6130825.6335-1.3426846 1.1459-2.152902 1.5001-.8108948.3542-1.70172746.5502-2.6372711.5502-.93554365 0-1.8263763-.196-2.63727112-.5502-.81021738-.3542-1.53981948-.8666-2.15290203-1.5001M2.6522744 8c0-.9667.189683-1.8872.53246728-2.7251.34278427-.8372.83866982-1.5911 1.45175237-2.2246.61308255-.6335 1.34268465-1.1459 2.15290203-1.5001C7.6002909 1.196 8.49112355 1 9.4266672 1c.93554364 0 1.8263763.196 2.6372711.5502.8102174.3542 1.5398195.8666 2.152902 1.5001">
-                  </path>
-                  <path stroke-linejoin="round"
-                    d="m4.92576062 6.96092-2.48958935 1.484L1 5.87242m13.0125924 2.93832 2.3886509-1.652L18 9.62694">
-                  </path>
-                </g>
-              </svg>
-              <span>Reset All Accessibility Settings</span>
-            </span>
-            <div class="tamkin-accessibility-card-reset-spinner" style="display: none"></div>
-          </button>
-        </div>
         <div class="tamkin-accessibility-card-position-section">
           <div class="tamkin-accessibility-card-position-item" id="position-toggle">
             <a class="tamkin-accessibility-card-position-button" id="hideshow">
@@ -379,6 +363,28 @@
       height: 100vh;
       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
       z-index: 9999999;
+
+      /* Scroll Bar */
+      scrollbar-color: transparent transparent;
+      scrollbar-width: thin;
+      transition: scrollbar-color 0.3s ease;
+
+      &::-webkit-scrollbar {
+        background-color: transparent;
+        transition: background-color 0.3s ease;
+        width: 10px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: transparent;
+        border-radius: 6px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+      }
+
+      &:hover {
+        scrollbar-color: var(--main-color) #e8e8e8;
+      }
 
       @media (max-width: 668px) {
         width: 100%;
@@ -1018,37 +1024,6 @@
 
               h3 {
                 margin: 0.5rem 0;
-              }
-            }
-          }
-
-          .tamkin-accessibility-card-reset-section {
-            margin-top: 0.5rem;
-
-            .tamkin-accessibility-card-reset-button {
-              padding: 0.5rem;
-              width: 100%;
-              border-radius: 1rem;
-              background-color: var(--main-color);
-              color: white;
-              border: none;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              cursor: pointer;
-
-              .tamkin-accessibility-card-close-btn-content {
-                display: flex;
-                align-items: center;
-
-                svg {
-                  height: 20px;
-                  margin-right: 0.5rem;
-                }
-              }
-
-              .tamkin-accessibility-card-reset-spinner {
-                display: none;
               }
             }
           }
