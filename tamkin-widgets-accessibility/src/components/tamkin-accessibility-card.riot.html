@@ -200,14 +200,18 @@
         <div class="tamkin-accessibility-card-controls-section">
           <div class="tamkin-accessibility-card-cards-container">
             <div class="tamkin-accessibility-card-controls-list">
-              <!-- screen reader -->
               <tamkin-screen-reader if="{window.TamkinSDKAccessibility.ScreenReader}"></tamkin-screen-reader>
 
-              <!-- page structure -->
+              <tamkin-voice-navigation if="{window.TamkinSDKAccessibility.VoiceNavigation}"></tamkin-voice-navigation>
+
               <tamkin-page-structure if="{window.TamkinSDKAccessibility.PageStructure}"></tamkin-page-structure>
 
-              <!-- voice navigation -->
-              <tamkin-voice-navigation if="{window.TamkinSDKAccessibility.VoiceNavigation}"></tamkin-voice-navigation>
+              <tamkin-hide-images if="{window.TamkinSDKAccessibility.HideImages}"></tamkin-hide-images>
+
+              <tamkin-smart-contrast if="{window.TamkinSDKAccessibility.SmartContrast}"></tamkin-smart-contrast>
+              
+              <tamkin-dictionary if="{window.TamkinSDKAccessibility.Dictionary}"></tamkin-dictionary>
+
             </div>
           </div>
         </div>
@@ -351,89 +355,89 @@
 
   <style lang="scss" scoped>
     .tamkin-accessibility-card {
-      --height_header: 56px;
-      --height_footer: 85px;
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 450px;
-      transition: 0.35s ease-out;
-      right: -450px;
-      background-color: var(--main-bg);
-      height: 100vh;
-      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+      --height_header: 56px !important;
+      --height_footer: 85px !important;
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      width: 450px !important;
+      transition: 0.35s ease-out !important;
+      right: -450px !important;
+      background-color: var(--main-bg) !important;
+      height: 100vh !important;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1) !important;
       z-index: 9999999;
 
       /* Scroll Bar */
-      scrollbar-color: transparent transparent;
-      scrollbar-width: thin;
-      transition: scrollbar-color 0.3s ease;
+      scrollbar-color: transparent transparent !important;
+      scrollbar-width: thin !important;
+      transition: scrollbar-color 0.3s ease !important;
 
       &::-webkit-scrollbar {
-        background-color: transparent;
-        transition: background-color 0.3s ease;
-        width: 10px;
+        background-color: transparent !important;
+        transition: background-color 0.3s ease !important;
+        width: 10px !important;
       }
 
       &::-webkit-scrollbar-thumb {
-        background-color: transparent;
-        border-radius: 6px;
-        border: 2px solid transparent;
-        background-clip: padding-box;
+        background-color: transparent !important;
+        border-radius: 6px !important;
+        border: 2px solid transparent !important;
+        background-clip: padding-box !important;
       }
 
       &:hover {
-        scrollbar-color: var(--main-color) #e8e8e8;
+        scrollbar-color: var(--main-color) #e8e8e8 !important;
       }
 
       @media (max-width: 668px) {
-        width: 100%;
+        width: 100% !important;
       }
 
       &.oversized {
-        zoom: 120%;
+        zoom: 120% !important;
       }
 
       &.tamkin-active {
-        right: 0;
+        right: 0 !important;
       }
 
       /* Dir With Lang */
       &:dir(ltr) {
-        left: -450px;
+        left: -450px !important;
 
         &.tamkin-active {
-          left: 0;
-          right: unset;
+          left: 0 !important;
+          right: unset !important;
         }
       }
 
       /* Positions Desktop */
       @media screen and (min-width: 701px) {
         &.tamkin-desktop-postion1 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
 
         &.tamkin-desktop-postion2 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
 
         &.tamkin-desktop-postion3 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
       }
@@ -441,82 +445,82 @@
       /* Positions mobile */
       @media screen and (max-width: 700px) {
         &.tamkin-mobile-postion1 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
 
         &.tamkin-mobile-postion2 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
 
         &.tamkin-mobile-postion3 {
-          left: -450px;
+          left: -450px !important;
 
           &.tamkin-active {
-            left: 0;
-            right: unset;
+            left: 0 !important;
+            right: unset !important;
           }
         }
       }
 
       /* Modes */
       &.tamkin-right {
-        left: unset;
-        right: -450px;
+        left: unset !important;
+        right: -450px !important;
 
         &.tamkin-active {
-          left: unset;
-          right: 0;
+          left: unset !important;
+          right: 0 !important;
         }
       }
 
       &.tamkin-left {
-        left: -450px;
+        left: -450px !important;
 
         &.tamkin-active {
-          left: 0;
-          right: unset;
+          left: 0 !important;
+          right: unset !important;
         }
       }
 
       &.tamkin-hide {
-        display: none;
+        display: none !important;
       }
 
       .tamkin-accessibility-card-header {
-        border-radius: 0 0 12px 12px;
-        background-image: var(--gradient-color);
-        background-color: var(--main-color);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: var(--height_header);
+        border-radius: 0 0 12px 12px !important;
+        background-image: var(--gradient-color) !important;
+        background-color: var(--main-color) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        height: var(--height_header) !important;
 
         .tamkin-accessibility-card-container-header {
-          width: 500px;
+          width: 500px !important;
 
 
           @media (max-width: 668px) {
-            width: 100%;
+            width: 100% !important;
           }
 
           .tamkin-accessibility-card-sidebar-header {
-            color: white;
-            padding: 13.5px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            padding: 13.5px 24px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
 
             p {
+              color: white !important;
               font-size: 16px !important;
               font-weight: 600 !important;
             }
@@ -540,56 +544,56 @@
       }
 
       .tamkin-accessibility-card-sidebar-body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: black;
-        height: calc(100% - var(--height_header) - var(--height_footer));
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        color: black !important;
+        height: calc(100% - var(--height_header) - var(--height_footer)) !important;
 
         .tamkin-accessibility-card-container {
-          padding-inline: 8px;
-          padding-block: 10px;
-          height: 100%;
-          width: 100%;
-          overflow-y: auto;
+          padding-inline: 8px !important;
+          padding-block: 10px !important;
+          height: 100% !important;
+          width: 100% !important;
+          overflow-y: auto !important;
 
           .tamkin-accessibility-card-accordion {
-            width: 100%;
+            width: 100% !important;
 
             .tamkin-accessibility-card-accordion-item {
-              background-color: white;
-              border-radius: 1rem;
+              background-color: white !important;
+              border-radius: 1rem !important;
 
               .tamkin-accessibility-card-accordion-button {
-                padding: 8px 16px;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                text-decoration: none;
-                color: inherit;
-                width: 100%;
-                cursor: pointer;
-                border-radius: 1rem;
-                background-color: white;
+                padding: 8px 16px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                text-decoration: none !important;
+                color: inherit !important;
+                width: 100% !important;
+                cursor: pointer !important;
+                border-radius: 1rem !important;
+                background-color: white !important;
 
                 @media (max-width: 668px) {
-                  width: 98%;
+                  width: 98% !important;
                 }
 
                 .tamkin-accessibility-card-lang-container {
-                  display: flex;
-                  align-items: center;
+                  display: flex !important;
+                  align-items: center !important;
 
                   .tamkin-accessibility-card-icon-circle {
-                    border-radius: 50%;
-                    width: 40px;
-                    height: 40px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: white;
-                    font-size: 12px;
-                    background-color: var(--main-color);
+                    border-radius: 50% !important;
+                    width: 40px !important;
+                    height: 40px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    color: white !important;
+                    font-size: 12px !important;
+                    background-color: var(--main-color) !important;
 
                     span {
                       color: white !important;
@@ -597,112 +601,112 @@
                   }
 
                   .tamkin-accessibility-card-lang-text {
-                    padding-left: 0.5rem;
-                    font-size: 16px;
-                    font-weight: 400;
+                    padding-left: 0.5rem !important;
+                    font-size: 16px !important;
+                    font-weight: 400 !important;
 
                   }
                 }
 
                 .tamkin-accessibility-card-arrow-container {
                   .fa-chevron-right {
-                    transition: transform 0.3s ease;
+                    transition: transform 0.3s ease !important;
                   }
                 }
 
                 &.active {
                   .fa-chevron-right {
-                    transform: rotate(90deg);
+                    transform: rotate(90deg) !important;
                   }
                 }
               }
             }
 
             .tamkin-accessibility-card-collapse-lang {
-              max-height: 350px;
-              overflow: hidden;
-              display: none;
-              padding: 0.5rem;
-              margin-top: 0.5rem;
-              background-color: white;
-              border-radius: 1rem;
+              max-height: 350px !important;
+              overflow: hidden !important;
+              display: none !important;
+              padding: 0.5rem !important;
+              margin-top: 0.5rem !important;
+              background-color: white !important;
+              border-radius: 1rem !important;
 
               &.open {
-                display: block;
+                display: block !important;
               }
 
               .tamkin-accessibility-card-search-group {
-                margin-bottom: 0.75rem;
+                margin-bottom: 0.75rem !important;
 
                 .tamkin-accessibility-card-search-container {
-                  position: relative;
-                  display: inline-block;
-                  width: 97%;
-                  margin-left: 10px;
-                  margin-right: 10px;
-                  margin-top: 0.5rem;
+                  position: relative !important;
+                  display: inline-block !important;
+                  width: 97% !important;
+                  margin-left: 10px !important;
+                  margin-right: 10px !important;
+                  margin-top: 0.5rem !important;
 
                   .fa-magnifying-glass {
-                    position: absolute;
-                    left: 10px;
-                    top: 50%;
-                    transform: translateY(-50%);
-                    font-size: 19px;
-                    color: #b9b8b8;
+                    position: absolute !important;
+                    left: 10px !important;
+                    top: 50% !important;
+                    transform: translateY(-50%) !important;
+                    font-size: 19px !important;
+                    color: #b9b8b8 !important;
                   }
 
                   input {
-                    width: 100%;
-                    padding: 8px 8px 8px 35px;
-                    border: 1px solid #ccc;
-                    border-radius: 5px;
-                    font-size: 14px;
-                    outline: none;
+                    width: 100% !important;
+                    padding: 8px 8px 8px 35px !important;
+                    border: 1px solid #ccc !important;
+                    border-radius: 5px !important;
+                    font-size: 14px !important;
+                    outline: none !important;
                   }
                 }
               }
 
               hr {
-                margin: 0.5rem 0;
-                opacity: 0.2;
+                margin: 0.5rem 0 !important;
+                opacity: 0.2 !important;
               }
 
               .tamkin-accessibility-card-list-group {
                 .tamkin-accessibility-card-list-item {
-                  padding: 0.5rem;
-                  display: flex;
-                  align-items: center;
-                  text-decoration: none;
-                  color: inherit;
+                  padding: 0.5rem !important;
+                  display: flex !important;
+                  align-items: center !important;
+                  text-decoration: none !important;
+                  color: inherit !important;
 
                   .tamkin-accessibility-card-lang-container {
-                    display: flex;
-                    align-items: center;
+                    display: flex !important;
+                    align-items: center !important;
 
                     .tamkin-accessibility-card-icon-circle {
-                      border-radius: 50%;
-                      width: 40px;
-                      height: 40px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      background-color: var(--main-color);
+                      border-radius: 50% !important;
+                      width: 40px !important;
+                      height: 40px !important;
+                      display: flex !important;
+                      align-items: center !important;
+                      justify-content: center !important;
+                      background-color: var(--main-color) !important;
 
                       span {
                         color: white !important;
-                        font-size: 16px;
+                        font-size: 16px !important;
                       }
                     }
 
                     .tamkin-accessibility-card-lang-text {
-                      padding-left: 0.5rem;
-                      font-size: 16px;
-                      font-weight: 400;
+                      padding-left: 0.5rem !important;
+                      font-size: 16px !important;
+                      font-weight: 400 !important;
                     }
                   }
 
                   &:hover {
-                    background-color: #e0e0e0;
+                    background-color: #e0e0e0 !important;
                   }
                 }
               }
@@ -710,114 +714,114 @@
           }
 
           .tamkin-accessibility-card-profiles-section {
-            background-color: white;
-            border-radius: 1rem;
-            width: 100%;
-            margin-top: 0.5rem;
-            cursor: pointer;
+            background-color: white !important;
+            border-radius: 1rem !important;
+            width: 100% !important;
+            margin-top: 0.5rem !important;
+            cursor: pointer !important;
 
             .tamkin-accessibility-card-profile-button {
-              padding: 8px 16px;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              text-decoration: none;
-              color: inherit;
-              width: 100%;
+              padding: 8px 16px !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: space-between !important;
+              text-decoration: none !important;
+              color: inherit !important;
+              width: 100% !important;
 
               @media (max-width: 668px) {
-                width: 98%;
+                width: 98% !important;
               }
 
               .tamkin-accessibility-card-profile-container {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                width: 95%;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 95% !important;
 
                 .tamkin-accessibility-card-profile-cir {
-                  display: flex;
-                  align-items: center;
+                  display: flex !important;
+                  align-items: center !important;
                 }
 
                 .tamkin-accessibility-card-icon-circle {
-                  border-radius: 50%;
-                  width: 40px;
-                  height: 40px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background-color: var(--main-color);
+                  border-radius: 50% !important;
+                  width: 40px !important;
+                  height: 40px !important;
+                  display: flex !important;
+                  align-items: center !important;
+                  justify-content: center !important;
+                  background-color: var(--main-color) !important;
 
                   img {
-                    width: 20px;
+                    width: 20px !important;
                   }
                 }
 
                 .tamkin-accessibility-card-profile-text {
-                  padding-left: 0.5rem;
-                  font-size: 16px;
-                  font-weight: 400;
+                  padding-left: 0.5rem !important;
+                  font-size: 16px !important;
+                  font-weight: 400 !important;
                 }
               }
 
               .tamkin-accessibility-card-arrow-container {
                 .fa-chevron-right {
-                  transition: transform 0.3s ease;
+                  transition: transform 0.3s ease !important;
                 }
               }
             }
 
             &.active {
               .fa-chevron-right {
-                transform: rotate(90deg);
+                transform: rotate(90deg) !important;
               }
             }
 
             &.tamkin-accessibility-card-collapse-profile {
-              display: none;
-              padding: 0.5rem;
-              width: 97%;
+              display: none !important;
+              padding: 0.5rem !important;
+              width: 97% !important;
 
               &.open {
-                display: block;
+                display: block !important;
               }
 
               .tamkin-accessibility-card-profile-list {
-                display: flex;
+                display: flex !important;
 
                 @media (max-width: 668px) {
-                  flex-direction: column;
+                  flex-direction: column !important;
                 }
 
                 .tamkin-accessibility-card-profile-item {
-                  padding: 2px;
-                  flex: 1;
+                  padding: 2px !important;
+                  flex: 1 !important;
 
                   .tamkin-accessibility-card-profile-content {
-                    display: flex;
-                    align-items: center;
-                    background-color: var(--main-color);
-                    border-radius: 10px;
+                    display: flex !important;
+                    align-items: center !important;
+                    background-color: var(--main-color) !important;
+                    border-radius: 10px !important;
 
                     .tamkin-accessibility-card-icon-circle {
-                      border-radius: 50%;
-                      width: 40px;
-                      height: 40px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
+                      border-radius: 50% !important;
+                      width: 40px !important;
+                      height: 40px !important;
+                      display: flex !important;
+                      align-items: center !important;
+                      justify-content: center !important;
 
                       img {
-                        width: 30px;
+                        width: 30px !important;
                       }
                     }
 
                     .tamkin-accessibility-card-profile-text {
-                      padding-left: 0.5rem;
-                      font-size: 14px;
-                      font-weight: 400;
-                      white-space: nowrap;
+                      padding-left: 0.5rem !important;
+                      font-size: 14px !important;
+                      font-weight: 400 !important;
+                      white-space: nowrap !important;
                     }
                   }
                 }
@@ -826,32 +830,32 @@
           }
 
           .tamkin-accessibility-card-widget-section {
-            background-color: white;
-            margin-top: 0.5rem;
-            border-radius: 1rem;
-            width: 100%;
-            padding: 8px 16px;
+            background-color: white !important;
+            margin-top: 0.5rem !important;
+            border-radius: 1rem !important;
+            width: 100% !important;
+            padding: 8px 16px !important;
 
             .tamkin-accessibility-card-widget-content {
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: space-between !important;
 
               .tamkin-accessibility-card-widget-text {
-                padding-left: 0.5rem;
-                font-size: 16px;
-                font-weight: 400;
-                margin-bottom: 0;
-                white-space: nowrap;
+                padding-left: 0.5rem !important;
+                font-size: 16px !important;
+                font-weight: 400 !important;
+                margin-bottom: 0 !important;
+                white-space: nowrap !important;
               }
 
               .tamkin-accessibility-card-nav-pills {
-                display: flex;
-                justify-content: space-between;
-                list-style: none;
-                width: 100px;
-                gap: 5px;
-                padding-right: 1.5rem;
+                display: flex !important;
+                justify-content: space-between !important;
+                list-style: none !important;
+                width: 100px !important;
+                gap: 5px !important;
+                padding-right: 1.5rem !important;
 
                 .tamkin-accessibility-card-nav-item {
                   .tamkin-accessibility-card-nav-link {
@@ -883,23 +887,23 @@
           }
 
           .tamkin-accessibility-card-controls-section {
-            margin-top: 0.5rem;
+            margin-top: 0.5rem !important;
 
             .tamkin-accessibility-card-cards-container {
-              border-radius: 1rem;
+              border-radius: 1rem !important;
 
 
               .tamkin-accessibility-card-controls-list {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 8px;
+                display: flex !important;
+                flex-wrap: wrap !important;
+                gap: 8px !important;
 
                 &>* {
-                  width: calc(33.33% - 5.333px);
+                  width: calc(33.33% - 5.333px) !important;
 
                   .tamkin-accessibility-card-accessibility-item {
-                    position: relative;
-                    width: 100%;
+                    position: relative !important;
+                    width: 100% !important;
                     outline: 0 !important;
                     cursor: pointer !important;
                     display: flex !important;
@@ -911,18 +915,18 @@
                     border: 2px solid white !important;
 
                     &::before {
-                      content: none;
-                      font-size: 16px;
-                      position: absolute;
-                      top: 0;
-                      right: 14px;
-                      background-color: var(--main-color);
-                      width: 24px;
-                      height: 24px;
-                      text-align: center;
-                      color: #fff;
-                      border-bottom-left-radius: 4px;
-                      border-bottom-right-radius: 4px;
+                      content: none !important;
+                      font-size: 16px !important;
+                      position: absolute !important;
+                      top: 0 !important;
+                      right: 14px !important;
+                      background-color: var(--main-color) !important;
+                      width: 24px !important;
+                      height: 24px !important;
+                      text-align: center !important;
+                      color: #fff !important;
+                      border-bottom-left-radius: 4px !important;
+                      border-bottom-right-radius: 4px !important;
                     }
 
                     &.tamkin-active,
@@ -932,7 +936,10 @@
 
                     &.tamkin-active {
                       &::before {
-                        content: "✓";
+                        content: "✓" !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
                       }
                     }
 
@@ -947,7 +954,7 @@
                       img,
                       svg,
                       i {
-                        vertical-align: middle;
+                        vertical-align: middle !important;
                       }
                     }
 
@@ -987,173 +994,173 @@
 
           .tamkin-accessibility-card-voice-nav-modal {
             .tamkin-accessibility-card-voice-nav-header {
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: space-between !important;
 
               .tamkin-accessibility-card-header-left {
-                display: flex;
-                align-items: center;
-                gap: 25px;
+                display: flex !important;
+                align-items: center !important;
+                gap: 25px !important;
 
                 button {
                   img {
-                    width: 40px;
-                    height: 40px;
+                    width: 40px !important;
+                    height: 40px !important;
                   }
                 }
 
                 p {
-                  margin: 0;
+                  margin: 0 !important;
                 }
               }
 
               .tamkin-accessibility-card-listening-text {
-                display: none;
+                display: none !important;
               }
 
               .tamkin-accessibility-card-header-right {
-                display: flex;
-                gap: 15px;
+                display: flex !important;
+                gap: 15px !important;
               }
             }
 
             .tamkin-accessibility-card-loading {
-              display: none;
-              text-align: center;
+              display: none !important;
+              text-align: center !important;
 
               h3 {
-                margin: 0.5rem 0;
+                margin: 0.5rem 0 !important;
               }
             }
           }
 
           .tamkin-accessibility-card-position-item {
-            background-color: white;
-            margin-top: 0.5rem;
-            margin-bottom: 0.5rem;
-            border-radius: 1rem;
-            cursor: pointer;
+            background-color: white !important;
+            margin-top: 0.5rem !important;
+            margin-bottom: 0.5rem !important;
+            border-radius: 1rem !important;
+            cursor: pointer !important;
 
             .tamkin-accessibility-card-position-button {
-              padding: 8px 16px;
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              text-decoration: none;
-              color: inherit;
-              width: 100%;
+              padding: 8px 16px !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: space-between !important;
+              text-decoration: none !important;
+              color: inherit !important;
+              width: 100% !important;
 
               @media (max-width: 668px) {
-                width: 98%;
+                width: 98% !important;
               }
 
               .tamkin-accessibility-card-position-container {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                width: 95%;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 95% !important;
 
                 .tamkin-accessibility-card-position-cir {
-                  display: flex;
-                  justify-content: center;
-                  align-items: center;
+                  display: flex !important;
+                  justify-content: center !important;
+                  align-items: center !important;
                 }
 
                 .tamkin-accessibility-card-icon-circle {
-                  border-radius: 50%;
-                  width: 40px;
-                  height: 40px;
-                  display: flex;
-                  align-items: center;
-                  justify-content: center;
-                  background-color: var(--main-color);
+                  border-radius: 50% !important;
+                  width: 40px !important;
+                  height: 40px !important;
+                  display: flex !important;
+                  align-items: center !important;
+                  justify-content: center !important;
+                  background-color: var(--main-color) !important;
 
                   img {
-                    width: 20px;
+                    width: 20px !important;
                   }
                 }
 
                 .tamkin-accessibility-card-position-text {
-                  padding-left: 0.5rem;
-                  font-size: 16px;
-                  font-weight: 400;
+                  padding-left: 0.5rem !important;
+                  font-size: 16px !important;
+                  font-weight: 400 !important;
                 }
               }
 
               .tamkin-accessibility-card-arrow-container {
                 .fa-chevron-right {
-                  transition: transform 0.3s ease;
+                  transition: transform 0.3s ease !important;
                 }
               }
             }
 
             &.active {
               .fa-chevron-right {
-                transform: rotate(90deg);
+                transform: rotate(90deg) !important;
               }
             }
           }
 
           .tamkin-accessibility-card-collapse-position {
-            display: none;
-            margin-bottom: 0.5rem;
-            padding: 0.5rem;
-            background-color: white;
-            border-radius: 1rem;
+            display: none !important;
+            margin-bottom: 0.5rem !important;
+            padding: 0.5rem !important;
+            background-color: white !important;
+            border-radius: 1rem !important;
 
             &.open {
-              display: block;
+              display: block !important;
             }
 
             .tamkin-accessibility-card-position-list {
               .tamkin-accessibility-card-position-item {
-                padding: 0.5rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                cursor: default;
+                padding: 0.5rem !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                cursor: default !important;
 
                 .tamkin-accessibility-card-position-text {
-                  padding-left: 0.5rem;
-                  font-size: 16px;
-                  font-weight: 400;
+                  padding-left: 0.5rem !important;
+                  font-size: 16px !important;
+                  font-weight: 400 !important;
                 }
 
                 input[type="radio"] {
-                  margin: 0;
+                  margin: 0 !important;
                 }
               }
             }
           }
 
           .tamkin-accessibility-card-collapse-hideCheck {
-            display: none;
-            margin-bottom: 0.5rem;
-            padding: 0.5rem;
-            background-color: white;
-            border-radius: 1rem;
+            display: none !important;
+            margin-bottom: 0.5rem !important;
+            padding: 0.5rem !important;
+            background-color: white !important;
+            border-radius: 1rem !important;
 
             &.open {
-              display: block;
+              display: block !important;
             }
 
             .tamkin-accessibility-card-position-list {
               .tamkin-accessibility-card-position-item {
-                padding: 0.5rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                cursor: default;
+                padding: 0.5rem !important;
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                cursor: default !important;
 
                 .tamkin-accessibility-card-position-text {
-                  padding-left: 0.5rem;
-                  font-size: 16px;
-                  font-weight: 400;
+                  padding-left: 0.5rem !important;
+                  font-size: 16px !important;
+                  font-weight: 400 !important;
                 }
 
                 input[type="radio"] {
-                  margin: 0;
+                  margin: 0 !important;
                 }
               }
             }
@@ -1162,76 +1169,76 @@
       }
 
       .tamkin-accessibility-card-footer {
-        width: 100%;
-        height: var(--height_footer);
-        padding: 12px;
-        background: linear-gradient(176.04deg, rgba(255, 255, 255, 0.6) 3.24%, rgba(255, 255, 255, 0.1) 107.88);
-        box-shadow: 0px 0px 15.7px 0px #0000001f;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
+        width: 100% !important;
+        height: var(--height_footer) !important;
+        padding: 12px !important;
+        background: linear-gradient(176.04deg, rgba(255, 255, 255, 0.6) 3.24%, rgba(255, 255, 255, 0.1) 107.88) !important;
+        box-shadow: 0px 0px 15.7px 0px #0000001f !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
 
         .tamkin-accessibility-card-con-fot {
-          width: 85%;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+          width: 85% !important;
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
 
           @media (max-width: 668px) {
-            width: 90%;
-            padding-right: 30px;
+            width: 90% !important;
+            padding-right: 30px !important;
           }
 
           .tamkin-accessibility-card-img-by {
-            display: flex;
-            flex-direction: column;
+            display: flex !important;
+            flex-direction: column !important;
 
             img {
-              width: 70px;
-              height: auto;
+              width: 70px !important;
+              height: auto !important;
             }
 
             p {
-              margin-top: -2px;
-              margin-left: 10px;
-              font-size: 8px;
+              margin-top: -2px !important;
+              margin-left: 10px !important;
+              font-size: 8px !important;
             }
           }
 
           .tamkin-accessibility-card-img-by-2 {
-            display: flex;
-            flex-direction: column;
+            display: flex !important;
+            flex-direction: column !important;
 
             .footer-brand {
-              color: gray;
+              color: gray !important;
             }
 
             button {
-              background-color: var(--main-color);
-              outline: none;
-              border: none;
-              color: white;
-              padding: 8px;
-              margin-top: 10px;
+              background-color: var(--main-color) !important;
+              outline: none !important;
+              border: none !important;
+              color: white !important;
+              padding: 8px !important;
+              margin-top: 10px !important;
             }
 
           }
         }
 
         .tamkin-accessibility-card-footer-text {
-          font-weight: 400;
-          font-size: 11px;
-          text-align: center;
-          color: #000000ad;
+          font-weight: 400 !important;
+          font-size: 11px !important;
+          text-align: center !important;
+          color: #000000ad !important;
         }
 
         .tamkin-accessibility-card-footer-brand {
-          font-weight: 600;
-          font-size: 11px;
-          line-height: 14.26px;
-          text-align: center;
-          color: #000000;
+          font-weight: 600 !important;
+          font-size: 11px !important;
+          line-height: 14.26px !important;
+          text-align: center !important;
+          color: #000000 !important;
         }
       }
     }

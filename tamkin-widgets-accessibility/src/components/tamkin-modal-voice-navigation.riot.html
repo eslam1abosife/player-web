@@ -16,7 +16,7 @@
                     Say "Start" or click on microphone to continue!
                 </span>
                 <button onclick="{toggleCommands}" type="button" class="tamkin-acc-btn-plus">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <svg if="{state.loadDataCommands !== 'show'}" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
                         <g clip-path="url(#clip0_3_9)">
                             <path
                                 d="M31.5 16C31.5 7.43959 24.5604 0.5 16 0.5C7.43959 0.5 0.5 7.43959 0.5 16C0.5 24.5604 7.43959 31.5 16 31.5C24.5604 31.5 31.5 24.5604 31.5 16Z"
@@ -34,6 +34,7 @@
                             </clippath>
                         </defs>
                     </svg>
+                    <svg if="{state.loadDataCommands === 'show'}" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><g clip-path="url(#clip0_4_13)"><path d="M31.5 16C31.5 7.43959 24.5604 0.5 16 0.5C7.43959 0.5 0.5 7.43959 0.5 16C0.5 24.5604 7.43959 31.5 16 31.5C24.5604 31.5 31.5 24.5604 31.5 16Z" fill="var(--tp-primary)" stroke="#E0E5F3"></path><path d="M8 16.0002C8 15.5093 8.39797 15.1113 8.88889 15.1113H22.4892C22.9801 15.1113 23.3781 15.5093 23.3781 16.0002C23.3781 16.4911 22.9801 16.8891 22.4892 16.8891H8.88889C8.39797 16.8891 8 16.4911 8 16.0002Z" fill="white"></path></g><defs><clippath id="clip0_4_13"><rect width="32" height="32" fill="white"></rect></clippath></defs></svg>
                 </button>
                 <button onclick="{toggleFeature}" type="button" class="tamkin-acc-btn-plus tamkin-close">
                     <img src="{close}" alt="Close">
@@ -261,8 +262,8 @@
                         }
 
                         img {
-                            width: 40px;
-                            height: auto;
+                            width: 40px !important;
+                            height: auto !important;
                         }
                     }
 
@@ -308,56 +309,56 @@
 
             /* Body */
             .tamkin-acc-modal-voice-navigation-body {
-                padding-top: 14px;
-                margin-top: 14px;
-                border-top: 1px solid #A6A6A6;
+                padding-top: 14px !important;
+                margin-top: 14px !important;
+                border-top: 1px solid #A6A6A6 !important;
 
                 .tamkin-acc-modal-voice-navigation-body-container {
-                    max-height: 300px;
-                    overflow-y: auto;
+                    max-height: 300px !important;
+                    overflow-y: auto !important;
 
                     /* Scroll Bar */
-                    scrollbar-color: transparent transparent;
-                    scrollbar-width: thin;
-                    transition: scrollbar-color 0.3s ease;
+                    scrollbar-color: transparent transparent !important;
+                    scrollbar-width: thin !important;
+                    transition: scrollbar-color 0.3s ease !important;
 
                     &::-webkit-scrollbar {
-                        background-color: transparent;
-                        transition: background-color 0.3s ease;
-                        width: 10px;
+                        background-color: transparent !important;
+                        transition: background-color 0.3s ease !important;
+                        width: 10px !important;
                     }
 
                     &::-webkit-scrollbar-thumb {
-                        background-color: transparent;
-                        border-radius: 6px;
-                        border: 2px solid transparent;
-                        background-clip: padding-box;
+                        background-color: transparent !important;
+                        border-radius: 6px !important;
+                        border: 2px solid transparent !important;
+                        background-clip: padding-box !important;
                     }
 
                     &:hover {
-                        scrollbar-color: var(--main-color) #e8e8e8;
+                        scrollbar-color: var(--main-color) #e8e8e8 !important;
                     }
 
                     .tamkin-acc-modal-voice-command-items {
                         .tamkin-acc-modal-voice-title {
-                            font-weight: 600;
-                            font-size: 16px;
-                            color: #000;
+                            font-weight: 600 !important;
+                            font-size: 16px !important;
+                            color: #000 !important;
                         }
 
                         .tamkin-acc-modal-voice-command-items-container {
-                            display: flex;
-                            gap: 10px;
-                            flex-wrap: wrap;
-                            margin: 10px 0px;
+                            display: flex !important;
+                            gap: 10px !important;
+                            flex-wrap: wrap !important;
+                            margin: 10px 0px !important;
 
                             .tamkin-acc-modal-voice-command-item {
-                                padding: 8px 12px;
-                                border: 2px solid var(--main-color);
-                                font-weight: 600;
-                                font-size: 14px;
-                                color: var(--main-color);
-                                border-radius: 8px;
+                                padding: 8px 12px !important;
+                                border: 2px solid var(--main-color) !important;
+                                font-weight: 600 !important;
+                                font-size: 14px !important;
+                                color: var(--main-color) !important;
+                                border-radius: 8px !important;
                             }
                         }
                     }
@@ -366,45 +367,45 @@
 
             /* Loading */
             .tamkin-acc-load-commands {
-                position: absolute;
-                padding: 5px;
-                top: 0px;
-                left: 0px;
-                width: 100%;
-                height: 100%;
-                background-color: #fff;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                flex-direction: column;
+                position: absolute !important;
+                padding: 5px !important;
+                top: 0px !important;
+                left: 0px !important;
+                width: 100% !important;
+                height: 100% !important;
+                background-color: #fff !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                flex-direction: column !important;
 
                 .tamkin-acc-spinner {
-                    width: 22px;
-                    height: 22px;
-                    border: 3.91px solid transparent;
-                    border-top-color: var(--main-color);
-                    border-right-color: var(--main-color);
-                    border-radius: 50%;
-                    animation: spin 1s linear infinite;
-                    background-origin: border-box;
-                    background-clip: border-box;
+                    width: 22px !important;
+                    height: 22px !important;
+                    border: 3.91px solid transparent !important;
+                    border-top-color: var(--main-color) !important;
+                    border-right-color: var(--main-color) !important;
+                    border-radius: 50% !important;
+                    animation: spin 1s linear infinite !important;
+                    background-origin: border-box !important;
+                    background-clip: border-box !important;
                 }
 
                 h3 {
-                    font-size: 20px;
-                    margin-top: 0;
-                    margin-bottom: 0;
-                    font-weight: 500;
-                    line-height: 1.2;
+                    font-size: 20px !important;
+                    margin-top: 0 !important;
+                    margin-bottom: 0 !important;
+                    font-weight: 500 !important;
+                    line-height: 1.2 !important;
                 }
 
                 p {
-                    font-size: 10px;
-                    font-weight: 400;
-                    line-height: 15px;
-                    margin-bottom: 0;
-                    letter-spacing: 0.30000001192092896px;
-                    text-align: center;
+                    font-size: 10px !important;
+                    font-weight: 400 !important;
+                    line-height: 15px !important;
+                    margin-bottom: 0 !important;
+                    letter-spacing: 0.30000001192092896px !important;
+                    text-align: center !important;
                 }
             }
         }
@@ -413,42 +414,42 @@
         /* Animations */
         @keyframes shadowWaveAnimation {
             0% {
-                box-shadow: 0 0 0 rgba(53, 192, 180, 0);
+                box-shadow: 0 0 0 rgba(53, 192, 180, 0) ;
             }
 
             50% {
-                box-shadow: 0 0 10px 7px rgba(var(--main-color), 0.8);
+                box-shadow: 0 0 10px 7px rgba(var(--main-color), 0.8) ;
             }
 
             100% {
-                box-shadow: 0 0 0 rgba(53, 192, 180, 0);
+                box-shadow: 0 0 0 rgba(53, 192, 180, 0) ;
             }
         }
 
         @keyframes pulseAnimation {
             0% {
-                transform: scale(1);
-                opacity: 1;
+                transform: scale(1) ;
+                opacity: 1 ;
             }
 
             50% {
-                transform: scale(1.25);
-                opacity: 0.5;
+                transform: scale(1.25) ;
+                opacity: 0.5 ;
             }
 
             100% {
-                transform: scale(1.5);
-                opacity: 0;
+                transform: scale(1.5) ;
+                opacity: 0 ;
             }
         }
 
         @keyframes spin {
             0% {
-                transform: rotate(0deg);
+                transform: rotate(0deg) ;
             }
 
             100% {
-                transform: rotate(360deg);
+                transform: rotate(360deg) ;
             }
         }
     </style>

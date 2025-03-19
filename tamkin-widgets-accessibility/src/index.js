@@ -9,6 +9,10 @@ import modalPageStructure from "./components/tamkin-modal-page-structure.riot.ht
 import voiceNavigation from "./components/features/tamkin-voice-navigation.riot.html";
 import modalVoiceNavigation from "./components/tamkin-modal-voice-navigation.riot.html";
 import tamkinReset from "./components/features/tamkin-reset.riot.html";
+import tamkinHideImages from "./components/features/tamkin-hide-images.riot.html";
+import tamkinSmartContrast from "./components/features/tamkin-smart-contrast.riot.html";
+import tamkinDictionary from "./components/features/tamkin-dictionary.riot.html";
+import tamkinModalDictionary from "./components/tamkin-modal-dictionary.riot.html";
 
 riot.register("tamkin-widget-accessibility", widgetsAccessibility);
 riot.register("tamkin-accessibility-card", tamkinAccessibility);
@@ -19,5 +23,9 @@ riot.register("tamkin-modal-page-structure", modalPageStructure);
 riot.register("tamkin-voice-navigation", voiceNavigation);
 riot.register("tamkin-modal-voice-navigation", modalVoiceNavigation);
 riot.register("tamkin-reset", tamkinReset);
+riot.register("tamkin-hide-images", tamkinHideImages);
+riot.register("tamkin-smart-contrast", tamkinSmartContrast);
+riot.register("tamkin-dictionary", tamkinDictionary);
+riot.register("tamkin-modal-dictionary", tamkinModalDictionary);
 
 riot.mount("tamkin-widget-accessibility");

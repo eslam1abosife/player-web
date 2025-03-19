@@ -160,7 +160,6 @@ const settingsStore = {
       $this.activeOversized = $this.widgetData.features
       .find(feature => feature.name === "acc-customize-widget-customization-")?.features
       .find(el => el.name === "acc-customize-widget-customization--oversized-widget");
-       console.log($this.activeOversized)
     } catch (error) {
       console.log(error);
     }
@@ -176,9 +175,8 @@ const settingsStore = {
       this.playerSettings = res.data;
     } catch (error) {
       console.log(error);
-    }finally {
+    } finally {
       this.eventSubscribe();
-      console.log(this.doneLoadingSettings)
     }
   },
 

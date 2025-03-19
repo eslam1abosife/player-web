@@ -1,0 +1,46 @@
+<tamkin-modal-dictionary>
+    <div class="tamkin-acc-modal-dictionary">
+
+    </div>
+    <script>
+        import close from '../../assets/images/closebtn.svg';
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+        import { apiGetVoiceCommands } from "tamkin-sdk-api";
+        export default {
+            close,
+            cardStore,
+            settingsStore,
+
+
+            state: {
+                loadData: null,
+                data: null,
+            },
+
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-acc-modal-dictionary {
+            background-color: white !important;
+            border-radius: 0.5rem !important;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            max-width: calc(100% - 24px);
+        }
+    </style>
+</tamkin-modal-dictionary>

@@ -29,9 +29,9 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
   // Set Features In Object SDK
   const TamkinSDKAccessibility = {
     Contrast: new Contrast(),
-    SmartContrast: new SmartContrast(),
+    SmartContrast: settingsStore.activeSmartContrast ? new SmartContrast() : null,
     PageStructure: settingsStore.activePageStructure ? new PageStructure() : null,
-    HideImages: new HideImages(),
+    HideImages: settingsStore.activeHideImages ? new HideImages() : null,
     HighlightLinks: new HighlightLinks(),
     LineHeight: new LineHeight(),
     Saturation: new Saturation(),

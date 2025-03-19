@@ -1,0 +1,56 @@
+<tamkin-dictionary>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.dictionary ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.dictionary ? settingsStore.filterMainColor : ''}" src="{img}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      Dictionary
+    </div>
+  </button>
+  <!-- Modal -->
+   <tamkin-modal-dictionary></tamkin-modal-dictionary>
+  <script>
+    import img from '../../../assets/images/dictionary.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Dictionary
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if ($this.cardStore.enables.dictionary) {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleDictionary();
+        } else {
+          $this.state.sdk.Enable();
+          $this.cardStore.toggleDictionary();
+        } 
+      }
+    };
+  </script>
+</tamkin-dictionary>

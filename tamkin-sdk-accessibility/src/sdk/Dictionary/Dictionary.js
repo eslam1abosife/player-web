@@ -1,10 +1,28 @@
-import { apiGetLanguageDictionary } from "tamkin-sdk-api";
+// import { apiGetLanguageDictionary } from "tamkin-sdk-api";
+// try {
+//   const res = await apiGetLanguageDictionary({
+//     method: "POST",
+//     body: {
+//       lang: lang,
+//       text: selectedText,
+//     },
+//   });
+
+  
+// let myEvent = new CustomEvent("tamkin-dictionary", {
+//   detail: { message: res.data },
+// });
+// document.dispatchEvent(myEvent);
+  
+// } catch (error) {
+//   console.log(error);
+// }
 import "./Dictionary.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
-
+import {notSelectChildTamkin} from '../../helpers/Globals.js'
 class Dictionary {
   constructor() {
-    this.tag_name = "tamkin-dictionary";
+    this.tag_name = "tamkin-acc-dictionary";
     this.tag = document.querySelector(`body`);
 
     this.ClickEvent = this.ClickEvent.bind(this);
@@ -14,8 +32,8 @@ class Dictionary {
       true: () => this.Enable(),
     });
 
-    document.addEventListener("tamkin-dictionary", function (event) {
-      console.log(event.detail.message);
+    document.addEventListener("tamkin-acc-dictionary", function (event) {
+      console.log(event.detail.text);
     });
   }
 
@@ -33,37 +51,21 @@ class Dictionary {
     document.removeEventListener("mouseup", this.ClickEvent);
   }
 
-  Enable(lang) {
+  Enable() {
     const val = "true";
     this.ChangeAttr(val);
     this.localStorageHelper.add(val);
 
-    document.addEventListener("mouseup", ()=>{
-      this.ClickEvent(lang)
-    });
+    document.addEventListener("mouseup", this.ClickEvent);
   }
 
-  async ClickEvent(lang = 'ar') {
+  async ClickEvent(event) {
     const selectedText = window.getSelection().toString().trim();
-    if (selectedText) {
-      try {
-        const res = await apiGetLanguageDictionary({
-          method: "POST",
-          body: {
-            lang: lang,
-            text: selectedText,
-          },
-        });
-
-        
-      let myEvent = new CustomEvent("tamkin-dictionary", {
-        detail: { message: res.data },
+    if (selectedText && notSelectChildTamkin(event.target)) {
+      let myEvent = new CustomEvent("tamkin-acc-dictionary", {
+        detail: { text: selectedText },
       });
       document.dispatchEvent(myEvent);
-        
-      } catch (error) {
-        console.log(error);
-      }
     }
   }
 

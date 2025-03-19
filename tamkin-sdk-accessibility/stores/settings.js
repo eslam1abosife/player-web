@@ -12,6 +12,10 @@ const settingsStore = {
   activePageStructure: false,
   voiceNavigation: null,
   activeVoiceNavigation: false,
+  hideImages: null,
+  activeHideImages: false,
+  smartContrast: null,
+  activeSmartContrast: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -64,6 +68,20 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-voice-navigation"
       );
       $this.activeVoiceNavigation = $this.voiceNavigation.value == 1 && $this.voiceNavigation.active == 1 ? true : false;
+
+      // Set Active Hide Images
+      $this.hideImages = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-hide-images"
+      );
+      $this.activeHideImages = $this.hideImages.value == 1 && $this.hideImages.active == 1 ? true : false;
+
+      // Set Active Smart Contrast
+      $this.smartContrast = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-smart-contrast"
+      );
+      $this.activeSmartContrast = $this.smartContrast.value == 1 && $this.smartContrast.active == 1 ? true : false;
       
     } catch (error) {
       console.log(error);

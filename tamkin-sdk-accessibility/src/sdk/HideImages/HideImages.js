@@ -1,5 +1,6 @@
 import "./HideImages.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
+
 class HideImages {
   constructor() {
     this.tag_name = "tamkin-acc-hide-images";

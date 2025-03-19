@@ -1,9 +1,9 @@
 body {
     &[tamkin-acc-hide-images="true"] {
-        img {
+        img:not(.tamkin-widget *) {
             visibility: hidden !important;
         }
-        *{
+        *:not(.tamkin-widget *){
             background-image: none !important;
         }
     }

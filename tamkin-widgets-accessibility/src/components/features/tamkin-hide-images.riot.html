@@ -1,0 +1,54 @@
+<tamkin-hide-images>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.hideImages ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.hideImages ? settingsStore.filterMainColor : ''}" src="{img}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      Hide Images
+    </div>
+  </button>
+  <script>
+    import img from '../../../assets/images/hide-images.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.HideImages
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if ($this.cardStore.enables.hideImages) {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleHideImages();
+        } else {
+          $this.state.sdk.Enable();
+          $this.cardStore.toggleHideImages();
+        } 
+      }
+    };
+  </script>
+</tamkin-hide-images>

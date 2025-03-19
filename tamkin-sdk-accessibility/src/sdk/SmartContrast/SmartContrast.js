@@ -1,13 +1,13 @@
 import "./SmartContrast.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
-
+import { notSelectChildTamkin } from "../../helpers/Globals.js";
 class SmartContrast {
   constructor() {
     this.tag_name = "tamkin-acc-smart-contrast";
     this.tag = document.querySelector(`body`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
-      "true": () => this.Enable(),
+      true: () => this.Enable(),
     });
   }
 
@@ -65,17 +65,17 @@ class SmartContrast {
   }
 
   Enable() {
-    document
-      .querySelectorAll("body *:not(script):not(style)")
-      .forEach((element) => {
-        const [r, g, b] = this.#getEffectiveBackgroundColor(element);
-        const brightness = this.#getBrightness(r, g, b);
-        // Add Class Coloe
-        element.style.color =
-          brightness < 128
-            ? element.classList.add("tamkin-text-white")
-            : element.classList.add("tamkin-text-black");
-      });
+    notSelectChildTamkin(
+      document.querySelectorAll("body *:not(script):not(style)")
+    ).forEach((element) => {
+      const [r, g, b] = this.#getEffectiveBackgroundColor(element);
+      const brightness = this.#getBrightness(r, g, b);
+      // Add Class Coloe
+      element.style.color =
+        brightness < 128
+          ? element.classList.add("tamkin-text-white")
+          : element.classList.add("tamkin-text-black");
+    });
 
     // Add Value Smart Contrast
     const val = "true";

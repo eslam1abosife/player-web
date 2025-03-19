@@ -18,6 +18,9 @@ const cardStore = {
   enables: {
     screenReader: tamkinAcc["tamkin-acc-screen-reader"] || null,
     voiceNavigation: tamkinAcc["tamkin-acc-voice-navigation"] ? true : false,
+    hideImages: tamkinAcc["tamkin-acc-hide-images"] ? true : false,
+    smartContrast: tamkinAcc["tamkin-acc-smart-contrast"] ? true : false,
+    dictionary: tamkinAcc["tamkin-acc-dictionary"] ? true : false,
   },
   // Methods
   cardToggler() {
@@ -100,6 +103,21 @@ const cardStore = {
 
   toggleVoiceNavigation() {
     this.enables.voiceNavigation = !this.enables.voiceNavigation;
+    this.eventSubscribe();
+  },
+
+  toggleHideImages() {
+    this.enables.hideImages = !this.enables.hideImages;
+    this.eventSubscribe();
+  },
+
+  toggleSmartContrast() {
+    this.enables.smartContrast = !this.enables.smartContrast;
+    this.eventSubscribe();
+  },
+
+  toggleDictionary() {
+    this.enables.dictionary = !this.enables.dictionary;
     this.eventSubscribe();
   },
   /*================= Update State ================ */
