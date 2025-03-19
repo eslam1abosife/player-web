@@ -12,9 +12,10 @@ const cardStore = {
   oversized: localStorage.getItem("tamkin-acc-oversized")
     ? JSON.parse(localStorage.getItem("tamkin-acc-oversized"))
     : false,
+  tamkinAcc: tamkinAcc,
   pageStructure: null,
   stopVoiceNavigation: false,
-  tamkinAcc: tamkinAcc,
+  textDictionary: null,
   enables: {
     screenReader: tamkinAcc["tamkin-acc-screen-reader"] || null,
     voiceNavigation: tamkinAcc["tamkin-acc-voice-navigation"] ? true : false,
@@ -43,7 +44,7 @@ const cardStore = {
     );
     this.eventSubscribe();
   },
-  
+
   resetEnables() {
     for (let key in this.enables) {
       this.enables[key] = null;
@@ -118,6 +119,43 @@ const cardStore = {
 
   toggleDictionary() {
     this.enables.dictionary = !this.enables.dictionary;
+    this.eventSubscribe();
+  },
+
+  setDictionary(val) {
+    const shadow = document.querySelector(".tamkin-acc-shadow");
+    this.textDictionary = val;
+    if (this.textDictionary) {
+      // Set Shadow
+      if (shadow) {
+        shadow.style.opacity = 0.5;
+        shadow.style.zIndex = 9999998;
+        shadow.style.pointerEvents = "unset";
+      } else {
+        const newDiv = document.createElement("div");
+        newDiv.classList.add("tamkin-acc-shadow");
+        newDiv.style.backgroundColor = "black";
+        newDiv.style.position = "fixed";
+        newDiv.style.opacity = 0;
+        newDiv.style.left = 0;
+        newDiv.style.top = 0;
+        newDiv.style.bottom = 0;
+        newDiv.style.right = 0;
+        newDiv.style.transition = "300ms";
+        newDiv.style.zIndex = 9999998;
+        newDiv.style.pointerEvents = "unset";
+        document.body.appendChild(newDiv);
+        setTimeout(() => {
+          newDiv.style.opacity = 0.5;
+        }, 100);
+      }
+    } else {
+      if (shadow) {
+        shadow.style.opacity = 0;
+        shadow.style.zIndex = -9999998;
+        shadow.style.pointerEvents = "none";
+      }
+    }
     this.eventSubscribe();
   },
   /*================= Update State ================ */

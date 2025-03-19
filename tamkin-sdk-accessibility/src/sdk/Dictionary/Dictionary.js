@@ -1,22 +1,3 @@
-// import { apiGetLanguageDictionary } from "tamkin-sdk-api";
-// try {
-//   const res = await apiGetLanguageDictionary({
-//     method: "POST",
-//     body: {
-//       lang: lang,
-//       text: selectedText,
-//     },
-//   });
-
-  
-// let myEvent = new CustomEvent("tamkin-dictionary", {
-//   detail: { message: res.data },
-// });
-// document.dispatchEvent(myEvent);
-  
-// } catch (error) {
-//   console.log(error);
-// }
 import "./Dictionary.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 import {notSelectChildTamkin} from '../../helpers/Globals.js'
@@ -30,10 +11,6 @@ class Dictionary {
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
       true: () => this.Enable(),
-    });
-
-    document.addEventListener("tamkin-acc-dictionary", function (event) {
-      console.log(event.detail.text);
     });
   }
 
