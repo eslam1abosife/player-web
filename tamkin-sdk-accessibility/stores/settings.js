@@ -16,6 +16,14 @@ const settingsStore = {
   activeHideImages: false,
   smartContrast: null,
   activeSmartContrast: false,
+  dictionary: null,
+  activeDictionary: false,
+  highlightLinks: null,
+  activeHighlightLinks: false,
+  lineHeight: null,
+  activeLineHeight: false,
+  saturation: null,
+  activeSaturation: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -82,6 +90,34 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-smart-contrast"
       );
       $this.activeSmartContrast = $this.smartContrast.value == 1 && $this.smartContrast.active == 1 ? true : false;
+
+      // Set Active Dictionary
+      $this.dictionary = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-dictionary"
+      );
+      $this.activeDictionary = $this.dictionary.value == 1 && $this.dictionary.active == 1 ? true : false;
+      
+      // Set Active highlight Links
+      $this.highlightLinks = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-highlight-links"
+      );
+      $this.activeHighlightLinks = $this.highlightLinks.value == 1 && $this.highlightLinks.active == 1 ? true : false;
+      
+      // Set Active Line Height
+      $this.lineHeight = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-line-height"
+      );
+      $this.activeLineHeight = $this.lineHeight.value == 1 && $this.lineHeight.active == 1 ? true : false;
+      
+      // Set Active Line Height
+      $this.saturation = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-saturation"
+      );
+      $this.activeSaturation = $this.saturation.value == 1 && $this.saturation.active == 1 ? true : false;
       
     } catch (error) {
       console.log(error);

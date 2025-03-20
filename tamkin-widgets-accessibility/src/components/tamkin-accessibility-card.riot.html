@@ -211,6 +211,12 @@
               <tamkin-smart-contrast if="{window.TamkinSDKAccessibility.SmartContrast}"></tamkin-smart-contrast>
               
               <tamkin-dictionary if="{window.TamkinSDKAccessibility.Dictionary}"></tamkin-dictionary>
+              
+              <tamkin-highlight-links if="{window.TamkinSDKAccessibility.HighlightLinks}"></tamkin-highlight-links>
+              
+              <tamkin-line-height if="{window.TamkinSDKAccessibility.LineHeight}"></tamkin-line-height>
+              
+              <tamkin-saturation if="{window.TamkinSDKAccessibility.Saturation}"></tamkin-saturation>
 
             </div>
           </div>
@@ -904,6 +910,7 @@
                   .tamkin-accessibility-card-accessibility-item {
                     position: relative !important;
                     width: 100% !important;
+                    height: 100px;
                     outline: 0 !important;
                     cursor: pointer !important;
                     display: flex !important;
@@ -944,7 +951,6 @@
                     }
 
                     .tamkin-accessibility-card-icon-circle {
-                      border-radius: 50% !important;
                       width: 50px !important;
                       height: 50px !important;
                       display: flex !important;
@@ -954,6 +960,7 @@
                       img,
                       svg,
                       i {
+                        max-height: 100%;
                         vertical-align: middle !important;
                       }
                     }
@@ -972,7 +979,10 @@
                       justify-content: space-evenly !important;
                       align-items: center !important;
                       width: 80px !important;
-
+                      position: absolute !important;
+                      bottom: 3px !important;
+                      left: 50% !important;
+                      transform: translateX(-50%) !important;
                       &>* {
                         background-color: var(--main-bg) !important;
                         width: 15% !important;

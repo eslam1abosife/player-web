@@ -22,6 +22,9 @@ const cardStore = {
     hideImages: tamkinAcc["tamkin-acc-hide-images"] ? true : false,
     smartContrast: tamkinAcc["tamkin-acc-smart-contrast"] ? true : false,
     dictionary: tamkinAcc["tamkin-acc-dictionary"] ? true : false,
+    highlightLinks: tamkinAcc["tamkin-highlight-links"] ? true : false,
+    lineHeight: tamkinAcc["tamkin-acc-line-height"] ? true : false,
+    saturation: tamkinAcc["tamkin-acc-Saturation"] ? true : false,
   },
   // Methods
   cardToggler() {
@@ -158,6 +161,22 @@ const cardStore = {
     }
     this.eventSubscribe();
   },
+
+  toggleHighlightLinks() {
+    this.enables.highlightLinks = !this.enables.highlightLinks;
+    this.eventSubscribe();
+  },
+
+  toggleLineHeight(val) {
+    this.enables.lineHeight = val;
+    this.eventSubscribe();
+  },
+
+  toggleSaturation(val) {
+    this.enables.saturation = val;
+    this.eventSubscribe();
+  },
+
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

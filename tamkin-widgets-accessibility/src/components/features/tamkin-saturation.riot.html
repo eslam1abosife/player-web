@@ -1,0 +1,81 @@
+<tamkin-saturation>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.saturation ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.saturation ? settingsStore.filterMainColor : ''}" src="{
+              !cardStore.enables.saturation ? img1 :
+              cardStore.enables.saturation === 'low' ? img2 :
+              cardStore.enables.saturation === 'high' ? img3 :
+              img4
+            }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !cardStore.enables.saturation ? 'Saturation' :
+      cardStore.enables.saturation === 'low' ? 'Low Saturation' :
+      cardStore.enables.saturation === 'high' ? 'High Saturation' :
+      'Desaturate'
+      }
+    </div>
+    <div if="{cardStore.enables.saturation}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.saturation === 'low' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.saturation === 'high' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.saturation === 'desaturate' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/saturation-0.svg';
+    import img2 from '../../../assets/images/saturation-1.svg';
+    import img3 from '../../../assets/images/saturation-2.svg';
+    import img4 from '../../../assets/images/saturation-3.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Saturation
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.saturation) {
+          $this.state.sdk.LowSaturation();
+          $this.cardStore.toggleSaturation('low')
+        } else if ($this.cardStore.enables.saturation === 'low') {
+          $this.state.sdk.HighSaturation()
+          $this.cardStore.toggleSaturation('high')
+        } else if ($this.cardStore.enables.saturation === 'high') {
+          $this.state.sdk.Desaturate()
+          $this.cardStore.toggleSaturation('desaturate')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleSaturation(null)
+        }
+      }
+    };
+  </script>
+</tamkin-saturation>

@@ -1,6 +1,6 @@
 import "./Dictionary.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
-import {notSelectChildTamkin} from '../../helpers/Globals.js'
+import {notSelectChildTamkin} from '../../helpers/Globals.js';
 class Dictionary {
   constructor() {
     this.tag_name = "tamkin-acc-dictionary";

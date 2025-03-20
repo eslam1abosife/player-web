@@ -12,11 +12,12 @@ class ScreenReader {
     this.lang = settingsStore.lang;
 
     this.ClickEvent = this.ClickEvent.bind(this);
+    this.speakText = this.speakText.bind(this);
 
     this.localStorageHelper.get({
-      normal: () => this.Normal(null, true),
-      fast: () => this.Fast(null, true),
-      slow: () => this.Slow(null, true),
+      normal: () => this.Normal(null),
+      fast: () => this.Fast(null),
+      slow: () => this.Slow(null),
     });
   }
 
@@ -32,36 +33,36 @@ class ScreenReader {
     document.removeEventListener("click", this.ClickEvent);
   }
 
-  Normal(lang, local) {
-    this.ChangeSpeed(lang, 1, "Tamkin screen reader normal speed", local);
+  Normal(lang = this.lang) {
+    this.ChangeSpeed(lang, 1);
   }
-
-  Fast(lang, local) {
-    this.ChangeSpeed(lang, 2, "Tamkin screen reader fast speed", local);
+  
+  Fast(lang = this.lang) {
+    this.ChangeSpeed(lang, 2);
   }
-
-  Slow(lang, local) {
-    this.ChangeSpeed(lang, 0.5, "Tamkin screen reader slow speed", local);
+  
+  Slow(lang = this.lang) {
+    this.ChangeSpeed(lang, 0.5);
   }
+  
 
-  ChangeSpeed(lang, speed, message, local) {
+  ChangeSpeed(lang, speed) {
     this.lang = lang;
     this.speed = speed;
-    this.ChangeAttr(speed === 1 ? "normal" : speed === 2 ? "fast" : "slow");
-    this.localStorageHelper.add(speed === 1 ? "normal" : speed === 2 ? "fast" : "slow");
-
-    if (!local) {
-      this.speakText(message);
-    }
-
+    const speedType = speed === 1 ? "normal" : speed === 2 ? "fast" : "slow";
+    this.ChangeAttr(speedType);
+    this.localStorageHelper.add(speedType);
+    
     document.removeEventListener("click", this.ClickEvent);
     document.addEventListener("click", this.ClickEvent);
   }
 
   speakText(text) {
+    speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = this.lang;
     utterance.rate = this.speed;
+    console.log(utterance)
     speechSynthesis.speak(utterance);
 
     utterance.onend = () => {
@@ -73,10 +74,7 @@ class ScreenReader {
   }
 
   async ClickEvent(event) {
-    speechSynthesis.cancel();
-
     const element = notSelectChildTamkin(event.target);
-    console.log(element)
     if (!element) return;
 
     const text = element.textContent?.trim() || element.value?.trim() || element.alt?.trim();
