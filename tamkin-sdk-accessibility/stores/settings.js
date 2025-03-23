@@ -24,6 +24,18 @@ const settingsStore = {
   activeLineHeight: false,
   saturation: null,
   activeSaturation: false,
+  biggerText: null,
+  activeBiggerText: false,
+  dyslexia: null,
+  activeDyslexia: false,
+  pauseAnimation: null,
+  activePauseAnimation: false,
+  textAlign: null,
+  activeTextAlign: false,
+  readingMode: null,
+  activeReadingMode: false,
+  tooltip: null,
+  activeTooltip: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -31,7 +43,6 @@ const settingsStore = {
     const $this = this;
     try {
         const res = await apiGetAccessibility();
-        sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
 
       // Set Data To State
       $this.widgetData = res.data;
@@ -118,6 +129,48 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-saturation"
       );
       $this.activeSaturation = $this.saturation.value == 1 && $this.saturation.active == 1 ? true : false;
+      
+      // Set Active Bigger Text
+      $this.biggerText = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-bigger-text"
+      );
+      $this.activeBiggerText = $this.biggerText.value == 1 && $this.biggerText.active == 1 ? true : false;
+      
+      // Set Active Dyslexia
+      $this.dyslexia = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-dyslexia"
+      );
+      $this.activeDyslexia = $this.dyslexia.value == 1 && $this.dyslexia.active == 1 ? true : false;
+      
+      // Set Active Pause Animation
+      $this.pauseAnimation = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-pause-animation"
+      );
+      $this.activePauseAnimation = $this.pauseAnimation.value == 1 && $this.pauseAnimation.active == 1 ? true : false;
+      
+      // Set Active Text Align
+      $this.textAlign = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-text-align"
+      );
+      $this.activeTextAlign = $this.textAlign.value == 1 && $this.textAlign.active == 1 ? true : false;
+      
+      // Set Active Reading Mode
+      $this.readingMode = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-reading-mode"
+      );
+      $this.activeReadingMode = $this.readingMode.value == 1 && $this.readingMode.active == 1 ? true : false;
+      
+      // Set Active Tooltip
+      $this.tooltip = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-tooltip"
+      );
+      $this.activeTooltip = $this.tooltip.value == 1 && $this.tooltip.active == 1 ? true : false;
       
     } catch (error) {
       console.log(error);

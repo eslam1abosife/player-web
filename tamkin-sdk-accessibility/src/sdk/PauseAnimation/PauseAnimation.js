@@ -3,7 +3,7 @@ import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 
 class PauseAnimation {
   constructor() {
-    this.tag_name = "tamkin-pause-animation";
+    this.tag_name = "tamkin-acc-pause-animation";
     this.tag = document.querySelector(`body`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({

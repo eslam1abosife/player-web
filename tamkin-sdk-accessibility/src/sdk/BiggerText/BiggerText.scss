@@ -1,14 +1,18 @@
 body {
-    &[tamkin-acc-bigger-text="bigger-text-1"] {
+    &[tamkin-acc-bigger-text="bigger-text-1"] > * {
         zoom: 110% !important;
     }
-    &[tamkin-acc-bigger-text="bigger-text-2"] {
+    &[tamkin-acc-bigger-text="bigger-text-2"] > * {
         zoom: 125% !important;
     }
-    &[tamkin-acc-bigger-text="bigger-text-3"] {
+    &[tamkin-acc-bigger-text="bigger-text-3"] > * {
         zoom: 135% !important;
     }
-    &[tamkin-acc-bigger-text="bigger-text-4"] {
+    &[tamkin-acc-bigger-text="bigger-text-4"] > * {
         zoom: 150% !important;
+    }
+
+    .tamkin-widget , .tamkin-widget * {
+        zoom: unset !important;
     }
 }

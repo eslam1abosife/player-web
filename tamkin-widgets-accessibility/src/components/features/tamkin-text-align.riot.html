@@ -1,0 +1,89 @@
+<tamkin-text-align>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.textAlign ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.textAlign ? settingsStore.filterMainColor : ''}" src="{
+        !cardStore.enables.textAlign ? img1 :
+        cardStore.enables.textAlign === 'left' ? img2 :
+        cardStore.enables.textAlign === 'right' ? img3 :
+        cardStore.enables.textAlign === 'center' ? img4 :
+        img5
+      }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !cardStore.enables.textAlign ? 'Text Align' :
+      cardStore.enables.textAlign === 'left' ? 'Left Align' :
+      cardStore.enables.textAlign === 'right' ? 'Right Align' :
+      cardStore.enables.textAlign === 'center' ? 'Center Align' :
+      'justify Align'
+      }
+    </div>
+    <div if="{cardStore.enables.textAlign}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.textAlign === 'left' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.textAlign === 'right' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.textAlign === 'center' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.textAlign === 'justify' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/text-align-0.svg';
+    import img2 from '../../../assets/images/text-align-1.svg';
+    import img3 from '../../../assets/images/text-align-2.svg';
+    import img4 from '../../../assets/images/text-align-3.svg';
+    import img5 from '../../../assets/images/text-align-4.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      img5,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.TextAlign
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.textAlign) {
+          $this.state.sdk.Left();
+          $this.cardStore.toggleTextAlign('left')
+        } else if ($this.cardStore.enables.textAlign === 'left') {
+          $this.state.sdk.Right();
+          $this.cardStore.toggleTextAlign('right')
+        } else if ($this.cardStore.enables.textAlign === 'right') {
+          $this.state.sdk.Center();
+          $this.cardStore.toggleTextAlign('center')
+        } else if ($this.cardStore.enables.textAlign === 'center') {
+          $this.state.sdk.Justify();
+          $this.cardStore.toggleTextAlign('justify')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleTextAlign(null)
+        }
+      }
+    };
+  </script>
+</tamkin-text-align>

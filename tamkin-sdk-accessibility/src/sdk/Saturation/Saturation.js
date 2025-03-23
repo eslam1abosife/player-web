@@ -4,7 +4,7 @@ import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 class Saturation {
   constructor() {
     this.tag_name = "tamkin-acc-Saturation";
-    this.tag = document.querySelector(`body`);
+    this.tag = document.querySelector(`html`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
       "low-saturation": () => this.LowSaturation(),

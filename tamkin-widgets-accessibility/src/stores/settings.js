@@ -3,6 +3,7 @@ import {
   apiGetLanguageDetector,
   apiGetPlayerSettings,
   apiPostIncreaseAccessibility,
+  apiGetAccessibility,
 } from "tamkin-sdk-api";
 const storeName = "settingsStore";
 const settingsStore = {
@@ -41,9 +42,7 @@ const settingsStore = {
       //   sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
       // }
 
-      const res = await JSON.parse(
-        sessionStorage.getItem("tamkin-all-data-widget")
-      );
+      const res = await apiGetAccessibility();
 
       // Set Data To State
       $this.widgetData = res.data;

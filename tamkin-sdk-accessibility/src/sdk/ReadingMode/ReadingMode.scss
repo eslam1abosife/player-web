@@ -5,13 +5,13 @@ body {
         padding: 20px !important;
         text-align: start !important;
 
-        &>* {
+        &> *:not(.tamkin-widget *) {
             width: 100% !important;
             max-width: 800px !important;
             margin: auto !important;
         }
 
-        * {
+        *:not(.tamkin-widget *) {
             background-image: none !important;
             background-color: #f5f5f5 !important;
             color: black !important;
@@ -56,18 +56,18 @@ body {
             }
         }
 
-        h1,
-        h2,
-        h3,
-        h4,
-        h5,
-        h6 {
+        h1:not(.tamkin-widget *),
+        h2:not(.tamkin-widget *),
+        h3:not(.tamkin-widget *),
+        h4:not(.tamkin-widget *),
+        h5:not(.tamkin-widget *),
+        h6:not(.tamkin-widget *) {
             display: block !important;
             margin: 20px 0 !important;
         }
 
-        img,
-        iframe {
+        img:not(.tamkin-widget *),
+        iframe:not(.tamkin-widget *) {
             width: auto !important;
             max-width: 100% !important;
             height: auto !important;
@@ -75,19 +75,19 @@ body {
             margin: 20px 0 !important;
         }
 
-        header,
-        footer,
-        nav,
-        aside,
-        button,
-        script,
-        link,
-        a,
-        i,
-        svg,
-        input,
-        select,
-        textarea {
+        header:not(.tamkin-widget *),
+        footer:not(.tamkin-widget *),
+        nav,:not(.tamkin-widget *)
+        aside,:not(.tamkin-widget *)
+        button,:not(.tamkin-widget *)
+        script,:not(.tamkin-widget *)
+        link,:not(.tamkin-widget *)
+        a,:not(.tamkin-widget *)
+        i,:not(.tamkin-widget *)
+        svg,:not(.tamkin-widget *)
+        input,:not(.tamkin-widget *)
+        select,:not(.tamkin-widget *)
+        textarea:not(.tamkin-widget *) {
             display: none !important;
         }
 
@@ -96,7 +96,7 @@ body {
             background-color: #333333 !important;
             color: white !important;
 
-            * {
+            *:not(.tamkin-widget *) {
                 background-color: #333333 !important;
                 color: white !important;
             }

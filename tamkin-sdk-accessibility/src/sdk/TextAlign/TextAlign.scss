@@ -14,4 +14,8 @@ body {
     &[tamkin-acc-text-align="justify"] * {
         text-align: justify !important;
     }
+
+    .tamkin-widget ,.tamkin-widget * {
+        text-align: unset !important;
+    }
 }

@@ -1,5 +1,6 @@
 import "./Tooltip.scss";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
+import { notSelectChildTamkin } from "../../helpers/Globals.js";
 
 class Tooltip {
   constructor() {
@@ -8,8 +9,7 @@ class Tooltip {
 
     // Vars Logic
     this.HoverEvent = this.HoverEvent.bind(this);
-    this.attributesHover =
-      `
+    this.attributesHover = `
       [alt],
       [title],
       [aria-label],
@@ -19,8 +19,11 @@ class Tooltip {
       [data-label],
       [data-describedby],
       [data-description]
-      `;
-    this.elements = document.querySelectorAll(this.attributesHover);
+    `;
+    this.elements = notSelectChildTamkin(document.querySelectorAll(this.attributesHover));
+
+    // Store handlers per element
+    this.tooltipHandlers = new Map();
 
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
@@ -39,11 +42,12 @@ class Tooltip {
 
     this.localStorageHelper.remove();
 
+    // Remove event listeners
     this.elements.forEach((element) => {
-      if (element.dataset.tooltipHandler) {
-        element.removeEventListener("mouseover", this[element.dataset.tooltipHandler]);
-        delete this[element.dataset.tooltipHandler]; 
-        delete element.dataset.tooltipHandler;
+      const handler = this.tooltipHandlers.get(element);
+      if (handler) {
+        element.removeEventListener("mouseover", handler);
+        this.tooltipHandlers.delete(element); // Clean up
       }
     });
   }
@@ -56,23 +60,21 @@ class Tooltip {
     this.elements.forEach((element) => {
       let desc = "";
       this.attributesHover.split(',').some(attr => {
-        let cleanAttr = attr.trim().replace(/[\[\] ]/g, ''); 
+        let cleanAttr = attr.trim().replace(/[\[\] ]/g, '');
         let value = element.getAttribute(cleanAttr);
         if (value) {
           desc = value;
-          return true; 
+          return true;
         }
         return false;
       });
 
       if (desc) {
         const handler = (event) => this.HoverEvent(event, desc);
-        const handlerId = `tooltipHandler_${Math.random().toString(36).substr(2, 9)}`;
-        
-        this[handlerId] = handler;
-        element.dataset.tooltipHandler = handlerId;
-
         element.addEventListener("mouseover", handler);
+
+        // Save handler reference
+        this.tooltipHandlers.set(element, handler);
       }
     });
   }
@@ -106,10 +108,10 @@ class Tooltip {
     tooltip.style.left = `${x}px`;
     tooltip.style.top = `${y}px`;
 
-    // Remove Tooltip
+    // Remove Tooltip when mouse leaves
     e.target.addEventListener("mouseleave", () => {
       tooltip.remove();
-    });
+    }, { once: true }); // Add {once: true} to remove listener after one execution
   }
 
   CurrantValue() {

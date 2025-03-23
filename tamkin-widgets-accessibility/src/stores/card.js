@@ -25,6 +25,12 @@ const cardStore = {
     highlightLinks: tamkinAcc["tamkin-highlight-links"] ? true : false,
     lineHeight: tamkinAcc["tamkin-acc-line-height"] ? true : false,
     saturation: tamkinAcc["tamkin-acc-Saturation"] ? true : false,
+    biggerText: tamkinAcc["tamkin-acc-bigger-text"] ? true : false,
+    dyslexia: tamkinAcc["tamkin-acc-dyslexia"] ? true : false,
+    pauseAnimation: tamkinAcc["tamkin-acc-pause-animation"] ? true : false,
+    textAlign: tamkinAcc["tamkin-acc-text-align"] ? true : false,
+    readingMode: tamkinAcc["tamkin-acc-reading-mode"] ? true : false,
+    tooltip: tamkinAcc["tamkin-acc-tooltip"] ? true : false,
   },
   // Methods
   cardToggler() {
@@ -174,6 +180,36 @@ const cardStore = {
 
   toggleSaturation(val) {
     this.enables.saturation = val;
+    this.eventSubscribe();
+  },
+
+  toggleBiggerText(val) {
+    this.enables.biggerText = val;
+    this.eventSubscribe();
+  },
+
+  toggleDyslexia(val) {
+    this.enables.dyslexia = val;
+    this.eventSubscribe();
+  },
+  
+  togglePauseAnimation() {
+    this.enables.pauseAnimation = !this.enables.pauseAnimation;
+    this.eventSubscribe();
+  },
+  
+  toggleTextAlign(val) {
+    this.enables.textAlign = val;
+    this.eventSubscribe();
+  },
+  
+  toggleReadingMode(val) {
+    this.enables.readingMode = val;
+    this.eventSubscribe();
+  },
+  
+  toggleTooltip() {
+    this.enables.tooltip = !this.enables.tooltip;
     this.eventSubscribe();
   },
 

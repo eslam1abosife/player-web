@@ -1,4 +1,4 @@
-body {
+html {
     &[tamkin-acc-Saturation="low-saturation"] {
         filter: saturate(0.5) !important;
         -webkit-filter: saturate(0.5) !important;
@@ -13,4 +13,5 @@ body {
         filter: saturate(0) !important;
         -webkit-filter: saturate(0) !important;
     }
+
 }

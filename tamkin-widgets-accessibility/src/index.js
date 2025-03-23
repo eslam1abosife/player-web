@@ -16,6 +16,12 @@ import tamkinModalDictionary from "./components/tamkin-modal-dictionary.riot.htm
 import tamkinHighlightLinks from "./components/features/tamkin-highlight-links.riot.html";
 import tamkinLineHeight from "./components/features/tamkin-line-height.riot.html";
 import tamkinSaturation from "./components/features/tamkin-saturation.riot.html";
+import tamkinBiggerText from "./components/features/tamkin-bigger-text.riot.html";
+import tamkinDyslexia from "./components/features/tamkin-dyslexia.riot.html";
+import tamkinPauseAnimation from "./components/features/tamkin-pause-animation.riot.html";
+import tamkinTextAlign from "./components/features/tamkin-text-align.riot.html";
+import tamkinReadingMode from "./components/features/tamkin-reading-mode.riot.html";
+import tamkinTooltip from "./components/features/tamkin-tooltip.riot.html";
 
 riot.register("tamkin-widget-accessibility", widgetsAccessibility);
 riot.register("tamkin-accessibility-card", tamkinAccessibility);
@@ -33,5 +39,11 @@ riot.register("tamkin-modal-dictionary", tamkinModalDictionary);
 riot.register("tamkin-highlight-links", tamkinHighlightLinks);
 riot.register("tamkin-line-height", tamkinLineHeight);
 riot.register("tamkin-saturation", tamkinSaturation);
+riot.register("tamkin-bigger-text", tamkinBiggerText);
+riot.register("tamkin-dyslexia", tamkinDyslexia);
+riot.register("tamkin-pause-animation", tamkinPauseAnimation);
+riot.register("tamkin-text-align", tamkinTextAlign);
+riot.register("tamkin-reading-mode", tamkinReadingMode);
+riot.register("tamkin-tooltip", tamkinTooltip);
 
 riot.mount("tamkin-widget-accessibility");

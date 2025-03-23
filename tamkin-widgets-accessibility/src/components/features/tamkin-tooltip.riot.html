@@ -1,0 +1,54 @@
+<tamkin-tooltip>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.tooltip ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.tooltip ? settingsStore.filterMainColor : ''}" src="{img1}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+        Tooltip
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/tooltip.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Tooltip
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if ($this.cardStore.enables.tooltip) {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleTooltip();
+        } else {
+          $this.state.sdk.Enable();
+          $this.cardStore.toggleTooltip();
+        } 
+      }
+    };
+  </script>
+</tamkin-tooltip>

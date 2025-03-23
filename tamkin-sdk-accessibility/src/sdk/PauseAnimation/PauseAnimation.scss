@@ -1,6 +1,6 @@
 body {
-    &[tamkin-pause-animation="true"] {
-        * {
+    &[tamkin-acc-pause-animation="true"] {
+        *:not(.tamkin-widget *) {
             transition-timing-function: step-end !important;
             transition-duration: 0s !important;
             animation-timing-function: step-end !important;

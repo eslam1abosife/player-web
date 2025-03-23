@@ -1,0 +1,69 @@
+<tamkin-bigger-text>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.biggerText ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.biggerText ? settingsStore.filterMainColor : ''}" src="{img1}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      Bigger Text
+    </div>
+    <div if="{cardStore.enables.biggerText}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.biggerText === 'BiggerText1' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.biggerText === 'BiggerText2' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.biggerText === 'BiggerText3' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.biggerText === 'BiggerText4' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/bigger-text.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.BiggerText
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.biggerText) {
+          $this.state.sdk.BiggerText1();
+          $this.cardStore.toggleBiggerText('BiggerText1')
+        } else if ($this.cardStore.enables.biggerText === 'BiggerText1') {
+          $this.state.sdk.BiggerText2();
+          $this.cardStore.toggleBiggerText('BiggerText2')
+        } else if ($this.cardStore.enables.biggerText === 'BiggerText2') {
+          $this.state.sdk.BiggerText3();
+          $this.cardStore.toggleBiggerText('BiggerText3')
+        } else if ($this.cardStore.enables.biggerText === 'BiggerText3') {
+          $this.state.sdk.BiggerText4();
+          $this.cardStore.toggleBiggerText('BiggerText4')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleBiggerText(null)
+        }
+      }
+    };
+  </script>
+</tamkin-bigger-text>

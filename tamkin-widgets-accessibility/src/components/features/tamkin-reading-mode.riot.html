@@ -1,0 +1,65 @@
+<tamkin-reading-mode>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.readingMode ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.readingMode ? settingsStore.filterMainColor : ''}" src="{img1}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+        {
+            !cardStore.enables.readingMode ? 'Reading Mode' :
+            cardStore.enables.readingMode === 'light' ? 'Light Mode' :
+            'Dark Mode'
+            }
+    </div>
+    <div if="{cardStore.enables.readingMode}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.readingMode === 'light' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.readingMode === 'dark' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/reading-mode.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.ReadingMode
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.readingMode) {
+          $this.state.sdk.LightMode();
+          $this.cardStore.toggleReadingMode('light')
+        } else if ($this.cardStore.enables.readingMode === 'light') {
+          $this.state.sdk.DarkMode();
+          $this.cardStore.toggleReadingMode('dark')
+        }  else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleReadingMode(null)
+        }
+      }
+    };
+  </script>
+</tamkin-reading-mode>

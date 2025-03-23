@@ -1,0 +1,73 @@
+<tamkin-dyslexia>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.dyslexia ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.dyslexia ? settingsStore.filterMainColor : ''}" src="{
+        !cardStore.enables.dyslexia ? img1 :
+        cardStore.enables.dyslexia === 'Dyslexia1' ? img2 :
+        img3
+      }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+        {
+            !cardStore.enables.dyslexia ? 'Dyslexia' :
+            cardStore.enables.dyslexia === 'Dyslexia1' ? 'Dyslexia' :
+            'Legible Fonts'
+            }
+    </div>
+    <div if="{cardStore.enables.dyslexia}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.dyslexia === 'Dyslexia1' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.dyslexia === 'Dyslexia2' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/df-0.svg';
+    import img2 from '../../../assets/images/df-1.svg';
+    import img3 from '../../../assets/images/df-2.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Dyslexia
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.dyslexia) {
+          $this.state.sdk.DyslexiaFriendly();
+          $this.cardStore.toggleDyslexia('Dyslexia1')
+        } else if ($this.cardStore.enables.dyslexia === 'Dyslexia1') {
+          $this.state.sdk.LegibleFonts();
+          $this.cardStore.toggleDyslexia('Dyslexia2')
+        }  else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleDyslexia(null)
+        }
+      }
+    };
+  </script>
+</tamkin-dyslexia>

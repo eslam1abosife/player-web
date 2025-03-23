@@ -40,4 +40,9 @@ body {
     &[tamkin-acc-dyslexia="legible-fonts"] *{
         font-family: Arial, serif !important;
     }
+
+    
+    .tamkin-widget , .tamkin-widget * {
+        zoom: unset !important;
+    }
 }
