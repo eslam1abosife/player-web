@@ -1,16 +1,16 @@
-body {
+html {
     &[tamkin-acc-contrast="invert-colors"] {
         filter: invert(100%) !important;
         -webkit-filter: invert(100%) !important;
     }
     
     &[tamkin-acc-contrast="dark-contrast"] {
-        *:not(img):not(a):not(button) {
+        *:not(.tamkin-widget *)*:not(img):not(a):not(button) {
             background-color: rgb(0, 0, 0) !important;
             border-color: rgb(255, 255, 255) !important;
             color: rgb(80, 208, 160) !important;
         }
-        a, button{
+        a:not(.tamkin-widget *), button:not(.tamkin-widget *){
             background-color: rgb(0, 0, 0) !important;
             border-color: rgb(255, 255, 255) !important;
             color: rgb(252, 255, 60) !important;
@@ -18,12 +18,12 @@ body {
     }
     
     &[tamkin-acc-contrast="light-contrast"] {
-        *:not(img):not(a):not(button) {
+        *:not(.tamkin-widget *):not(img):not(a):not(button) {
             background-color: rgb(255, 255, 255) !important;
             border-color: rgb(0, 0, 0) !important;
             color: rgb(0, 0, 0) !important;
         }
-        a, button{
+        a:not(.tamkin-widget *), button:not(.tamkin-widget *){
             background-color: rgb(255, 255, 255) !important;
             border-color: rgb(0, 0, 0) !important;
             color: rgb(0, 0, 211) !important;

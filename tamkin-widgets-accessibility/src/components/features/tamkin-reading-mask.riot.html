@@ -1,0 +1,54 @@
+<tamkin-reading-mask>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.readingMask ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.readingMask ? settingsStore.filterMainColor : ''}" src="{img}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      Reading Mask
+    </div>
+  </button>
+  <script>
+    import img from '../../../assets/images/reading-mask.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.ReadingMask
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if ($this.cardStore.enables.readingMask) {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleReadingMask();
+        } else {
+          $this.state.sdk.Enable();
+          $this.cardStore.toggleReadingMask();
+        } 
+      }
+    };
+  </script>
+</tamkin-reading-mask>

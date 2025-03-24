@@ -9,43 +9,43 @@ body {
 
     // Tamkin Reading Guide
     .tamkin-reading-guide {
-        position: fixed;
-        background-color: black;
-        height: 10px;
-        border: 3px solid yellow;
-        border-radius: 10px;
-        max-width: 100%;
-        width: 530px;
-        pointer-events: none;
-        z-index: 10000;
+        position: fixed !important;
+        background-color: black !important;
+        height: 10px !important;
+        border: 3px solid yellow !important;
+        border-radius: 10px !important;
+        max-width: 100% !important;
+        width: 530px !important;
+        pointer-events: none !important;
+        z-index: 10000 !important;
         .tamkin-marker {
-            position: fixed;
-            pointer-events: none;
+            position: fixed !important;
+            pointer-events: none !important;
             &::before {
-                content: "";
-                bottom: 100%;
-                left: 50%;
-                border: solid transparent;
-                height: 0;
-                width: 0;
-                position: absolute;
-                pointer-events: none;
-                border-bottom-color: #fff300;
-                border-width: 17px;
-                margin-left: -17px;
+                content: "" !important;
+                bottom: 100% !important;
+                left: 50% !important;
+                border: solid transparent !important;
+                height: 0 !important;
+                width: 0 !important;
+                position: absolute !important;
+                pointer-events: none !important;
+                border-bottom-color: #fff300 !important;
+                border-width: 17px !important;
+                margin-left: -17px !important;
             }
             &::after {
-                content: "";
-                bottom: 100%;
-                left: 50%;
-                border: solid transparent;
-                height: 0;
-                width: 0;
-                position: absolute;
-                pointer-events: none;
-                border-bottom-color: #000;
-                border-width: 14px;
-                margin-left: -14px;
+                content: "" !important;
+                bottom: 100% !important;
+                left: 50% !important;
+                border: solid transparent !important;
+                height: 0 !important;
+                width: 0 !important;
+                position: absolute !important;
+                pointer-events: none !important;
+                border-bottom-color: #000 !important;
+                border-width: 14px !important;
+                margin-left: -14px !important;
             }
         }
     }

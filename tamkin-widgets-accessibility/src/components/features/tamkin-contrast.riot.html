@@ -1,0 +1,81 @@
+<tamkin-contrast>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.contrast ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.contrast ? settingsStore.filterMainColor : ''}" src="{
+              !cardStore.enables.contrast ? img1 :
+              cardStore.enables.contrast === 'invert-colors' ? img2 :
+              cardStore.enables.contrast === 'dark-contrast' ? img3 :
+              img4
+            }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !cardStore.enables.contrast ? 'contrast' :
+      cardStore.enables.contrast === 'invert-colors' ? 'Invert Colors' :
+      cardStore.enables.contrast === 'dark-contrast' ? 'Dark Colors' :
+      'Light Colors'
+      }
+    </div>
+    <div if="{cardStore.enables.contrast}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.contrast === 'invert-colors' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.contrast === 'dark-contrast' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.contrast === 'light-contrast' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/contrast-0.svg';
+    import img2 from '../../../assets/images/contrast-1.svg';
+    import img3 from '../../../assets/images/contrast-2.svg';
+    import img4 from '../../../assets/images/contrast-3.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Contrast
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.contrast) {
+          $this.state.sdk.InvertColors();
+          $this.cardStore.toggleContrast('invert-colors')
+        } else if ($this.cardStore.enables.contrast === 'invert-colors') {
+          $this.state.sdk.DarkContrast()
+          $this.cardStore.toggleContrast('dark-contrast')
+        } else if ($this.cardStore.enables.contrast === 'dark-contrast') {
+          $this.state.sdk.LightContrast()
+          $this.cardStore.toggleContrast('light-contrast')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleContrast(null)
+        }
+      }
+    };
+  </script>
+</tamkin-contrast>

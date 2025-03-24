@@ -1,0 +1,18 @@
+/* Font */
+/* Vars */
+:root {
+  --cursor-text: url("https://tamkin.app/assets/tamkin_website/img/player/Hand translation.svg");
+  --cursor-non-text: url("https://tamkin.app/assets/tamkin_website/img/player/icon-warning.svg");
+}
+
+/* Translate */
+body .translatable-tamkin:not(tamkin-widgets-sign-language *) {
+  cursor: var(--cursor-text), auto !important;
+  text-decoration: underline !important;
+}
+body .non-translatable-tamkin:not(tamkin-widgets-sign-language *) {
+  cursor: var(--cursor-non-text), auto !important;
+}
+body .selector_highlight-tamkin {
+  background-color: #d0f0fd !important;
+}/*# sourceMappingURL=global.css.map */

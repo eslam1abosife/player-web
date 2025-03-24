@@ -1,0 +1,70 @@
+<tamkin-lang>
+    <div class="tamkin-accessibility-card-accordion {state.isOpen ? 'tamkin-active' : ''}">
+        <!-- Button -->
+        <div class="tamkin-accessibility-card-accordion-item">
+            <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
+                <div class="tamkin-accessibility-card-accordion-container">
+                    <div class="tamkin-accessibility-card-icon-circle">
+                        <span>SW</span>
+                    </div>
+                    <span class="tamkin-accessibility-card-lang-text">kiswahili (Swahili)</span>
+                </div>
+                <div class="tamkin-accessibility-card-arrow-container">
+                    <img src="{arrow}" alt="Arrow">
+                </div>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="tamkin-accessibility-card-collapse">
+            <div id="tamkin_google_translate_element"></div>
+        </div>
+    </div>
+    <script>
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+        import arrow from '../../assets/images/arrow-right.svg';
+
+        export default {
+            cardStore,
+            settingsStore,
+            arrow,
+            state: {
+                isOpen: false,
+            },
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+
+                // Set Sdk
+                $this.update({
+                    sdk: window.TamkinSDKAccessibility.Translate
+                })
+
+                // Enable Translate
+                $this.state.sdk.initGoogleTranslate();
+            },
+            toggleOpen() {
+                this.update({
+                    isOpen: !this.state.isOpen,
+                    sdk: null,
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-accessibility-card-accordion {
+            .tamkin-accessibility-card-collapse {
+                overflow-y: auto !important;
+                max-height: 350px !important;
+            }
+        }
+    </style>
+
+</tamkin-lang>

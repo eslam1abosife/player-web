@@ -41,13 +41,13 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
     TextAlign: settingsStore.activeTextAlign ? new TextAlign() : null,
     ReadingMode: settingsStore.activeReadingMode ? new ReadingMode() : null,
     Tooltip: settingsStore.activeTooltip ? new Tooltip() : null,
-    Cursor: new Cursor(),
-    ReadingMask: new ReadingMask(),
-    TextSpacing: new TextSpacing(),
+    Cursor: settingsStore.activeCursor ? new Cursor() : null,
+    ReadingMask: settingsStore.activeReadingMask ? new ReadingMask() : null,
     Dictionary: settingsStore.activeDictionary ? new Dictionary() : null,
     ScreenReader: settingsStore.activeScreenReader ? new ScreenReader() : null,
-    Translate: new Translate(),
+    TextSpacing: settingsStore.activeTextSpacing ? new TextSpacing() : null,
     VoiceNavigation: settingsStore.activeVoiceNavigation ? new VoiceNavigation() : null,
+    Translate: settingsStore.activeTranslate ? new Translate() : null,
 
     // Reset All
     Reset() {

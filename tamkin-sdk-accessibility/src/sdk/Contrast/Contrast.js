@@ -4,7 +4,7 @@ import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 class Contrast {
   constructor() {
     this.tag_name = "tamkin-acc-contrast";
-    this.tag = document.querySelector(`body`);
+    this.tag = document.querySelector(`html`);
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
       "invert-colors": () => this.InvertColors(),

@@ -1,0 +1,81 @@
+<tamkin-text-spacing>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.textSpacing ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.textSpacing ? settingsStore.filterMainColor : ''}" src="{
+              !cardStore.enables.textSpacing ? img1 :
+              cardStore.enables.textSpacing === 'light-spacing ' ? img2 :
+              cardStore.enables.textSpacing === 'moderate-spacing ' ? img3 :
+              img4
+            }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !cardStore.enables.textSpacing ? 'text Spacing' :
+      cardStore.enables.textSpacing === 'light-spacing ' ? 'Light Spacing' :
+      cardStore.enables.textSpacing === 'moderate-spacing ' ? 'Moderate Spacing' :
+      'Heavy Spacing'
+      }
+    </div>
+    <div if="{cardStore.enables.textSpacing}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.textSpacing === 'light-spacing' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.textSpacing === 'moderate-spacing' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.textSpacing === 'heavy-spacing' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/text-spacing-0.svg';
+    import img2 from '../../../assets/images/text-spacing-1.svg';
+    import img3 from '../../../assets/images/text-spacing-2.svg';
+    import img4 from '../../../assets/images/text-spacing-3.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.TextSpacing
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.textSpacing) {
+          $this.state.sdk.LightSpacing();
+          $this.cardStore.toggleTextSpacing('light-spacing')
+        } else if ($this.cardStore.enables.textSpacing === 'light-spacing') {
+          $this.state.sdk.ModerateSpacing()
+          $this.cardStore.toggleTextSpacing('moderate-spacing')
+        } else if ($this.cardStore.enables.textSpacing === 'moderate-spacing') {
+          $this.state.sdk.HeavySpacing()
+          $this.cardStore.toggleTextSpacing('heavy-spacing')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleTextSpacing(null)
+        }
+      }
+    };
+  </script>
+</tamkin-text-spacing>

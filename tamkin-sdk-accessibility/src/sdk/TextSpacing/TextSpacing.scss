@@ -13,4 +13,8 @@ body {
         word-spacing: 0.48em !important;
         letter-spacing: 0.36em !important;
     }
+    .tamkin-widget, .tamkin-widget * {
+        word-spacing: unset !important;
+        letter-spacing: unset !important;
+    }
 }

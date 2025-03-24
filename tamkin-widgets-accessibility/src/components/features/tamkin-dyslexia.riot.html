@@ -4,20 +4,20 @@
     <div class="tamkin-accessibility-card-icon-circle">
       <img alt="features" style="{cardStore.enables.dyslexia ? settingsStore.filterMainColor : ''}" src="{
         !cardStore.enables.dyslexia ? img1 :
-        cardStore.enables.dyslexia === 'Dyslexia1' ? img2 :
+        cardStore.enables.dyslexia === 'dyslexia-friendly' ? img2 :
         img3
       }" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
         {
             !cardStore.enables.dyslexia ? 'Dyslexia' :
-            cardStore.enables.dyslexia === 'Dyslexia1' ? 'Dyslexia' :
+            cardStore.enables.dyslexia === 'dyslexia-friendly' ? 'Dyslexia' :
             'Legible Fonts'
             }
     </div>
     <div if="{cardStore.enables.dyslexia}" class="tamkin-accessibility-card-feature-levels">
-      <div class="{cardStore.enables.dyslexia === 'Dyslexia1' ? 'tamkin-active' : ''}"></div>
-      <div class="{cardStore.enables.dyslexia === 'Dyslexia2' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.dyslexia === 'dyslexia-friendly' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.dyslexia === 'legible-fonts' ? 'tamkin-active' : ''}"></div>
     </div>
   </button>
   <script>
@@ -59,10 +59,10 @@
         let $this = this;
         if (!$this.cardStore.enables.dyslexia) {
           $this.state.sdk.DyslexiaFriendly();
-          $this.cardStore.toggleDyslexia('Dyslexia1')
-        } else if ($this.cardStore.enables.dyslexia === 'Dyslexia1') {
+          $this.cardStore.toggleDyslexia('dyslexia-friendly')
+        } else if ($this.cardStore.enables.dyslexia === 'dyslexia-friendly') {
           $this.state.sdk.LegibleFonts();
-          $this.cardStore.toggleDyslexia('Dyslexia2')
+          $this.cardStore.toggleDyslexia('legible-fonts')
         }  else {
           $this.state.sdk.Disable();
           $this.cardStore.toggleDyslexia(null)

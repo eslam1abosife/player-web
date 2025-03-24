@@ -7,13 +7,13 @@
     <div class="tamkin-accessibility-card-feature-title">
         {
             !cardStore.enables.readingMode ? 'Reading Mode' :
-            cardStore.enables.readingMode === 'light' ? 'Light Mode' :
+            cardStore.enables.readingMode === 'light-mode' ? 'Light Mode' :
             'Dark Mode'
             }
     </div>
     <div if="{cardStore.enables.readingMode}" class="tamkin-accessibility-card-feature-levels">
-      <div class="{cardStore.enables.readingMode === 'light' ? 'tamkin-active' : ''}"></div>
-      <div class="{cardStore.enables.readingMode === 'dark' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.readingMode === 'light-mode' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.readingMode === 'dark-mode' ? 'tamkin-active' : ''}"></div>
     </div>
   </button>
   <script>
@@ -51,10 +51,10 @@
         let $this = this;
         if (!$this.cardStore.enables.readingMode) {
           $this.state.sdk.LightMode();
-          $this.cardStore.toggleReadingMode('light')
-        } else if ($this.cardStore.enables.readingMode === 'light') {
+          $this.cardStore.toggleReadingMode('light-mode')
+        } else if ($this.cardStore.enables.readingMode === 'light-mode') {
           $this.state.sdk.DarkMode();
-          $this.cardStore.toggleReadingMode('dark')
+          $this.cardStore.toggleReadingMode('dark-mode')
         }  else {
           $this.state.sdk.Disable();
           $this.cardStore.toggleReadingMode(null)

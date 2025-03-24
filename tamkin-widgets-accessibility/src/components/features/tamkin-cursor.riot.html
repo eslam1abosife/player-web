@@ -1,0 +1,81 @@
+<tamkin-cursor>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.cursor ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.cursor ? settingsStore.filterMainColor : ''}" src="{
+              !cardStore.enables.cursor ? img1 :
+              cardStore.enables.cursor === 'white-big-cursor' ? img2 :
+              cardStore.enables.cursor === 'black-big-cursor' ? img3 :
+              img4
+            }" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+      {
+      !cardStore.enables.cursor ? 'Cursor' :
+      cardStore.enables.cursor === 'white-big-cursor' ? 'White Big Cursor' :
+      cardStore.enables.cursor === 'black-big-cursor' ? 'Black Big Cursor' :
+      'Reading Guide'
+      }
+    </div>
+    <div if="{cardStore.enables.cursor}" class="tamkin-accessibility-card-feature-levels">
+      <div class="{cardStore.enables.cursor === 'white-big-cursor' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.cursor === 'black-big-cursor' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.cursor === 'reading-guide' ? 'tamkin-active' : ''}"></div>
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/cursor-0.svg';
+    import img2 from '../../../assets/images/cursor-1.svg';
+    import img3 from '../../../assets/images/cursor-2.svg';
+    import img4 from '../../../assets/images/cursor-3.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      img2,
+      img3,
+      img4,
+      settingsStore,
+      cardStore,
+
+      state: {
+        sdk: null,
+      },
+
+      onMounted() {
+        let $this = this;
+        // Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Cursor
+        })
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        if (!$this.cardStore.enables.cursor) {
+          $this.state.sdk.WhiteBigCursor();
+          $this.cardStore.toggleCursor('white-big-cursor')
+        } else if ($this.cardStore.enables.cursor === 'white-big-cursor') {
+          $this.state.sdk.BlackBigCursor()
+          $this.cardStore.toggleCursor('black-big-cursor')
+        } else if ($this.cardStore.enables.cursor === 'black-big-cursor') {
+          $this.state.sdk.ReadingGuide()
+          $this.cardStore.toggleCursor('reading-guide')
+        } else {
+          $this.state.sdk.Disable();
+          $this.cardStore.toggleCursor(null)
+        }
+      }
+    };
+  </script>
+</tamkin-cursor>

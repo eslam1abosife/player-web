@@ -3,6 +3,7 @@ import * as riot from "riot";
 import widgetsAccessibility from "./tamkin-widget-accessibility.riot.html";
 import tamkinAccessibility from "./components/tamkin-accessibility-card.riot.html";
 import btnOpen from "./components/tamkin-btn-open.riot.html";
+import tamkinLang from "./components/tamkin-lang.riot.html";
 import screenReader from "./components/features/tamkin-screen-reader.riot.html";
 import pageStructure from "./components/features/tamkin-page-structure.riot.html";
 import modalPageStructure from "./components/tamkin-modal-page-structure.riot.html";
@@ -22,10 +23,15 @@ import tamkinPauseAnimation from "./components/features/tamkin-pause-animation.r
 import tamkinTextAlign from "./components/features/tamkin-text-align.riot.html";
 import tamkinReadingMode from "./components/features/tamkin-reading-mode.riot.html";
 import tamkinTooltip from "./components/features/tamkin-tooltip.riot.html";
+import tamkinCursor from "./components/features/tamkin-cursor.riot.html";
+import tamkinReadingMask from "./components/features/tamkin-reading-mask.riot.html";
+import tamkinTextSpacing from "./components/features/tamkin-text-spacing.riot.html";
+import tamkinContrast from "./components/features/tamkin-contrast.riot.html";
 
 riot.register("tamkin-widget-accessibility", widgetsAccessibility);
 riot.register("tamkin-accessibility-card", tamkinAccessibility);
 riot.register("tamkin-btn-open", btnOpen);
+riot.register("tamkin-lang", tamkinLang);
 riot.register("tamkin-screen-reader", screenReader);
 riot.register("tamkin-page-structure", pageStructure);
 riot.register("tamkin-modal-page-structure", modalPageStructure);
@@ -45,5 +51,9 @@ riot.register("tamkin-pause-animation", tamkinPauseAnimation);
 riot.register("tamkin-text-align", tamkinTextAlign);
 riot.register("tamkin-reading-mode", tamkinReadingMode);
 riot.register("tamkin-tooltip", tamkinTooltip);
+riot.register("tamkin-cursor", tamkinCursor);
+riot.register("tamkin-reading-mask", tamkinReadingMask);
+riot.register("tamkin-text-spacing", tamkinTextSpacing);
+riot.register("tamkin-contrast", tamkinContrast);
 
 riot.mount("tamkin-widget-accessibility");

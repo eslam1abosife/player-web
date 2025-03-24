@@ -36,6 +36,13 @@ const settingsStore = {
   activeReadingMode: false,
   tooltip: null,
   activeTooltip: false,
+  cursor: null,
+  activeCursor: false,
+  readingMask: null,
+  activeReadingMask: false,
+  textSpacing: null,
+  activeTextSpacing: false,
+  activeTranslate: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -171,6 +178,30 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-tooltip"
       );
       $this.activeTooltip = $this.tooltip.value == 1 && $this.tooltip.active == 1 ? true : false;
+      
+      // Set Active Cursor
+      $this.cursor = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-cursor"
+      );
+      $this.activeCursor = $this.cursor.value == 1 && $this.cursor.active == 1 ? true : false;
+
+      // Set Active ReadingMask
+      $this.readingMask = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-cursor"
+      );
+      $this.activeReadingMask = $this.readingMask.value == 1 && $this.readingMask.active == 1 ? true : false;
+      
+      // Set Active Text Spacing
+      $this.textSpacing = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-text-spacing"
+      );
+      $this.activeTextSpacing = $this.textSpacing.value == 1 && $this.textSpacing.active == 1 ? true : false;
+      
+      // Set Active Translate
+      $this.activeTranslate = true;
       
     } catch (error) {
       console.log(error);

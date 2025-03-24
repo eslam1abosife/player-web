@@ -23,14 +23,18 @@ const cardStore = {
     smartContrast: tamkinAcc["tamkin-acc-smart-contrast"] ? true : false,
     dictionary: tamkinAcc["tamkin-acc-dictionary"] ? true : false,
     highlightLinks: tamkinAcc["tamkin-highlight-links"] ? true : false,
-    lineHeight: tamkinAcc["tamkin-acc-line-height"] ? true : false,
-    saturation: tamkinAcc["tamkin-acc-Saturation"] ? true : false,
-    biggerText: tamkinAcc["tamkin-acc-bigger-text"] ? true : false,
-    dyslexia: tamkinAcc["tamkin-acc-dyslexia"] ? true : false,
+    lineHeight: tamkinAcc["tamkin-acc-line-height"] || null,
+    saturation: tamkinAcc["tamkin-acc-Saturation"] || null,
+    biggerText: tamkinAcc["tamkin-acc-bigger-text"] || null,
+    dyslexia: tamkinAcc["tamkin-acc-dyslexia"] || null,
     pauseAnimation: tamkinAcc["tamkin-acc-pause-animation"] ? true : false,
-    textAlign: tamkinAcc["tamkin-acc-text-align"] ? true : false,
-    readingMode: tamkinAcc["tamkin-acc-reading-mode"] ? true : false,
+    textAlign: tamkinAcc["tamkin-acc-text-align"] || null,
+    readingMode: tamkinAcc["tamkin-acc-reading-mode"] || null,
     tooltip: tamkinAcc["tamkin-acc-tooltip"] ? true : false,
+    cursor: tamkinAcc["tamkin-acc-cursor"] || null,
+    readingMask: tamkinAcc["tamkin-acc-reading-mask"] ? true : false,
+    textSpacing: tamkinAcc["tamkin-acc-text-spacing"] || null,
+    contrast: tamkinAcc["tamkin-acc-contrast"] || null,
   },
   // Methods
   cardToggler() {
@@ -210,6 +214,26 @@ const cardStore = {
   
   toggleTooltip() {
     this.enables.tooltip = !this.enables.tooltip;
+    this.eventSubscribe();
+  },
+  
+  toggleCursor(val) {
+    this.enables.cursor = val;
+    this.eventSubscribe();
+  },
+  
+  toggleReadingMask() {
+    this.enables.readingMask = !this.enables.readingMask;
+    this.eventSubscribe();
+  },
+  
+  toggleTextSpacing(val) {
+    this.enables.textSpacing = val;
+    this.eventSubscribe();
+  },
+  
+  toggleContrast(val) {
+    this.enables.contrast = val;
     this.eventSubscribe();
   },
 

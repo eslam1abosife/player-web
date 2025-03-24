@@ -4,22 +4,22 @@
     <div class="tamkin-accessibility-card-icon-circle">
       <img alt="features" style="{cardStore.enables.saturation ? settingsStore.filterMainColor : ''}" src="{
               !cardStore.enables.saturation ? img1 :
-              cardStore.enables.saturation === 'low' ? img2 :
-              cardStore.enables.saturation === 'high' ? img3 :
+              cardStore.enables.saturation === 'low-saturation' ? img2 :
+              cardStore.enables.saturation === 'high-saturation' ? img3 :
               img4
             }" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
       !cardStore.enables.saturation ? 'Saturation' :
-      cardStore.enables.saturation === 'low' ? 'Low Saturation' :
-      cardStore.enables.saturation === 'high' ? 'High Saturation' :
+      cardStore.enables.saturation === 'low-saturation' ? 'Low Saturation' :
+      cardStore.enables.saturation === 'high-saturation' ? 'High Saturation' :
       'Desaturate'
       }
     </div>
     <div if="{cardStore.enables.saturation}" class="tamkin-accessibility-card-feature-levels">
-      <div class="{cardStore.enables.saturation === 'low' ? 'tamkin-active' : ''}"></div>
-      <div class="{cardStore.enables.saturation === 'high' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.saturation === 'low-saturation' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.saturation === 'high-saturation' ? 'tamkin-active' : ''}"></div>
       <div class="{cardStore.enables.saturation === 'desaturate' ? 'tamkin-active' : ''}"></div>
     </div>
   </button>
@@ -64,11 +64,11 @@
         let $this = this;
         if (!$this.cardStore.enables.saturation) {
           $this.state.sdk.LowSaturation();
-          $this.cardStore.toggleSaturation('low')
-        } else if ($this.cardStore.enables.saturation === 'low') {
+          $this.cardStore.toggleSaturation('low-saturation')
+        } else if ($this.cardStore.enables.saturation === 'low-saturation') {
           $this.state.sdk.HighSaturation()
-          $this.cardStore.toggleSaturation('high')
-        } else if ($this.cardStore.enables.saturation === 'high') {
+          $this.cardStore.toggleSaturation('high-saturation')
+        } else if ($this.cardStore.enables.saturation === 'high-saturation') {
           $this.state.sdk.Desaturate()
           $this.cardStore.toggleSaturation('desaturate')
         } else {
