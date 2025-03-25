@@ -35,6 +35,7 @@ const cardStore = {
     readingMask: tamkinAcc["tamkin-acc-reading-mask"] ? true : false,
     textSpacing: tamkinAcc["tamkin-acc-text-spacing"] || null,
     contrast: tamkinAcc["tamkin-acc-contrast"] || null,
+    translate: tamkinAcc["tamkin-acc-translate"] || null,
   },
   // Methods
   cardToggler() {

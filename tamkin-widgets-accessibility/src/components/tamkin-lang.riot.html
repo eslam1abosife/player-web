@@ -18,6 +18,31 @@
         <!-- Body -->
         <div class="tamkin-accessibility-card-collapse">
             <div id="tamkin_google_translate_element"></div>
+            <div class="tamkin-acc-form-group">
+                <label for="tamkin-acc-search">
+                    <img class="h-25px tp-pause-animation-1" alt="search"
+                        src="https://cdn.tamkin.app/images/icon-search.svg">
+                </label>
+                <input type="text" id="tamkin-acc-search"
+                    class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="Search by Keyword...">
+            </div>
+            <hr>
+            <div class="tamkin-acc-list-group">
+                <button type="button" class="tamkin-acc-list-group-item tamkin-active">
+                    <div class="tamkin-acc-rounded-circle">
+                        <span>EN</span>
+                    </div>
+                    <span class="tamkin-acc-text">English
+                        (English)</span>
+                </button>
+                <button type="button" class="tamkin-acc-list-group-item">
+                    <div class="tamkin-acc-rounded-circle">
+                        <span>EN</span>
+                    </div>
+                    <span class="tamkin-acc-text">English
+                        (English)</span>
+                </button>
+            </div>
         </div>
     </div>
     <script>
@@ -47,7 +72,10 @@
                 })
 
                 // Enable Translate
-                $this.state.sdk.initGoogleTranslate();
+                $this.state.sdk.LoadGoogleTranslate();
+                if ($this.cardStore.enables.translate) {
+                    $this.state.sdk.setLanguage($this.settingsStore.lang);
+                }
             },
             toggleOpen() {
                 this.update({
@@ -61,8 +89,139 @@
     <style lang="scss" scoped>
         .tamkin-accessibility-card-accordion {
             .tamkin-accessibility-card-collapse {
-                overflow-y: auto !important;
-                max-height: 350px !important;
+                .tamkin-acc-form-group {
+                    position: relative !important;
+                    padding-inline: 1rem !important;
+                    margin-bottom: 1rem !important;
+
+                    label {
+                        position: absolute !important;
+                        top: 10px !important;
+                        left: 1.4rem !important;
+                        right: auto !important;
+                        margin-bottom: .5rem !important;
+
+                        img {
+                            height: 25px !important;
+                            width: auto !important;
+                        }
+                    }
+
+                    input {
+                        display: block;
+                        width: 100% !important;
+                        padding: .375rem .75rem !important;
+                        font-size: 1rem !important;
+                        font-weight: 400 !important;
+                        line-height: 1.5 !important;
+                        color: #212529 !important;
+                        background-color: #fff !important;
+                        background-clip: padding-box !important;
+                        border: 1px solid #ced4da !important;
+                        height: 50px !important;
+                        padding-left: 3rem !important;
+                        border-radius: 1rem !important;
+                    }
+                }
+
+                hr {
+                    margin-bottom: .5rem !important;
+                    opacity: 0.15 !important;
+                }
+
+                .tamkin-acc-list-group {
+                    display: flex !important;
+                    flex-direction: column !important;
+
+                    .tamkin-acc-list-group-item {
+                        position: relative !important;
+                        align-items: center !important;
+                        display: flex !important;
+                        transition: 300ms !important;
+                        z-index: 1 !important;
+                        padding: 0.5rem 1.5rem !important;
+                        border: 0 !important;
+                        border-bottom: 1px solid rgba(0, 0, 0, 0.125) !important;
+                        background-color: transparent !important;
+
+                        &::before {
+                            content: "" !important;
+                            position: absolute !important;
+                            opacity: 0.2 !important;
+                            left: 0 !important;
+                            right: 0 !important;
+                            z-index: -1 !important;
+                            top: 0 !important;
+                            bottom: 0 !important;
+                        }
+
+                        .tamkin-acc-rounded-circle {
+                            position: relative !important;
+                            border-radius: 50% !important;
+                            width: 36px !important;
+                            height: 36px !important;
+                            display: flex !important;
+                            align-items: center !important;
+                            justify-content: center !important;
+                            z-index: 1 !important;
+                            overflow: hidden !important;
+                            font-size: 16px !important;
+                            color: var(--main-color) !important;
+
+                            &::before {
+                                content: "" !important;
+                                position: absolute !important;
+                                background-color: var(--main-color) !important;
+                                opacity: 0.2 !important;
+                                left: 0 !important;
+                                right: 0 !important;
+                                top: 0 !important;
+                                bottom: 0 !important;
+                                z-index: -1 !important;
+                            }
+                        }
+
+                        .tamkin-acc-text {
+                            padding-inline: 0.5rem !important;
+                            color: #212529 !important;
+                            transition: 300ms !important;
+                        }
+
+                        &:hover:not(.tamkin-active) {
+                            background-color: #f8f9fa !important;
+
+                            .tamkin-acc-text {
+                                color: #495057 !important;
+                            }
+                        }
+
+                        &.tamkin-active {
+                            &::before {
+                                background-color: var(--main-color) !important;
+                            }
+
+                            &::after {
+                                    content: "✓" !important;
+                                    position: absolute !important;
+                                    font-weight: bold !important;
+                                    inset-inline-end: 1.5rem !important;
+                                    top: 50% !important;
+                                    transform: translateY(-50%);
+                                    color: var(--main-color) !important;
+                                    font-size: 16px !important;
+                                    height: auto !important;
+                                }
+
+                            .tamkin-acc-rounded-circle {
+                                color: white !important;
+
+                                &::before {
+                                    opacity: 1 !important;
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     </style>
