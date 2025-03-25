@@ -23,7 +23,11 @@ class Translate {
       );
     };
 
-    let script = document.createElement("script");
+    const element = document.createElement("div");
+    element.id = "tamkin_google_translate_element";
+    document.body.appendChild(element);
+
+    const script = document.createElement("script");
     script.src =
       "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
     script.id = "tamkin_google_translate_script";
@@ -31,7 +35,7 @@ class Translate {
     document.head.appendChild(script);
   }
 
-  setLanguage(lang) {
+  SetLanguage(lang) {
     const setLang = setInterval(() => {
       let select = document.querySelector(".goog-te-combo");
       if (select) {
@@ -43,6 +47,17 @@ class Translate {
     }, 100);
     
   }
+  
+  ResetTranslation() {
+    const checkSelect = setInterval(() => {
+      var select = document.getElementById(":1.container").contentDocument.getElementById(':1.restore'); 
+      if (select) {
+        select.click();
+        clearInterval(checkSelect);
+      }
+    }, 100);
+  }
+  
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);

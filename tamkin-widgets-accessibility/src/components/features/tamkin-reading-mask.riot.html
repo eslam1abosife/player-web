@@ -18,10 +18,6 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         // Stores
@@ -31,23 +27,11 @@
         $this.cardStore.subscribe(() => {
           $this.update();
         });
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.ReadingMask
-        })
       },
 
 
       toggleFeature() {
-        let $this = this;
-        if ($this.cardStore.enables.readingMask) {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleReadingMask();
-        } else {
-          $this.state.sdk.Enable();
-          $this.cardStore.toggleReadingMask();
-        } 
+        this.cardStore.toggleReadingMask();
       }
     };
   </script>

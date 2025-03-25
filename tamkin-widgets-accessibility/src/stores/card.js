@@ -183,9 +183,22 @@ const cardStore = {
     this.eventSubscribe();
   },
 
-  toggleSaturation(val) {
-    this.enables.saturation = val;
-    this.eventSubscribe();
+  toggleSaturation() {
+    let $this = this;
+    if (!$this.enables.saturation) {
+      window.TamkinSDKAccessibility.Saturation.LowSaturation();
+      $this.enables.saturation = "low-saturation";
+    } else if ($this.enables.saturation === "low-saturation") {
+      window.TamkinSDKAccessibility.Saturation.HighSaturation();
+      $this.enables.saturation = "high-saturation";
+    } else if ($this.enables.saturation === "high-saturation") {
+      window.TamkinSDKAccessibility.Saturation.Desaturate();
+      $this.enables.saturation = "desaturate";
+    } else {
+      window.TamkinSDKAccessibility.Saturation.Disable();
+      $this.enables.saturation = null;
+    }
+    $this.eventSubscribe();
   },
 
   toggleBiggerText(val) {
@@ -197,42 +210,56 @@ const cardStore = {
     this.enables.dyslexia = val;
     this.eventSubscribe();
   },
-  
+
   togglePauseAnimation() {
-    this.enables.pauseAnimation = !this.enables.pauseAnimation;
+    let $this = this;
+        if ($this.enables.pauseAnimation) {
+          window.TamkinSDKAccessibility.PauseAnimation.Disable();
+          $this.enables.pauseAnimation = false;
+        } else {
+          window.TamkinSDKAccessibility.PauseAnimation.Enable();
+          $this.enables.pauseAnimation = true;
+        } 
     this.eventSubscribe();
   },
-  
+
   toggleTextAlign(val) {
     this.enables.textAlign = val;
     this.eventSubscribe();
   },
-  
+
   toggleReadingMode(val) {
     this.enables.readingMode = val;
     this.eventSubscribe();
   },
-  
+
   toggleTooltip() {
     this.enables.tooltip = !this.enables.tooltip;
     this.eventSubscribe();
   },
-  
+
   toggleCursor(val) {
     this.enables.cursor = val;
     this.eventSubscribe();
   },
-  
+
   toggleReadingMask() {
-    this.enables.readingMask = !this.enables.readingMask;
+    let $this = this;
+        if ($this.enables.readingMask) {
+          window.TamkinSDKAccessibility.ReadingMask.Disable();
+          $this.enables.readingMask = false;
+        } else {
+          window.TamkinSDKAccessibility.ReadingMask.Enable();
+          $this.enables.readingMask = true;
+        } 
     this.eventSubscribe();
   },
-  
+
   toggleTextSpacing(val) {
     this.enables.textSpacing = val;
     this.eventSubscribe();
   },
-  
+
   toggleContrast(val) {
     this.enables.contrast = val;
     this.eventSubscribe();

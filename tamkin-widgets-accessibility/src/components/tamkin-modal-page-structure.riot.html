@@ -27,7 +27,7 @@
                 <div class="tamkin-acc-list-group {state.tab === 'headings' ? 'tamkin-active' : ''}">
                     <button each='{ (item,i) in cardStore?.pageStructure?.headings }' key='{ i }'
                         onclick="{()=> scrollEle(item.ele)}" type="button" class="tamkin-acc-list-item">
-                        <div class="tamkin-acc-icon">{item.tagName}</div>
+                        <div class="tamkin-acc-icon notranslate">{item.tagName}</div>
                         <span class="tamkin-acc-item-text">{item.text}</span>
                     </button>
                 </div>
@@ -38,7 +38,7 @@
                         onclick="{()=> scrollEle(item.ele)}" type="button" class="tamkin-acc-list-item">
                         <img src="{landmark}" alt="Landmark">
                         <span class="tamkin-acc-item-text">
-                            <b>{item.tagName}:</b> {item.text}
+                            <b class="notranslate">{item.tagName}:</b> {item.text}
                         </span>
                     </button>
                 </div>
@@ -240,6 +240,7 @@
                                 background-color: var(--main-color) !important;
                                 color: white !important;
                                 font-size: 16px !important;
+                                width: 35px;
                                 text-transform: capitalize !important;
                             }
 

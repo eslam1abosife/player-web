@@ -20,10 +20,6 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         // Stores
@@ -33,23 +29,11 @@
         $this.cardStore.subscribe(() => {
           $this.update();
         });
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.PauseAnimation
-        })
       },
 
 
       toggleFeature() {
-        let $this = this;
-        if ($this.cardStore.enables.pauseAnimation) {
-          $this.state.sdk.Disable();
-          $this.cardStore.togglePauseAnimation();
-        } else {
-          $this.state.sdk.Enable();
-          $this.cardStore.togglePauseAnimation();
-        } 
+        this.cardStore.togglePauseAnimation();
       }
     };
   </script>

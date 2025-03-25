@@ -1,0 +1,98 @@
+<tamkin-profiles>
+    <div class="tamkin-accessibility-card-accordion {state.isOpen ? 'tamkin-active' : ''}">
+        <!-- Button -->
+        <div class="tamkin-accessibility-card-accordion-item notranslate">
+            <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
+                <div class="tamkin-accessibility-card-accordion-container">
+                    <div class="tamkin-accessibility-card-icon-circle">
+                        <img src="{icon}" alt="Icon">
+                    </div>
+                    <span class="tamkin-accessibility-card-lang-text">Accessibility Profiles</span>
+                </div>
+                <div class="tamkin-accessibility-card-arrow-container">
+                    <img src="{arrow}" alt="Arrow">
+                </div>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="tamkin-accessibility-card-collapse">
+            <button each="{(profile,index) in settingsStore.profiles}" key="{index + profile.label}" type="button" class="tamkin-acc-item {profile.active ? 'tamkin-active' : ''}">
+                <div class="tamkin-acc-img">
+                    <img src="{settingsStore.loadFile(profile?.icon)}" alt="{profile?.label}">
+                </div>
+                <span class="tankin-acc-name">{profile?.label}</span>
+            </button>
+        </div>
+    </div>
+    <script>
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+        import arrow from '../../assets/images/arrow-right.svg';
+        import icon from '../../assets/images/accessibility-profiles.svg';
+
+        export default {
+            cardStore,
+            settingsStore,
+            arrow,
+            icon,
+            state: {
+                isOpen: false,
+            },
+            onMounted() {
+                let $this = this;
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+            toggleOpen() {
+                this.update({
+                    isOpen: !this.state.isOpen,
+                });
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-accessibility-card-accordion {
+            .tamkin-accessibility-card-collapse {
+                display: grid !important;
+                gap: .4rem !important;
+                grid-template-columns: 1fr 1fr !important;
+                padding: 1rem 0.5rem !important;
+                .tamkin-acc-item {
+                    display: flex !important;
+                    outline: 0 !important;
+                    align-items: center !important;
+                    gap: .5rem !important;
+                    border: 2px solid transparent !important;
+                    border-radius: 1rem !important;
+                    background-color: var(--main-bg) !important;
+                    padding: .5rem !important;
+                    transition: 150ms !important;
+                    .tamkin-acc-img {
+                        width: 40px !important;
+                        height: 40px !important;
+                        overflow-y: hidden !important;
+                        border-radius: 50% !important;
+                        img {
+                            width: 100% !important;
+                            height: auto !important;
+                        }
+                    }
+                    .tankin-acc-name {
+                        font-size: 14px !important;
+                        color: var(--main-text-2) !important;
+                    }
+                    &:hover {
+                        border-color: var(--main-color) !important;
+                    }
+                }
+            }
+        }
+    </style>
+
+</tamkin-profiles>

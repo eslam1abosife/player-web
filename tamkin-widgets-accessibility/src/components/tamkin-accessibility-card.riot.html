@@ -23,6 +23,9 @@
       <div class="tamkin-accessibility-card-container">
         <!-- Lang -->
         <tamkin-lang if="{window.TamkinSDKAccessibility.Translate}"></tamkin-lang>
+        
+        <!-- Lang -->
+        <tamkin-profiles></tamkin-profiles>
 
         <!-- Size -->
         <div if="{settingsStore.activeOversized?.value == 1 && settingsStore.activeOversized?.active == 1}"
@@ -341,11 +344,13 @@
 
           .tamkin-accessibility-card-accordion {
             width: 100% !important;
-
+            display: flex !important;
+            flex-direction: column !important;
             .tamkin-accessibility-card-accordion-item {
               background-color: white !important;
               border-radius: 1rem !important;
-
+              margin-bottom: 0 !important;
+              transition: 0.3s margin-bottom ease;
               .tamkin-accessibility-card-accordion-button {
                 padding: 8px 16px !important;
                 display: flex !important;
@@ -381,10 +386,14 @@
                     span {
                       color: white !important;
                     }
+                    img {
+                        width: 24px !important;
+                        height: auto !important;
+                    }
                   }
 
                   .tamkin-accessibility-card-lang-text {
-                    padding-left: 0.5rem !important;
+                    padding-inline: 0.5rem !important;
                     font-size: 16px !important;
                     font-weight: 400 !important;
 
@@ -395,18 +404,24 @@
 
             .tamkin-accessibility-card-collapse {
               max-height: 0 !important;
-              overflow: hidden !important;
+              overflow: auto !important;
+              margin-bottom: 0.5rem !important;
               transition: max-height 0.3s ease, padding-block 0.2s ease;
               padding-block: 0 !important;
-              margin-top: 0.5rem !important;
               background-color: white !important;
               border-radius: 1rem !important;
+              scrollbar-width: none !important;
+              -ms-overflow-style: none !important;
 
+              &::-webkit-scrollbar {
+                display: none;
+              }
             }
 
 
             &.tamkin-active {
               .tamkin-accessibility-card-accordion-item {
+                margin-bottom: 0.5rem !important;
                 .tamkin-accessibility-card-accordion-button {
                   .tamkin-accessibility-card-arrow-container {
                     img {
@@ -426,7 +441,6 @@
 
           .tamkin-accessibility-card-widget-section {
             background-color: white !important;
-            margin-top: 0.5rem !important;
             border-radius: 1rem !important;
             width: 100% !important;
             padding: 8px 16px !important;
@@ -437,7 +451,6 @@
               justify-content: space-between !important;
 
               .tamkin-accessibility-card-widget-text {
-                padding-left: 0.5rem !important;
                 font-size: 16px !important;
                 font-weight: 400 !important;
                 margin-bottom: 0 !important;
@@ -448,9 +461,7 @@
                 display: flex !important;
                 justify-content: space-between !important;
                 list-style: none !important;
-                width: 100px !important;
                 gap: 5px !important;
-                padding-right: 1.5rem !important;
 
                 .tamkin-accessibility-card-nav-item {
                   .tamkin-accessibility-card-nav-link {
@@ -549,7 +560,9 @@
                       img,
                       svg,
                       i {
-                        max-height: 100%;
+                        width: auto !important;
+                        height: auto !important;
+                        max-height: 100% !important;
                         vertical-align: middle !important;
                       }
                     }
@@ -689,6 +702,7 @@
               border: none !important;
               color: white !important;
               padding: 8px !important;
+              text-align: center;
               margin-top: 10px !important;
             }
 

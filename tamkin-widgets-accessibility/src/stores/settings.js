@@ -12,6 +12,8 @@ const settingsStore = {
   /*================= States ================ */
   doneLoading: false,
   widgetData: [],
+  profiles: [],
+  languages: "",
   lang: "",
   doneLoadingSettings: false,
   playerSettings: "",
@@ -52,6 +54,9 @@ const settingsStore = {
       // Set Done Loading
       $this.doneLoading = true;
 
+      // Set languages
+      $this.languages = $this.widgetData.languages;
+
       // Set Lang
       $this.lang = tamkinAcc["tamkin-acc-translate"] || $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-language")
@@ -61,6 +66,12 @@ const settingsStore = {
       if ($this.lang === "auto detect language") {
         $this.lang = await $this.getLangWeb();
       }
+
+      // Set Profiles
+      $this.profiles = $this.widgetData.features
+        .find((feature) => feature.name === "acc-addons-accessibility-profiles")
+        ?.features;
+        console.log($this.profiles);
 
       // Set Position Mobile
       $this.positionMobile = $this.widgetData.features

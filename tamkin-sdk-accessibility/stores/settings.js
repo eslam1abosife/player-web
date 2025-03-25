@@ -1,4 +1,5 @@
 import { apiGetAccessibility, apiGetLanguageDetector } from "tamkin-sdk-api";
+const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc")) || {};
 
 const settingsStore = {
   /*================= States ================ */
@@ -57,8 +58,8 @@ const settingsStore = {
       // Set Done Loading
       $this.doneLoading = true;
       
-      // Set Lang
-      $this.lang = $this.widgetData.features
+      // Set Lang 
+      $this.lang = tamkinAcc["tamkin-acc-translate"] || $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-language")
         ?.features.find(
           (el) => el.name === "acc-customize-language-list-of-languages"

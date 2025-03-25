@@ -39,10 +39,6 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         // Stores
@@ -52,29 +48,12 @@
         $this.cardStore.subscribe(() => {
           $this.update();
         });
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Saturation
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if (!$this.cardStore.enables.saturation) {
-          $this.state.sdk.LowSaturation();
-          $this.cardStore.toggleSaturation('low-saturation')
-        } else if ($this.cardStore.enables.saturation === 'low-saturation') {
-          $this.state.sdk.HighSaturation()
-          $this.cardStore.toggleSaturation('high-saturation')
-        } else if ($this.cardStore.enables.saturation === 'high-saturation') {
-          $this.state.sdk.Desaturate()
-          $this.cardStore.toggleSaturation('desaturate')
-        } else {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleSaturation(null)
-        }
+        $this.cardStore.toggleSaturation()
       }
     };
   </script>

@@ -1,13 +1,13 @@
 <tamkin-lang>
     <div class="tamkin-accessibility-card-accordion {state.isOpen ? 'tamkin-active' : ''}">
         <!-- Button -->
-        <div class="tamkin-accessibility-card-accordion-item">
+        <div class="tamkin-accessibility-card-accordion-item notranslate">
             <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
                 <div class="tamkin-accessibility-card-accordion-container">
                     <div class="tamkin-accessibility-card-icon-circle">
-                        <span>SW</span>
+                        <span>{state.nowLang?.language_code_display}</span>
                     </div>
-                    <span class="tamkin-accessibility-card-lang-text">kiswahili (Swahili)</span>
+                    <span class="tamkin-accessibility-card-lang-text">{state.nowLang?.language_name}</span>
                 </div>
                 <div class="tamkin-accessibility-card-arrow-container">
                     <img src="{arrow}" alt="Arrow">
@@ -17,30 +17,21 @@
 
         <!-- Body -->
         <div class="tamkin-accessibility-card-collapse">
-            <div id="tamkin_google_translate_element"></div>
             <div class="tamkin-acc-form-group">
                 <label for="tamkin-acc-search">
                     <img class="h-25px tp-pause-animation-1" alt="search"
                         src="https://cdn.tamkin.app/images/icon-search.svg">
                 </label>
-                <input type="text" id="tamkin-acc-search"
+                <input oninput="{(event)=>searchList(event.target.value)}" type="text" id="tamkin-acc-search"
                     class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="Search by Keyword...">
             </div>
             <hr>
-            <div class="tamkin-acc-list-group">
-                <button type="button" class="tamkin-acc-list-group-item tamkin-active">
+            <div class="tamkin-acc-list-group notranslate">
+                <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}" key="{index + lang.language_code}" type="button" class="tamkin-acc-list-group-item {state.nowLang?.language_code === lang.language_code ? 'tamkin-active' : ''}">
                     <div class="tamkin-acc-rounded-circle">
-                        <span>EN</span>
+                        <span>{lang.language_code_display}</span>
                     </div>
-                    <span class="tamkin-acc-text">English
-                        (English)</span>
-                </button>
-                <button type="button" class="tamkin-acc-list-group-item">
-                    <div class="tamkin-acc-rounded-circle">
-                        <span>EN</span>
-                    </div>
-                    <span class="tamkin-acc-text">English
-                        (English)</span>
+                    <span class="tamkin-acc-text">{lang.language_name}</span>
                 </button>
             </div>
         </div>
@@ -56,6 +47,9 @@
             arrow,
             state: {
                 isOpen: false,
+                sdk: null,
+                listLanguages: null,
+                nowLang: {},
             },
             onMounted() {
                 let $this = this;
@@ -73,15 +67,35 @@
 
                 // Enable Translate
                 $this.state.sdk.LoadGoogleTranslate();
-                if ($this.cardStore.enables.translate) {
-                    $this.state.sdk.setLanguage($this.settingsStore.lang);
-                }
+                // if ($this.cardStore.enables.translate) {
+                    $this.setLang($this.settingsStore.lang);
+                // }
+
+                // Set Now Lang
+                $this.update({
+                    nowLang: $this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang)
+                })
+
+                // Set Now List Languages
+                $this.update({
+                    listLanguages: $this.settingsStore.languages
+                })
             },
             toggleOpen() {
                 this.update({
                     isOpen: !this.state.isOpen,
-                    sdk: null,
                 });
+            },
+            searchList(text) {
+                this.update({
+                    listLanguages: this.settingsStore.languages.filter(lang => lang.language_name.toLowerCase().includes(text.toLowerCase()))
+                })
+            },
+            setLang(newLang) {
+                this.update({
+                    nowLang: this.settingsStore.languages.find(lang => lang.language_code === newLang)
+                })
+                this.state.sdk.SetLanguage(newLang);
             },
         };
     </script>
@@ -114,7 +128,7 @@
                         font-size: 1rem !important;
                         font-weight: 400 !important;
                         line-height: 1.5 !important;
-                        color: #212529 !important;
+                        color:  var(--main-text-2) !important;
                         background-color: #fff !important;
                         background-clip: padding-box !important;
                         border: 1px solid #ced4da !important;
@@ -183,7 +197,7 @@
 
                         .tamkin-acc-text {
                             padding-inline: 0.5rem !important;
-                            color: #212529 !important;
+                            color: var(--main-text-2) !important;
                             transition: 300ms !important;
                         }
 
