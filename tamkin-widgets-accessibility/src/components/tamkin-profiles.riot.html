@@ -82,6 +82,10 @@
                         enable: { pauseAnimation: true, dyslexia: 'dyslexia-friendly' },
                         disable: { pauseAnimation: false, dyslexia: 'disable' }
                     },
+                    "acc-addons-accessibility-profiles-cognitive-and-learning": {
+                        enable: { pauseAnimation: true, biggerText: 'bigger-text-1', tooltip: true, smartContrast: true, cursor: "reading-guide" },
+                        disable: { pauseAnimation: false, biggerText: 'disable', tooltip: false, smartContrast: false, cursor: "disable" }
+                    },
                 };
 
                 const isActive = $this.state.activeProfiles.hasOwnProperty(name);

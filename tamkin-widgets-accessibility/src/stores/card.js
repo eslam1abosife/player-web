@@ -375,6 +375,9 @@ const cardStore = {
         if (val === "white-big-cursor") {
           window.TamkinSDKAccessibility.Cursor.WhiteBigCursor();
           $this.enables.cursor = "white-big-cursor";
+        } else if (val === "reading-guide") {
+          window.TamkinSDKAccessibility.Cursor.ReadingGuide();
+          $this.enables.cursor = "reading-guide";
         } else {
           window.TamkinSDKAccessibility.Cursor.Disable();
           $this.enables.cursor = null;
