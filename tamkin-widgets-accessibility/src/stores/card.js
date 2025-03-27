@@ -127,7 +127,14 @@ const cardStore = {
   },
 
   toggleSmartContrast() {
-    this.enables.smartContrast = !this.enables.smartContrast;
+    let $this = this;
+    if ($this.enables.smartContrast) {
+      window.TamkinSDKAccessibility.SmartContrast.Disable();
+      $this.enables.smartContrast = false;
+    } else {
+      window.TamkinSDKAccessibility.SmartContrast.Enable();
+      $this.enables.smartContrast = true;
+    } 
     this.eventSubscribe();
   },
 
@@ -183,22 +190,35 @@ const cardStore = {
     this.eventSubscribe();
   },
 
-  toggleSaturation() {
-    let $this = this;
-    if (!$this.enables.saturation) {
-      window.TamkinSDKAccessibility.Saturation.LowSaturation();
-      $this.enables.saturation = "low-saturation";
-    } else if ($this.enables.saturation === "low-saturation") {
-      window.TamkinSDKAccessibility.Saturation.HighSaturation();
-      $this.enables.saturation = "high-saturation";
-    } else if ($this.enables.saturation === "high-saturation") {
-      window.TamkinSDKAccessibility.Saturation.Desaturate();
-      $this.enables.saturation = "desaturate";
-    } else {
-      window.TamkinSDKAccessibility.Saturation.Disable();
-      $this.enables.saturation = null;
+  toggleSaturation(val) {
+    if (window.TamkinSDKAccessibility.Saturation) {
+      let $this = this;
+      if (val) {
+        if (val === "low-saturation") {
+          window.TamkinSDKAccessibility.Saturation.LowSaturation();
+          $this.enables.saturation = "low-saturation";
+        } else if (val === "high-saturation") {
+          window.TamkinSDKAccessibility.Saturation.HighSaturation();
+          $this.enables.saturation = "high-saturation";
+        } else {
+          window.TamkinSDKAccessibility.Saturation.Disable();
+          $this.enables.saturation = null;
+        }
+      } else if (!$this.enables.saturation) {
+        window.TamkinSDKAccessibility.Saturation.LowSaturation();
+        $this.enables.saturation = "low-saturation";
+      } else if ($this.enables.saturation === "low-saturation") {
+        window.TamkinSDKAccessibility.Saturation.HighSaturation();
+        $this.enables.saturation = "high-saturation";
+      } else if ($this.enables.saturation === "high-saturation") {
+        window.TamkinSDKAccessibility.Saturation.Desaturate();
+        $this.enables.saturation = "desaturate";
+      } else {
+        window.TamkinSDKAccessibility.Saturation.Disable();
+        $this.enables.saturation = null;
+      }
+      $this.eventSubscribe();
     }
-    $this.eventSubscribe();
   },
 
   toggleBiggerText(val) {
@@ -211,16 +231,18 @@ const cardStore = {
     this.eventSubscribe();
   },
 
-  togglePauseAnimation() {
-    let $this = this;
-        if ($this.enables.pauseAnimation) {
-          window.TamkinSDKAccessibility.PauseAnimation.Disable();
-          $this.enables.pauseAnimation = false;
-        } else {
-          window.TamkinSDKAccessibility.PauseAnimation.Enable();
-          $this.enables.pauseAnimation = true;
-        } 
-    this.eventSubscribe();
+  togglePauseAnimation(val) {
+    if (window.TamkinSDKAccessibility.PauseAnimation) {
+      let $this = this;
+      if ($this.enables.pauseAnimation) {
+        window.TamkinSDKAccessibility.PauseAnimation.Disable();
+        $this.enables.pauseAnimation = false;
+      } else {
+        window.TamkinSDKAccessibility.PauseAnimation.Enable();
+        $this.enables.pauseAnimation = true;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleTextAlign(val) {
@@ -234,7 +256,14 @@ const cardStore = {
   },
 
   toggleTooltip() {
-    this.enables.tooltip = !this.enables.tooltip;
+    let $this = this;
+    if ($this.enables.tooltip) {
+      window.TamkinSDKAccessibility.Tooltip.Disable();
+      $this.enables.tooltip = false;
+    } else {
+      window.TamkinSDKAccessibility.Tooltip.Enable();
+      $this.enables.tooltip = true;
+    }
     this.eventSubscribe();
   },
 
@@ -244,15 +273,17 @@ const cardStore = {
   },
 
   toggleReadingMask() {
-    let $this = this;
-        if ($this.enables.readingMask) {
-          window.TamkinSDKAccessibility.ReadingMask.Disable();
-          $this.enables.readingMask = false;
-        } else {
-          window.TamkinSDKAccessibility.ReadingMask.Enable();
-          $this.enables.readingMask = true;
-        } 
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.ReadingMask) {
+      let $this = this;
+      if ($this.enables.readingMask) {
+        window.TamkinSDKAccessibility.ReadingMask.Disable();
+        $this.enables.readingMask = false;
+      } else {
+        window.TamkinSDKAccessibility.ReadingMask.Enable();
+        $this.enables.readingMask = true;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleTextSpacing(val) {
@@ -272,7 +303,16 @@ const cardStore = {
     );
   },
   subscribe(callback) {
-    document.addEventListener(`tamkin-update-${storeName}`, () => callback());
+    let timeout = null;
+
+    document.addEventListener(`tamkin-update-${storeName}`, () => {
+      if (!timeout) {
+        timeout = setTimeout(() => {
+          callback();
+          timeout = null;
+        }, 50);
+      }
+    });
   },
 };
 

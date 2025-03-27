@@ -273,7 +273,16 @@ const settingsStore = {
     );
   },
   subscribe(callback) {
-    document.addEventListener(`tamkin-update-${storeName}`, () => callback());
+    let timeout = null;
+
+    document.addEventListener(`tamkin-update-${storeName}`, () => {
+      if (!timeout) {
+        timeout = setTimeout(() => {
+          callback();
+          timeout = null;
+        }, 50);
+      }
+    });
   },
 };
 

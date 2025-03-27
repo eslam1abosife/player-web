@@ -26,8 +26,10 @@
         import 'tamkin-sdk-accessibility';
         import './global.scss';
         import settingsStore from './stores/settings.js';
+        import cardStore from './stores/card.js';
         export default {
             settingsStore,
+            cardStore,
             props: {
                 lang_widget: '',
             },
@@ -37,8 +39,11 @@
             async onMounted() {
                 const $this = this;
 
-                // Update Store Settings
+                //Init Stores
                 $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.cardStore.subscribe(() => {
                     $this.update();
                 });
 
@@ -66,10 +71,12 @@
     </script>
     <style lang="scss" scoped>
         tamkin-widget-accessibility {
+
             /* Direction */
             &:lang(ar) {
                 direction: rtl !important;
             }
+
             /* ================== Start Variabels ================== */
             /* colors */
             --main-color: #2dada3;
@@ -84,18 +91,18 @@
 
             /* Fonts */
             --main-font: system-ui,
-                -apple-system,
-                "Segoe UI",
-                Roboto,
-                "Helvetica Neue",
-                "Noto Sans",
-                "Liberation Sans",
-                Arial,
-                sans-serif,
-                "Apple Color Emoji",
-                "Segoe UI Emoji",
-                "Segoe UI Symbol",
-                "Noto Color Emoji";
+            -apple-system,
+            "Segoe UI",
+            Roboto,
+            "Helvetica Neue",
+            "Noto Sans",
+            "Liberation Sans",
+            Arial,
+            sans-serif,
+            "Apple Color Emoji",
+            "Segoe UI Emoji",
+            "Segoe UI Symbol",
+            "Noto Color Emoji";
 
             /* Sizes */
             --size-btn: 43px;

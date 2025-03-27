@@ -28,10 +28,6 @@
 
       onMounted() {
         let $this = this;
-        // Stores
-        $this.cardStore.subscribe(() => {
-          $this.update();
-        });
 
         // Set Sdk
         $this.update({

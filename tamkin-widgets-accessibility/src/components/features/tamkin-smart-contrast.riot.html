@@ -18,36 +18,14 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-        // Stores
-        $this.settingsStore.subscribe(() => {
-          $this.update();
-        });
-        $this.cardStore.subscribe(() => {
-          $this.update();
-        });
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.SmartContrast
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if ($this.cardStore.enables.smartContrast) {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleSmartContrast();
-        } else {
-          $this.state.sdk.Enable();
-          $this.cardStore.toggleSmartContrast();
-        } 
+        $this.cardStore.toggleSmartContrast();
       }
     };
   </script>

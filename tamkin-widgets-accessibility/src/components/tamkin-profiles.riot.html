@@ -17,7 +17,9 @@
 
         <!-- Body -->
         <div class="tamkin-accessibility-card-collapse">
-            <button each="{(profile,index) in settingsStore.profiles}" key="{index + profile.label}" type="button" class="tamkin-acc-item {profile.active ? 'tamkin-active' : ''}">
+            <button onclick="{()=>enableProfile(profile.name)}" each="{(profile,index) in settingsStore.profiles}"
+                key="{index + profile.label}" type="button"
+                class="tamkin-acc-item {state.activeProfiles.hasOwnProperty(profile.name) ? 'tamkin-active' : ''}">
                 <div class="tamkin-acc-img">
                     <img src="{settingsStore.loadFile(profile?.icon)}" alt="{profile?.label}">
                 </div>
@@ -31,6 +33,7 @@
         import arrow from '../../assets/images/arrow-right.svg';
         import icon from '../../assets/images/accessibility-profiles.svg';
 
+        const storageKey = "tamkin-acc-profiles";
         export default {
             cardStore,
             settingsStore,
@@ -38,20 +41,94 @@
             icon,
             state: {
                 isOpen: false,
+                activeProfiles: localStorage.getItem(storageKey) ? JSON.parse(localStorage.getItem(storageKey)) : {},
             },
             onMounted() {
                 let $this = this;
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
             },
             toggleOpen() {
                 this.update({
                     isOpen: !this.state.isOpen,
                 });
+            },
+            enableProfile(name) {
+                // Variables
+                const $this = this;
+
+
+                if ($this.state.activeProfiles.hasOwnProperty(name)) { // If Active
+                    if ($this.state.activeProfiles && $this.state.activeProfiles[name]) {
+                        // Remove State
+                        delete $this.state.activeProfiles[name];
+                        // Remove Local Storge
+                        localStorage.setItem(storageKey, JSON.stringify($this.state.activeProfiles));
+                    }
+
+                    // Disable Features
+                    // ADHD
+                    if (name === 'acc-addons-accessibility-profiles-adhd') {
+                        if ($this.cardStore.enables.pauseAnimation) {
+                            $this.cardStore.togglePauseAnimation()
+                        }
+                        if ($this.cardStore.enables.readingMask) {
+                            $this.cardStore.toggleReadingMask()
+                        }
+                        $this.cardStore.toggleSaturation('disable')
+                    }
+                   
+                    // Motor Impaired
+                    if (name === "acc-addons-accessibility-profiles-motor-impaired") {
+                        if ($this.cardStore.enables.pauseAnimation) {
+                            $this.cardStore.togglePauseAnimation()
+                        }
+                        if ($this.cardStore.enables.tooltip) {
+                            $this.cardStore.toggleTooltip()
+                        }
+                    }
+
+                    // Color Blind
+                    if (name === "acc-addons-accessibility-profiles-color-blind") {
+                        if ($this.cardStore.enables.smartContrast) {
+                            $this.cardStore.toggleSmartContrast();
+                        }
+                        $this.cardStore.toggleSaturation('disable');
+                    }
+                } else { // If Not Active
+                    // Add State
+                    $this.state.activeProfiles[name] = true;
+                    // Add Local Storge
+                    localStorage.setItem(storageKey, JSON.stringify($this.state.activeProfiles));
+
+                    // Enable Features
+                    // ADHD
+                    if (name === 'acc-addons-accessibility-profiles-adhd') {
+                        if (!$this.cardStore.enables.pauseAnimation) {
+                            $this.cardStore.togglePauseAnimation()
+                        }
+                        if (!$this.cardStore.enables.readingMask) {
+                            $this.cardStore.toggleReadingMask()
+                        }
+                        $this.cardStore.toggleSaturation('low-saturation')
+                    }
+                    
+                    // Motor Impaired
+                    if (name === "acc-addons-accessibility-profiles-motor-impaired") {
+                        if (!$this.cardStore.enables.pauseAnimation) {
+                            $this.cardStore.togglePauseAnimation()
+                        }
+                        if (!$this.cardStore.enables.tooltip) {
+                            $this.cardStore.toggleTooltip()
+                        }
+                    }
+
+                    // Color Blind
+                    if (name === "acc-addons-accessibility-profiles-color-blind") {
+                        if (!$this.cardStore.enables.smartContrast) {
+                            $this.cardStore.toggleSmartContrast();
+                        }
+                        $this.cardStore.toggleSaturation('high-saturation');
+                    }
+                }
             },
         };
     </script>
@@ -63,6 +140,7 @@
                 gap: .4rem !important;
                 grid-template-columns: 1fr 1fr !important;
                 padding: 1rem 0.5rem !important;
+
                 .tamkin-acc-item {
                     display: flex !important;
                     outline: 0 !important;
@@ -72,23 +150,35 @@
                     border-radius: 1rem !important;
                     background-color: var(--main-bg) !important;
                     padding: .5rem !important;
-                    transition: 150ms !important;
+                    transition: border-color 150ms !important;
+
                     .tamkin-acc-img {
                         width: 40px !important;
                         height: 40px !important;
                         overflow-y: hidden !important;
                         border-radius: 50% !important;
+
                         img {
                             width: 100% !important;
                             height: auto !important;
                         }
                     }
+
                     .tankin-acc-name {
                         font-size: 14px !important;
                         color: var(--main-text-2) !important;
                     }
+
                     &:hover {
                         border-color: var(--main-color) !important;
+                    }
+
+                    &.tamkin-active {
+                        background-color: var(--main-color) !important;
+
+                        .tankin-acc-name {
+                            color: white !important;
+                        }
                     }
                 }
             }

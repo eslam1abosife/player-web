@@ -45,13 +45,7 @@
 
       onMounted() {
         let $this = this;
-        // Stores
-        $this.settingsStore.subscribe(() => {
-          $this.update();
-        });
-        $this.cardStore.subscribe(() => {
-          $this.update();
-        });
+        
 
         // Set Sdk
         $this.update({

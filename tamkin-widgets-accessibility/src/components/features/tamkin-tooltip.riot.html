@@ -18,36 +18,14 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-        // Stores
-        $this.settingsStore.subscribe(() => {
-          $this.update();
-        });
-        $this.cardStore.subscribe(() => {
-          $this.update();
-        });
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Tooltip
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if ($this.cardStore.enables.tooltip) {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleTooltip();
-        } else {
-          $this.state.sdk.Enable();
-          $this.cardStore.toggleTooltip();
-        } 
+        $this.cardStore.toggleTooltip();
       }
     };
   </script>
