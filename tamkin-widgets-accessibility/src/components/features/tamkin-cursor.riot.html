@@ -39,35 +39,14 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Cursor
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if (!$this.cardStore.enables.cursor) {
-          $this.state.sdk.WhiteBigCursor();
-          $this.cardStore.toggleCursor('white-big-cursor')
-        } else if ($this.cardStore.enables.cursor === 'white-big-cursor') {
-          $this.state.sdk.BlackBigCursor()
-          $this.cardStore.toggleCursor('black-big-cursor')
-        } else if ($this.cardStore.enables.cursor === 'black-big-cursor') {
-          $this.state.sdk.ReadingGuide()
-          $this.cardStore.toggleCursor('reading-guide')
-        } else {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleCursor(null)
-        }
+        $this.cardStore.toggleCursor()
       }
     };
   </script>

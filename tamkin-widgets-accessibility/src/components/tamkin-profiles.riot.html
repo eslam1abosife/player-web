@@ -52,82 +52,68 @@
                 });
             },
             enableProfile(name) {
-                // Variables
                 const $this = this;
+                const profiles = {
+                    'acc-addons-accessibility-profiles-adhd': {
+                        enable: { pauseAnimation: true, readingMask: true, saturation: 'low-saturation' },
+                        disable: { pauseAnimation: false, readingMask: false, saturation: 'disable' }
+                    },
+                    'acc-addons-accessibility-profiles-motor-impaired': {
+                        enable: { pauseAnimation: true, tooltip: true },
+                        disable: { pauseAnimation: false, tooltip: false }
+                    },
+                    'acc-addons-accessibility-profiles-color-blind': {
+                        enable: { smartContrast: true, saturation: 'high-saturation' },
+                        disable: { smartContrast: false, saturation: 'disable' }
+                    },
+                    'acc-addons-accessibility-profiles-visually-impaired': {
+                        enable: { pauseAnimation: true, tooltip: true, saturation: 'high-saturation', biggerText: 'bigger-text-1', dyslexia: 'legible-fonts', cursor: "white-big-cursor" },
+                        disable: { pauseAnimation: false, tooltip: false, saturation: 'disable', biggerText: 'disable', dyslexia: 'disable', cursor: "disable" }
+                    },
+                    'acc-addons-accessibility-profiles-seizure-and-epileptic': {
+                        enable: { pauseAnimation: true, saturation: 'low-saturation' },
+                        disable: { pauseAnimation: false, saturation: 'disable' }
+                    },
+                    "acc-addons-accessibility-profiles-blind": {
+                        enable: { screenReader: 'normal'},
+                        disable: { screenReader: 'disable' }
+                    },
+                    "acc-addons-accessibility-profiles-dyslexia-profile": {
+                        enable: { pauseAnimation: true, dyslexia: 'dyslexia-friendly' },
+                        disable: { pauseAnimation: false, dyslexia: 'disable' }
+                    },
+                };
 
+                const isActive = $this.state.activeProfiles.hasOwnProperty(name);
 
-                if ($this.state.activeProfiles.hasOwnProperty(name)) { // If Active
-                    if ($this.state.activeProfiles && $this.state.activeProfiles[name]) {
-                        // Remove State
-                        delete $this.state.activeProfiles[name];
-                        // Remove Local Storge
-                        localStorage.setItem(storageKey, JSON.stringify($this.state.activeProfiles));
-                    }
+                // Is Active
+                if (isActive) {
+                    delete $this.state.activeProfiles[name]; // Remove from state
+                } else { // Is Not Active
+                    $this.state.activeProfiles[name] = true; // Add to state
+                }
 
-                    // Disable Features
-                    // ADHD
-                    if (name === 'acc-addons-accessibility-profiles-adhd') {
-                        if ($this.cardStore.enables.pauseAnimation) {
-                            $this.cardStore.togglePauseAnimation()
-                        }
-                        if ($this.cardStore.enables.readingMask) {
-                            $this.cardStore.toggleReadingMask()
-                        }
-                        $this.cardStore.toggleSaturation('disable')
-                    }
-                   
-                    // Motor Impaired
-                    if (name === "acc-addons-accessibility-profiles-motor-impaired") {
-                        if ($this.cardStore.enables.pauseAnimation) {
-                            $this.cardStore.togglePauseAnimation()
-                        }
-                        if ($this.cardStore.enables.tooltip) {
-                            $this.cardStore.toggleTooltip()
-                        }
-                    }
+                // Update State 
+                $this.update({
+                    activeProfiles: $this.state.activeProfiles
+                });
 
-                    // Color Blind
-                    if (name === "acc-addons-accessibility-profiles-color-blind") {
-                        if ($this.cardStore.enables.smartContrast) {
-                            $this.cardStore.toggleSmartContrast();
-                        }
-                        $this.cardStore.toggleSaturation('disable');
-                    }
-                } else { // If Not Active
-                    // Add State
-                    $this.state.activeProfiles[name] = true;
-                    // Add Local Storge
-                    localStorage.setItem(storageKey, JSON.stringify($this.state.activeProfiles));
+                // Add Or Update to Local Storage
+                localStorage.setItem(storageKey, JSON.stringify($this.state.activeProfiles));
 
-                    // Enable Features
-                    // ADHD
-                    if (name === 'acc-addons-accessibility-profiles-adhd') {
-                        if (!$this.cardStore.enables.pauseAnimation) {
-                            $this.cardStore.togglePauseAnimation()
+                // Enable or Disable Features
+                if (profiles[name]) {
+                    Object.entries(profiles[name][isActive ? 'disable' : 'enable']).forEach(([feature, value]) => {
+                        if (typeof $this.cardStore.enables[feature] !== 'undefined') {
+                            if (typeof value === 'boolean') {
+                                if ($this.cardStore.enables[feature] !== value) {
+                                    $this.cardStore[`toggle${feature.charAt(0).toUpperCase() + feature.slice(1)}`]();
+                                }
+                            } else {
+                                $this.cardStore[`toggle${feature.charAt(0).toUpperCase() + feature.slice(1)}`](value);
+                            }
                         }
-                        if (!$this.cardStore.enables.readingMask) {
-                            $this.cardStore.toggleReadingMask()
-                        }
-                        $this.cardStore.toggleSaturation('low-saturation')
-                    }
-                    
-                    // Motor Impaired
-                    if (name === "acc-addons-accessibility-profiles-motor-impaired") {
-                        if (!$this.cardStore.enables.pauseAnimation) {
-                            $this.cardStore.togglePauseAnimation()
-                        }
-                        if (!$this.cardStore.enables.tooltip) {
-                            $this.cardStore.toggleTooltip()
-                        }
-                    }
-
-                    // Color Blind
-                    if (name === "acc-addons-accessibility-profiles-color-blind") {
-                        if (!$this.cardStore.enables.smartContrast) {
-                            $this.cardStore.toggleSmartContrast();
-                        }
-                        $this.cardStore.toggleSaturation('high-saturation');
-                    }
+                    });
                 }
             },
         };

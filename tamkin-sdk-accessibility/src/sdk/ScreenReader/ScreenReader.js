@@ -62,7 +62,6 @@ class ScreenReader {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = this.lang;
     utterance.rate = this.speed;
-    console.log(utterance)
     speechSynthesis.speak(utterance);
 
     utterance.onend = () => {

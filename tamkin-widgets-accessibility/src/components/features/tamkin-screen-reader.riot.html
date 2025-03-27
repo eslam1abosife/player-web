@@ -39,39 +39,14 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-        
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.ScreenReader
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if (!$this.cardStore.enables.screenReader) {
-          $this.state.sdk.Normal($this.settingsStore.lang,false);
-          $this.state.sdk.speakText("Tamkin screen reader normal speed");
-          $this.cardStore.toggleScreenReader('normal')
-        } else if ($this.cardStore.enables.screenReader === 'normal') {
-          $this.state.sdk.Fast($this.settingsStore.lang,false);
-          $this.state.sdk.speakText("Tamkin screen reader fast speed");
-          $this.cardStore.toggleScreenReader('fast')
-        } else if ($this.cardStore.enables.screenReader === 'fast') {
-          $this.state.sdk.Slow($this.settingsStore.lang,false);
-          $this.state.sdk.speakText("Tamkin screen reader slow speed");
-          $this.cardStore.toggleScreenReader('slow')
-        } else {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleScreenReader(null)
-        }
+        $this.cardStore.toggleScreenReader()
       }
     };
   </script>

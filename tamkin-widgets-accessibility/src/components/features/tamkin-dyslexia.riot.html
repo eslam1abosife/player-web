@@ -34,32 +34,14 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Dyslexia
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        if (!$this.cardStore.enables.dyslexia) {
-          $this.state.sdk.DyslexiaFriendly();
-          $this.cardStore.toggleDyslexia('dyslexia-friendly')
-        } else if ($this.cardStore.enables.dyslexia === 'dyslexia-friendly') {
-          $this.state.sdk.LegibleFonts();
-          $this.cardStore.toggleDyslexia('legible-fonts')
-        }  else {
-          $this.state.sdk.Disable();
-          $this.cardStore.toggleDyslexia(null)
-        }
+        $this.cardStore.toggleDyslexia()
       }
     };
   </script>

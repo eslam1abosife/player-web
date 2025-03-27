@@ -107,8 +107,55 @@ const cardStore = {
   },
 
   toggleScreenReader(val) {
-    this.enables.screenReader = val;
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.ScreenReader) {
+      let $this = this;
+      if (val) {
+        if (val === "normal") {
+          window.TamkinSDKAccessibility.ScreenReader.Normal(
+            $this.settingsStore.lang,
+            false
+          );
+          window.TamkinSDKAccessibility.ScreenReader.speakText(
+            "Tamkin screen reader normal speed"
+          );
+          $this.enables.screenReader = "normal";
+        } else {
+          window.TamkinSDKAccessibility.ScreenReader.Disable();
+          $this.enables.screenReader = null;
+        }
+      } else if (!$this.enables.screenReader) {
+        window.TamkinSDKAccessibility.ScreenReader.Normal(
+          $this.settingsStore.lang,
+          false
+        );
+        window.TamkinSDKAccessibility.ScreenReader.speakText(
+          "Tamkin screen reader normal speed"
+        );
+        $this.enables.screenReader = "normal";
+      } else if ($this.enables.screenReader === "normal") {
+        window.TamkinSDKAccessibility.ScreenReader.Fast(
+          $this.settingsStore.lang,
+          false
+        );
+        window.TamkinSDKAccessibility.ScreenReader.speakText(
+          "Tamkin screen reader fast speed"
+        );
+        $this.enables.screenReader = "fast";
+      } else if ($this.enables.screenReader === "fast") {
+        window.TamkinSDKAccessibility.ScreenReader.Slow(
+          $this.settingsStore.lang,
+          false
+        );
+        window.TamkinSDKAccessibility.ScreenReader.speakText(
+          "Tamkin screen reader slow speed"
+        );
+        $this.enables.screenReader = "slow";
+      } else {
+        window.TamkinSDKAccessibility.ScreenReader.Disable();
+        $this.enables.screenReader = null;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleStopVoiceNavigation(val) {
@@ -127,15 +174,17 @@ const cardStore = {
   },
 
   toggleSmartContrast() {
-    let $this = this;
-    if ($this.enables.smartContrast) {
-      window.TamkinSDKAccessibility.SmartContrast.Disable();
-      $this.enables.smartContrast = false;
-    } else {
-      window.TamkinSDKAccessibility.SmartContrast.Enable();
-      $this.enables.smartContrast = true;
-    } 
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.SmartContrast) {
+      let $this = this;
+      if ($this.enables.smartContrast) {
+        window.TamkinSDKAccessibility.SmartContrast.Disable();
+        $this.enables.smartContrast = false;
+      } else {
+        window.TamkinSDKAccessibility.SmartContrast.Enable();
+        $this.enables.smartContrast = true;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleDictionary() {
@@ -222,16 +271,66 @@ const cardStore = {
   },
 
   toggleBiggerText(val) {
-    this.enables.biggerText = val;
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.BiggerText) {
+      let $this = this;
+      if (val) {
+        if (val === "bigger-text-1") {
+          window.TamkinSDKAccessibility.BiggerText.BiggerText1();
+          $this.enables.biggerText = "bigger-text-1";
+        } else {
+          window.TamkinSDKAccessibility.BiggerText.Disable();
+          $this.enables.biggerText = null;
+        }
+      } else if (!$this.enables.biggerText) {
+        window.TamkinSDKAccessibility.BiggerText.BiggerText1();
+        $this.enables.biggerText = "bigger-text-1";
+      } else if ($this.enables.biggerText === "bigger-text-1") {
+        window.TamkinSDKAccessibility.BiggerText.BiggerText2();
+        $this.enables.biggerText = "bigger-text-2";
+      } else if ($this.enables.biggerText === "bigger-text-2") {
+        window.TamkinSDKAccessibility.BiggerText.BiggerText3();
+        $this.enables.biggerText = "bigger-text-3";
+      } else if ($this.enables.biggerText === "bigger-text-3") {
+        window.TamkinSDKAccessibility.BiggerText.BiggerText4();
+        $this.enables.biggerText = "bigger-text-4";
+      } else {
+        window.TamkinSDKAccessibility.BiggerText.Disable();
+        $this.enables.biggerText = null;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleDyslexia(val) {
-    this.enables.dyslexia = val;
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.Dyslexia) {
+      let $this = this;
+      if (val) {
+        console.log(val);
+        if (val === "dyslexia-friendly") {
+          window.TamkinSDKAccessibility.Dyslexia.DyslexiaFriendly();
+          $this.enables.dyslexia = "dyslexia-friendly";
+        } else if (val === "legible-fonts") {
+          window.TamkinSDKAccessibility.Dyslexia.LegibleFonts();
+          $this.enables.dyslexia = "legible-fonts";
+        } else {
+          window.TamkinSDKAccessibility.Dyslexia.Disable();
+          $this.enables.dyslexia = null;
+        }
+      } else if (!$this.enables.dyslexia) {
+        window.TamkinSDKAccessibility.Dyslexia.DyslexiaFriendly();
+        $this.enables.dyslexia = "dyslexia-friendly";
+      } else if ($this.enables.dyslexia === "dyslexia-friendly") {
+        window.TamkinSDKAccessibility.Dyslexia.LegibleFonts();
+        $this.enables.dyslexia = "legible-fonts";
+      } else {
+        window.TamkinSDKAccessibility.Dyslexia.Disable();
+        $this.enables.dyslexia = null;
+      }
+      this.eventSubscribe();
+    }
   },
 
-  togglePauseAnimation(val) {
+  togglePauseAnimation() {
     if (window.TamkinSDKAccessibility.PauseAnimation) {
       let $this = this;
       if ($this.enables.pauseAnimation) {
@@ -256,20 +355,45 @@ const cardStore = {
   },
 
   toggleTooltip() {
-    let $this = this;
-    if ($this.enables.tooltip) {
-      window.TamkinSDKAccessibility.Tooltip.Disable();
-      $this.enables.tooltip = false;
-    } else {
-      window.TamkinSDKAccessibility.Tooltip.Enable();
-      $this.enables.tooltip = true;
+    if (window.TamkinSDKAccessibility.Tooltip) {
+      let $this = this;
+      if ($this.enables.tooltip) {
+        window.TamkinSDKAccessibility.Tooltip.Disable();
+        $this.enables.tooltip = false;
+      } else {
+        window.TamkinSDKAccessibility.Tooltip.Enable();
+        $this.enables.tooltip = true;
+      }
+      this.eventSubscribe();
     }
-    this.eventSubscribe();
   },
 
   toggleCursor(val) {
-    this.enables.cursor = val;
-    this.eventSubscribe();
+    if (window.TamkinSDKAccessibility.Cursor) {
+      let $this = this;
+      if (val) {
+        if (val === "white-big-cursor") {
+          window.TamkinSDKAccessibility.Cursor.WhiteBigCursor();
+          $this.enables.cursor = "white-big-cursor";
+        } else {
+          window.TamkinSDKAccessibility.Cursor.Disable();
+          $this.enables.cursor = null;
+        }
+      } else if (!$this.enables.cursor) {
+        window.TamkinSDKAccessibility.Cursor.WhiteBigCursor();
+        $this.enables.cursor = "white-big-cursor";
+      } else if ($this.enables.cursor === "white-big-cursor") {
+        window.TamkinSDKAccessibility.Cursor.BlackBigCursor();
+        $this.enables.cursor = "black-big-cursor";
+      } else if ($this.enables.cursor === "black-big-cursor") {
+        window.TamkinSDKAccessibility.Cursor.ReadingGuide();
+        $this.enables.cursor = "reading-guide";
+      } else {
+        window.TamkinSDKAccessibility.Cursor.Disable();
+        $this.enables.cursor = null;
+      }
+      this.eventSubscribe();
+    }
   },
 
   toggleReadingMask() {
