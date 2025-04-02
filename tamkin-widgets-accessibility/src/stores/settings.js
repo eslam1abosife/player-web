@@ -14,6 +14,7 @@ const settingsStore = {
   widgetData: [],
   profiles: [],
   languages: "",
+  langApi: "",
   lang: "",
   doneLoadingSettings: false,
   playerSettings: "",
@@ -24,12 +25,13 @@ const settingsStore = {
   widgetDesktopActive: "",
   WidgetMobileActive: "",
   imgBtn: "",
+  imgBtnTrans: "",
   mainColor: "",
   filterMainColor: "",
   valueFilterMainColor: "",
   sizeBtn: "",
   sound: "",
-  activeOversized: "",
+  oversized: "",
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -57,8 +59,8 @@ const settingsStore = {
       // Set languages
       $this.languages = $this.widgetData.languages;
 
-      // Set Lang
-      $this.lang = tamkinAcc["tamkin-acc-translate"] || $this.widgetData.features
+      // Set Lang Api
+      $this.langApi = $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-language")
         ?.features.find(
           (el) => el.name === "acc-customize-language-list-of-languages"
@@ -67,11 +69,23 @@ const settingsStore = {
         $this.lang = await $this.getLangWeb();
       }
 
+      // Set Lang
+      $this.lang =
+        tamkinAcc["tamkin-acc-translate"] ||
+        $this.widgetData.features
+          .find((feature) => feature.name === "acc-customize-language")
+          ?.features.find(
+            (el) => el.name === "acc-customize-language-list-of-languages"
+          ).value;
+      if ($this.lang === "auto detect language") {
+        $this.lang = await $this.getLangWeb();
+      }
+
       // Set Profiles
-      $this.profiles = $this.widgetData.features
-        .find((feature) => feature.name === "acc-addons-accessibility-profiles")
-        ?.features;
-        console.log($this.profiles);
+      $this.profiles = $this.widgetData.features.find(
+        (feature) => feature.name === "acc-addons-accessibility-profiles"
+      )?.features;
+      console.log($this.profiles);
 
       // Set Position Mobile
       $this.positionMobile = $this.widgetData.features
@@ -97,7 +111,7 @@ const settingsStore = {
             el.name ===
             "acc-customize-accessibility-mode-move-/-hide-accessibility"
         );
-        
+
       // Set Active Mode
       $this.modeActive = $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-accessibility-mode")
@@ -116,10 +130,13 @@ const settingsStore = {
             "acc-setting-general-settings-widget-enabled-on-this-site"
         );
 
-        // Set Active Widget Mobile
+      // Set Active Widget Mobile
       $this.WidgetMobileActive = $this.widgetData.features
-      .find(feature => feature.name === 'acc-setting-general-settings')?.features
-      .find(el => el.name === 'acc-setting-general-settings-widget-enabled-on-mobile');
+        .find((feature) => feature.name === "acc-setting-general-settings")
+        ?.features.find(
+          (el) =>
+            el.name === "acc-setting-general-settings-widget-enabled-on-mobile"
+        );
 
       // Set Image Button
       $this.imgBtn = $this.loadFile(
@@ -127,30 +144,49 @@ const settingsStore = {
           .find((feature) => feature.name === "acc-customize-button-type")
           .features.find(
             (feature) =>
-              feature.name ===
-              "acc-customize-button-type-button-shape"
+              feature.name === "acc-customize-button-type-button-shape"
           )
           .tamkin_option_item_values.find(
             (el) =>
               el.value ===
               $this.widgetData.features
-                .find(
-                  (feature) => feature.name === "acc-customize-button-type"
-                )
+                .find((feature) => feature.name === "acc-customize-button-type")
                 .features.find(
                   (feature) =>
-                    feature.name ===
-                    "acc-customize-button-type-button-shape"
+                    feature.name === "acc-customize-button-type-button-shape"
                 ).value
           ).icon
       );
- 
+
+      // Set Image Button Translate
+      const obptionImgTrans = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-translations-button")
+        .features.find(
+          (feature) =>
+            feature.name ===
+            "acc-customize-translations-button-translation-button-as-default-button"
+        ).value;
+      $this.imgBtnTrans =
+        $this.widgetData.features
+          .find(
+            (feature) => feature.name === "acc-customize-translations-button"
+          )
+          .features.find(
+            (feature) =>
+              feature.name ===
+              "acc-customize-translations-button-translation-button-as-default-button"
+          )
+          .tamkin_option_item_values.find((feature) => 
+            feature.value === obptionImgTrans
+          ); 
+
+      console.log($this.imgBtnTrans)
+
       // Set Main Color
       $this.mainColor = $this.widgetData.features
         .find((feature) => feature.name === "acc-customize-button-color")
         ?.features.find(
-          (el) =>
-            el.name === "acc-customize-button-color-button-color"
+          (el) => el.name === "acc-customize-button-color-button-color"
         );
       $this.filterMainColor = $this.convertImgToColor(
         $this.mainColor.value.split(",")[0]
@@ -161,17 +197,29 @@ const settingsStore = {
 
       // Set Size Btn
       $this.sizeBtn = $this.widgetData.features
-      .find(feature => feature.name === 'acc-customize-button-type')?.features.find(el => el.name == 'acc-customize-button-type-button-size')
-       
+        .find((feature) => feature.name === "acc-customize-button-type")
+        ?.features.find(
+          (el) => el.name == "acc-customize-button-type-button-size"
+        );
+
       // Set Sund
       $this.sound = $this.widgetData.features
-      .find(feature => feature.name === 'acc-setting-general-settings')?.features
-      .find(el => el.name === 'acc-setting-general-settings-sound-effects');
-       
-      // Set Sund
-      $this.activeOversized = $this.widgetData.features
-      .find(feature => feature.name === "acc-customize-widget-customization-")?.features
-      .find(el => el.name === "acc-customize-widget-customization--oversized-widget");
+        .find((feature) => feature.name === "acc-setting-general-settings")
+        ?.features.find(
+          (el) => el.name === "acc-setting-general-settings-sound-effects"
+        );
+
+      // Set Oversized
+      const activeOversized = $this.widgetData.features
+        .find(
+          (feature) => feature.name === "acc-customize-widget-customization-"
+        )
+        ?.features.find(
+          (el) =>
+            el.name === "acc-customize-widget-customization--oversized-widget"
+        );
+      $this.oversized = localStorage.getItem("tamkin-acc-oversized") ? JSON.parse(localStorage.getItem("tamkin-acc-oversized")) : (activeOversized?.value == 1 && activeOversized?.active == 1) ? true : false;
+      console.log($this.oversized)
     } catch (error) {
       console.log(error);
     }
@@ -244,7 +292,6 @@ const settingsStore = {
     return fin;
   },
 
-
   // Statistic
   async reqStatistic(feature, enable) {
     try {
@@ -265,7 +312,15 @@ const settingsStore = {
     this.lang = val;
     this.getPlayerSettings();
   },
-
+  // toggle Oversized
+  toggleOversized() {
+    this.oversized = !this.oversized;
+    localStorage.setItem(
+      "tamkin-acc-oversized",
+      JSON.stringify(this.oversized)
+    );
+    this.eventSubscribe();
+  },
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

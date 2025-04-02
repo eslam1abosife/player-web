@@ -9,9 +9,6 @@ const cardStore = {
 
   // States
   isOpen: true,
-  oversized: localStorage.getItem("tamkin-acc-oversized")
-    ? JSON.parse(localStorage.getItem("tamkin-acc-oversized"))
-    : false,
   tamkinAcc: tamkinAcc,
   pageStructure: null,
   stopVoiceNavigation: false,
@@ -50,14 +47,7 @@ const cardStore = {
     }
   },
 
-  toggleOversized() {
-    this.oversized = !this.oversized;
-    localStorage.setItem(
-      "tamkin-acc-oversized",
-      JSON.stringify(this.oversized)
-    );
-    this.eventSubscribe();
-  },
+ 
 
   resetEnables() {
     for (let key in this.enables) {

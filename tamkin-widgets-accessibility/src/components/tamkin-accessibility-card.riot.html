@@ -5,7 +5,7 @@
     {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
     {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
     {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
-    {cardStore.oversized ? 'oversized' : ''}
+    {settingsStore.oversized ? 'oversized' : ''}
   ">
     <!-- Header -->
     <div class="tamkin-accessibility-card-header">
@@ -28,15 +28,14 @@
         <tamkin-profiles></tamkin-profiles>
 
         <!-- Size -->
-        <div if="{settingsStore.activeOversized?.value == 1 && settingsStore.activeOversized?.active == 1}"
-          class="tamkin-accessibility-card-widget-section">
+        <div class="tamkin-accessibility-card-widget-section">
           <div class="tamkin-accessibility-card-widget-content">
             <span class="tamkin-accessibility-card-widget-text">XL oversized widget</span>
             <ul class="tamkin-accessibility-card-nav-pills" id="xlTabs">
-              <li class="tamkin-accessibility-card-nav-item {cardStore.oversized ? '' : 'tamkin-active'}">
+              <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? '' : 'tamkin-active'}">
                 <button onclick="{toggleOversized}" type="button" class="tamkin-accessibility-card-nav-link">No</button>
               </li>
-              <li class="tamkin-accessibility-card-nav-item {cardStore.oversized ? 'tamkin-active' : ''}">
+              <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? 'tamkin-active' : ''}">
                 <button onclick="{toggleOversized}" type="button"
                   class="tamkin-accessibility-card-nav-link">Yes</button>
               </li>
@@ -126,7 +125,7 @@
       },
       toggleOversized() {
         var $this = this;
-        $this.cardStore.toggleOversized();
+        $this.settingsStore.toggleOversized();
       },
       onMounted() {
         let $this = this;

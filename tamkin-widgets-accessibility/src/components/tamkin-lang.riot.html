@@ -5,9 +5,25 @@
             <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
                 <div class="tamkin-accessibility-card-accordion-container">
                     <div class="tamkin-accessibility-card-icon-circle">
-                        <span>{state.nowLang?.language_code_display}</span>
+
+                        <span if="{state.localLang && settingsStore.imgBtnTrans.value === 'option1'}">
+                            <img src="{settingsStore.loadFile(state.nowLang?.image)}" alt="{state.nowLang?.language_name} style="width:20px; height:auto;"">
+                        </span>
+                        <span if="{state.nowLang?.language_code_display && state.localLang && settingsStore.imgBtnTrans.value === 'option2'}">{state.nowLang?.language_code_display}</span>
+                        <span if="{state.localLang && settingsStore.imgBtnTrans.value === 'option3'}">
+                            <img src="{erth}" alt="{state.nowLang?.language_name} style="width:20px; height:auto;"">
+                        </span>
+                        <span if="{!state.localLang}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20px"
+                                height="20px" viewBox="0 0 24 24" fill="none">
+                                <path
+                                    d="M5 8L10 13M4 14L10 8L12 5M2 5H14M7 2H8M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21"
+                                    stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
                     </div>
-                    <span class="tamkin-accessibility-card-lang-text">{state.nowLang?.language_name}</span>
+                    <span class="tamkin-accessibility-card-lang-text">{(state.nowLang?.language_name && state.localLang)
+                        ? state.nowLang?.language_name : `default language`}</span>
                 </div>
                 <div class="tamkin-accessibility-card-arrow-container">
                     <img src="{arrow}" alt="Arrow">
@@ -27,9 +43,31 @@
             </div>
             <hr>
             <div class="tamkin-acc-list-group notranslate">
-                <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}" key="{index + lang.language_code}" type="button" class="tamkin-acc-list-group-item {state.nowLang?.language_code === lang.language_code ? 'tamkin-active' : ''}">
+                <button onclick="{()=>removeLang()}" type="button"
+                    class="tamkin-acc-list-group-item {!state.localLang ? 'tamkin-active' : ''}">
                     <div class="tamkin-acc-rounded-circle">
-                        <span>{lang.language_code_display}</span>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24"
+                                fill="none">
+                                <path
+                                    d="M5 8L10 13M4 14L10 8L12 5M2 5H14M7 2H8M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21"
+                                    stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </div>
+                    <span class="tamkin-acc-text">default language</span>
+                </button>
+                <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
+                    key="{index + lang.language_code}" type="button"
+                    class="tamkin-acc-list-group-item {(state.nowLang?.language_code === lang.language_code && state.localLang) ? 'tamkin-active' : ''}">
+                    <div class="tamkin-acc-rounded-circle">
+                        <span if="{settingsStore.imgBtnTrans.value === 'option1'}">
+                            <img src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}" style="width:20px; height:auto;"">
+                        </span>
+                        <span if="{settingsStore.imgBtnTrans.value === 'option2'}">{lang.language_code_display}</span>
+                        <span if="{settingsStore.imgBtnTrans.value === 'option3'}">
+                            <img src="{erth}" alt="{lang.language_name}" style="width:20px; height:auto;"">
+                        </span>
                     </div>
                     <span class="tamkin-acc-text">{lang.language_name}</span>
                 </button>
@@ -40,16 +78,19 @@
         import cardStore from '../stores/card.js';
         import settingsStore from '../stores/settings.js';
         import arrow from '../../assets/images/arrow-right.svg';
+        import erth from '../../assets/images/erth.svg';
 
         export default {
             cardStore,
             settingsStore,
             arrow,
+            erth,
             state: {
                 isOpen: false,
                 sdk: null,
                 listLanguages: null,
                 nowLang: {},
+                localLang: JSON.parse(localStorage.getItem('tamkin-acc') || {})['tamkin-acc-translate'],
             },
             onMounted() {
                 let $this = this;
@@ -61,9 +102,9 @@
 
                 // Enable Translate
                 $this.state.sdk.LoadGoogleTranslate();
-                // if ($this.cardStore.enables.translate) {
-                    $this.setLang($this.settingsStore.lang);
-                // }
+                if ($this.cardStore.enables.translate) {
+                $this.setLang($this.settingsStore.lang);
+                }
 
                 // Set Now Lang
                 $this.update({
@@ -89,8 +130,25 @@
                 this.update({
                     nowLang: this.settingsStore.languages.find(lang => lang.language_code === newLang)
                 })
+                this.update({
+                    localLang: this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code,
+                })
                 this.state.sdk.SetLanguage(newLang);
+                settingsStore.setLang(newLang);
             },
+            removeLang() {
+                const $this = this;
+                const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc") || {})
+                if (tamkinAcc) {
+                    delete tamkinAcc['tamkin-acc-translate'];
+                    localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
+                    $this.update({
+                        localLang: false,
+                    })
+                    this.state.sdk.ResetTranslation();
+                    settingsStore.setLang(settingsStore.langApi);
+                }
+            }
         };
     </script>
 
@@ -122,7 +180,7 @@
                         font-size: 1rem !important;
                         font-weight: 400 !important;
                         line-height: 1.5 !important;
-                        color:  var(--main-text-2) !important;
+                        color: var(--main-text-2) !important;
                         background-color: #fff !important;
                         background-clip: padding-box !important;
                         border: 1px solid #ced4da !important;
@@ -176,6 +234,12 @@
                             font-size: 16px !important;
                             color: var(--main-color) !important;
 
+                            svg {
+                                path {
+                                    stroke: var(--main-color) !important;
+                                }
+                            }
+
                             &::before {
                                 content: "" !important;
                                 position: absolute !important;
@@ -209,19 +273,25 @@
                             }
 
                             &::after {
-                                    content: "✓" !important;
-                                    position: absolute !important;
-                                    font-weight: bold !important;
-                                    inset-inline-end: 1.5rem !important;
-                                    top: 50% !important;
-                                    transform: translateY(-50%);
-                                    color: var(--main-color) !important;
-                                    font-size: 16px !important;
-                                    height: auto !important;
-                                }
+                                content: "✓" !important;
+                                position: absolute !important;
+                                font-weight: bold !important;
+                                inset-inline-end: 1.5rem !important;
+                                top: 50% !important;
+                                transform: translateY(-50%);
+                                color: var(--main-color) !important;
+                                font-size: 16px !important;
+                                height: auto !important;
+                            }
 
                             .tamkin-acc-rounded-circle {
                                 color: white !important;
+
+                                svg {
+                                    path {
+                                        stroke: white !important;
+                                    }
+                                }
 
                                 &::before {
                                     opacity: 1 !important;
