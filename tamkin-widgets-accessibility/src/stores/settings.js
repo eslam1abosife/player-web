@@ -32,6 +32,9 @@ const settingsStore = {
   sizeBtn: "",
   sound: "",
   oversized: "",
+  showSupport: "",
+  threeColumnLayout: "",
+  showProfile: "",
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -85,7 +88,6 @@ const settingsStore = {
       $this.profiles = $this.widgetData.features.find(
         (feature) => feature.name === "acc-addons-accessibility-profiles"
       )?.features;
-      console.log($this.profiles);
 
       // Set Position Mobile
       $this.positionMobile = $this.widgetData.features
@@ -104,13 +106,17 @@ const settingsStore = {
         );
 
       // Set Mode
-      $this.mode = $this.widgetData.features
-        .find((feature) => feature.name === "acc-customize-accessibility-mode")
-        ?.features.find(
-          (el) =>
-            el.name ===
-            "acc-customize-accessibility-mode-move-/-hide-accessibility"
-        );
+      $this.mode =
+        JSON.parse(window.localStorage.getItem("tamkin-acc-mode")) ||
+        $this.widgetData.features
+          .find(
+            (feature) => feature.name === "acc-customize-accessibility-mode"
+          )
+          ?.features.find(
+            (el) =>
+              el.name ===
+              "acc-customize-accessibility-mode-move-/-hide-accessibility"
+          );
 
       // Set Active Mode
       $this.modeActive = $this.widgetData.features
@@ -166,21 +172,16 @@ const settingsStore = {
             feature.name ===
             "acc-customize-translations-button-translation-button-as-default-button"
         ).value;
-      $this.imgBtnTrans =
-        $this.widgetData.features
-          .find(
-            (feature) => feature.name === "acc-customize-translations-button"
-          )
-          .features.find(
-            (feature) =>
-              feature.name ===
-              "acc-customize-translations-button-translation-button-as-default-button"
-          )
-          .tamkin_option_item_values.find((feature) => 
-            feature.value === obptionImgTrans
-          ); 
-
-      console.log($this.imgBtnTrans)
+      $this.imgBtnTrans = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-translations-button")
+        .features.find(
+          (feature) =>
+            feature.name ===
+            "acc-customize-translations-button-translation-button-as-default-button"
+        )
+        .tamkin_option_item_values.find(
+          (feature) => feature.value === obptionImgTrans
+        );
 
       // Set Main Color
       $this.mainColor = $this.widgetData.features
@@ -218,8 +219,27 @@ const settingsStore = {
           (el) =>
             el.name === "acc-customize-widget-customization--oversized-widget"
         );
-      $this.oversized = localStorage.getItem("tamkin-acc-oversized") ? JSON.parse(localStorage.getItem("tamkin-acc-oversized")) : (activeOversized?.value == 1 && activeOversized?.active == 1) ? true : false;
-      console.log($this.oversized)
+
+      // Set Support
+      $this.showSupport = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-menu-customization")
+        ?.features.find(
+          (el) => el.name === "acc-customize-menu-customization-hide-support"
+        );
+
+      // Set Three column Layout
+      $this.threeColumnLayout = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-widget-customization-")
+        ?.features.find(
+          (el) => el.name === "acc-customize-widget-customization--3-column-layout-widget"
+        );
+
+      // Set Show Profile
+      $this.showProfile = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-widget-customization-")
+        ?.features.find(
+          (el) => el.name === "acc-customize-widget-customization--accessibility-profiles"
+        );
     } catch (error) {
       console.log(error);
     }
@@ -312,6 +332,7 @@ const settingsStore = {
     this.lang = val;
     this.getPlayerSettings();
   },
+
   // toggle Oversized
   toggleOversized() {
     this.oversized = !this.oversized;
@@ -319,6 +340,15 @@ const settingsStore = {
       "tamkin-acc-oversized",
       JSON.stringify(this.oversized)
     );
+    this.eventSubscribe();
+  },
+
+  // Toggle Mode
+  toggleMode(val, storge = true) {
+    this.mode.value = val;
+    if (storge) {
+      window.localStorage.setItem("tamkin-acc-mode", JSON.stringify(this.mode));
+    }
     this.eventSubscribe();
   },
   /*================= Update State ================ */

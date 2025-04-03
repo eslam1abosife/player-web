@@ -8,7 +8,7 @@ const cardStore = {
   settingsStore,
 
   // States
-  isOpen: true,
+  isOpen: false,
   tamkinAcc: tamkinAcc,
   pageStructure: null,
   stopVoiceNavigation: false,

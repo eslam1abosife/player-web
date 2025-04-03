@@ -86,8 +86,8 @@ const settingsStore = {
         );
 
       // Set Mode
-      if (JSON.parse(window.localStorage.getItem("mode"))) {
-        $this.mode = JSON.parse(window.localStorage.getItem("mode"));
+      if (JSON.parse(window.localStorage.getItem("tamkin-sign-mode"))) {
+        $this.mode = JSON.parse(window.localStorage.getItem("tamkin-sign-mode"));
       } else {
         $this.mode = $this.widgetData.features
           .find(
@@ -377,7 +377,7 @@ const settingsStore = {
     this.mode.value === "right"
       ? (this.mode.value = "left")
       : (this.mode.value = "right");
-    window.localStorage.setItem("mode", JSON.stringify(this.mode));
+    window.localStorage.setItem("tamkin-sign-mode", JSON.stringify(this.mode));
     this.reqStatistic(
       "deaf-customize-sign-language-mode-move-/-hide-sign-language-player",
       1

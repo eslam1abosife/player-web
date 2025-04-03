@@ -1,0 +1,247 @@
+<tamkin-mode>
+    <div class="tamkin-accessibility-card-accordion {state.isOpen ? 'tamkin-active' : ''}">
+        <!-- Button -->
+        <div class="tamkin-accessibility-card-accordion-item notranslate">
+            <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
+                <div class="tamkin-accessibility-card-accordion-container">
+                    <div class="tamkin-accessibility-card-icon-circle">
+                        <span>
+                            <img src="{gear}" alt="Icon" style="width:20px; height:auto;"">
+                        </span>
+                    </div>
+                    <span class=" tamkin-accessibility-card-lang-text">Move / Hide Accessibility</span>
+                    </div>
+                    <div class="tamkin-accessibility-card-arrow-container">
+                        <img src="{arrow}" alt="Arrow">
+                    </div>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="tamkin-accessibility-card-collapse">
+            <form class="tamkin-acc-list-group">
+                <label each="{(item,index) in state.list}" key="{item.value + index}" for="{item.value + index}"
+                    class="tamkin-acc-list-group-item">
+                    <div class="tamkin-acc-list-group-item-text">
+                        {item.name}
+                    </div>
+                    <div class="tamkin-acc-form-check">
+                        <input onclick="{checkInput}" name="acc-mode" type="radio" value="{item.value}"
+                            checked="{item.value === state.checked}" id="{item.value + index}">
+                    </div>
+                </label>
+            </form>
+        </div>
+
+        <!-- List Hide -->
+        <div class="tamkin-accessibility-card-accordion {state.isOpenHide ? 'tamkin-active' : ''}">
+            <div class="tamkin-accessibility-card-collapse">
+                <form class="tamkin-acc-list-group">
+                    <h3 class="tamkin-acc-list-group-title">Hide Period</h3>
+                    <label each="{(item,index) in state.listHide}" key="{item.value + index}" for="{item.value + index}"
+                        class="tamkin-acc-list-group-item">
+                        <div class="tamkin-acc-list-group-item-text">
+                            {item.name}
+                        </div>
+                        <div class="tamkin-acc-form-check">
+                            <input onclick="{checkInputHide}" name="acc-mode" type="radio" value="{item.value}"
+                                checked="{item.value === state.checked}" id="{item.value + index}">
+                        </div>
+                    </label>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        import cardStore from '../stores/card.js';
+        import settingsStore from '../stores/settings.js';
+        import arrow from '../../assets/images/arrow-right.svg';
+        import gear from '../../assets/images/gear.svg';
+
+        export default {
+            cardStore,
+            settingsStore,
+            arrow,
+            gear,
+            state: {
+                isOpen: false,
+                isOpenHide: false,
+                checked: "",
+                list: [
+                    {
+                        name: 'Right Side',
+                        value: 'right',
+                    },
+                    {
+                        name: 'Left Side',
+                        value: 'left',
+                    },
+                    {
+                        name: 'Hide',
+                        value: 'hide',
+                    },
+                ],
+                listHide: [
+                    {
+                        name: "Current Session",
+                        value: 'current',
+                    },
+                    {
+                        name: "One Day",
+                        value: 'day',
+                    },
+                    {
+                        name: 'One Week',
+                        value: 'week',
+                    },
+                    {
+                        name: 'One Month',
+                        value: 'month',
+                    },
+                    {
+                        name: 'Always',
+                        value: 'always',
+                    },
+                ],
+            },
+
+            onMounted() {
+                let $this = this;
+
+                // Set Mode From Store
+                $this.update({
+                    checked: $this.settingsStore.mode.value,
+                });
+
+                // Check Hide
+                $this.checkActionStatus();
+            },
+
+            toggleOpen() {
+                this.update({
+                    isOpen: !this.state.isOpen,
+                });
+            },
+
+            checkInput() {
+                let $this = this;
+                const val = event.target.value;
+                $this.update({
+                    checked: val,
+                });
+                if (val === 'hide') {
+                    $this.update({
+                        isOpenHide: true,
+                    });
+                } else {
+                    if ($this.state.isOpenHide === true) {
+                        $this.update({
+                            isOpenHide: false,
+                        });
+                    }
+                    $this.settingsStore.toggleMode(val);
+                }
+            },
+
+            checkInputHide() {
+                let $this = this;
+                const val = event.target.value;
+                let delay = 0;
+                switch (val) {
+                    case "current":
+                        $this.settingsStore.toggleMode('hide', false);
+                        break;
+                    case "day":
+                        delay = 24 * 60 * 60 * 1000;
+                        $this.settingsStore.toggleMode('hide');
+                        break;
+                    case "week":
+                        delay = 7 * 24 * 60 * 60 * 1000;
+                        $this.settingsStore.toggleMode('hide');
+                        break;
+                    case "month":
+                        delay = 30 * 24 * 60 * 60 * 1000;
+                        $this.settingsStore.toggleMode('hide');
+                        break;
+                    case "always":
+                        localStorage.setItem("actionHiddenAlways", "true");
+                        $this.settingsStore.toggleMode('hide');
+                        break;
+                }
+
+                if (delay > 0) {
+                    const expireTime = Date.now() + delay;
+                    localStorage.setItem("actionExpireTime", expireTime);
+                }
+            },
+
+            checkActionStatus() {
+                let $this = this;
+                const expireTime = localStorage.getItem("actionExpireTime");
+                const alwaysHidden = localStorage.getItem("actionHidden");
+                if (expireTime && Date.now() > expireTime) {
+                    localStorage.removeItem("actionExpireTime");
+                    localStorage.removeItem("tamkin-acc-mode");
+                } 
+            }
+
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-accessibility-card-accordion {
+            .tamkin-accessibility-card-collapse {
+                .tamkin-acc-list-group {
+                    display: flex !important;
+                    flex-direction: column !important;
+
+                    .tamkin-acc-list-group-title {
+                        padding: 0 2rem .5rem !important;
+                        margin-bottom: .5rem;
+                        font-size: 16px !important;
+                        font-weight: bold !important;
+                    }
+
+                    .tamkin-acc-list-group-item {
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: space-between !important;
+                        padding: 0.5rem 1.5rem !important;
+
+                        .tamkin-acc-list-group-item-text {
+                            padding-inline: 0.5rem !important;
+                            font-size: 16px !important;
+                            font-weight: 400 !important;
+                        }
+
+                        .tamkin-acc-form-check {
+
+                            input {
+                                width: 1rem !important;
+                                height: 1rem !important;
+                                appearance: none !important;
+                                -webkit-print-color-adjust: exact !important;
+                                background-color: #fff !important;
+                                background-repeat: no-repeat !important;
+                                background-position: center !important;
+                                background-size: contain !important;
+                                border: 1px solid rgba(0, 0, 0, .25) !important;
+                                transition: none !important;
+                                border-radius: 50% !important;
+
+                                &:checked,
+                                &:focus {
+                                    background: var(--main-color) !important;
+                                    border: 3px solid white !important;
+                                    box-shadow: 0 0 0 1px var(--main-color) !important;
+                                }
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </style>
+
+</tamkin-mode>

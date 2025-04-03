@@ -1,0 +1,89 @@
+<tamkin-size>
+    <div class="tamkin-accessibility-card-widget-section">
+        <div class="tamkin-accessibility-card-widget-content">
+            <span class="tamkin-accessibility-card-widget-text">XL oversized widget</span>
+            <ul class="tamkin-accessibility-card-nav-pills" id="xlTabs">
+                <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? '' : 'tamkin-active'}">
+                    <button onclick="{toggleOversized}" type="button"
+                        class="tamkin-accessibility-card-nav-link">No</button>
+                </li>
+                <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? 'tamkin-active' : ''}">
+                    <button onclick="{toggleOversized}" type="button"
+                        class="tamkin-accessibility-card-nav-link">Yes</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <script>
+        import settingsStore from '../stores/settings.js';
+        import arrow from '../../assets/images/arrow-right.svg';
+        import gear from '../../assets/images/gear.svg';
+
+        export default {
+            settingsStore,
+            onMounted() {
+                let $this = this;
+            },
+            toggleOversized() {
+                var $this = this;
+                $this.settingsStore.toggleOversized();
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        .tamkin-accessibility-card-widget-section {
+            background-color: white !important;
+            border-radius: 1rem !important;
+            width: 100% !important;
+            padding: 8px 16px !important;
+
+            .tamkin-accessibility-card-widget-content {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+
+                .tamkin-accessibility-card-widget-text {
+                    font-size: 16px !important;
+                    font-weight: 400 !important;
+                    margin-bottom: 0 !important;
+                    white-space: nowrap !important;
+                }
+
+                .tamkin-accessibility-card-nav-pills {
+                    display: flex !important;
+                    justify-content: space-between !important;
+                    list-style: none !important;
+                    gap: 5px !important;
+
+                    .tamkin-accessibility-card-nav-item {
+                        .tamkin-accessibility-card-nav-link {
+                            width: 70px !important;
+                            height: 35px !important;
+                            display: flex !important;
+                            justify-content: center !important;
+                            border: 0 !important;
+                            outline: 0 !important;
+                            align-items: center !important;
+                            border-radius: 5px !important;
+                            background: #f2f2f2 !important;
+                            color: #363434 !important;
+                            width: 50px !important;
+                            text-align: center !important;
+                            cursor: pointer;
+                        }
+
+                        &.tamkin-active {
+
+                            .tamkin-accessibility-card-nav-link {
+                                background: var(--main-color) !important;
+                                color: white !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </style>
+
+</tamkin-size>

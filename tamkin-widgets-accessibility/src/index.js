@@ -28,6 +28,8 @@ import tamkinCursor from "./components/features/tamkin-cursor.riot.html";
 import tamkinReadingMask from "./components/features/tamkin-reading-mask.riot.html";
 import tamkinTextSpacing from "./components/features/tamkin-text-spacing.riot.html";
 import tamkinContrast from "./components/features/tamkin-contrast.riot.html";
+import tamkinMode from "./components/tamkin-mode.riot.html";
+import tamkinSize from "./components/tamkin-size.riot.html";
 
 riot.register("tamkin-widget-accessibility", widgetsAccessibility);
 riot.register("tamkin-accessibility-card", tamkinAccessibility);
@@ -57,5 +59,7 @@ riot.register("tamkin-cursor", tamkinCursor);
 riot.register("tamkin-reading-mask", tamkinReadingMask);
 riot.register("tamkin-text-spacing", tamkinTextSpacing);
 riot.register("tamkin-contrast", tamkinContrast);
+riot.register("tamkin-mode", tamkinMode);
+riot.register("tamkin-size", tamkinSize);
 
 riot.mount("tamkin-widget-accessibility");
