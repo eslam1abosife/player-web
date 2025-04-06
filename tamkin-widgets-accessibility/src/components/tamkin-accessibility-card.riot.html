@@ -19,7 +19,7 @@
     </div>
 
     <!-- Body -->
-    <div class="tamkin-accessibility-card-sidebar-body">
+    <div class="tamkin-accessibility-card-sidebar-body {settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true && settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true ? 'tamkin-acc-not-footer' : ''}">
       <div class="tamkin-accessibility-card-container">
         <!-- Lang -->
         <tamkin-lang if="{window.TamkinSDKAccessibility.Translate}"></tamkin-lang>
@@ -87,17 +87,21 @@
     </div>
 
     <!-- Footer -->
-    <div class="tamkin-accessibility-card-footer" style="background-image: url({footer}) !important;">
-      <div class="tamkin-accessibility-card-img-by">
+    <div
+    if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true && settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true)}"
+    class="tamkin-accessibility-card-footer" style="background-image: url({footer}) !important;">
+      <div
+        if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true)}"
+        class="tamkin-accessibility-card-img-by">
         <img src="{tamkinLogo}" alt="tamkin Logo" class="icon" />
         <p class="tamkin-accessibility-card-footer-text">Accessibility by</p>
       </div>
-      <div
-        if="{settingsStore.showSupport.value == 1 && settingsStore.showSupport.active == 1 && settingsStore.showSupport.is_available == true}"
+      <div?
+        if="{!(settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true)}"
         class="tamkin-accessibility-card-img-by-2">
         <span class="tamkin-accessibility-card-footer-brand">Report a problem</span>
-        <button>Report</button>
-      </div>
+        <a class="tamkin-acc-btn" href="mailto:support@tamkin.app" target="_blank">Report</a>
+      </div?>
     </div>
   </div>
 
@@ -320,7 +324,9 @@
         align-items: center !important;
         color: black !important;
         height: calc(100% - var(--height_header) - var(--height_footer)) !important;
-
+        &.tamkin-acc-not-footer {
+          height: calc(100% - var(--height_header)) !important;
+        }
         .tamkin-accessibility-card-container {
           padding-inline: 8px !important;
           padding-block: 10px !important;
@@ -589,7 +595,7 @@
             color: gray !important;
           }
 
-          button {
+          .tamkin-acc-btn {
             background-color: var(--main-color) !important;
             outline: none !important;
             border-radius: 0.25rem !important;

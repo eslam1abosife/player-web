@@ -6,14 +6,14 @@
                 <div class="tamkin-accessibility-card-accordion-container">
                     <div class="tamkin-accessibility-card-icon-circle">
 
-                        <span if="{state.localLang && settingsStore.imgBtnTrans.value === 'option1'}">
-                            <img src="{settingsStore.loadFile(state.nowLang?.image)}" alt="{state.nowLang?.language_name} style="width:20px; height:auto;"">
+                        <span if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option1'}">
+                            <img src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name} style="width:20px; height:auto;"">
                         </span>
-                        <span if="{state.nowLang?.language_code_display && state.localLang && settingsStore.imgBtnTrans.value === 'option2'}">{state.nowLang?.language_code_display}</span>
-                        <span if="{state.localLang && settingsStore.imgBtnTrans.value === 'option3'}">
-                            <img src="{erth}" alt="{state.nowLang?.language_name} style="width:20px; height:auto;"">
+                        <span if="{cardStore.nowLang?.language_code_display && cardStore.localLang && settingsStore.imgBtnTrans.value === 'option2'}" class="notranslate">{cardStore.nowLang?.language_code_display}</span>
+                        <span if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option3'}">
+                            <img src="{erth}" alt="{cardStore.nowLang?.language_name} style="width:20px; height:auto;"">
                         </span>
-                        <span if="{!state.localLang}">
+                        <span if="{!cardStore.localLang}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20px"
                                 height="20px" viewBox="0 0 24 24" fill="none">
                                 <path
@@ -22,8 +22,8 @@
                             </svg>
                         </span>
                     </div>
-                    <span class="tamkin-accessibility-card-lang-text">{(state.nowLang?.language_name && state.localLang)
-                        ? state.nowLang?.language_name : `default language`}</span>
+                    <span class="tamkin-accessibility-card-lang-text">{(cardStore.nowLang?.language_name && cardStore.localLang)
+                        ? cardStore.nowLang?.language_name : `default language`}</span>
                 </div>
                 <div class="tamkin-accessibility-card-arrow-container">
                     <img src="{arrow}" alt="Arrow">
@@ -44,7 +44,7 @@
             <hr>
             <div class="tamkin-acc-list-group notranslate">
                 <button onclick="{()=>removeLang()}" type="button"
-                    class="tamkin-acc-list-group-item {!state.localLang ? 'tamkin-active' : ''}">
+                    class="tamkin-acc-list-group-item {!cardStore.localLang ? 'tamkin-active' : ''}">
                     <div class="tamkin-acc-rounded-circle">
                         <span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24"
@@ -59,7 +59,7 @@
                 </button>
                 <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
                     key="{index + lang.language_code}" type="button"
-                    class="tamkin-acc-list-group-item {(state.nowLang?.language_code === lang.language_code && state.localLang) ? 'tamkin-active' : ''}">
+                    class="tamkin-acc-list-group-item {(cardStore.nowLang?.language_code === lang.language_code && cardStore.localLang) ? 'tamkin-active' : ''}">
                     <div class="tamkin-acc-rounded-circle">
                         <span if="{settingsStore.imgBtnTrans.value === 'option1'}">
                             <img src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}" style="width:20px; height:auto;"">
@@ -89,8 +89,6 @@
                 isOpen: false,
                 sdk: null,
                 listLanguages: null,
-                nowLang: {},
-                localLang: JSON.parse(localStorage.getItem('tamkin-acc') || {})['tamkin-acc-translate'],
             },
             onMounted() {
                 let $this = this;
@@ -102,14 +100,13 @@
 
                 // Enable Translate
                 $this.state.sdk.LoadGoogleTranslate();
-                if ($this.cardStore.enables.translate) {
-                $this.setLang($this.settingsStore.lang);
+                // if ($this.cardStore.enables.translate) {
+                if ($this.settingsStore.langApi) {
+                $this.setLang($this.settingsStore.langApi);
                 }
 
                 // Set Now Lang
-                $this.update({
-                    nowLang: $this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang)
-                })
+                $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang))
 
                 // Set Now List Languages
                 $this.update({
@@ -127,12 +124,8 @@
                 })
             },
             setLang(newLang) {
-                this.update({
-                    nowLang: this.settingsStore.languages.find(lang => lang.language_code === newLang)
-                })
-                this.update({
-                    localLang: this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code,
-                })
+                this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
+                this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
                 this.state.sdk.SetLanguage(newLang);
                 settingsStore.setLang(newLang);
             },
@@ -142,9 +135,7 @@
                 if (tamkinAcc) {
                     delete tamkinAcc['tamkin-acc-translate'];
                     localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
-                    $this.update({
-                        localLang: false,
-                    })
+                    $this.cardStore.setLocalLang(false)
                     this.state.sdk.ResetTranslation();
                     settingsStore.setLang(settingsStore.langApi);
                 }

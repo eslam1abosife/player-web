@@ -35,6 +35,9 @@ const settingsStore = {
   showSupport: "",
   threeColumnLayout: "",
   showProfile: "",
+  showLogo: "",
+  modalLang: "",
+  modalLangIcon: "",
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -240,6 +243,26 @@ const settingsStore = {
         ?.features.find(
           (el) => el.name === "acc-customize-widget-customization--accessibility-profiles"
         );
+
+      // Set Show Logo
+      $this.showLogo = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-menu-customization")
+        ?.features.find(
+          (el) => el.name === "acc-customize-menu-customization-hide-logo"
+        );
+
+      // Set Modal Lang
+      $this.modalLang = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-translations-button")
+        ?.features.find(
+          (el) => el.name === "acc-customize-translations-button-position-translation-button-above"
+        );
+
+        $this.modalLangIcon = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-translations-button")
+        ?.features.find(
+          (el) => el.name === "acc-customize-translations-button-translation-button-as-default-button"
+        ).tamkin_option_item_values.find((feature)=> (feature.active == 1 && feature.is_default == 1));
     } catch (error) {
       console.log(error);
     }

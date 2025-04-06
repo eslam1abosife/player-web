@@ -1,9 +1,40 @@
-<tamkin-btn-open>
+<tamkin-btn-open class="
+{`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
+{`tamkin-mobile-${settingsStore.positionMobile?.value}`}
+{settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
+">
+    <div if="{settingsStore.modalLang.is_selected == 1}" class="
+            tamkin-acc-btn-open-container
+        ">
+        {settingsStore.modalLangIcon.value}
+        <!-- Btn Open Lang-->
+        <button onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
+            <!-- Option 1-->
+            <img if="{cardStore.localLang && settingsStore.modalLangIcon.value === 'option1'}"
+                src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name}">
+
+            <!-- Option 2-->
+            <span class="notranslate" if=" {cardStore.nowLang?.language_code_display && cardStore.localLang &&
+                    settingsStore.modalLangIcon.value==='option2' }">{cardStore.nowLang?.language_code_display}</span>
+
+            <!-- Option 3-->
+            <img if="{cardStore.localLang && settingsStore.modalLangIcon.value === 'option3'}" src="{erth}"
+                alt="{cardStore.nowLang?.language_name}">
+
+            <!-- Not Select Lang  -->
+            <svg if="{!cardStore.localLang}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                <path
+                    d="M5 8L10 13M4 14L10 8L12 5M2 5H14M7 2H8M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21"
+                    stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        </button>
+
+
+    </div>
+
+    <!-- Btn Open -->
     <div class="
             tamkin-acc-btn-open-container
-            {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
-            {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
-            {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
         ">
         <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
             class="tamkin-btn-open-icon">
@@ -31,54 +62,74 @@
     </script>
 
     <style lang="scss" scoped>
-        .tamkin-acc-btn-open-container {
-            position: fixed !important; 
-            right: 0 !important; 
-            top: 20%; 
-            z-index: 9999999 !important; 
+        tamkin-btn-open {
+            position: fixed !important;
+            right: 0 !important;
+            top: 20%;
+            z-index: 9999999 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1.1rem !important;
 
-            .tamkin-btn-open-icon {
-                background-image: var(--gradient-color) !important;
-                background-color: var(--main-color) !important;
-                width: fit-content !important;
-                height: auto !important;
-                padding: 4px !important;
-                border-radius: 4px !important;
-                z-index: 9999998 !important;
-                border: 0 !important;
-                display: flex !important;
+            .tamkin-acc-btn-open-container {
                 position: relative !important;
-                cursor: pointer !important;
-                align-items: center !important;
-                justify-items: center !important;
-                overflow: hidden !important;
 
-                img {
-                    vertical-align: middle !important;
-                    width: var(--size-btn) !important;
-                    height: var(--size-btn) !important;
+                .tamkin-btn-open-icon {
+                    background-image: var(--gradient-color) !important;
+                    background-color: var(--main-color) !important;
+                    width: fit-content !important;
+                    height: auto !important;
+                    padding: 4px !important;
+                    border-radius: 4px !important;
+                    z-index: 9999998 !important;
+                    border: 0 !important;
+                    display: flex !important;
+                    position: relative !important;
+                    cursor: pointer !important;
+                    align-items: center !important;
+                    justify-items: center !important;
+                    overflow: hidden !important;
+
+                    &>* {
+                        vertical-align: middle !important;
+                        width: var(--size-btn) !important;
+                        height: var(--size-btn) !important;
+                        font-size: calc(var(--size-btn) - 135%) !important;
+                        font-weight: 500 !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        color: white !important;
+                    }
                 }
-            }
 
-            .tamkin-btn-open-text {
-                height: 100% !important;
-                font-size: 16px !important;
-                z-index: 9999997 !important;
-                color: white !important;
-                position: absolute !important;
-                right: calc(100% + 5px) !important;
-                transform: translateX(calc(100% + 5px)) !important;
-                background-color: var(--main-color) !important;
-                border-radius: 4px !important;
-                width: fit-content !important;
-                padding: 0 9px !important;
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                white-space: nowrap !important;
-                top: 0 ;
-                text-transform: uppercase !important;
-                transition: 0.2s ease-in-out !important;
+                .tamkin-btn-open-text {
+                    height: 100% !important;
+                    font-size: 16px !important;
+                    z-index: 9999997 !important;
+                    color: white !important;
+                    position: absolute !important;
+                    right: calc(100% + 5px) !important;
+                    transform: translateX(calc(100% + 5px)) !important;
+                    background-color: var(--main-color) !important;
+                    border-radius: 4px !important;
+                    width: fit-content !important;
+                    padding: 0 9px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    white-space: nowrap !important;
+                    top: 0;
+                    text-transform: uppercase !important;
+                    transition: 0.2s ease-in-out !important;
+                }
+
+                /* Hover */
+                &:hover {
+                    .tamkin-btn-open-text {
+                        transform: translateX(0) !important;
+                    }
+                }
             }
 
             /* Dir With Lang */
@@ -96,7 +147,7 @@
             /* Positions Desktop */
             @media screen and (min-width: 701px) {
                 &.tamkin-desktop-postion1 {
-                    top: 20% ;
+                    top: 20%;
                     right: unset !important;
                     left: 0 !important;
 
@@ -108,7 +159,7 @@
                 }
 
                 &.tamkin-desktop-postion2 {
-                    top: 50% ;
+                    top: 50%;
                     right: unset !important;
                     left: 0 !important;
 
@@ -120,7 +171,7 @@
                 }
 
                 &.tamkin-desktop-postion3 {
-                    top: 80% ;
+                    top: 80%;
                     right: unset !important;
                     left: 0 !important;
 
@@ -244,12 +295,6 @@
                 display: none !important;
             }
 
-            /* Hover */
-            &:hover {
-                .tamkin-btn-open-text {
-                    transform: translateX(0) !important;
-                }
-            }
         }
     </style>
 

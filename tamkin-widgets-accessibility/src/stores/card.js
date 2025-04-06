@@ -13,6 +13,8 @@ const cardStore = {
   pageStructure: null,
   stopVoiceNavigation: false,
   textDictionary: null,
+  localLang: JSON.parse(localStorage.getItem('tamkin-acc') || {})['tamkin-acc-translate'],
+  nowLang: {},
   enables: {
     screenReader: tamkinAcc["tamkin-acc-screen-reader"] || null,
     voiceNavigation: tamkinAcc["tamkin-acc-voice-navigation"] ? true : false,
@@ -53,6 +55,16 @@ const cardStore = {
     for (let key in this.enables) {
       this.enables[key] = null;
     }
+    this.eventSubscribe();
+  },
+
+  setLocalLang(val) {
+    this.localLang = val;
+    this.eventSubscribe();
+  },
+
+  setNowLang(val) {
+    this.nowLang = val;
     this.eventSubscribe();
   },
 
