@@ -134,13 +134,13 @@ export default {
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
     new MiniCssExtractPlugin(),
-    new FileManagerPlugin({
-      events: {
-        onEnd: {
-          copy: [{ source: "assets", destination: "dist/assets/" }],
-        },
-      },
-    }),
+    // new FileManagerPlugin({
+    //   events: {
+    //     onEnd: {
+    //       copy: [{ source: "assets", destination: "dist/assets/" }],
+    //     },
+    //   },
+    // }),
     new webpack.DefinePlugin({
       "process.env.API_URL": JSON.stringify("https://api.tamkin.app/v1/api"),
     }),

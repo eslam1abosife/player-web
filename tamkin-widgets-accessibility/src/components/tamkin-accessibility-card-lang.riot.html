@@ -1,0 +1,563 @@
+<tamkin-accessibility-card-lang>
+  <div class="
+    tamkin-accessibility-card-lang
+    {cardStore.isOpenLang ? 'tamkin-active' : ''}
+    {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
+    {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
+    {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
+    {settingsStore.oversized ? 'oversized' : ''}
+  ">
+    <!-- Header -->
+    <div class="tamkin-accessibility-card-lang-header">
+      <p>Live Translator</p>
+      <button type="button" onclick="{langToggler}" class="tamkin-accessibility-card-lang-sidebar-close">
+        <span class="tamkin-acc-btn-line"></span>
+        <svg class="tamkin-acc-btn-close" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M6 6L18 18" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div
+      class="tamkin-accessibility-card-lang-sidebar-body {settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true && settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true ? 'tamkin-acc-not-footer' : ''}">
+      <div class="tamkin-acc-form-group">
+        <label for="tamkin-acc-search">
+          <img class="h-25px tp-pause-animation-1" alt="search" src="https://cdn.tamkin.app/images/icon-search.svg">
+        </label>
+        <input oninput="{(event)=>searchList(event.target.value)}" type="text" id="tamkin-acc-search"
+          class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="Search by Keyword...">
+      </div>
+      <hr>
+
+      <div class="tamkin-acc-list-group notranslate">
+        <button onclick="{()=>removeLang()}" type="button"
+          class="tamkin-acc-list-group-item {!cardStore.localLang ? 'tamkin-active' : ''}">
+          <div class="tamkin-acc-rounded-circle">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M5 8L10 13M4 14L10 8L12 5M2 5H14M7 2H8M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21"
+                  stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </div>
+          <span class="tamkin-acc-text">default language</span>
+        </button>
+        <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
+          key="{index + lang.language_code}" type="button"
+          class="tamkin-acc-list-group-item {(cardStore.nowLang?.language_code === lang.language_code && cardStore.localLang) ? 'tamkin-active' : ''}">
+          <div class="tamkin-acc-rounded-circle">
+            <span if="{settingsStore.modalLang.value === 'option1'}">
+              <img src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}"
+                style="width:20px; height:auto;"">
+                </span>
+                <span if=" {settingsStore.modalLang.value==='option2' }">{lang.language_code_display}</span>
+            <span if="{settingsStore.modalLang.value === 'option3'}">
+              <img src="{erth}" alt="{lang.language_name}" style="width:20px; height:auto;"">
+                </span>
+            </div>
+            <span class=" tamkin-acc-text">{lang.language_name}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div
+      if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true && settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true)}"
+      class="tamkin-accessibility-card-lang-footer" style="background-image: url({footer}) !important;">
+      <div
+        if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true)}"
+        class="tamkin-accessibility-card-lang-img-by">
+        <img src="{tamkinLogo}" alt="tamkin Logo" class="icon" />
+        <p class="tamkin-accessibility-card-lang-footer-text">Accessibility by</p>
+      </div>
+      <div?
+        if="{!(settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true)}"
+        class="tamkin-accessibility-card-lang-img-by-2">
+        <span class="tamkin-accessibility-card-lang-footer-brand">Report a problem</span>
+        <a class="tamkin-acc-btn" href="mailto:support@tamkin.app" target="_blank">Report</a>
+      </div?>
+    </div>
+  </div>
+
+  <script>
+    import tamkinLogo from '../../assets/images/tamkin-logo.svg';
+    import footer from '../../assets/images/footer.svg';
+    import cardStore from '../stores/card.js';
+    import settingsStore from '../stores/settings.js';
+
+    export default {
+      tamkinLogo,
+      footer,
+      cardStore,
+      settingsStore,
+      state: {
+        isOpen: false,
+        sdk: null,
+        listLanguages: null,
+      },
+      onMounted() {
+        let $this = this;
+
+        // Set Sdk
+        $this.update({
+          sdk: window.TamkinSDKAccessibility.Translate
+        })
+
+
+        // Set Now Lang
+        $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang))
+
+        // Set Now List Languages
+        $this.update({
+          listLanguages: $this.settingsStore.languages
+        })
+      },
+      langToggler() {
+        var $this = this;
+        $this.cardStore.langToggler();
+      },
+      searchList(text) {
+        this.update({
+          listLanguages: this.settingsStore.languages.filter(lang => lang.language_name.toLowerCase().includes(text.toLowerCase()))
+        })
+      },
+      setLang(newLang) {
+        this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
+        this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
+        this.state.sdk.SetLanguage(newLang);
+        settingsStore.setLang(newLang);
+      },
+      removeLang() {
+        const $this = this;
+        const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc") || {})
+        if (tamkinAcc) {
+          delete tamkinAcc['tamkin-acc-translate'];
+          localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
+          $this.cardStore.setLocalLang(false)
+          this.state.sdk.ResetTranslation();
+          settingsStore.setLang(settingsStore.langApi);
+        }
+      },
+    };
+  </script>
+
+  <style lang="scss" scoped>
+    .tamkin-accessibility-card-lang {
+      --height_header: 56px !important;
+      --height_footer: 85px !important;
+      position: fixed !important;
+      top: 0 !important;
+      right: 0 !important;
+      width: 350px !important;
+      transition: 0.35s ease-out !important;
+      right: -350px !important;
+      background-color: white !important;
+      height: 100vh !important;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1) !important;
+      z-index: 9999999;
+
+      /* Scroll Bar */
+      scrollbar-color: transparent transparent !important;
+      scrollbar-width: thin !important;
+      transition: scrollbar-color 0.3s ease !important;
+
+      &::-webkit-scrollbar {
+        background-color: transparent !important;
+        transition: background-color 0.3s ease !important;
+        width: 10px !important;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: transparent !important;
+        border-radius: 6px !important;
+        border: 2px solid transparent !important;
+        background-clip: padding-box !important;
+      }
+
+      &:hover {
+        scrollbar-color: var(--main-color) #e8e8e8 !important;
+      }
+
+      @media (max-width: 668px) {
+        width: 100% !important;
+      }
+
+      &.oversized {
+        zoom: 120% !important;
+      }
+
+      &.tamkin-active {
+        right: 0 !important;
+      }
+
+      /* Dir With Lang */
+      &:dir(ltr) {
+        left: -350px !important;
+
+        &.tamkin-active {
+          left: 0 !important;
+          right: unset !important;
+        }
+      }
+
+      /* Positions Desktop */
+      @media screen and (min-width: 701px) {
+        &.tamkin-desktop-postion1 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+
+        &.tamkin-desktop-postion2 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+
+        &.tamkin-desktop-postion3 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+      }
+
+      /* Positions mobile */
+      @media screen and (max-width: 700px) {
+        &.tamkin-mobile-postion1 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+
+        &.tamkin-mobile-postion2 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+
+        &.tamkin-mobile-postion3 {
+          left: -350px !important;
+
+          &.tamkin-active {
+            left: 0 !important;
+            right: unset !important;
+          }
+        }
+      }
+
+      /* Modes */
+      &.tamkin-right {
+        left: unset !important;
+        right: -350px !important;
+
+        &.tamkin-active {
+          left: unset !important;
+          right: 0 !important;
+        }
+      }
+
+      &.tamkin-left {
+        left: -350px !important;
+
+        &.tamkin-active {
+          left: 0 !important;
+          right: unset !important;
+        }
+      }
+
+      &.tamkin-hide {
+        display: none !important;
+      }
+
+      .tamkin-accessibility-card-lang-header {
+        padding: 0 15px !important;
+        background-color: var(--main-color) !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        height: 56px !important;
+
+        p {
+          font-weight: 500 !important;
+          font-size: 16px !important;
+          color: white !important;
+        }
+
+        .tamkin-accessibility-card-lang-sidebar-close {
+          background-color: transparent !important;
+          border: none !important;
+          outline: none !important;
+
+          .tamkin-acc-btn-line {
+            background-color: #fff !important;
+            width: 20px !important;
+            height: 3px !important;
+            display: block !important;
+            border-radius: 2px !important;
+          }
+
+          .tamkin-acc-btn-close {
+            display: none !important;
+          }
+
+          &:hover {
+            .tamkin-acc-btn-line {
+              display: none !important;
+            }
+
+            .tamkin-acc-btn-close {
+              display: block !important;
+            }
+          }
+        }
+
+      }
+
+      .tamkin-accessibility-card-lang-sidebar-body {
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 1rem 1rem 0 !important;
+        height: calc(100% - var(--height_header) - var(--height_footer) - 1rem) !important;
+
+        &.tamkin-acc-not-footer {
+          height: calc(100% - var(--height_header)) !important;
+        }
+
+        .tamkin-acc-form-group {
+          position: relative !important;
+          padding-inline: 4px !important;
+          margin-bottom: 1rem !important;
+
+          label {
+            position: absolute !important;
+            top: 10px !important;
+            left: 1.4rem !important;
+            right: auto !important;
+            margin-bottom: .5rem !important;
+
+            img {
+              height: 25px !important;
+              width: auto !important;
+            }
+          }
+
+          input {
+            display: block;
+            width: 100% !important;
+            padding: .375rem .75rem !important;
+            font-size: 1rem !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+            color: var(--main-text-2) !important;
+            background-color: #fff !important;
+            background-clip: padding-box !important;
+            border: 1px solid #ced4da !important;
+            height: 50px !important;
+            padding-left: 3rem !important;
+            border-radius: 1rem !important;
+          }
+        }
+
+        hr {
+          margin: 16px 0px 8px !important;
+          opacity: 0.15 !important;
+          background-color: black !important;
+        }
+
+        .tamkin-acc-list-group {
+          flex: 1 !important;
+          overflow-y: auto !important;
+          display: flex !important;
+          flex-direction: column !important;
+
+          .tamkin-acc-list-group-item {
+            position: relative !important;
+            align-items: center !important;
+            display: flex !important;
+            transition: 300ms !important;
+            z-index: 1 !important;
+            padding: 8px 24px !important;
+            border: 0 !important;
+            background-color: transparent !important;
+
+            &::before {
+              content: "" !important;
+              position: absolute !important;
+              opacity: 0.2 !important;
+              left: 0 !important;
+              right: 0 !important;
+              z-index: -1 !important;
+              top: 0 !important;
+              bottom: 0 !important;
+            }
+
+            .tamkin-acc-rounded-circle {
+              position: relative !important;
+              border-radius: 50% !important;
+              width: 36px !important;
+              height: 36px !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              z-index: 1 !important;
+              overflow: hidden !important;
+              font-size: 16px !important;
+              color: var(--main-color) !important;
+
+              svg {
+                path {
+                  stroke: var(--main-color) !important;
+                }
+              }
+
+              &::before {
+                content: "" !important;
+                position: absolute !important;
+                background-color: var(--main-color) !important;
+                opacity: 0.2 !important;
+                left: 0 !important;
+                right: 0 !important;
+                top: 0 !important;
+                bottom: 0 !important;
+                z-index: -1 !important;
+              }
+            }
+
+            .tamkin-acc-text {
+              padding-inline: 0.5rem !important;
+              color: var(--main-text-2) !important;
+              transition: 300ms !important;
+            }
+
+            &:hover:not(.tamkin-active) {
+              background-color: #f8f9fa !important;
+
+              .tamkin-acc-text {
+                color: #495057 !important;
+              }
+            }
+
+            &.tamkin-active {
+              &::before {
+                background-color: var(--main-color) !important;
+              }
+
+              &::after {
+                content: "✓" !important;
+                position: absolute !important;
+                font-weight: bold !important;
+                inset-inline-end: 1.5rem !important;
+                top: 50% !important;
+                transform: translateY(-50%);
+                color: var(--main-color) !important;
+                font-size: 16px !important;
+                height: auto !important;
+              }
+
+              .tamkin-acc-rounded-circle {
+                color: white !important;
+
+                svg {
+                  path {
+                    stroke: white !important;
+                  }
+                }
+
+                &::before {
+                  opacity: 1 !important;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .tamkin-accessibility-card-lang-footer {
+        width: 100% !important;
+        height: var(--height_footer) !important;
+        background-size: cover !important;
+        padding: 8px 16px 0 !important;
+        background: linear-gradient(176.04deg, rgba(255, 255, 255, 0.6) 3.24%, rgba(255, 255, 255, 0.1) 107.88) !important;
+        box-shadow: 0px 0px 15.7px 0px #0000001f !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+
+
+        .tamkin-accessibility-card-lang-img-by {
+          display: flex !important;
+          flex-direction: column !important;
+
+          img {
+            width: 70px !important;
+            height: auto !important;
+          }
+
+          p {
+            color: #6b6b6b !important;
+            font-size: 8.5px !important;
+            text-align: end !important;
+            line-height: 13.75px !important;
+          }
+        }
+
+        .tamkin-accessibility-card-lang-img-by-2 {
+          display: flex !important;
+          flex-direction: column !important;
+
+          .footer-brand {
+            color: gray !important;
+          }
+
+          .tamkin-acc-btn {
+            background-color: var(--main-color) !important;
+            outline: none !important;
+            border-radius: 0.25rem !important;
+            border: none !important;
+            color: white !important;
+            padding: 1px 10px !important;
+            text-align: center !important;
+            line-height: 1.5 !important;
+            font-size: 14px !important;
+            margin-top: 4px !important;
+            font-weight: 200 !important;
+          }
+
+        }
+
+        .tamkin-accessibility-card-lang-footer-text {
+          font-weight: 400 !important;
+          font-size: 11px !important;
+          text-align: center !important;
+          color: #000000ad !important;
+        }
+
+        .tamkin-accessibility-card-lang-footer-brand {
+          font-size: 14px !important;
+          text-align: center !important;
+          color: #212529 !important;
+        }
+      }
+    }
+  </style>
+</tamkin-accessibility-card-lang>

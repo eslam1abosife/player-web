@@ -9,6 +9,7 @@ const cardStore = {
 
   // States
   isOpen: false,
+  isOpenLang: false,
   tamkinAcc: tamkinAcc,
   pageStructure: null,
   stopVoiceNavigation: false,
@@ -49,7 +50,17 @@ const cardStore = {
     }
   },
 
- 
+  langToggler() {
+    this.isOpenLang = !this.isOpenLang;
+    this.eventSubscribe();
+    if (
+      this.settingsStore.sound.active == 1 &&
+      this.settingsStore.sound.value == 1
+    ) {
+      const audio = new Audio(fileAudio);
+      audio.play();
+    }
+  },
 
   resetEnables() {
     for (let key in this.enables) {

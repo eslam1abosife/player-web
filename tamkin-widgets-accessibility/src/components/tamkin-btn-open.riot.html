@@ -6,19 +6,18 @@
     <div if="{settingsStore.modalLang.is_selected == 1}" class="
             tamkin-acc-btn-open-container
         ">
-        {settingsStore.modalLangIcon.value}
         <!-- Btn Open Lang-->
-        <button onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
+        <button onclick={langToggler} type="button" class="tamkin-btn-open-icon">
             <!-- Option 1-->
-            <img if="{cardStore.localLang && settingsStore.modalLangIcon.value === 'option1'}"
+            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option1'}"
                 src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name}">
 
             <!-- Option 2-->
             <span class="notranslate" if=" {cardStore.nowLang?.language_code_display && cardStore.localLang &&
-                    settingsStore.modalLangIcon.value==='option2' }">{cardStore.nowLang?.language_code_display}</span>
+                    settingsStore.modalLang.value==='option2' }">{cardStore.nowLang?.language_code_display}</span>
 
             <!-- Option 3-->
-            <img if="{cardStore.localLang && settingsStore.modalLangIcon.value === 'option3'}" src="{erth}"
+            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option3'}" src="{erth}"
                 alt="{cardStore.nowLang?.language_name}">
 
             <!-- Not Select Lang  -->
@@ -47,13 +46,19 @@
     <script>
         import cardStore from '../stores/card.js';
         import settingsStore from '../stores/settings.js';
+        import erth from '../../assets/images/erth.svg';
 
         export default {
+            erth,
             cardStore,
             settingsStore,
             cardToggler() {
                 var $this = this;
                 $this.cardStore.cardToggler();
+            },
+            langToggler() {
+                var $this = this;
+                $this.cardStore.langToggler();
             },
             onMounted() {
                 let $this = this;

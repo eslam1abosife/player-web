@@ -44,17 +44,19 @@
 
         <!-- Loader Get Translation -->
         <div if="{cardStore.loaddingTranslate}" class="loader-get-translation">
-            <lottie-player src="/json/loading.json" background="transparent" speed="1" direction="1" mode="normal" loop
+            <lottie-player src="{loader}" background="transparent" speed="1" direction="1" mode="normal" loop
                 autoplay></lottie-player>
         </div>
     </div>
     <script>
         import settingsStore from '../stores/settings.js';
         import cardStore from '../stores/card.js';
+        import loader from '../../assets/json/loading.json';
         import "@lottiefiles/lottie-player";
         export default {
             settingsStore,
             cardStore,
+            loader,
 
             toggleSpeed() {
                 this.settingsStore.toggleSpeed()

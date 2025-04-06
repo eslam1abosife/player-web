@@ -19,8 +19,12 @@
     ">
         <!-- Btn Open -->
         <tamkin-btn-open></tamkin-btn-open>
+        
         <!-- Card -->
         <tamkin-accessibility-card></tamkin-accessibility-card>
+        
+        <!-- Card Lang-->
+        <tamkin-accessibility-card-lang  if="{settingsStore.modalLang.is_selected == 1}"></tamkin-accessibility-card-lang>
     </div>
     <script>
         import 'tamkin-sdk-accessibility';

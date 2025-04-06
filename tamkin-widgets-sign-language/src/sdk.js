@@ -1,4 +1,4 @@
-class SignLanguageSDK {
+export default class SignLanguageSDK {
   constructor() {}
 
   show() {}

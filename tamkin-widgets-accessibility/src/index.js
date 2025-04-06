@@ -30,6 +30,7 @@ import tamkinTextSpacing from "./components/features/tamkin-text-spacing.riot.ht
 import tamkinContrast from "./components/features/tamkin-contrast.riot.html";
 import tamkinMode from "./components/tamkin-mode.riot.html";
 import tamkinSize from "./components/tamkin-size.riot.html";
+import tamkinAccessibilityCardLang from "./components/tamkin-accessibility-card-lang.riot.html";
 
 riot.register("tamkin-widget-accessibility", widgetsAccessibility);
 riot.register("tamkin-accessibility-card", tamkinAccessibility);
@@ -61,5 +62,6 @@ riot.register("tamkin-text-spacing", tamkinTextSpacing);
 riot.register("tamkin-contrast", tamkinContrast);
 riot.register("tamkin-mode", tamkinMode);
 riot.register("tamkin-size", tamkinSize);
+riot.register("tamkin-accessibility-card-lang", tamkinAccessibilityCardLang);
 
 riot.mount("tamkin-widget-accessibility");

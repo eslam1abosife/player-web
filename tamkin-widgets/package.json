@@ -45,6 +45,7 @@
     "webpack-dev-server": "^4.15.1"
   },
   "dependencies": {
-    "tamkin-widgets-sign-language": "file:../tamkin-widgets-sign-language"
+    "tamkin-widgets-sign-language": "file:../tamkin-widgets-sign-language",
+    "tamkin-widgets-accessibility": "file:../tamkin-widgets-accessibility"
   }
 }
