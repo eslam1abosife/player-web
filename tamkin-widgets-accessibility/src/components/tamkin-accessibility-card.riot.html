@@ -22,7 +22,7 @@
     <div class="tamkin-accessibility-card-sidebar-body {settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true && settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true ? 'tamkin-acc-not-footer' : ''}">
       <div class="tamkin-accessibility-card-container">
         <!-- Lang -->
-        <tamkin-lang if="{window.TamkinSDKAccessibility.Translate}"></tamkin-lang>
+        <tamkin-lang style="{settingsStore.modalLang.is_selected == 1 ? 'display:none;' : ''}" if="{window.TamkinSDKAccessibility.Translate}"></tamkin-lang>
 
         <!-- profiles -->
         <tamkin-profiles

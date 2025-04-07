@@ -49,17 +49,14 @@
         <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
           key="{index + lang.language_code}" type="button"
           class="tamkin-acc-list-group-item {(cardStore.nowLang?.language_code === lang.language_code && cardStore.localLang) ? 'tamkin-active' : ''}">
-          <div class="tamkin-acc-rounded-circle">
-            <span if="{settingsStore.modalLang.value === 'option1'}">
-              <img src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}"
-                style="width:20px; height:auto;"">
-                </span>
-                <span if=" {settingsStore.modalLang.value==='option2' }">{lang.language_code_display}</span>
-            <span if="{settingsStore.modalLang.value === 'option3'}">
-              <img src="{erth}" alt="{lang.language_name}" style="width:20px; height:auto;"">
-                </span>
-            </div>
-            <span class=" tamkin-acc-text">{lang.language_name}</span>
+          <img if="{settingsStore.modalLang.value === 'option1'}" src="{settingsStore.loadFile(lang.image)}"
+            alt="{lang.language_name}" style="width:20px; height:auto;">
+          <div class="tamkin-acc-rounded-circle" if=" {settingsStore.modalLang.value==='option2' }">
+            {lang.language_code_display}</div>
+          <div class="tamkin-acc-rounded-circle" if="{settingsStore.modalLang.value === 'option3'}">
+            <img src="{erth}" alt="{lang.language_name}" style="width:20px; height:auto;">
+                </div>
+          <span class=" tamkin-acc-text">{lang.language_name}</span>
         </button>
       </div>
     </div>

@@ -4,24 +4,19 @@
         <div class="tamkin-accessibility-card-accordion-item notranslate">
             <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
                 <div class="tamkin-accessibility-card-accordion-container">
-                    <div class="tamkin-accessibility-card-icon-circle">
-
-                        <span if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option1'}">
-                            <img src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name} style="width:20px; height:auto;"">
-                        </span>
-                        <span if="{cardStore.nowLang?.language_code_display && cardStore.localLang && settingsStore.imgBtnTrans.value === 'option2'}" class="notranslate">{cardStore.nowLang?.language_code_display}</span>
-                        <span if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option3'}">
+                        <img if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option1'}" src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name}" style="width:36px; height:auto;">
+                        <div class="tamkin-accessibility-card-icon-circle" if="{cardStore.nowLang?.language_code_display && cardStore.localLang && settingsStore.imgBtnTrans.value === 'option2'}" class="notranslate">{cardStore.nowLang?.language_code_display}</div>
+                        <div class="tamkin-accessibility-card-icon-circle" if="{cardStore.localLang && settingsStore.imgBtnTrans.value === 'option3'}">
                             <img src="{erth}" alt="{cardStore.nowLang?.language_name} style="width:20px; height:auto;"">
-                        </span>
-                        <span if="{!cardStore.localLang}">
+                        </div>
+                        <div class="tamkin-accessibility-card-icon-circle" if="{!cardStore.localLang}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20px"
                                 height="20px" viewBox="0 0 24 24" fill="none">
                                 <path
                                     d="M5 8L10 13M4 14L10 8L12 5M2 5H14M7 2H8M12.913 17H20.087M12.913 17L11 21M12.913 17L15.7783 11.009C16.0092 10.5263 16.1246 10.2849 16.2826 10.2086C16.4199 10.1423 16.5801 10.1423 16.7174 10.2086C16.8754 10.2849 16.9908 10.5263 17.2217 11.009L20.087 17M20.087 17L22 21"
                                     stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
-                        </span>
-                    </div>
+                        </div>
                     <span class="tamkin-accessibility-card-lang-text">{(cardStore.nowLang?.language_name && cardStore.localLang)
                         ? cardStore.nowLang?.language_name : `default language`}</span>
                 </div>
@@ -60,15 +55,11 @@
                 <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
                     key="{index + lang.language_code}" type="button"
                     class="tamkin-acc-list-group-item {(cardStore.nowLang?.language_code === lang.language_code && cardStore.localLang) ? 'tamkin-active' : ''}">
-                    <div class="tamkin-acc-rounded-circle">
-                        <span if="{settingsStore.imgBtnTrans.value === 'option1'}">
-                            <img src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}" style="width:20px; height:auto;"">
-                        </span>
-                        <span if="{settingsStore.imgBtnTrans.value === 'option2'}">{lang.language_code_display}</span>
-                        <span if="{settingsStore.imgBtnTrans.value === 'option3'}">
+                        <img if="{settingsStore.imgBtnTrans.value === 'option1'}" src="{settingsStore.loadFile(lang.image)}" alt="{lang.language_name}"" style="width:36px; height:auto;">
+                        <div class="tamkin-acc-rounded-circle" class="tamkin-acc-rounded-circle" if="{settingsStore.imgBtnTrans.value === 'option2'}">{lang.language_code_display}</div>
+                        <div class="tamkin-acc-rounded-circle" if="{settingsStore.imgBtnTrans.value === 'option3'}">
                             <img src="{erth}" alt="{lang.language_name}" style="width:20px; height:auto;"">
-                        </span>
-                    </div>
+                        </div>
                     <span class="tamkin-acc-text">{lang.language_name}</span>
                 </button>
             </div>
