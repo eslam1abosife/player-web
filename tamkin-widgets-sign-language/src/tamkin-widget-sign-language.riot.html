@@ -1,4 +1,4 @@
-<tamkin-widgets-sign-language class="tamkin-widget notranslate"
+<tamkin-widgets-sign-language class="tamkin-widget"
     data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
     <div if='{
         (
@@ -31,9 +31,11 @@
 
     <script>
         import settingsStore from './stores/settings.js'
+        import cardStore from './stores/card.js'
         import './global.scss';
         export default {
             settingsStore,
+            cardStore,
             props: {
                 character: '',
                 position: '',
@@ -45,8 +47,11 @@
             async onMounted() {
                 // Component Scope
                 let $this = this;
-                // Update Store Settings
+                // Init Stores
                 $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
+                $this.cardStore.subscribe(() => {
                     $this.update();
                 });
 

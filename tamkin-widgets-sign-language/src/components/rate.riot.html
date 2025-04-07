@@ -1,7 +1,7 @@
 <tamkin-rate>
     <!-- Button CLose -->
     <button onclick={rateToggler} type="button" class="tamkin-icon-close">
-        <img style="{settingsStore.filterMainColor}" src="/images/close.svg" alt="Close" />
+        <img style="{settingsStore.filterMainColor}" src="{close}" alt="Close" />
     </button>
 
     <!-- Logo -->
@@ -20,11 +20,12 @@
     </p>
 
     <!-- Btns -->
-    <div class="check-rate">
+    <div class="tamkin-check-rate">
         <!-- Poor -->
         <div class="item">
-            <input type="radio" class="btn-check" name="options" id="option1" autocomplete="off">
-            <label class="btn" for="option1">
+            <input onclick="{(event)=>checkInp(event)}" type="radio" class="tamkin-btn-check" name="options"
+                id="option1" autocomplete="off" value="0">
+            <label class="tamkin-btn" for="option1">
                 <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}"
                     src="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}">
                 <img style="{settingsStore.filterMainColor}" class="rate-hover"
@@ -37,8 +38,9 @@
 
         <!-- Good -->
         <div class="item">
-            <input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
-            <label class="btn" for="option2">
+            <input onclick="{(event)=>checkInp(event)}" type="radio" class="tamkin-btn-check" name="options"
+                id="option2" autocomplete="off" value="1">
+            <label class="tamkin-btn" for="option2">
                 <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}"
                     src="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}">
                 <img style="{settingsStore.filterMainColor}" class="rate-hover"
@@ -50,13 +52,13 @@
     </div>
 
     <!-- Send -->
-    <button onclick="{send}" class="tamkin-send">
+    <button type="button" disabled="{state.rate === null}" onclick="{send}" class="tamkin-send">
         {settingsStore.playerSettings?.rating_button_text}
     </button>
 
     <!-- Loader -->
     <div class="loader-finish-rate">
-        <lottie-player src='/json/hearts.json' background="transparent" speed="1" direction="1" mode="normal" loop
+        <lottie-player src='{hearts}' background="transparent" speed="1" direction="1" mode="normal" loop
             autoplay></lottie-player>
     </div>
 
@@ -69,37 +71,63 @@
         import "@lottiefiles/lottie-player";
         import cardStore from '../stores/card.js';
         import settingsStore from '../stores/settings.js';
+        import close from '../../assets/images/close.svg';
+        import hearts from '../../assets/json/hearts.json';
+        import { apiGetTranslationRate } from "tamkin-sdk-api";
 
         export default {
+            close,
+            hearts,
             settingsStore,
             cardStore,
+            state: {
+                rate: null,
+            },
             rateToggler() {
                 this.cardStore.rateToggler()
             },
-            send() {
+            checkInp(event) {
+                this.update({
+                    rate: event.target.value == 1 ? true : false,
+                })
+                console.log(this.state.rate);
+            },
+            async send() {
+                const $this = this;
                 const loader = document.querySelector('.loader-finish-rate');
                 const finish = document.querySelector('.finish-rate');
-                loader.classList.add('active'); 
+                loader.classList.add('active');
                 setTimeout(() => {
                     finish.classList.add('active');
                 }, 3000);
-                setTimeout(() => {
-                    this.rateToggler();
-                    finish.classList.remove('active');
-                    loader.classList.remove('active');
-                }, 6000);
+                try {
+                    console.log(1)
+                    await apiGetTranslationRate({
+                        method: "POST",
+                        body: {
+                            text: $this.cardStore.lastTranslatetText,
+                            rate: $this.state.rate,
+                        },
+                    })
+                    setTimeout(() => {
+                        this.rateToggler();
+                        finish.classList.remove('active');
+                        loader.classList.remove('active');
+                    }, 6000);
+                } catch (error) {
+                    console.error('Error sending rate:', error);
+                }
             },
             onMounted() {
                 let $this = this;
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
             },
         };
     </script>
 
     <style lang="scss" scoped>
         tamkin-rate {
+            display: flex;
+            flex-direction: column;
             padding: 30px;
             height: 100%;
             width: 100%;
@@ -123,6 +151,7 @@
                 width: fit-content;
                 height: auto;
                 transition: 500ms;
+
                 img {
                     width: 25px;
                     height: auto;
@@ -167,26 +196,26 @@
             }
 
 
-            .check-rate {
+            .tamkin-check-rate {
                 display: flex;
                 justify-content: space-between;
             }
 
-            .check-rate .item {
+            .tamkin-check-rate .item {
                 cursor: pointer;
             }
 
-            .check-rate .item img {
+            .tamkin-check-rate .item img {
                 width: auto;
                 height: 30px;
-                margin-bottom: 15px;
+                margin-bottom: 8px;
             }
 
-            .check-rate .item img.rate-hover {
+            .tamkin-check-rate .item img.rate-hover {
                 display: none;
             }
 
-            .check-rate .item p {
+            .tamkin-check-rate .item p {
                 font-size: 16px;
                 font-weight: 400;
                 margin-bottom: 0;
@@ -194,25 +223,39 @@
                 color: var(--main-text);
             }
 
-            .check-rate .item .btn-check:checked+.btn {
+            .tamkin-check-rate .item .tamkin-btn-check {
+                position: absolute !important;
+                z-index: -99999 !important;
+                width: 0px !important;
+            }
+
+            .tamkin-check-rate .item .tamkin-btn-check:checked+.tamkin-btn {
                 border: none;
                 outline: none;
                 box-shadow: none;
             }
 
-            .check-rate .item .btn-check:checked+.btn .rate-un {
+            .tamkin-check-rate .item .tamkin-btn {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                margin-top: 1rem !important;
+                cursor: pointer !important;
+            }
+
+            .tamkin-check-rate .item .tamkin-btn-check:checked+.tamkin-btn .rate-un {
                 display: none;
             }
 
-            .check-rate .item:hover .rate-un {
+            .tamkin-check-rate .item:hover .rate-un {
                 display: none;
             }
 
-            .check-rate .item .btn-check:checked+.btn .rate-hover {
+            .tamkin-check-rate .item .tamkin-btn-check:checked+.tamkin-btn .rate-hover {
                 display: block;
             }
 
-            .check-rate .item:hover .rate-hover {
+            .tamkin-check-rate .item:hover .rate-hover {
                 display: block;
             }
 
@@ -226,6 +269,14 @@
                 border-radius: 16px;
                 width: 100%;
                 padding: 6px 12px;
+                margin-top: auto;
+                border: 0 !important;
+                cursor: pointer;
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                }
             }
 
             .loader-finish-rate {
@@ -244,6 +295,7 @@
                 opacity: 0;
                 pointer-events: none;
                 transition: 500ms;
+
                 &.active {
                     opacity: 1;
                     pointer-events: all;
@@ -269,7 +321,7 @@
                 opacity: 0;
                 pointer-events: none;
                 transition: 500ms;
-                
+
                 &.active {
                     opacity: 1;
                     pointer-events: all;

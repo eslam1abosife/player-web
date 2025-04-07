@@ -1,9 +1,9 @@
 <controls-card>
     <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
         <!-- Btn Play -->
-        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !settingsStore.stop ? 'disabled' : ''}" type="button">
+        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
             <img if="{settingsStore.playerSettings.play_icon}"
-                src="{cardStore.running && !settingsStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
                 style="{settingsStore.filterMainColor}">
         </button>
 
@@ -65,7 +65,7 @@
                 this.cardStore.settingsToggler()
             },
             toggleStopPlayer() {
-                this.settingsStore.toggleStopPlayer()
+                this.cardStore.toggleStopPlayer()
             },
             rateToggler() {
                 this.cardStore.rateToggler()
@@ -74,13 +74,6 @@
             onMounted() {
                 let $this = this;
                 // Subscribe to the settingsStore
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
-                // Subscribe to the cardStore
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
             },
         };
     </script>

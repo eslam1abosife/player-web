@@ -14,6 +14,7 @@ const cardStore = {
   isOpenSettings: false,
   isOpenRate: false,
   loaddingTranslate: false,
+  stop: false,
   running: false,
   doneFirstTranslate: false,
   lastTranslatetText: '',
@@ -38,10 +39,18 @@ const cardStore = {
   rateToggler() {
     this.isOpenRate = !this.isOpenRate;
     this.eventSubscribe();
-    console.log(this.isOpenRate);
   },
   doneLoader() {
     this.loaderCharacter = false;
+    this.eventSubscribe();
+  },
+  toggleStopPlayer() {
+    if (this.stop) {
+      window.changeSpeed(this.settingsStore.speed);
+    } else {
+      window.changeSpeed(0);
+    }
+    this.stop = !this.stop;
     this.eventSubscribe();
   },
   handleTextClick(text) {
@@ -56,6 +65,7 @@ const cardStore = {
       } else if (window.state_animation === "Read Running") {
         this.eventSubscribe();
       } else {
+        this.loaddingTranslate = false;
         this.running = false;
         this.doneFirstTranslate = true;
         this.lastTranslatetText = text;
@@ -98,7 +108,7 @@ const cardStore = {
             el.textContent.trim() !== "" &&
             el.tagName !== "INPUT" &&
             !el.closest("input") &&
-            !el.closest("tamkin-widgets-sign-language")
+            !el.closest(".tamkin-widget")
           ) {
             el.classList.add("selector_highlight-tamkin");
             el.classList.add("translatable-tamkin");
@@ -213,7 +223,16 @@ const cardStore = {
     );
   },
   subscribe(callback) {
-    document.addEventListener(`tamkin-update-${storeName}`, () => callback());
+    let timeout = null;
+
+    document.addEventListener(`tamkin-update-${storeName}`, () => {
+      if (!timeout) {
+        timeout = setTimeout(() => {
+          callback();
+          timeout = null;
+        }, 50);
+      }
+    });
   },
 };
 

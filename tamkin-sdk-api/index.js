@@ -6,6 +6,7 @@ import apiGetLanguageDictionary from "./src/language_dictionary.js";
 import apiGetPlayerSettings from "./src/player_settings.js";
 import apiPostTranslationData from "./src/translation_data.js";
 import apiGetVoiceCommands from "./src/voice_commands.js";
+import apiGetTranslationRate from "./src/translation_rate.js";
 
 // Exports
 export {
@@ -16,4 +17,5 @@ export {
     apiPostTranslationData,
     apiGetLanguageDictionary,
     apiGetVoiceCommands,
+    apiGetTranslationRate,
 }

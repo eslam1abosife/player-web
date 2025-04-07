@@ -10,14 +10,14 @@
 body {
     // Success Hover Text
         .translatable-tamkin {
-            &:not(tamkin-widgets-sign-language *) {
+            &:not(.tamkin-widget *) {
                 cursor: var(--cursor-text), auto !important;
                 text-decoration: underline !important;
             }
         }
         // Danger Hover Text
         .non-translatable-tamkin{
-            &:not(tamkin-widgets-sign-language *) {
+            &:not(.tamkin-widget *) {
                 cursor: var(--cursor-non-text), auto !important;
               }
         }

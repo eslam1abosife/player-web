@@ -107,10 +107,6 @@
           sdk: window.TamkinSDKAccessibility.Translate
         })
 
-
-        // Set Now Lang
-        $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang))
-
         // Set Now List Languages
         $this.update({
           listLanguages: $this.settingsStore.languages
@@ -129,7 +125,7 @@
         this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
         this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
         this.state.sdk.SetLanguage(newLang);
-        settingsStore.setLang(newLang);
+        this.settingsStore.setLang(newLang);
       },
       removeLang() {
         const $this = this;

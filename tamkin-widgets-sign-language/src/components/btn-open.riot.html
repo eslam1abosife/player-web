@@ -46,12 +46,6 @@
             },
             onMounted() {
                 let $this = this;
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
             },
         };
     </script>
