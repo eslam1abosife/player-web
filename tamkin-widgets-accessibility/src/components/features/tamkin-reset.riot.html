@@ -1,5 +1,5 @@
 <tamkin-reset>
-  <div class="tamkin-accessibility-card-reset-section">
+  <div class="tamkin-accessibility-card-reset-section {settingsStore.widgetStyle}">
     <button onclick="{toggleFeature}" class="tamkin-accessibility-card-reset-button">
       <span class="tamkin-accessibility-card-close-btn-content">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 16">
@@ -18,9 +18,11 @@
   </div>
   <script>
     import cardStore from '../../stores/card.js';
+    import settingsStore from '../../stores/settings.js';
 
     export default {
       cardStore,
+      settingsStore,
 
       state: {
         sdk: null,
@@ -61,8 +63,8 @@
         cursor: pointer !important;
 
         .tamkin-accessibility-card-close-btn-content {
-          display: flex  !important;
-          align-items: center  !important;
+          display: flex !important;
+          align-items: center !important;
           gap: 0.5rem !important;
 
           svg {
@@ -72,6 +74,21 @@
 
         .tamkin-accessibility-card-reset-spinner {
           display: none !important;
+        }
+      }
+
+      /*Style Mini Widget */
+      &.tamkin-mini-widget {
+        .tamkin-accessibility-card-reset-button {
+          height: 40px !important;
+
+          .tamkin-accessibility-card-close-btn-content {
+            font-size: 13px !important;
+
+            svg {
+              height: 15px !important;
+            }
+          }
         }
       }
     }

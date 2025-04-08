@@ -22,6 +22,7 @@ const settingsStore = {
   positionDesktop: "",
   mode: "",
   modeActive: "",
+  widgetStyle: "",
   widgetDesktopActive: "",
   WidgetMobileActive: "",
   imgBtn: "",
@@ -256,6 +257,13 @@ const settingsStore = {
         ?.features.find(
           (el) => el.name === "acc-customize-translations-button-position-translation-button-above"
         );
+
+      // Set Style
+      $this.widgetStyle = 'tamkin-' + $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-widget-type")
+        ?.features.find(
+          (el) => el.name === "acc-customize-widget-type-widget-style"
+        ).value;
     } catch (error) {
       console.log(error);
     }
