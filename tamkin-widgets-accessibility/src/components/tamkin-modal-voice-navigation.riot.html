@@ -179,7 +179,6 @@
             position: fixed !important;
             left: 50% !important;
             transform: translateX(-50%) !important;
-            bottom: 35px !important;
             padding: 14px !important;
             width: 792px !important;
             max-width: calc(100% - 24px) !important;
@@ -187,15 +186,18 @@
             box-shadow: 0px 4px 8px 0px #00000014 !important;
             border-radius: 8px !important;
             transition: 300ms !important;
+            transition: opacity 0.3s ease;
             opacity: 0 !important;
             pointer-events: none !important;
-            z-index: 0 !important;
+            bottom: -50% !important;
+            z-index: 9999999 !important;
 
+            
             /* Is active */
             &.tamkin-active {
-                opacity: 1 !important;
+                bottom: 35px !important;
                 pointer-events: unset !important;
-                z-index: 9999999 !important;
+                opacity: 1 !important;
             }
 
             /* Header */

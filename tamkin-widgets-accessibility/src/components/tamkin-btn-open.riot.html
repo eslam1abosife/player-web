@@ -3,7 +3,7 @@
 {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
 {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
 ">
-    <div if="{settingsStore.modalLang.is_selected == 1}" class="
+    <div if="{settingsStore.modalLang.is_selected == 1 || !cardStore.isOpenLang}" class="
             tamkin-acc-btn-open-container
         ">
         <!-- Btn Open Lang-->
@@ -27,12 +27,10 @@
                     stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </button>
-
-
     </div>
 
     <!-- Btn Open -->
-    <div class="
+    <div if="{!cardStore.isOpen}" class="
             tamkin-acc-btn-open-container
         ">
         <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
@@ -43,6 +41,7 @@
             {settingsStore.playerSettings.icon_text}
         </div>
     </div>
+
     <script>
         import cardStore from '../stores/card.js';
         import settingsStore from '../stores/settings.js';

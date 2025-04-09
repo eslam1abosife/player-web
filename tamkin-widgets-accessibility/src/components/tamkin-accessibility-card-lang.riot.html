@@ -151,12 +151,11 @@
       background-color: white !important;
       height: 100vh !important;
       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1) !important;
-      z-index: 9999999;
-
+      z-index: 9999999 !important;
+      max-width: 100% !important; 
       /* Scroll Bar */
       scrollbar-color: transparent transparent !important;
       scrollbar-width: thin !important;
-      transition: scrollbar-color 0.3s ease !important;
 
       &::-webkit-scrollbar {
         background-color: transparent !important;
@@ -173,10 +172,6 @@
 
       &:hover {
         scrollbar-color: var(--main-color) #e8e8e8 !important;
-      }
-
-      @media (max-width: 668px) {
-        width: 100% !important;
       }
 
       &.oversized {
