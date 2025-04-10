@@ -2,8 +2,9 @@
 {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
 {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
 {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
+{settingsStore.modalLang.is_selected == 1 ? 'tamkin-acc-show-lang' : ''}
 ">
-    <div if="{settingsStore.modalLang.is_selected == 1 || !cardStore.isOpenLang}" class="
+    <div if="{settingsStore.modalLang.is_selected == 1 && !cardStore.isOpenLang}" class="
             tamkin-acc-btn-open-container
         ">
         <!-- Btn Open Lang-->
@@ -70,11 +71,13 @@
             position: fixed !important;
             right: 0 !important;
             top: 20%;
-            z-index: 9999999 !important;
+            z-index: 9999996 !important;
             display: flex !important;
             flex-direction: column !important;
-            gap: 1.1rem !important;
-
+            gap: 1.22rem !important;
+            &.tamkin-acc-show-lang {
+                transform: translateY(calc(-1 * var(--size-btn) - 1.22rem));
+            }
             .tamkin-acc-btn-open-container {
                 position: relative !important;
 
@@ -85,7 +88,6 @@
                     height: auto !important;
                     padding: 4px !important;
                     border-radius: 4px !important;
-                    z-index: 9999998 !important;
                     border: 0 !important;
                     display: flex !important;
                     position: relative !important;
@@ -93,6 +95,7 @@
                     align-items: center !important;
                     justify-items: center !important;
                     overflow: hidden !important;
+                    z-index: 9999996 !important;
 
                     &>* {
                         vertical-align: middle !important;
@@ -110,7 +113,6 @@
                 .tamkin-btn-open-text {
                     height: 100% !important;
                     font-size: 16px !important;
-                    z-index: 9999997 !important;
                     color: white !important;
                     position: absolute !important;
                     right: calc(100% + 5px) !important;
@@ -126,6 +128,8 @@
                     top: 0;
                     text-transform: uppercase !important;
                     transition: 0.2s ease-in-out !important;
+                    z-index: 9999995 !important;
+
                 }
 
                 /* Hover */

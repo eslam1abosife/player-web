@@ -146,13 +146,15 @@
       top: 0 !important;
       right: 0 !important;
       width: 350px !important;
-      transition: 0.35s ease-out !important;
+      transition: 0.3s ease-out !important;
       right: -350px !important;
       background-color: white !important;
       height: 100vh !important;
       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1) !important;
       z-index: 9999999 !important;
       max-width: 100% !important; 
+      will-change: right, left !important;
+
       /* Scroll Bar */
       scrollbar-color: transparent transparent !important;
       scrollbar-width: thin !important;
@@ -324,6 +326,7 @@
         display: flex !important;
         flex-direction: column !important;
         margin: 1rem 1rem 0 !important;
+        padding-bottom: 2rem !important;
         height: calc(100% - var(--height_header) - var(--height_footer) - 1rem) !important;
 
         &.tamkin-acc-not-footer {

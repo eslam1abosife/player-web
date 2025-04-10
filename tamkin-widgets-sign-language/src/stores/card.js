@@ -22,7 +22,10 @@ const cardStore = {
   // Methods
   cardToggler() {
     this.isOpen = !this.isOpen;
-    this.activeCharacter = true;
+    setTimeout(() => {
+      this.activeCharacter = true;
+      this.eventSubscribe();
+    }, 290);
     this.eventSubscribe();
     if (
       this.settingsStore.sound.active == 1 &&
