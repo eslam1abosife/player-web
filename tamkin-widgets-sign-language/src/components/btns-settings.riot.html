@@ -23,7 +23,7 @@
             </span>
             {settingsStore.playerSettings?.view_text}
             <span class="tamkin-text-hover">
-                {settingsStore.playerSettings?.view_text}: {settingsStore.background?.tamkin_option_item_values?.find((item) => item.value == settingsStore.background?.value).title}
+                {settingsStore.playerSettings?.view_text}: {settingsStore.background.tamkin_option_item_values?.find((item) => item.value == settingsStore.background.value)?.title}
             </span>
         </button>
 

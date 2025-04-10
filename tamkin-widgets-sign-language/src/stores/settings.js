@@ -1,5 +1,11 @@
 import { Color, Solver } from "../image_color.js";
-import { apiGetAccessibility, apiGetLanguageDetector, apiGetPlayerSettings, apiPostIncreaseAccessibility } from "tamkin-sdk-api";
+import {
+  apiGetAccessibility,
+  apiGetLanguageDetector,
+  apiGetPlayerSettings,
+  apiPostIncreaseAccessibility,
+  apiGetPlayer,
+} from "tamkin-sdk-api";
 const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
@@ -13,7 +19,7 @@ const settingsStore = {
   mode: "",
   modeActive: "",
   widgetDesktopActive: "",
-  WidgetMobileActive: "",
+  widgetMobileActive: "",
   imgBtn: "",
   mainColor: "",
   filterMainColor: "",
@@ -87,7 +93,9 @@ const settingsStore = {
 
       // Set Mode
       if (JSON.parse(window.localStorage.getItem("tamkin-sign-mode"))) {
-        $this.mode = JSON.parse(window.localStorage.getItem("tamkin-sign-mode"));
+        $this.mode = JSON.parse(
+          window.localStorage.getItem("tamkin-sign-mode")
+        );
       } else {
         $this.mode = $this.widgetData.features
           .find(
@@ -119,7 +127,7 @@ const settingsStore = {
         );
 
       // Set Active Widget Mobile
-      $this.WidgetMobileActive = $this.widgetData.features
+      $this.widgetMobileActive = $this.widgetData.features
         .find((feature) => feature.name === "deaf-setting-general-settings")
         ?.features.find(
           (el) =>
@@ -336,10 +344,13 @@ const settingsStore = {
 
   // Toggle Speed
   toggleSpeed() {
-    this.speed === 1 ? (this.speed = 1.5) : (this.speed = 1);
-    window.changeSpeed(this.speed);
-    this.eventSubscribe();
-    window.localStorage.setItem("speed", JSON.stringify(this.speed));
+    const $this = this;
+    $this.speed === 1 ? ($this.speed = 1.5) : ($this.speed = 1);
+    if(window.state_animation === "Running") {
+      window.changeSpeed($this.speed);
+    }
+    $this.eventSubscribe();
+    window.localStorage.setItem("speed", JSON.stringify($this.speed));
   },
 
   // Toggle Contrast
@@ -438,8 +449,119 @@ const settingsStore = {
   // Method Set Speed
   setSpeed(val) {
     this.speed = val;
-    console.log(this.speed);
     this.getPlayerSettings();
+  },
+
+  // Method Set Account
+  setAccount(val) {
+    if (val) {
+      this.account = val;
+    }
+  },
+
+  // Method Set Character
+  async setCharacter(val) {
+    if (val) {
+      try {
+        const res = await apiGetPlayer(val);
+        this.character = res.data;
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  },
+
+  // Method Set Position Desktop
+  setPositionDesktop(val) {
+    if (val) {
+      this.positionDesktop.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Position Mobile
+  setPositionMobile(val) {
+    if (val) {
+      this.positionMobile.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Position Mode
+  setPositionMode(val) {
+    if (val) {
+      this.mode.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set widget Desktop Active
+  setWidgetDesktopActive(val) {
+    if (val) {
+      this.widgetDesktopActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set widget Mobile Active
+  setwidgetMobileActive(val) {
+    if (val) {
+      this.widgetMobileActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Sound Active
+  setSoundActive(val) {
+    if (val) {
+      this.sound.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set keyboard Active
+  setKeyboardActive(val) {
+    if (val) {
+      this.keyboardActive.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Colro
+  setColor(val) {
+    if (val) {
+      this.mainColor.value = val;
+      this.filterMainColor = this.convertImgToColor(
+        this.mainColor.value.split(",")[0]
+      );
+      this.valueFilterMainColor = this.filterMainColor
+        .replace(/filter:\s*/g, "")
+        .replace(/;\s*$/, "");
+    }
+  },
+
+  // Method Set Btn Size
+  setBtnSize(val) {
+    if (val) {
+      this.sizeBtn.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set contrast
+  setContrast(val) {
+    if (val) {
+      this.contrast.value = val;
+      this.eventSubscribe();
+    }
+  },
+
+  // Method Set Background
+  setBackground(val) {
+    if (val) {
+      this.background.value = val;
+      this.eventSubscribe();
+    }
   },
   /*================= Update State ================ */
   eventSubscribe() {

@@ -24,7 +24,7 @@ const settingsStore = {
   modeActive: "",
   widgetStyle: "",
   widgetDesktopActive: "",
-  WidgetMobileActive: "",
+  widgetMobileActive: "",
   imgBtn: "",
   imgBtnTrans: "",
   mainColor: "",
@@ -140,7 +140,7 @@ const settingsStore = {
         );
 
       // Set Active Widget Mobile
-      $this.WidgetMobileActive = $this.widgetData.features
+      $this.widgetMobileActive = $this.widgetData.features
         .find((feature) => feature.name === "acc-setting-general-settings")
         ?.features.find(
           (el) =>

@@ -503,7 +503,7 @@ const settingsStore = {
   },
 
   // Method Set widget Mobile Active
-  setWidgetMobileActive(val) {
+  setwidgetMobileActive(val) {
     if (val) {
       this.widgetMobileActive.value = val;
       this.eventSubscribe();
