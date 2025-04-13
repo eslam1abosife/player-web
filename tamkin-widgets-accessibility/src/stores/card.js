@@ -14,7 +14,16 @@ const cardStore = {
   pageStructure: null,
   stopVoiceNavigation: false,
   textDictionary: null,
-  localLang: JSON.parse(localStorage.getItem('tamkin-acc') || {})['tamkin-acc-translate'],
+  localLang: (() => {
+    try {
+      const storedData = localStorage.getItem('tamkin-acc');
+      const parsed = storedData ? JSON.parse(storedData) : {};
+      return parsed['tamkin-acc-translate'] || {};
+    } catch (e) {
+      console.error('Error parsing tamkin-acc from localStorage:', e);
+      return {};
+    }
+  })(),
   nowLang: {},
   enables: {
     screenReader: tamkinAcc["tamkin-acc-screen-reader"] || null,
