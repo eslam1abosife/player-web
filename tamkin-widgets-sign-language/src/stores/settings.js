@@ -9,6 +9,7 @@ import {
 const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
+  account: "",
   doneLoading: false,
   widgetData: [],
   lang: "",

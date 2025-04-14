@@ -67,10 +67,14 @@
                 });
 
                 // Set Account In Props
-                $this.settingsStore.setAccount($this.props.account);
+                if ($this.props.account) {
+                    $this.settingsStore.setAccount($this.props.account);
+                }
 
                 // Set character In Props
-                $this.settingsStore.setCharacter($this.props.character);
+                if ($this.props.character) {
+                    $this.settingsStore.setCharacter($this.props.character);
+                }
 
                 // Get All Data
                 await $this.settingsStore.getData();
@@ -84,46 +88,63 @@
                 }
 
                 // Set Speed In Props
-                if (!JSON.parse(window.localStorage.getItem("speed"))) {
+                if (!JSON.parse(window.localStorage.getItem("speed")) && $this.props.speed) {
                     $this.settingsStore.setSpeed($this.props.speed);
                 }
 
                 // Set position Mode In Props
-                if (!JSON.parse(window.localStorage.getItem("mode"))) {
+                if (!JSON.parse(window.localStorage.getItem("mode")) && $this.props.position_mode) {
                     $this.settingsStore.setPositionMode($this.props.position_mode);
                 }
                 
                 // Set position Desktop In Props
-                $this.settingsStore.setPositionDesktop($this.props.position_desktop);
+                if ($this.props.position_desktop) {
+                    $this.settingsStore.setPositionDesktop($this.props.position_desktop);
+                }
 
                 // Set position Mobile In Props
-                $this.settingsStore.setPositionMobile($this.props.position_mobile);
+                if ($this.props.position_mobile) {
+                    $this.settingsStore.setPositionMobile($this.props.position_mobile);
+                }
 
                 // Set Widget Desktop Active In Props
-                $this.settingsStore.setWidgetDesktopActive($this.props.desktop_active);
+                if ($this.props.desktop_active) {
+                    $this.settingsStore.setWidgetDesktopActive($this.props.desktop_active);
+                }
+
 
                 // Set Widget Mobile Active In Props
-                $this.settingsStore.setwidgetMobileActive($this.props.mobile_active);
+                if ($this.props.mobile_active) {
+                    $this.settingsStore.setwidgetMobileActive($this.props.mobile_active);
+                }
                 
                 // Set Sound Active In Props
-                $this.settingsStore.setSoundActive($this.props.sound_active);
+                if ($this.props.sound_active) {
+                    $this.settingsStore.setSoundActive($this.props.sound_active);
+                }
                 
                 // Set Keyboard Active In Props
-                $this.settingsStore.setKeyboardActive($this.props.keyboard_active);
+                if ($this.props.keyboard_active) {
+                    $this.settingsStore.setKeyboardActive($this.props.keyboard_active);
+                }
                 
                 // Set color In Props
-                $this.settingsStore.setColor($this.props.color);
+                if ($this.props.color) {
+                    $this.settingsStore.setColor($this.props.color);
+                }
                 
                 // Set Btn Size In Props
-                $this.settingsStore.setBtnSize($this.props.btn_size);
+                if ($this.props.btn_size) {
+                    $this.settingsStore.setBtnSize($this.props.btn_size);
+                }
                 
                 // Set Contrast In Props
-                if (!JSON.parse(window.localStorage.getItem("contrast"))) {
+                if (!JSON.parse(window.localStorage.getItem("contrast")) && $this.props.theme) {
                     $this.settingsStore.setContrast($this.props.theme);
                 }
                 
                 // Set background In Props
-                if (!JSON.parse(window.localStorage.getItem("background"))) {
+                if (!JSON.parse(window.localStorage.getItem("background")) && $this.props.opacity) {
                     $this.settingsStore.setBackground($this.props.opacity);
                 }
 
