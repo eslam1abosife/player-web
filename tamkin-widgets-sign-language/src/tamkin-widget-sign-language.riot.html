@@ -66,25 +66,28 @@
                     $this.update();
                 });
 
+                // Get Player Settings
+                $this.settingsStore.getPlayerSettings();
+                
+                // Get All Data
+                await $this.settingsStore.getData();
+                
+                // Set character In Props
+                if ($this.props.character) {
+                    $this.settingsStore.setCharacter($this.props.character);
+                } else {
+                    $this.settingsStore.getCharacter();
+                }
+                
+
                 // Set Account In Props
                 if ($this.props.account) {
                     $this.settingsStore.setAccount($this.props.account);
                 }
 
-                // Set character In Props
-                if ($this.props.character) {
-                    $this.settingsStore.setCharacter($this.props.character);
-                }
-
-                // Get All Data
-                await $this.settingsStore.getData();
-
                 // Get Content With Lang
                 if ($this.props.lang_widget) {
-                    // Set Lamg In Props
                     $this.settingsStore.setLang($this.props.lang_widget);
-                } else {
-                    $this.settingsStore.getPlayerSettings();
                 }
 
                 // Set Speed In Props
@@ -194,8 +197,9 @@
 
             /* ================== Start Global Style ================== */
             font-family: var(--main-font);
-
+            
             * {
+                font-family: var(--main-font) !important;
                 margin: 0;
                 padding: 0;
                 box-sizing: border-box;

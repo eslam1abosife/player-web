@@ -1,21 +1,17 @@
 body {
-    &[tamkin-acc-text-align="left"] * {
+    &[tamkin-acc-text-align="left"] *:not(.tsmkin-widget) {
         text-align: left !important;
     }
 
-    &[tamkin-acc-text-align="right"] * {
+    &[tamkin-acc-text-align="right"] *:not(.tsmkin-widget) {
         text-align: right !important;
     }
 
-    &[tamkin-acc-text-align="center"] * {
+    &[tamkin-acc-text-align="center"] *:not(.tsmkin-widget) {
         text-align: center !important;
     }
 
-    &[tamkin-acc-text-align="justify"] * {
+    &[tamkin-acc-text-align="justify"] *:not(.tamkin-widget) {
         text-align: justify !important;
-    }
-
-    .tamkin-widget ,.tamkin-widget * {
-        text-align: unset !important;
     }
 }

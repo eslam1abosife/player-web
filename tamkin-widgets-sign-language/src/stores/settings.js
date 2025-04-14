@@ -192,8 +192,8 @@ const settingsStore = {
         );
 
       // Set Contrast
-      if (JSON.parse(window.localStorage.getItem("contrast"))) {
-        $this.contrast = JSON.parse(window.localStorage.getItem("contrast"));
+      if (JSON.parse(window.localStorage.getItem("tamkin-contrast"))) {
+        $this.contrast = JSON.parse(window.localStorage.getItem("tamkin-contrast"));
       } else {
         $this.contrast = $this.widgetData.features
           .find(
@@ -279,16 +279,34 @@ const settingsStore = {
     this.eventSubscribe();
   },
 
-  // Get Content From Api
-  async getPlayerSettings() {
+  // Get Charactrer
+  async getCharacter() {
     try {
-      const res = await apiGetPlayerSettings(this.lang);
-      this.doneLoadingSettings = true;
-      this.playerSettings = res.data;
+      const res = await apiGetPlayer();
+      this.character = res.data;
     } catch (error) {
       console.log(error);
     }
     this.eventSubscribe();
+},
+
+  // Get Content From Api
+  async getPlayerSettings() {
+    const $this = this;
+    try {
+      let res ;
+      const getData = setInterval(async() => {
+        res = await apiGetPlayerSettings();
+        if (res) {
+          $this.doneLoadingSettings = true;
+          $this.playerSettings = res.data;
+          clearInterval(getData);
+        }
+      }, 100);
+    } catch (error) {
+      console.log(error);
+    }
+    $this.eventSubscribe();
   },
 
   // Get Languege From Api
@@ -346,7 +364,7 @@ const settingsStore = {
   // Toggle Speed
   toggleSpeed() {
     const $this = this;
-    $this.speed === 1 ? ($this.speed = 1.5) : ($this.speed = 1);
+    $this.speed === 0.5 ? ($this.speed = 1) : $this.speed === 1 ? ($this.speed = 1.5) : ($this.speed = 0.5);
     if(window.state_animation === "Running") {
       window.changeSpeed($this.speed);
     }
@@ -359,7 +377,7 @@ const settingsStore = {
     this.contrast.value === "dark"
       ? (this.contrast.value = "light")
       : (this.contrast.value = "dark");
-    window.localStorage.setItem("contrast", JSON.stringify(this.contrast));
+    window.localStorage.setItem("tamkin-contrast", JSON.stringify(this.contrast));
     this.reqStatistic(
       "deaf-customize-sign-language-player-contrast-sign-language-contrast",
       1
@@ -444,19 +462,20 @@ const settingsStore = {
   // Method Set Lang
   setLang(val) {
     this.lang = val;
-    this.getPlayerSettings();
+    this.eventSubscribe();
   },
 
   // Method Set Speed
   setSpeed(val) {
     this.speed = val;
-    this.getPlayerSettings();
+    this.eventSubscribe();
   },
 
   // Method Set Account
   setAccount(val) {
     if (val) {
       this.account = val;
+      this.eventSubscribe();
     }
   },
 
@@ -469,6 +488,7 @@ const settingsStore = {
       } catch (error) {
         console.log(error);
       }
+      this.eventSubscribe();
     }
   },
 

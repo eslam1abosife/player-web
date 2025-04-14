@@ -6,8 +6,8 @@
 
     <!-- Logo -->
     <div class="tamkin-logo">
-        <img if="{settingsStore.loadFile(settingsStore.playerSettings.rating_top_icon)}"
-            src="{settingsStore.loadFile(settingsStore.playerSettings.rating_top_icon)}"
+        <img if="{settingsStore.loadFile(settingsStore.playerSettings?.rating_top_icon)}"
+            src="{settingsStore.loadFile(settingsStore.playerSettings?.rating_top_icon)}"
             style="{settingsStore.filterMainColor}" alt="Logo" />
     </div>
 
@@ -26,11 +26,11 @@
             <input onclick="{(event)=>checkInp(event)}" type="radio" class="tamkin-btn-check" name="options"
                 id="option1" autocomplete="off" value="0">
             <label class="tamkin-btn" for="option1">
-                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings.poor_grey_icon)}">
+                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings?.poor_grey_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings?.poor_grey_icon)}">
                 <img style="{settingsStore.filterMainColor}" class="rate-hover"
-                    if="{settingsStore.loadFile(settingsStore.playerSettings.poor_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings.poor_icon)}">
+                    if="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}">
 
                 <p> {settingsStore.playerSettings?.poor_text}</p>
             </label>
@@ -41,11 +41,11 @@
             <input onclick="{(event)=>checkInp(event)}" type="radio" class="tamkin-btn-check" name="options"
                 id="option2" autocomplete="off" value="1">
             <label class="tamkin-btn" for="option2">
-                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings.good_grey_icon)}">
+                <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings?.good_grey_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings?.good_grey_icon)}">
                 <img style="{settingsStore.filterMainColor}" class="rate-hover"
-                    if="{settingsStore.loadFile(settingsStore.playerSettings.good_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings.good_icon)}">
+                    if="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}">
                 <p>{settingsStore.playerSettings?.good_text}</p>
             </label>
         </div>
@@ -184,7 +184,7 @@
                 font-weight: 600;
                 margin-bottom: 0.2em;
                 line-height: 29px;
-                color: var(--main-text);
+                color: var(--main-color);
             }
 
             .tamkin-description {
@@ -208,7 +208,7 @@
             .tamkin-check-rate .item img {
                 width: auto;
                 height: 30px;
-                margin-bottom: 8px;
+                margin-bottom: 15px;
             }
 
             .tamkin-check-rate .item img.rate-hover {
@@ -239,7 +239,8 @@
                 display: flex !important;
                 flex-direction: column !important;
                 align-items: center !important;
-                margin-top: 1rem !important;
+                margin-bottom: 8px !important;
+                padding: 6px 12px !important;
                 cursor: pointer !important;
             }
 
@@ -265,14 +266,17 @@
                 color: #fff;
                 font-size: 18px;
                 font-weight: 400;
+                text-align: center;
                 line-height: 24px;
                 border-radius: 16px;
+                height: 40px;
                 width: 100%;
                 padding: 6px 12px;
-                margin-top: auto;
                 border: 0 !important;
                 cursor: pointer;
-
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 &:disabled {
                     opacity: 0.5;
                     cursor: not-allowed;

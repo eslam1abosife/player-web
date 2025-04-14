@@ -1,43 +1,46 @@
 <controls-card>
     <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
         <!-- Btn Play -->
-        <button onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
-            <img if="{settingsStore.playerSettings.play_icon}"
-                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings.play_icon)}"
+        <button if="{!cardStore.loaddingTranslate}"  onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
+            <img if="{settingsStore.playerSettings?.play_grey_icon && cardStore.running}"
+                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings?.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings?.play_grey_icon)}"
                 style="{settingsStore.filterMainColor}">
+            <img if="{settingsStore.playerSettings?.play_grey_icon && !cardStore.running}"
+                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings?.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings?.play_grey_icon)}">
         </button>
 
         <!-- Btn Rate -->
-        <button onclick="{rateToggler}" class="tamkin-btn {!cardStore.doneFirstTranslate ? 'disabled' : ''}" type="button">
-            <img if="{settingsStore.playerSettings.rate_icon}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings.rate_icon)}"
-                style="{settingsStore.filterMainColor}" class="like">
+        <button if="{!cardStore.loaddingTranslate}"  onclick="{rateToggler}" class="tamkin-btn {!cardStore.doneFirstTranslate ? 'disabled' : ''}" type="button">
+            <img if="{settingsStore.playerSettings?.rate_grey_icon && cardStore.doneFirstTranslate}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}" style="{settingsStore.filterMainColor}" class="like">
+            <img if="{settingsStore.playerSettings?.rate_grey_icon && !cardStore.doneFirstTranslate}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}"class="like">
         </button>
 
         <!-- Btn Speed -->
-        <button onclick={toggleSpeed} class="tamkin-btn" type="button">
+        <button if="{!cardStore.loaddingTranslate}"  onclick={toggleSpeed} class="tamkin-btn" type="button">
             <span class="text">
                 {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
             </span>
             <span class="tamkin-text-hover">
                 <span>
-                    {settingsStore.playerSettings.translation_tutorial.find((item)=> item.idx == 4).title}:
+                    {settingsStore.playerSettings?.translation_tutorial.find((item)=> item.idx == 4).title}:
                 </span>
                 {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
             </span>
         </button>
 
         <!-- Btn Tamkin -->
-        <a href="https://tamkin.app/" target="_blank" class="tamkin-btn" type="button">
-            <img if="{settingsStore.playerSettings.learn_icon}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings.learn_icon)}" class="tamkin"
+        <a if="{!cardStore.loaddingTranslate}"  href="https://tamkin.app/" target="_blank" class="tamkin-btn" type="button">
+            <img if="{settingsStore.playerSettings?.learn_icon}"
+                src="{settingsStore.loadFile(settingsStore.playerSettings?.learn_icon)}" class="tamkin"
                 style="{settingsStore.filterMainColor}">
         </a>
 
         <!-- Btn Settings -->
-        <button onclick={settingsToggler} class="tamkin-btn" type="button">
-            <img if="{settingsStore.playerSettings.settings_icon || settingsStore.playerSettings.close_icon}"
-                src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings.close_icon : settingsStore.playerSettings.settings_icon)}"
+        <button if="{!cardStore.loaddingTranslate}"  onclick={settingsToggler} class="tamkin-btn" type="button">
+            <img if="{settingsStore.playerSettings?.settings_icon || settingsStore.playerSettings?.close_icon}"
+                src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings?.close_icon : settingsStore.playerSettings?.settings_icon)}"
                 class="settings" style="{settingsStore.filterMainColor}">
         </button>
 
@@ -88,7 +91,7 @@
             gap: 9px;
             position: relative;
             z-index: 2;
-
+            height: 62px;
             &::before {
                 content: '';
                 position: absolute;
@@ -162,7 +165,6 @@
 
                 &.disabled {
                     cursor: not-allowed;
-                    opacity: 0.5;
                     pointer-events: none;
                 }
             }
