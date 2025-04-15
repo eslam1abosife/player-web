@@ -147,7 +147,11 @@
                         height: 40px !important;
                         overflow-y: hidden !important;
                         border-radius: 50% !important;
-
+                        @media screen and (max-width: 700px) {
+                             width: 35px !important;
+                            height: 35px !important;
+                        }
+                        
                         img {
                             width: 100% !important;
                             height: auto !important;
@@ -156,16 +160,20 @@
 
                     .tankin-acc-name {
                         font-size: 14px !important;
+                        text-align: start !important;
                         color: var(--main-text-2) !important;
+                        @media screen and (max-width: 700px) {
+                            font-size: 13px !important;
+                        }
                     }
-
+                    
                     &:hover {
                         border-color: var(--main-color) !important;
                     }
-
+                    
                     &.tamkin-active {
                         background-color: var(--main-color) !important;
-
+                        
                         .tankin-acc-name {
                             color: white !important;
                         }

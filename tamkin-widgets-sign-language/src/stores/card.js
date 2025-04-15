@@ -26,6 +26,13 @@ const cardStore = {
       this.activeCharacter = true;
       this.eventSubscribe();
     }, 290);
+    if(this.isOpen === false) {
+      window.getAdAnimate("",this.settingsStore.speed)
+      window.state_animation = "idle";
+      window.stopAllAnimations()
+      this.loaddingTranslate = false;
+      this.running = false;
+    }
     this.eventSubscribe();
     if (
       this.settingsStore.sound.active == 1 &&
@@ -70,8 +77,10 @@ const cardStore = {
       } else {
         this.loaddingTranslate = false;
         this.running = false;
-        this.doneFirstTranslate = true;
-        this.lastTranslatetText = text;
+        if(window.state_animation === "Finished") {
+          this.doneFirstTranslate = true;
+          this.lastTranslatetText = text;
+        }
         clearInterval(checkplayAnimate);
         this.eventSubscribe();
       }
@@ -113,7 +122,9 @@ const cardStore = {
             !el.closest("input") &&
             !el.closest(".tamkin-widget")
           ) {
-            el.classList.add("selector_highlight-tamkin");
+            if($this.settingsStore.showSelectorTranslate.value == 1 && $this.settingsStore.showSelectorTranslate.active == 1) {
+              el.classList.add("selector_highlight-tamkin");
+            }
             el.classList.add("translatable-tamkin");
 
             // Is Element Button

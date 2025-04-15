@@ -1,24 +1,32 @@
 <controls-card>
-    <div class="tamkin-controls-card {cardStore.loaddingTranslate ? 'tamkin-btns-none' : ''}">
+    <div class="tamkin-controls-card">
         <!-- Btn Play -->
-        <button if="{!cardStore.loaddingTranslate}"  onclick="{toggleStopPlayer}" class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''}" type="button">
-            <img if="{settingsStore.playerSettings?.play_grey_icon && cardStore.running}"
-                src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings?.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings?.play_grey_icon)}"
+        <button if="{!cardStore.loaddingTranslate}" onclick="{toggleStopPlayer}"
+            class="tamkin-btn {!cardStore.running && !cardStore.stop ? 'disabled' : ''} {cardStore.running === false ? 'tamkin-active' : ''}"
+            type="button">
+            <div if="{settingsStore.playerSettings?.play_grey_icon && cardStore.running}"
                 style="{settingsStore.filterMainColor}">
+                <img
+                    src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings?.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings?.play_grey_icon)}">
+            </div>
             <img if="{settingsStore.playerSettings?.play_grey_icon && !cardStore.running}"
                 src="{cardStore.running && !cardStore.stop ? settingsStore.loadFile(settingsStore.playerSettings?.pause_icon) : settingsStore.loadFile(settingsStore.playerSettings?.play_grey_icon)}">
         </button>
 
         <!-- Btn Rate -->
-        <button if="{!cardStore.loaddingTranslate}"  onclick="{rateToggler}" class="tamkin-btn {!cardStore.doneFirstTranslate ? 'disabled' : ''}" type="button">
-            <img if="{settingsStore.playerSettings?.rate_grey_icon && cardStore.doneFirstTranslate}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}" style="{settingsStore.filterMainColor}" class="like">
+        <button if="{!cardStore.loaddingTranslate && cardStore.running != true}" onclick="{rateToggler}"
+            class="tamkin-btn {!cardStore.doneFirstTranslate ? 'disabled' : ''}" type="button">
+            <div if="{settingsStore.playerSettings?.rate_grey_icon && cardStore.doneFirstTranslate}"
+                style="{settingsStore.filterMainColor}">
+                <img src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}" class="like">
+            </div>
             <img if="{settingsStore.playerSettings?.rate_grey_icon && !cardStore.doneFirstTranslate}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}"class="like">
+                src="{settingsStore.loadFile(settingsStore.playerSettings?.rate_grey_icon)}" class="like">
         </button>
 
         <!-- Btn Speed -->
-        <button if="{!cardStore.loaddingTranslate}"  onclick={toggleSpeed} class="tamkin-btn" type="button">
+        <button if="{!cardStore.loaddingTranslate}" onclick={toggleSpeed}
+            class="tamkin-btn {cardStore.running === false ? 'tamkin-active' : ''}" type="button">
             <span class="text">
                 {settingsStore.speed === 1 ? 1.0 : settingsStore.speed}
             </span>
@@ -31,17 +39,22 @@
         </button>
 
         <!-- Btn Tamkin -->
-        <a if="{!cardStore.loaddingTranslate}"  href="https://tamkin.app/" target="_blank" class="tamkin-btn" type="button">
-            <img if="{settingsStore.playerSettings?.learn_icon}"
-                src="{settingsStore.loadFile(settingsStore.playerSettings?.learn_icon)}" class="tamkin"
-                style="{settingsStore.filterMainColor}">
+        <a if="{!cardStore.loaddingTranslate && cardStore.running != true}" href="https://tamkin.app/" target="_blank"
+            class="tamkin-btn" type="button">
+            <div style="{settingsStore.filterMainColor}">
+                <img if="{settingsStore.playerSettings?.learn_icon}"
+                    src="{settingsStore.loadFile(settingsStore.playerSettings?.learn_icon)}" class="tamkin">
+            </div>
         </a>
 
         <!-- Btn Settings -->
-        <button if="{!cardStore.loaddingTranslate}"  onclick={settingsToggler} class="tamkin-btn" type="button">
-            <img if="{settingsStore.playerSettings?.settings_icon || settingsStore.playerSettings?.close_icon}"
-                src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings?.close_icon : settingsStore.playerSettings?.settings_icon)}"
-                class="settings" style="{settingsStore.filterMainColor}">
+        <button if="{!cardStore.loaddingTranslate && cardStore.running != true}" onclick={settingsToggler}
+            class="tamkin-btn" type="button">
+            <div style="{settingsStore.filterMainColor}">
+                <img if="{settingsStore.playerSettings?.settings_icon || settingsStore.playerSettings?.close_icon}"
+                    src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings?.close_icon : settingsStore.playerSettings?.settings_icon)}"
+                    class="settings">
+            </div>
         </button>
 
 
@@ -92,6 +105,7 @@
             position: relative;
             z-index: 2;
             height: 62px;
+
             &::before {
                 content: '';
                 position: absolute;
@@ -122,6 +136,17 @@
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.08);
                 border: 1px solid transparent;
                 position: relative;
+                opacity: 0;
+                transform: scale(0);
+                animation-name: btn;
+                animation-duration: 0.3s;
+                animation-fill-mode: forwards;
+
+                &.tamkin-active {
+                    animation-name: btn-active;
+                    animation-duration: 0.3s;
+                    animation-fill-mode: forwards;
+                }
 
                 .tamkin-text-hover {
                     background-color: var(--main-bg-2);
@@ -140,6 +165,13 @@
                     justify-content: center;
                     visibility: hidden;
                     z-index: 2;
+                }
+
+                &>div {
+                    display: flex;
+                    img {
+                        filter: brightness(0);
+                    }
                 }
 
                 img {
@@ -170,11 +202,12 @@
             }
 
             &.tamkin-btns-none {
-                .tamkin-btn{
+                .tamkin-btn {
                     visibility: hidden;
                     pointer-events: none;
                 }
             }
+
             .loader-get-translation {
                 left: 0;
                 bottom: 0;
@@ -195,6 +228,30 @@
                     width: 100px;
                     height: 60px;
                 }
+            }
+        }
+
+        @keyframes btn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes btn-active {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
             }
         }
     </style>

@@ -33,6 +33,7 @@
     <!-- Btn Open -->
     <div if="{!cardStore.isOpen}" class="
             tamkin-acc-btn-open-container
+            {!Object.entries(cardStore.enables).filter(([key]) => key !== "translate").every(([key, value]) => value === null || value === false) ? 'tamkin-acc-btn-open-card' : ''}
         ">
         <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
             class="tamkin-btn-open-icon">
@@ -75,12 +76,31 @@
             display: flex !important;
             flex-direction: column !important;
             gap: 1.22rem !important;
+
             &.tamkin-acc-show-lang {
                 transform: translateY(calc(-1 * var(--size-btn) - 1.22rem));
             }
+
             .tamkin-acc-btn-open-container {
                 position: relative !important;
 
+                &.tamkin-acc-btn-open-card {
+                    &::after {
+                        content: "";
+                        background-image: url(https://cdn.tamkin.app/images/check_on.svg) !important;
+                        background-size: cover;
+                        display: block;
+                        width: 16px;
+                        height: 16px;
+                        border-radius: 50%;
+                        border: 1px solid #fff;
+                        position: absolute;
+                        z-index: 9999998;
+                        top: -2px;
+                        inset-inline-end: -5px;
+                    }
+
+                }
                 .tamkin-btn-open-icon {
                     background-image: var(--gradient-color) !important;
                     background-color: var(--main-color) !important;
@@ -91,7 +111,7 @@
                     border: 0 !important;
                     display: flex !important;
                     position: relative !important;
-                    cursor: pointer !important;
+                    cursor: pointer;
                     align-items: center !important;
                     justify-items: center !important;
                     overflow: hidden !important;
@@ -286,6 +306,12 @@
                     transform: translateX(calc(100% + 5px)) !important;
                     left: unset !important;
                 }
+                .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+    
+                    }
             }
 
             &.tamkin-left {

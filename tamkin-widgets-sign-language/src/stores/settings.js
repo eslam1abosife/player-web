@@ -13,6 +13,7 @@ const settingsStore = {
   doneLoading: false,
   widgetData: [],
   lang: "",
+  showSelectorTranslate: "",
   doneLoadingSettings: false,
   playerSettings: "",
   positionMobile: "",
@@ -73,6 +74,18 @@ const settingsStore = {
       if ($this.lang === "auto detect language") {
         $this.lang = await $this.getLangWeb();
       }
+
+      // Set Show Selector Translate
+      $this.showSelectorTranslate = $this.widgetData.features
+        .find(
+          (feature) =>
+            feature.name === "deaf-customize-sign-language-player-language"
+        )
+        ?.features.find(
+          (el) =>
+            el.name == "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget"
+        );
+        console.log($this.showSelectorTranslate);
 
       // Set Position Mobile
       $this.positionMobile = $this.widgetData.features
@@ -360,6 +373,7 @@ const settingsStore = {
     }
     return fin;
   },
+  
 
   // Toggle Speed
   toggleSpeed() {

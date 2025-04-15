@@ -28,9 +28,11 @@
             <label class="tamkin-btn" for="option1">
                 <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings?.poor_grey_icon)}"
                     src="{settingsStore.loadFile(settingsStore.playerSettings?.poor_grey_icon)}">
-                <img style="{settingsStore.filterMainColor}" class="rate-hover"
-                    if="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}">
+                    <div style="{settingsStore.filterMainColor}">
+                        <img class="rate-hover"
+                        if="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}"
+                        src="{settingsStore.loadFile(settingsStore.playerSettings?.poor_icon)}">
+                    </div>
 
                 <p> {settingsStore.playerSettings?.poor_text}</p>
             </label>
@@ -43,9 +45,11 @@
             <label class="tamkin-btn" for="option2">
                 <img class="rate-un" if="{settingsStore.loadFile(settingsStore.playerSettings?.good_grey_icon)}"
                     src="{settingsStore.loadFile(settingsStore.playerSettings?.good_grey_icon)}">
-                <img style="{settingsStore.filterMainColor}" class="rate-hover"
-                    if="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}"
-                    src="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}">
+                    <div style="{settingsStore.filterMainColor}">
+                        <img class="rate-hover"
+                        if="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}"
+                        src="{settingsStore.loadFile(settingsStore.playerSettings?.good_icon)}">
+                    </div>
                 <p>{settingsStore.playerSettings?.good_text}</p>
             </label>
         </div>
@@ -212,6 +216,7 @@
             }
 
             .tamkin-check-rate .item img.rate-hover {
+                filter: brightness(0);
                 display: none;
             }
 
@@ -241,7 +246,13 @@
                 align-items: center !important;
                 margin-bottom: 8px !important;
                 padding: 6px 12px !important;
-                cursor: pointer !important;
+                cursor: pointer;
+                & > div{
+                    display: flex;
+                    img {
+                        filter: brightness(0);
+                    }
+                }
             }
 
             .tamkin-check-rate .item .tamkin-btn-check:checked+.tamkin-btn .rate-un {
