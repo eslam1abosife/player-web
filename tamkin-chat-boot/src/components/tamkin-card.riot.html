@@ -1,0 +1,204 @@
+<tamkin-card>
+  <div class="
+    tamkin-chat-card
+    {cardStore.isOpen ? 'tamkin-active' : ''}
+  ">
+    <!-- Header -->
+    <div class="tamkin-chat-card-header">
+      <button type="button" onclick="{cardToggler}" class="tamkin-chat-btn-close">
+        <svg class="nonehovered" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18" stroke="#585B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          </path>
+          <path d="M6 6L18 18" stroke="#585B5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          </path>
+        </svg>
+      </button>
+      <div class="tamkin-chat-info">
+        <img src="{logoTamkin}" alt="Logo Tamkin">
+        <div class="tamkin-chat-texts">
+          <h3 class="tamkin-chat-title">Sign language </h3>
+          <div class="tamkin-chat-text">We will be back online tomorrow</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="tamkin-chat-card-body">
+
+    </div>
+
+    <!-- Footer -->
+    <div class="tamkin-chat-card-footer">
+      <div class="tamkin-chat-by">
+        Powered by
+      </div>
+      <img src="{logoTamkin}" alt="Logo Tamkin">
+      <div class="tamkin-chat-tamkin">
+        Tamkin
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import close from '../../assets/images/close.svg';
+    import logoTamkin from '../../assets/images/logo-tamkin.svg';
+    import cardStore from '../stores/card.js';
+
+    export default {
+      close,
+      logoTamkin,
+      cardStore,
+      cardToggler() {
+        var $this = this;
+        $this.cardStore.cardToggler();
+      },
+      onMounted() {
+        let $this = this;
+      },
+    };
+  </script>
+
+  <style lang="scss" scoped>
+    .tamkin-chat-card {
+      --height_header: 56px !important;
+      --height_footer: 85px !important;
+      --width: 26vw !important;
+      --width_close: -26vw !important;
+      position: fixed !important;
+      bottom: 10px !important;
+      width: var(--width) !important;
+      transition: 0.3s ease-out !important;
+      border-radius: 15px !important;
+      inset-inline-start: var(--width_close) !important;
+      background-color: var(--main-bg) !important;
+      height: 91vh !important;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1) !important;
+      z-index: 9999999 !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      /* Scroll Bar */
+      scrollbar-color: transparent transparent !important;
+      scrollbar-width: thin !important;
+
+      &::-webkit-scrollbar {
+        background-color: transparent !important;
+        transition: background-color 0.3s ease !important;
+        width: 10px !important;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: transparent !important;
+        border-radius: 6px !important;
+        border: 2px solid transparent !important;
+        background-clip: padding-box !important;
+      }
+
+      &:hover {
+        scrollbar-color: var(--main-color) #e8e8e8 !important;
+      }
+
+      &.tamkin-active {
+        inset-inline-start: 15px !important;
+      }
+
+      .tamkin-chat-card-header {
+        padding: 15px 10px !important;
+        box-shadow: 0px 4px 19.2px 0px #E0E3EE !important;
+        background-color: var(--main-bg-3) !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px;
+
+        .tamkin-chat-btn-close {
+          background-color: transparent !important;
+          border: 0 !important;
+          width: 33px;
+          cursor: pointer;
+          height: 33px;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+
+          &>svg,
+          &>img {
+            width: 20px !important;
+            height: auto !important;
+          }
+        }
+
+        .tamkin-chat-info {
+          display: flex !important;
+          align-items: center !important;
+          gap: 6px !important;
+
+          &>img {
+            width: 31px !important;
+            height: auto !important;
+          }
+
+          .tamkin-chat-texts {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 7px !important;
+
+            .tamkin-chat-title {
+              color: var(--main-text) !important;
+              font-weight: 600 !important;
+              font-size: 15px !important;
+              line-height: 14.26px !important;
+            }
+
+            .tamkin-chat-text {
+              color: var(--main-text-2) !important;
+              font-weight: 400 !important;
+              font-size: 13px !important;
+              line-height: 14.26px !important;
+
+            }
+          }
+        }
+      }
+
+      .tamkin-chat-card-body {
+        padding: 15px !important;
+        flex: 1 !important;
+        overflow: auto !important;
+      }
+
+      .tamkin-chat-card-footer {
+        box-shadow: 0px 0px 15.7px 0px #0000001F !important;
+        background-color: var(--main-bg-3) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 12px !important;
+        text-align: center !important;
+        gap: 6px !important;
+        text-align: center !important;
+
+        .tamkin-chat-by {
+          font-weight: 400 !important;
+          font-size: 14px !important;
+          line-height: 14.26px !important;
+          color: #000000AD !important;
+        }
+
+        img {
+          width: 21px !important;
+          height: auto !important;
+        }
+
+        .tamkin-chat-tamkin {
+          font-weight: 600 !important;
+          font-size: 14px !important;
+          line-height: 14.26px !important;
+          color: #000000;
+
+        }
+      }
+    }
+  </style>
+</tamkin-card>

@@ -1,0 +1,76 @@
+<tamkin-btn-open>
+
+
+    <!-- Btn Open -->
+    <div if="{!cardStore.isOpen}" class=" tamkin-chat-btn-open-container">
+        <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
+            class="tamkin-btn-open-icon">
+            <img src="{btnIcon}">
+        </button>
+    </div>
+
+    <script>
+        import cardStore from '../stores/card.js';
+        import btnIcon from '../../assets/images/btn.svg';
+
+        export default {
+            btnIcon,
+            cardStore,
+            cardToggler() {
+                var $this = this;
+                $this.cardStore.cardToggler();
+            },
+            onMounted() {
+                let $this = this;
+            },
+        };
+    </script>
+
+    <style lang="scss" scoped>
+        tamkin-btn-open {
+            position: fixed !important;
+            right: 0 !important;
+            bottom: 30px;
+            inset-inline-start: 30px;
+            z-index: 9999996 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1.22rem !important;
+
+            .tamkin-chat-btn-open-container {
+                position: relative !important;
+
+                .tamkin-btn-open-icon {
+                    background-image: var(--gradient-color) !important;
+                    background-color: var(--main-color) !important;
+                    width: fit-content !important;
+                    height: auto !important;
+                    padding: 10px !important;
+                    border-radius: 50% !important;
+                    border: 0 !important;
+                    display: flex !important;
+                    position: relative !important;
+                    cursor: pointer;
+                    align-items: center !important;
+                    justify-items: center !important;
+                    overflow: hidden !important;
+                    z-index: 9999996 !important;
+
+                    &>* {
+                        vertical-align: middle !important;
+                        width: calc(var(--size-btn) - 20px) !important;
+                        height: calc(var(--size-btn) - 20px) !important;
+                        font-size: calc(var(--size-btn) - 135%) !important;
+                        font-weight: 500 !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        color: white !important;
+                    }
+                }
+
+            }
+        }
+    </style>
+
+</tamkin-btn-open>

@@ -1,0 +1,80 @@
+<tamkin-chat-bot class="tamkin-widget">
+    <div>
+        <!-- Btn Open -->
+        <tamkin-btn-open></tamkin-btn-open>
+        
+        <!-- Card -->
+        <tamkin-card></tamkin-card>
+    </div>
+    <script>
+        import cardStore from './stores/card.js';
+        export default {
+            cardStore,
+            async onMounted() {
+                const $this = this;
+
+                //Init Stores
+                $this.cardStore.subscribe(() => {
+                    $this.update();
+                });
+
+            }
+        }
+    </script>
+    <style lang="scss" scoped>
+        tamkin-chat-bot {
+
+            /* Direction */
+            &:lang(ar) {
+                direction: rtl !important;
+            }
+
+            /* ================== Start Variabels ================== */
+            /* colors */
+            --main-color: #2dada3;
+            --gradient-color: none;
+            --main-bg: #F5F5F5;
+            --main-bg-2: #e7e7e7;
+            --main-bg-3: #fff;
+            --main-text: #222323;
+            --main-text-2: #504F4F;
+            --filter-main-color: none;
+            --background-op: 100%;
+
+            /* Fonts */
+            --main-font: system-ui,
+            -apple-system,
+            "Segoe UI",
+            Roboto,
+            "Helvetica Neue",
+            "Noto Sans",
+            "Liberation Sans",
+            Arial,
+            sans-serif,
+            "Apple Color Emoji",
+            "Segoe UI Emoji",
+            "Segoe UI Symbol",
+            "Noto Color Emoji";
+
+            /* Sizes */
+            --size-btn: 58px;
+
+            /* ================== End Variabels ================== */
+
+            /* ================== Start Global Style ================== */
+            font-family: var(--main-font);
+
+            * {
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            a {
+                text-decoration: none !important;
+            }
+
+            /* ================== End Global Style ================== */
+        }
+    </style>
+</tamkin-chat-bot>
