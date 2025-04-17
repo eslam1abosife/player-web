@@ -8,6 +8,7 @@ import apiPostTranslationData from "./src/translation_data.js";
 import apiGetVoiceCommands from "./src/voice_commands.js";
 import apiGetTranslationRate from "./src/translation_rate.js";
 import apiGetPlayer from "./src/player.js";
+import apiPostQuestionBot from "./src/question_bot.js";
 
 // Exports
 export {
@@ -20,4 +21,5 @@ export {
     apiGetVoiceCommands,
     apiGetTranslationRate,
     apiGetPlayer,
+    apiPostQuestionBot,
 }
