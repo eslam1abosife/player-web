@@ -1,6 +1,6 @@
 <tamkin-card>
   <div class="
-    tamkin-chat-card
+    tamkin-chat
     {cardStore.isOpen ? 'tamkin-active' : ''}
   ">
     <!-- Header -->
@@ -25,7 +25,136 @@
 
     <!-- Body -->
     <div class="tamkin-chat-card-body">
+      <div class="tamkin-chat-welcome">
+        <div class="tamkin-chat-welcome-container">
+          <p>
+            tamkin-chat-welcome! We're here to help. Please choose from the options that
+            best describe your issue.
+          </p>
+        </div>
+        <div class="tamkin-chat-welcome-icon">
+          <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+        </div>
+      </div>
 
+      <div class="tamkin-chat-card">
+        <div class="tamkin-chat-card-content">
+          <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+          <div class="tamkin-chat-card-icon">
+            <img src="{icon1}" alt="icon" class="styled-icon">
+            <img src="{icon2}" alt="icon" class="styled-icon">
+            <img src="{icon3}" alt="icon" class="styled-icon">
+            <div class="MenuDots-chat-time">
+              <img src="{menuIcon}" alt="icon" class="styled-icon">
+            </div>
+          </div>
+        </div>
+        <p>Engage by selecting options no typing required</p>
+      </div>
+      <div class="tamkin-chat-card-2">
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>
+            Tamkin Services -<br>
+            <span>
+              accessibility
+            </span>
+          </p>
+          <div class="tamkin-chat-time">
+            <img src="{userIcon}" alt="User Icon" class="icon">
+            <p class="tamkin-chat-time-all">11:25</p>
+          </div>
+        </div>
+      </div>
+      <div class="tamkin-chat-card-all">
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>technical support</p>
+        </div>
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>technical support</p>
+        </div>
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>technical support</p>
+        </div>
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>technical support</p>
+        </div>
+      </div>
+      <div class="tamkin-chat-card-2">
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>
+            Tamkin Services -<br>
+            accessibility
+          </p>
+          <div class="tamkin-chat-time">
+            <img src="{userIcon}" alt="User Icon" class="icon">
+            <p class="tamkin-chat-time-all">11:25</p>
+          </div>
+        </div>
+      </div>
+      <div class="tamkin-chat-card-all">
+        <div class="tamkin-chat-card">
+          <div class="tamkin-chat-card-content">
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <div class="tamkin-chat-card-icon">
+              <div class="MenuDots-chat-time">
+                <img src="{menuIcon}" alt="icon" class="styled-icon">
+              </div>
+            </div>
+          </div>
+          <p>
+            Delectus vel fuga et aut numquam. Molestiae exercitationem sapiente
+            deleniti. Quaerat
+          </p>
+        </div>
+      </div>
     </div>
 
     <!-- Footer -->
@@ -43,16 +172,30 @@
   <script>
     import close from '../../assets/images/close.svg';
     import logoTamkin from '../../assets/images/logo-tamkin.svg';
+    import wlcomeIcon from '../../assets/images/MAN02 1(1).svg';
+    import icon1 from '../../assets/images/Frame 1984078660.svg';
+    import icon2 from '../../assets/images/Frame 1984078661.svg';
+    import icon3 from '../../assets/images/Frame 1984078662.svg';
+    import menuIcon from '../../assets/images/Menu Dots.svg';
+    import userIcon from '../../assets/images/Group(9).svg';
     import cardStore from '../stores/card.js';
 
     export default {
       close,
       logoTamkin,
+      wlcomeIcon,
+      icon1,
+      icon2,
+      icon3,
+      menuIcon,
+      userIcon,
       cardStore,
+
       cardToggler() {
         var $this = this;
         $this.cardStore.cardToggler();
       },
+
       onMounted() {
         let $this = this;
       },
@@ -60,25 +203,25 @@
   </script>
 
   <style lang="scss" scoped>
-    .tamkin-chat-card {
+    .tamkin-chat {
       --height_header: 56px !important;
       --height_footer: 85px !important;
       --width: 26vw !important;
-      --width_close: -26vw !important;
       position: fixed !important;
       bottom: 10px !important;
-      width: var(--width) !important;
+      width: max(var(--width), 350px) !important;
+      max-width: calc(100% - 30px) !important;
       transition: 0.3s ease-out !important;
       border-radius: 15px !important;
-      inset-inline-start: var(--width_close) !important;
+      inset-inline-start: 15px !important;
       background-color: var(--main-bg) !important;
       height: 91vh !important;
       box-shadow: 0 0 5px rgba(0, 0, 0, 0.1) !important;
       z-index: 9999999 !important;
-      max-width: 100% !important;
       overflow: hidden !important;
       display: flex !important;
       flex-direction: column !important;
+      transform: translateX(calc(-100% + -20px));
       /* Scroll Bar */
       scrollbar-color: transparent transparent !important;
       scrollbar-width: thin !important;
@@ -101,7 +244,7 @@
       }
 
       &.tamkin-active {
-        inset-inline-start: 15px !important;
+        transform: translateX(0);
       }
 
       .tamkin-chat-card-header {
@@ -142,19 +285,19 @@
           .tamkin-chat-texts {
             display: flex !important;
             flex-direction: column !important;
-            gap: 7px !important;
+            gap: 4px !important;
 
             .tamkin-chat-title {
               color: var(--main-text) !important;
-              font-weight: 600 !important;
-              font-size: 15px !important;
+              font-weight: 700 !important;
+              font-size: 12px !important;
               line-height: 14.26px !important;
             }
 
             .tamkin-chat-text {
               color: var(--main-text-2) !important;
               font-weight: 400 !important;
-              font-size: 13px !important;
+              font-size: 10px !important;
               line-height: 14.26px !important;
 
             }
@@ -166,6 +309,175 @@
         padding: 15px !important;
         flex: 1 !important;
         overflow: auto !important;
+        display: flex !important;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        gap: 27px !important;
+        .tamkin-chat-welcome {
+          width: 100% !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          border-top-right-radius: 8px !important;
+          margin-bottom: 15px !important;
+          border-bottom-right-radius: 8px !important;
+          background: linear-gradient(90deg, #e4ddff 0%, #ffeee9 100%) !important;
+
+          .tamkin-chat-welcome-container {
+            flex: 1 !important;
+            display: flex !important;
+            border-radius: 8px !important;
+            padding: 13px 11px !important;
+
+            p {
+              font-weight: 700 !important;
+              font-size: 12px !important;
+              line-height: 22px !important;
+              color: black !important;
+            }
+
+
+          }
+
+          .tamkin-chat-welcome-icon {
+            background-color: white !important;
+            width: 76.55px !important;
+            height: 100% !important;
+            padding: 8px 11px 0px !important;
+            border-top-right-radius: 8px !important;
+            border-bottom-right-radius: 8px !important;
+            display: flex !important;
+            align-items: flex-end !important;
+            justify-content: center !important;
+
+            img {
+              width: 100% !important;
+              height: auto !important;
+            }
+          }
+        }
+
+        .tamkin-chat-card {
+          border: 0.7px solid #e7e7e7 !important;
+          display: flex !important;
+          border-radius: 8px !important;
+          left: 0px !important;
+          padding: 8px 14.5px !important;
+          width: calc(50% - 6.5px) !important;
+          background: #ffffff !important;
+          flex-direction: column !important;
+          position: relative !important;
+
+          .tamkin-chat-card-content {
+            position: relative !important;
+            background-color: #EEEEEE !important;
+            width: 100% !important;
+            height: 90px !important;
+            border-radius: 8.95px !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            margin-bottom: 8px !important;
+          }
+
+          .tamkin-chat-card-icon {
+            flex-direction: column !important;
+            display: flex !important;
+            right: 6px !important;
+            gap: 5px !important;
+            position: absolute !important;
+
+                bottom: 6px !important;
+            .styled-icon {
+              cursor: pointer !important;
+            }
+
+            .MenuDots-chat-time {
+              justify-content: center !important;
+              display: flex !important;
+              align-items: center !important;
+              width: 18px !important;
+              height: 16px !important;
+              gap: 3.49px !important;
+              border-radius: 1.75px !important;
+              background: #FFFFFF !important;
+              box-shadow: 0px 0px 13.4px 0px #00000030 !important;
+              cursor: pointer !important;
+            }
+          }
+
+          p {
+            line-height: 14.26px !important;
+            font-weight: 400 !important;
+            font-size: 10px !important;
+            letter-spacing: 0% !important;
+            text-align: center !important;
+            color: #656262 !important;
+            span {
+              color: black !important;
+              font-weight: 500 !important;
+              text-decoration: underline !important;
+            }
+          }
+        }
+
+        .tamkin-chat-card-2 {
+          width: 100% !important;
+          display: flex !important;
+          justify-content: flex-end !important;
+          position: relative !important;
+          .tamkin-chat-card {
+            margin-top: 0px !important;
+            background: linear-gradient(90deg, #E4DDFF 0%, #FFEEE9 100%) !important;
+
+            .tamkin-chat-card-content {
+              background-color: white !important;
+            }
+
+            .tamkin-chat-time {
+              position: absolute !important;
+              display: flex !important;
+              justify-content: center !important;
+              align-items: center !important;
+              bottom: 0px !important;
+              left: -65px !important;
+              padding: 2.5px 7px !important;
+              gap: 6px !important;
+              background-color: white !important;
+              width: 54px !important;
+              border-radius: 8px !important;
+              border: 0.5px solid #E7E7E7 !important;
+
+              .tamkin-chat-time-all {
+                font-weight: 500 !important;
+                font-size: 10px !important;
+                line-height: 14.26px !important;
+                letter-spacing: 0% !important;
+                text-align: center !important;
+
+              }
+            }
+          }
+
+        }
+
+        .tamkin-chat-card-all {
+          display: flex !important;
+          width: 100% !important;
+          flex-wrap: wrap !important;
+          justify-content: space-between !important;
+          margin-top: 23px !important;
+          row-gap: 10px !important;
+          .tamkin-chat-card {
+            margin-top: 0px !important;
+            p {
+              font-size: 11px !important;
+              font-weight: 500 !important;
+              color: #1A1A1A !important;
+            }
+          }
+        }
       }
 
       .tamkin-chat-card-footer {
@@ -181,19 +493,19 @@
 
         .tamkin-chat-by {
           font-weight: 400 !important;
-          font-size: 14px !important;
+          font-size: 11px !important;
           line-height: 14.26px !important;
           color: #000000AD !important;
         }
 
         img {
-          width: 21px !important;
+          width: 17px !important;
           height: auto !important;
         }
 
         .tamkin-chat-tamkin {
-          font-weight: 600 !important;
-          font-size: 14px !important;
+          font-weight: 700 !important;
+          font-size: 11px !important;
           line-height: 14.26px !important;
           color: #000000;
 

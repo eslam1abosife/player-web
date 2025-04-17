@@ -1,0 +1,23 @@
+<svg width="46" height="44" viewBox="0 0 46 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_356_137)">
+<rect x="14" y="14.1292" width="18" height="16" rx="1.74641" fill="white" shape-rendering="crispEdges"/>
+<g clip-path="url(#clip0_356_137)">
+<path d="M18.8755 24.7779C18.9418 24.8483 19.0205 24.9042 19.1072 24.9423C19.1939 24.9804 19.2868 25 19.3806 25C19.4745 25 19.5674 24.9804 19.6541 24.9423C19.7407 24.9042 19.8195 24.8483 19.8857 24.7779L22.6657 21.8318L25.4456 24.7779C25.5119 24.8482 25.5907 24.904 25.6773 24.9421C25.764 24.9801 25.8569 24.9997 25.9507 24.9997C26.0445 24.9997 26.1374 24.9801 26.2241 24.9421C26.3107 24.904 26.3895 24.8482 26.4558 24.7779C26.5221 24.7076 26.5748 24.6242 26.6107 24.5323C26.6466 24.4405 26.665 24.342 26.665 24.2426C26.665 24.1432 26.6466 24.0448 26.6107 23.9529C26.5748 23.8611 26.5221 23.7776 26.4558 23.7073L23.1672 20.2221C23.1009 20.1517 23.0222 20.0958 22.9355 20.0577C22.8488 20.0196 22.7559 20 22.6621 20C22.5682 20 22.4753 20.0196 22.3887 20.0577C22.302 20.0958 22.2233 20.1517 22.157 20.2221L18.8683 23.7073C18.5961 23.9958 18.5961 24.4818 18.8755 24.7779Z" fill="#303030"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_356_137" x="0.6" y="0.729151" width="44.8" height="42.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="6.7"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.19 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_356_137"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_356_137" result="shape"/>
+</filter>
+<clipPath id="clip0_356_137">
+<rect width="9.08134" height="9.08134" fill="white" transform="matrix(0 -1 1 0 18.4595 26.6698)"/>
+</clipPath>
+</defs>
+</svg>
