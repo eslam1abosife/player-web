@@ -36,8 +36,7 @@
           <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
         </div>
       </div>
-
-      <div class="tamkin-chat-card">
+      <!-- <div class="tamkin-chat-card">
         <div class="tamkin-chat-card-content">
           <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
           <div class="tamkin-chat-card-icon">
@@ -72,9 +71,9 @@
             <p class="tamkin-chat-time-all">11:25</p>
           </div>
         </div>
-      </div>
-      <div class="tamkin-chat-card-all">
-        <div class="tamkin-chat-card">
+      </div> -->
+      <div each="{(itemList,iList) in state.listData}" key="{iList}" class="tamkin-chat-card-all">
+        <div each="{(item,i) in itemList}" key="{i}" class="tamkin-chat-card">
           <div class="tamkin-chat-card-content">
             <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
             <div class="tamkin-chat-card-icon">
@@ -83,43 +82,10 @@
               </div>
             </div>
           </div>
-          <p>technical support</p>
-        </div>
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>technical support</p>
-        </div>
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>technical support</p>
-        </div>
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>technical support</p>
+          <p>{item.title}</p>
         </div>
       </div>
-      <div class="tamkin-chat-card-2">
+      <!-- <div class="tamkin-chat-card-2">
         <div class="tamkin-chat-card">
           <div class="tamkin-chat-card-content">
             <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
@@ -154,7 +120,7 @@
             deleniti. Quaerat
           </p>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- Footer -->
@@ -179,6 +145,7 @@
     import menuIcon from '../../assets/images/Menu Dots.svg';
     import userIcon from '../../assets/images/Group(9).svg';
     import cardStore from '../stores/card.js';
+    import settingsStore from '../stores/settings.js';
 
     export default {
       close,
@@ -190,15 +157,23 @@
       menuIcon,
       userIcon,
       cardStore,
+      settingsStore,
+
+      state:{
+        listData: [],
+      },
+      onMounted() {
+        let $this = this;
+        $this.update({
+          listData: [$this.settingsStore.chatData]
+        });
+      },
 
       cardToggler() {
         var $this = this;
         $this.cardStore.cardToggler();
       },
 
-      onMounted() {
-        let $this = this;
-      },
     };
   </script>
 
@@ -467,7 +442,6 @@
           width: 100% !important;
           flex-wrap: wrap !important;
           justify-content: space-between !important;
-          margin-top: 23px !important;
           row-gap: 10px !important;
           .tamkin-chat-card {
             margin-top: 0px !important;

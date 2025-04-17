@@ -1,15 +1,17 @@
 <tamkin-chat-bot class="tamkin-widget">
     <div>
         <!-- Btn Open -->
-        <tamkin-btn-open></tamkin-btn-open>
+        <tamkin-btn-open if="{settingsStore.doneLoading}"></tamkin-btn-open>
         
         <!-- Card -->
-        <tamkin-card></tamkin-card>
+        <tamkin-card if="{settingsStore.doneLoading}"></tamkin-card>
     </div>
     <script>
         import cardStore from './stores/card.js';
+        import settingsStore from './stores/settings.js';
         export default {
             cardStore,
+            settingsStore,
             async onMounted() {
                 const $this = this;
 
@@ -17,7 +19,12 @@
                 $this.cardStore.subscribe(() => {
                     $this.update();
                 });
+                $this.settingsStore.subscribe(() => {
+                    $this.update();
+                });
 
+                // Fetch Data
+                $this.settingsStore.getData();
             }
         }
     </script>
