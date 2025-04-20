@@ -12,38 +12,65 @@ const settingsStore = {
     const $this = this;
     try {
       // Fetch Data
-      const res = await apiPostQuestionBot();
+      const res = await apiPostQuestionBot({
+        method: "POST",
+        body: {
+          question: null,
+          next_step: true,
+        },
+      });
 
       // Set Data To State
       $this.chatData = res.data;
       console.log($this.chatData);
       // Set Done Loading
       $this.doneLoading = true;
-      $this.eventSubscribe()
+      $this.eventSubscribe();
     } catch (error) {
       console.log(error);
-      $this.eventSubscribe()
+      $this.eventSubscribe();
     }
   },
 
-    /*================= Update State ================ */
-    eventSubscribe() {
-      document.dispatchEvent(
-        new CustomEvent(`tamkin-update-${storeName}`, { bubbles: true })
-      );
-    },
-    subscribe(callback) {
-      let timeout = null;
-  
-      document.addEventListener(`tamkin-update-${storeName}`, () => {
-        if (!timeout) {
-          timeout = setTimeout(() => {
-            callback();
-            timeout = null;
-          }, 50);
-        }
+  // Get Child Data
+  async updateData(question, next_step = true) {
+    const $this = this;
+    console.log(question);
+    try {
+      const res = await apiPostQuestionBot({
+        method: "POST",
+        body: {
+          question: question,
+          next_step: next_step,
+        },
       });
-    },
+
+      return res;
+    } catch (error) {
+      console.log(error);
+    } finally {
+      $this.eventSubscribe();
+    }
+  },
+
+  /*================= Update State ================ */
+  eventSubscribe() {
+    document.dispatchEvent(
+      new CustomEvent(`tamkin-update-${storeName}`, { bubbles: true })
+    );
+  },
+  subscribe(callback) {
+    let timeout = null;
+
+    document.addEventListener(`tamkin-update-${storeName}`, () => {
+      if (!timeout) {
+        timeout = setTimeout(() => {
+          callback();
+          timeout = null;
+        }, 50);
+      }
+    });
+  },
 };
 
 export default settingsStore;

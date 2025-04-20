@@ -2,7 +2,7 @@ const storeName = "cardStore";
 
 const cardStore = {
   // States
-  isOpen: true,
+  isOpen: false,
 
   // Methods
   cardToggler() {

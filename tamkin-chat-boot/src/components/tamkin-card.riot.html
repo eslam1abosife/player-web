@@ -73,16 +73,26 @@
         </div>
       </div> -->
       <div each="{(itemList,iList) in state.listData}" key="{iList}" class="tamkin-chat-card-all">
-        <div each="{(item,i) in itemList}" key="{i}" class="tamkin-chat-card">
+        <div each="{(item,i) in itemList}" key="{i}"
+          class="tamkin-chat-card {item.have_child ? '' : 'tamkin-acc-disabled'} {item.sendQuestion ? 'tamkin-chat-card-2' : ''}">
+          <button class="tamkin-chat-card-btn" type="button"
+            onclick="{()=>{updateData(item.have_child, item.name, item.title)}}"></button>
           <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
+            {state.activeControlls}
+            <div class="tamkin-chat-card-icon  {item.have_child ? '' : 'tamkin-acc-disabled'}">
+              <img src="{icon1}" alt="icon" class="styled-icon tamkin-controlls">
+              <img src="{icon2}" alt="icon" class="styled-icon tamkin-controlls">
+              <img src="{icon3}" alt="icon" class="styled-icon tamkin-controlls">
+              <img onclick="{(e)=>ToggleActiveControlls(e)}" src="{menuIcon}" alt="icon"
+                class="styled-icon tamkin-arrow">
             </div>
+            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
           </div>
           <p>{item.title}</p>
+          <div if="{item.time}" class="tamkin-chat-time">
+            <img src="{userIcon}" alt="User Icon" class="icon">
+            <p class="tamkin-chat-time-all">{item.time}</p>
+          </div>
         </div>
       </div>
       <!-- <div class="tamkin-chat-card-2">
@@ -159,19 +169,60 @@
       cardStore,
       settingsStore,
 
-      state:{
+      state: {
         listData: [],
       },
       onMounted() {
         let $this = this;
         $this.update({
-          listData: [$this.settingsStore.chatData]
+          listData: [$this.settingsStore.chatData],
         });
       },
 
       cardToggler() {
         var $this = this;
         $this.cardStore.cardToggler();
+      },
+
+      ToggleActiveControlls(ele) {
+        const icons = ele.target.closest('.tamkin-chat-card-icon');
+        if (icons.classList.contains('tamkin-active')) {
+          icons.classList.remove('tamkin-active')
+        } else {
+          icons.classList.add('tamkin-active')
+        }
+      },
+
+      async updateData(have_child, question, title, next_step = true) {
+        var $this = this;
+        if (have_child) {
+          const res = await $this.settingsStore.updateData(question, next_step);
+          $this.update({
+            listData: [
+              ...$this.state.listData,
+              [{
+                title: title,
+                sendQuestion: true,
+                time: new Date().toLocaleTimeString('en-US', {
+                  hour: 'numeric',
+                  minute: 'numeric',
+                  hour12: true
+                })
+              }],
+              res.data
+            ]
+          });
+
+          // Scroll
+          const boxChat = document.querySelector('.tamkin-chat-card-body');
+          if (boxChat) {
+            boxChat.scrollTo({
+              top: boxChat.scrollHeight,
+              behavior: 'smooth'
+            });
+          }
+
+        }
       },
 
     };
@@ -289,6 +340,7 @@
         align-items: flex-start !important;
         flex-direction: column !important;
         gap: 27px !important;
+
         .tamkin-chat-welcome {
           width: 100% !important;
           display: flex !important;
@@ -342,7 +394,17 @@
           width: calc(50% - 6.5px) !important;
           background: #ffffff !important;
           flex-direction: column !important;
+          cursor: pointer;
           position: relative !important;
+          transform: scale(0);
+          opacity: 0;
+          animation-name: box-chat;
+          animation-duration: 0.3s;
+          animation-fill-mode: forwards;
+
+          &.tamkin-acc-disabled {
+            cursor: default;
+          }
 
           .tamkin-chat-card-content {
             position: relative !important;
@@ -356,86 +418,110 @@
             margin-bottom: 8px !important;
           }
 
+          .tamkin-chat-card-btn {
+            position: absolute !important;
+            left: 0 !important;
+            top 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            cursor: pointer !important;
+            background-color: transparent !important;
+            border: 0 !important;
+            z-index: 1 !important;
+
+            &.tamkin-acc-disabled {
+              cursor: default;
+            }
+          }
+
           .tamkin-chat-card-icon {
             flex-direction: column !important;
             display: flex !important;
             right: 6px !important;
             gap: 5px !important;
             position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            z-index: 2 !important;
 
-                bottom: 6px !important;
             .styled-icon {
               cursor: pointer !important;
-            }
-
-            .MenuDots-chat-time {
-              justify-content: center !important;
-              display: flex !important;
-              align-items: center !important;
+              box-shadow: 0px 0px 13.4px 0px #00000030 !important;
               width: 18px !important;
               height: 16px !important;
-              gap: 3.49px !important;
-              border-radius: 1.75px !important;
-              background: #FFFFFF !important;
-              box-shadow: 0px 0px 13.4px 0px #00000030 !important;
-              cursor: pointer !important;
+              transition: 300ms !important;
+              &.tamkin-controlls {
+                opacity: 0 !important;
+              }
+  
+              &.tamkin-arrow {
+                transform: rotateX(180deg) !important;
+              }
+            }
+
+
+            &.tamkin-active {
+              .tamkin-controlls {
+                opacity: 1 !important;
+              }
+
+              .tamkin-arrow {
+                transform: rotateX(0) !important;
+              }
             }
           }
 
           p {
             line-height: 14.26px !important;
-            font-weight: 400 !important;
-            font-size: 10px !important;
-            letter-spacing: 0% !important;
             text-align: center !important;
-            color: #656262 !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            color: #1A1A1A !important;
+
             span {
               color: black !important;
               font-weight: 500 !important;
               text-decoration: underline !important;
             }
           }
-        }
 
-        .tamkin-chat-card-2 {
-          width: 100% !important;
-          display: flex !important;
-          justify-content: flex-end !important;
-          position: relative !important;
-          .tamkin-chat-card {
+          .tamkin-chat-time {
+            position: absolute !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            bottom: 0px !important;
+            right: calc(100% + 7px) !important;
+            padding: 2.5px 7px !important;
+            gap: 6px !important;
+            background-color: white !important;
+            min-width: 54px !important;
+            width: fit-content !important;
+            border-radius: 8px !important;
+            border: 0.5px solid #E7E7E7 !important;
+
+            .tamkin-chat-time-all {
+              font-weight: 500 !important;
+              font-size: 10px !important;
+              line-height: 14.26px !important;
+              letter-spacing: 0% !important;
+              text-align: center !important;
+              white-space: nowrap !important;
+            }
+          }
+
+          &.tamkin-chat-card-2 {
             margin-top: 0px !important;
             background: linear-gradient(90deg, #E4DDFF 0%, #FFEEE9 100%) !important;
+            margin-left: auto !important;
 
             .tamkin-chat-card-content {
               background-color: white !important;
             }
-
-            .tamkin-chat-time {
-              position: absolute !important;
-              display: flex !important;
-              justify-content: center !important;
-              align-items: center !important;
-              bottom: 0px !important;
-              left: -65px !important;
-              padding: 2.5px 7px !important;
-              gap: 6px !important;
-              background-color: white !important;
-              width: 54px !important;
-              border-radius: 8px !important;
-              border: 0.5px solid #E7E7E7 !important;
-
-              .tamkin-chat-time-all {
-                font-weight: 500 !important;
-                font-size: 10px !important;
-                line-height: 14.26px !important;
-                letter-spacing: 0% !important;
-                text-align: center !important;
-
-              }
-            }
           }
-
         }
+
+
 
         .tamkin-chat-card-all {
           display: flex !important;
@@ -443,14 +529,6 @@
           flex-wrap: wrap !important;
           justify-content: space-between !important;
           row-gap: 10px !important;
-          .tamkin-chat-card {
-            margin-top: 0px !important;
-            p {
-              font-size: 11px !important;
-              font-weight: 500 !important;
-              color: #1A1A1A !important;
-            }
-          }
         }
       }
 
@@ -484,6 +562,18 @@
           color: #000000;
 
         }
+      }
+    }
+
+    @keyframes box-chat {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
       }
     }
   </style>
