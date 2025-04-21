@@ -32,9 +32,12 @@
     "style-loader": "^4.0.0",
     "css-loader": "^6.11.0",
     "file-loader": "^6.2.0",
+    "json-loader": "^0.5.7",
     "riot": "^9.1.1"
   },
   "dependencies": {
-    "tamkin-sdk-api": "file:../tamkin-sdk-api"
+    "@lottiefiles/lottie-player": "^2.0.3",
+    "tamkin-sdk-api": "file:../tamkin-sdk-api",
+    "tamkin-sdk-character": "file:../tamkin-sdk-character"
   }
 }

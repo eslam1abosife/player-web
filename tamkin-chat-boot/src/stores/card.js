@@ -3,14 +3,17 @@ const storeName = "cardStore";
 const cardStore = {
   // States
   isOpen: false,
-
+  loaderCharacter: true,
   // Methods
   cardToggler() {
     this.isOpen = !this.isOpen;
     this.eventSubscribe();
   },
 
-  
+  doneLoader() {
+    this.loaderCharacter = false;
+    this.eventSubscribe();
+  },
 
   /*================= Update State ================ */
   eventSubscribe() {

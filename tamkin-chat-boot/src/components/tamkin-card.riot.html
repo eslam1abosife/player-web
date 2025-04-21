@@ -24,7 +24,11 @@
     </div>
 
     <!-- Body -->
-    <div class="tamkin-chat-card-body">
+    <div class="tamkin-chat-card-body {cardStore.loaderCharacter ? 'tamkin-no-scroll' : ''}">
+      <!-- Loader -->
+      <lottie-player if="{cardStore.loaderCharacter && cardStore.isOpen}" class="tamkin-loader" src="{handload}"
+        background="transparent" speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
+
       <div class="tamkin-chat-welcome">
         <div class="tamkin-chat-welcome-container">
           <p>
@@ -33,60 +37,27 @@
           </p>
         </div>
         <div class="tamkin-chat-welcome-icon">
-          <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+          <img src="{wlcomeIcon}" alt="icon" class="tamkin-chat-styled-icon">
         </div>
       </div>
-      <!-- <div class="tamkin-chat-card">
-        <div class="tamkin-chat-card-content">
-          <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-          <div class="tamkin-chat-card-icon">
-            <img src="{icon1}" alt="icon" class="styled-icon">
-            <img src="{icon2}" alt="icon" class="styled-icon">
-            <img src="{icon3}" alt="icon" class="styled-icon">
-            <div class="MenuDots-chat-time">
-              <img src="{menuIcon}" alt="icon" class="styled-icon">
-            </div>
-          </div>
-        </div>
-        <p>Engage by selecting options no typing required</p>
-      </div>
-      <div class="tamkin-chat-card-2">
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>
-            Tamkin Services -<br>
-            <span>
-              accessibility
-            </span>
-          </p>
-          <div class="tamkin-chat-time">
-            <img src="{userIcon}" alt="User Icon" class="icon">
-            <p class="tamkin-chat-time-all">11:25</p>
-          </div>
-        </div>
-      </div> -->
+      <tamkin-sdk-character class="tamkin-character" position="1" charheight="115" character="Fares">
+      </tamkin-sdk-character>
       <div each="{(itemList,iList) in state.listData}" key="{iList}" class="tamkin-chat-card-all">
         <div each="{(item,i) in itemList}" key="{i}"
-          class="tamkin-chat-card {item.have_child ? '' : 'tamkin-acc-disabled'} {item.sendQuestion ? 'tamkin-chat-card-2' : ''}">
-          <button class="tamkin-chat-card-btn" type="button"
+          class="tamkin-chat-card {item.sendQuestion ? 'tamkin-chat-card-2' : ''}">
+          <button class="tamkin-chat-card-btn {item.have_child ? '' : 'tamkin-acc-disabled'}" type="button"
             onclick="{()=>{updateData(item.have_child, item.name, item.title)}}"></button>
           <div class="tamkin-chat-card-content">
             {state.activeControlls}
-            <div class="tamkin-chat-card-icon  {item.have_child ? '' : 'tamkin-acc-disabled'}">
-              <img src="{icon1}" alt="icon" class="styled-icon tamkin-controlls">
-              <img src="{icon2}" alt="icon" class="styled-icon tamkin-controlls">
-              <img src="{icon3}" alt="icon" class="styled-icon tamkin-controlls">
+            <div class="tamkin-chat-card-icon">
+              <img src="{icon1}" alt="icon" class="tamkin-chat-styled-icon tamkin-controlls">
+              <img src="{icon2}" alt="icon" class="tamkin-chat-styled-icon tamkin-controlls">
+              <img onclick="{(e)=>startCharacter(e)}" src="{icon3}" alt="icon"
+                class="tamkin-chat-styled-icon tamkin-controlls">
               <img onclick="{(e)=>ToggleActiveControlls(e)}" src="{menuIcon}" alt="icon"
-                class="styled-icon tamkin-arrow">
+                class="tamkin-chat-styled-icon tamkin-arrow">
             </div>
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
+            <img src="{wlcomeIcon}" alt="icon" class="tamkin-chat-img-char tamkin-chat-styled-icon">
           </div>
           <p>{item.title}</p>
           <div if="{item.time}" class="tamkin-chat-time">
@@ -95,42 +66,6 @@
           </div>
         </div>
       </div>
-      <!-- <div class="tamkin-chat-card-2">
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>
-            Tamkin Services -<br>
-            accessibility
-          </p>
-          <div class="tamkin-chat-time">
-            <img src="{userIcon}" alt="User Icon" class="icon">
-            <p class="tamkin-chat-time-all">11:25</p>
-          </div>
-        </div>
-      </div>
-      <div class="tamkin-chat-card-all">
-        <div class="tamkin-chat-card">
-          <div class="tamkin-chat-card-content">
-            <img src="{wlcomeIcon}" alt="icon" class="styled-icon">
-            <div class="tamkin-chat-card-icon">
-              <div class="MenuDots-chat-time">
-                <img src="{menuIcon}" alt="icon" class="styled-icon">
-              </div>
-            </div>
-          </div>
-          <p>
-            Delectus vel fuga et aut numquam. Molestiae exercitationem sapiente
-            deleniti. Quaerat
-          </p>
-        </div>
-      </div> -->
     </div>
 
     <!-- Footer -->
@@ -154,8 +89,10 @@
     import icon3 from '../../assets/images/Frame 1984078662.svg';
     import menuIcon from '../../assets/images/Menu Dots.svg';
     import userIcon from '../../assets/images/Group(9).svg';
+    import handload from '../../assets/json/handload.json';
     import cardStore from '../stores/card.js';
     import settingsStore from '../stores/settings.js';
+    import "@lottiefiles/lottie-player";
 
     export default {
       close,
@@ -166,17 +103,30 @@
       icon3,
       menuIcon,
       userIcon,
+      handload,
       cardStore,
       settingsStore,
 
       state: {
         listData: [],
+        oldContent: false,
       },
       onMounted() {
         let $this = this;
         $this.update({
           listData: [$this.settingsStore.chatData],
         });
+
+        // Check Load Chart
+        const watchLoader = setInterval(() => {
+          if (window.loaChar) {
+            setTimeout(() => {
+              // Set Done Loader Character
+              $this.cardStore.doneLoader();
+            }, 1500);
+            clearInterval(watchLoader);
+          }
+        }, 100);
       },
 
       cardToggler() {
@@ -191,6 +141,33 @@
         } else {
           icons.classList.add('tamkin-active')
         }
+      },
+
+      startCharacter(ele) {
+        var $this = this;
+
+        const box = ele.target.closest('.tamkin-chat-card-content');
+        const content = box.querySelector('.tamkin-chat-img-char');
+        const character = document.querySelector('.tamkin-character');
+        const parentCharacter = character.closest('.tamkin-chat-card-content');
+        
+        if ($this.state.oldContent) {
+          parentCharacter.appendChild($this.state.oldContent)
+        }
+
+        if (content) {
+          content.parentNode.removeChild(content);
+        }
+        if (character) {
+          character.parentNode.removeChild(character);
+        }
+        box.appendChild(character)
+
+        $this.update({
+          oldContent: content,
+        });
+
+
       },
 
       async updateData(have_child, question, title, next_step = true) {
@@ -340,6 +317,28 @@
         align-items: flex-start !important;
         flex-direction: column !important;
         gap: 27px !important;
+        position: relative;
+
+        &.tamkin-no-scroll {
+          overflow: hidden !important;
+        }
+
+        .tamkin-character {
+          z-index: -9999 !important;
+          opacity: 0 !important;
+          position: absolute !important;
+        }
+
+        .tamkin-loader {
+          position: absolute !important;
+          left: 0 !important;
+          top: 0 !important;
+          width: 100% !important;
+          height: 100% !important;
+          background-color: white !important;
+          z-index: 3 !important;
+          border: 1px solid #eeee !important;
+        }
 
         .tamkin-chat-welcome {
           width: 100% !important;
@@ -402,10 +401,6 @@
           animation-duration: 0.3s;
           animation-fill-mode: forwards;
 
-          &.tamkin-acc-disabled {
-            cursor: default;
-          }
-
           .tamkin-chat-card-content {
             position: relative !important;
             background-color: #EEEEEE !important;
@@ -414,8 +409,14 @@
             border-radius: 8.95px !important;
             display: flex !important;
             justify-content: center !important;
-            align-items: center !important;
+            align-items: flex-end !important;
             margin-bottom: 8px !important;
+
+            .tamkin-character {
+              z-index: unset !important;
+              opacity: 1 !important;
+              position: unset !important;
+            }
           }
 
           .tamkin-chat-card-btn {
@@ -424,10 +425,10 @@
             top 0 !important;
             width: 100% !important;
             height: 100% !important;
-            cursor: pointer !important;
             background-color: transparent !important;
             border: 0 !important;
             z-index: 1 !important;
+            cursor: pointer;
 
             &.tamkin-acc-disabled {
               cursor: default;
@@ -444,16 +445,17 @@
             transform: translateY(-50%) !important;
             z-index: 2 !important;
 
-            .styled-icon {
+            .tamkin-chat-styled-icon {
               cursor: pointer !important;
               box-shadow: 0px 0px 13.4px 0px #00000030 !important;
               width: 18px !important;
               height: 16px !important;
               transition: 300ms !important;
+
               &.tamkin-controlls {
                 opacity: 0 !important;
               }
-  
+
               &.tamkin-arrow {
                 transform: rotateX(180deg) !important;
               }
