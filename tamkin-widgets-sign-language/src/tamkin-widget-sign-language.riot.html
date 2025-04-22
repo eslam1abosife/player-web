@@ -91,12 +91,12 @@
                 }
 
                 // Set Speed In Props
-                if (!JSON.parse(window.localStorage.getItem("speed")) && $this.props.speed) {
+                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-speed")) && $this.props.speed) {
                     $this.settingsStore.setSpeed($this.props.speed);
                 }
 
                 // Set position Mode In Props
-                if (!JSON.parse(window.localStorage.getItem("mode")) && $this.props.position_mode) {
+                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-mode")) && $this.props.position_mode) {
                     $this.settingsStore.setPositionMode($this.props.position_mode);
                 }
                 
@@ -142,12 +142,12 @@
                 }
                 
                 // Set Contrast In Props
-                if (!JSON.parse(window.localStorage.getItem("contrast")) && $this.props.theme) {
+                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-contrast")) && $this.props.theme) {
                     $this.settingsStore.setContrast($this.props.theme);
                 }
                 
                 // Set background In Props
-                if (!JSON.parse(window.localStorage.getItem("background")) && $this.props.opacity) {
+                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-background")) && $this.props.opacity) {
                     $this.settingsStore.setBackground($this.props.opacity);
                 }
 

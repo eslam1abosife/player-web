@@ -9,13 +9,6 @@ export default async function apiGetAccessibility() {
     return inMemoryCache;
   }
 
-  // Check if already stored in sessionStorage
-  const sessionData = sessionStorage.getItem("tamkin_api_get_accessibility");
-  if (sessionData) {
-    inMemoryCache = JSON.parse(sessionData);
-    return inMemoryCache;
-  }
-
   // If request already in progress, wait for it
   if (inFlightRequest) {
     return inFlightRequest;
@@ -24,7 +17,6 @@ export default async function apiGetAccessibility() {
   // Make API request
   inFlightRequest = api(`/Widget/GetAccessibility`).then((response) => {
     inMemoryCache = response;
-    sessionStorage.setItem("tamkin_api_get_accessibility", JSON.stringify(response));
     inFlightRequest = null;
     return response;
   });

@@ -36,7 +36,7 @@ const settingsStore = {
   openKeyboard: false,
   openKeyboard: false,
   checkplayerHighlight: "",
-  speed: JSON.parse(window.localStorage.getItem("speed")) || 1,
+  speed: JSON.parse(window.localStorage.getItem("tamkin-sign-speed")) || 1,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -205,8 +205,8 @@ const settingsStore = {
         );
 
       // Set Contrast
-      if (JSON.parse(window.localStorage.getItem("tamkin-contrast"))) {
-        $this.contrast = JSON.parse(window.localStorage.getItem("tamkin-contrast"));
+      if (JSON.parse(window.localStorage.getItem("tamkin-sign-contrast"))) {
+        $this.contrast = JSON.parse(window.localStorage.getItem("tamkin-sign-contrast"));
       } else {
         $this.contrast = $this.widgetData.features
           .find(
@@ -233,9 +233,9 @@ const settingsStore = {
         );
 
       // Set Background
-      if (JSON.parse(window.localStorage.getItem("background"))) {
+      if (JSON.parse(window.localStorage.getItem("tamkin-sign-background"))) {
         $this.background = JSON.parse(
-          window.localStorage.getItem("background")
+          window.localStorage.getItem("tamkin-sign-background")
         );
       } else {
         $this.background = $this.widgetData.features
@@ -383,7 +383,7 @@ const settingsStore = {
       window.changeSpeed($this.speed);
     }
     $this.eventSubscribe();
-    window.localStorage.setItem("speed", JSON.stringify($this.speed));
+    window.localStorage.setItem("tamkin-sign-speed", JSON.stringify($this.speed));
   },
 
   // Toggle Contrast
@@ -391,7 +391,7 @@ const settingsStore = {
     this.contrast.value === "dark"
       ? (this.contrast.value = "light")
       : (this.contrast.value = "dark");
-    window.localStorage.setItem("tamkin-contrast", JSON.stringify(this.contrast));
+    window.localStorage.setItem("tamkin-sign-contrast", JSON.stringify(this.contrast));
     this.reqStatistic(
       "deaf-customize-sign-language-player-contrast-sign-language-contrast",
       1
@@ -408,7 +408,7 @@ const settingsStore = {
     } else {
       this.background.value = "option1";
     }
-    window.localStorage.setItem("background", JSON.stringify(this.background));
+    window.localStorage.setItem("tamkin-sign-background", JSON.stringify(this.background));
     this.reqStatistic(
       "deaf-customize-sign-language-background-sign-language-background",
       1

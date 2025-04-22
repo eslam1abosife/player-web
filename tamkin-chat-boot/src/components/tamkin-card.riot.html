@@ -29,6 +29,7 @@
       <lottie-player if="{cardStore.loaderCharacter && cardStore.isOpen}" class="tamkin-loader" src="{handload}"
         background="transparent" speed="1" direction="1" mode="normal" loop autoplay></lottie-player>
 
+      <!-- welcome Box -->
       <div class="tamkin-chat-welcome">
         <div class="tamkin-chat-welcome-container">
           <p>
@@ -40,32 +41,13 @@
           <img src="{wlcomeIcon}" alt="icon" class="tamkin-chat-styled-icon">
         </div>
       </div>
-      <tamkin-sdk-character class="tamkin-character" position="1" charheight="115" character="Fares">
+
+      <!-- character -->
+      <tamkin-sdk-character class="tamkin-chat-character" position="1" charheight="115" character="Fares">
       </tamkin-sdk-character>
-      <div each="{(itemList,iList) in state.listData}" key="{iList}" class="tamkin-chat-card-all">
-        <div each="{(item,i) in itemList}" key="{i}"
-          class="tamkin-chat-card {item.sendQuestion ? 'tamkin-chat-card-2' : ''}">
-          <button class="tamkin-chat-card-btn {item.have_child ? '' : 'tamkin-acc-disabled'}" type="button"
-            onclick="{()=>{updateData(item.have_child, item.name, item.title)}}"></button>
-          <div class="tamkin-chat-card-content">
-            {state.activeControlls}
-            <div class="tamkin-chat-card-icon">
-              <img src="{icon1}" alt="icon" class="tamkin-chat-styled-icon tamkin-controlls">
-              <img src="{icon2}" alt="icon" class="tamkin-chat-styled-icon tamkin-controlls">
-              <img onclick="{(e)=>startCharacter(e)}" src="{icon3}" alt="icon"
-                class="tamkin-chat-styled-icon tamkin-controlls">
-              <img onclick="{(e)=>ToggleActiveControlls(e)}" src="{menuIcon}" alt="icon"
-                class="tamkin-chat-styled-icon tamkin-arrow">
-            </div>
-            <img src="{wlcomeIcon}" alt="icon" class="tamkin-chat-img-char tamkin-chat-styled-icon">
-          </div>
-          <p>{item.title}</p>
-          <div if="{item.time}" class="tamkin-chat-time">
-            <img src="{userIcon}" alt="User Icon" class="icon">
-            <p class="tamkin-chat-time-all">{item.time}</p>
-          </div>
-        </div>
-      </div>
+
+      <!-- Boxes -->
+      <tamkin-boxes></tamkin-boxes>
     </div>
 
     <!-- Footer -->
@@ -98,25 +80,11 @@
       close,
       logoTamkin,
       wlcomeIcon,
-      icon1,
-      icon2,
-      icon3,
-      menuIcon,
-      userIcon,
       handload,
       cardStore,
       settingsStore,
-
-      state: {
-        listData: [],
-        oldContent: false,
-      },
       onMounted() {
-        let $this = this;
-        $this.update({
-          listData: [$this.settingsStore.chatData],
-        });
-
+        var $this = this;
         // Check Load Chart
         const watchLoader = setInterval(() => {
           if (window.loaChar) {
@@ -133,75 +101,6 @@
         var $this = this;
         $this.cardStore.cardToggler();
       },
-
-      ToggleActiveControlls(ele) {
-        const icons = ele.target.closest('.tamkin-chat-card-icon');
-        if (icons.classList.contains('tamkin-active')) {
-          icons.classList.remove('tamkin-active')
-        } else {
-          icons.classList.add('tamkin-active')
-        }
-      },
-
-      startCharacter(ele) {
-        var $this = this;
-
-        const box = ele.target.closest('.tamkin-chat-card-content');
-        const content = box.querySelector('.tamkin-chat-img-char');
-        const character = document.querySelector('.tamkin-character');
-        const parentCharacter = character.closest('.tamkin-chat-card-content');
-        
-        if ($this.state.oldContent) {
-          parentCharacter.appendChild($this.state.oldContent)
-        }
-
-        if (content) {
-          content.parentNode.removeChild(content);
-        }
-        if (character) {
-          character.parentNode.removeChild(character);
-        }
-        box.appendChild(character)
-
-        $this.update({
-          oldContent: content,
-        });
-
-
-      },
-
-      async updateData(have_child, question, title, next_step = true) {
-        var $this = this;
-        if (have_child) {
-          const res = await $this.settingsStore.updateData(question, next_step);
-          $this.update({
-            listData: [
-              ...$this.state.listData,
-              [{
-                title: title,
-                sendQuestion: true,
-                time: new Date().toLocaleTimeString('en-US', {
-                  hour: 'numeric',
-                  minute: 'numeric',
-                  hour12: true
-                })
-              }],
-              res.data
-            ]
-          });
-
-          // Scroll
-          const boxChat = document.querySelector('.tamkin-chat-card-body');
-          if (boxChat) {
-            boxChat.scrollTo({
-              top: boxChat.scrollHeight,
-              behavior: 'smooth'
-            });
-          }
-
-        }
-      },
-
     };
   </script>
 
@@ -323,7 +222,7 @@
           overflow: hidden !important;
         }
 
-        .tamkin-character {
+        .tamkin-chat-character {
           z-index: -9999 !important;
           opacity: 0 !important;
           position: absolute !important;
@@ -382,155 +281,6 @@
               height: auto !important;
             }
           }
-        }
-
-        .tamkin-chat-card {
-          border: 0.7px solid #e7e7e7 !important;
-          display: flex !important;
-          border-radius: 8px !important;
-          left: 0px !important;
-          padding: 8px 14.5px !important;
-          width: calc(50% - 6.5px) !important;
-          background: #ffffff !important;
-          flex-direction: column !important;
-          cursor: pointer;
-          position: relative !important;
-          transform: scale(0);
-          opacity: 0;
-          animation-name: box-chat;
-          animation-duration: 0.3s;
-          animation-fill-mode: forwards;
-
-          .tamkin-chat-card-content {
-            position: relative !important;
-            background-color: #EEEEEE !important;
-            width: 100% !important;
-            height: 90px !important;
-            border-radius: 8.95px !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: flex-end !important;
-            margin-bottom: 8px !important;
-
-            .tamkin-character {
-              z-index: unset !important;
-              opacity: 1 !important;
-              position: unset !important;
-            }
-          }
-
-          .tamkin-chat-card-btn {
-            position: absolute !important;
-            left: 0 !important;
-            top 0 !important;
-            width: 100% !important;
-            height: 100% !important;
-            background-color: transparent !important;
-            border: 0 !important;
-            z-index: 1 !important;
-            cursor: pointer;
-
-            &.tamkin-acc-disabled {
-              cursor: default;
-            }
-          }
-
-          .tamkin-chat-card-icon {
-            flex-direction: column !important;
-            display: flex !important;
-            right: 6px !important;
-            gap: 5px !important;
-            position: absolute !important;
-            top: 50% !important;
-            transform: translateY(-50%) !important;
-            z-index: 2 !important;
-
-            .tamkin-chat-styled-icon {
-              cursor: pointer !important;
-              box-shadow: 0px 0px 13.4px 0px #00000030 !important;
-              width: 18px !important;
-              height: 16px !important;
-              transition: 300ms !important;
-
-              &.tamkin-controlls {
-                opacity: 0 !important;
-              }
-
-              &.tamkin-arrow {
-                transform: rotateX(180deg) !important;
-              }
-            }
-
-
-            &.tamkin-active {
-              .tamkin-controlls {
-                opacity: 1 !important;
-              }
-
-              .tamkin-arrow {
-                transform: rotateX(0) !important;
-              }
-            }
-          }
-
-          p {
-            line-height: 14.26px !important;
-            text-align: center !important;
-            font-size: 11px !important;
-            font-weight: 500 !important;
-            color: #1A1A1A !important;
-
-            span {
-              color: black !important;
-              font-weight: 500 !important;
-              text-decoration: underline !important;
-            }
-          }
-
-          .tamkin-chat-time {
-            position: absolute !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            bottom: 0px !important;
-            right: calc(100% + 7px) !important;
-            padding: 2.5px 7px !important;
-            gap: 6px !important;
-            background-color: white !important;
-            min-width: 54px !important;
-            width: fit-content !important;
-            border-radius: 8px !important;
-            border: 0.5px solid #E7E7E7 !important;
-
-            .tamkin-chat-time-all {
-              font-weight: 500 !important;
-              font-size: 10px !important;
-              line-height: 14.26px !important;
-              letter-spacing: 0% !important;
-              text-align: center !important;
-              white-space: nowrap !important;
-            }
-          }
-
-          &.tamkin-chat-card-2 {
-            margin-top: 0px !important;
-            background: linear-gradient(90deg, #E4DDFF 0%, #FFEEE9 100%) !important;
-            margin-left: auto !important;
-
-            .tamkin-chat-card-content {
-              background-color: white !important;
-            }
-          }
-        }
-
-
-
-        .tamkin-chat-card-all {
-          display: flex !important;
-          width: 100% !important;
-          flex-wrap: wrap !important;
-          justify-content: space-between !important;
-          row-gap: 10px !important;
         }
       }
 

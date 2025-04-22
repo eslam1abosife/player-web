@@ -9,12 +9,6 @@ export default async function apiGetPlayerSettings(lang) {
     return inMemoryCache;
   }
 
-  // Check if already stored in sessionStorage
-  const sessionData = sessionStorage.getItem("tamkin_api_get_player_settings");
-  if (sessionData && JSON.parse(sessionData).lang === lang) {
-    inMemoryCache = JSON.parse(sessionData);
-    return inMemoryCache;
-  }
 
   // If request already in progress, wait for it
   if (inFlightRequest) {
@@ -27,10 +21,6 @@ export default async function apiGetPlayerSettings(lang) {
       (response) => {
         response.lang = lang;
         inMemoryCache = response;
-        sessionStorage.setItem(
-          "tamkin_api_get_player_settings",
-          JSON.stringify(response)
-        );
         inFlightRequest = null;
         return response;
       }
