@@ -387,7 +387,9 @@
                 .tamkin-chat-styled-icon,
                 .tamkin-chat-stop {
                   opacity: 1 !important;
-
+                  z-index: unset !important;
+                  pointer-events: unset !important;
+                  
                   &.tamkin-arrow {
                     display: none;
                   }
@@ -431,6 +433,8 @@
 
               &.tamkin-controlls {
                 opacity: 0 !important;
+                z-index: -9999 !important;
+                pointer-events: none !important;
               }
 
 
@@ -470,6 +474,8 @@
               .tamkin-controlls,
               .tamkin-chat-stop {
                 opacity: 1 !important;
+                z-index: unset !important;
+                pointer-events: unset !important;
               }
 
               .tamkin-arrow {
