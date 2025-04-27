@@ -13,24 +13,34 @@
         <!-- Btns Controll -->
         <div class="tamkin-chat-card-icon">
           <!-- Speed -->
-          <img onclick="{toggleSpeed}" loading="lazy" src="{iconSpeed}" alt="icon"
-            class="tamkin-chat-styled-icon tamkin-controlls">
+          <button onclick="{toggleSpeed}" type="button" class="tamkin-chat-styled-icon tamkin-controlls">
+            <img if="{cardStore.speed === 1}" loading="lazy" src="{iconSpeedNormal}" alt="icon">
+            <img if="{cardStore.speed === 1.5}" loading="lazy" src="{iconSpeedFast}" alt="icon"
+              class="tamkin-chat-green">
+            <img if="{cardStore.speed === 0.5}" loading="lazy" src="{iconSpeedSlow}" alt="icon" class="tamkin-chat-red">
+          </button>
 
           <!-- Full Screen -->
-          <img onclick="{(e)=> {toggleFullScreen(e)}}" loading="lazy" src="{iconScreen}" alt="icon"
+          <button onclick="{(e)=> {toggleFullScreen(e)}}" type="button"
             class="tamkin-chat-styled-icon tamkin-controlls">
+            <img if="{!state.fullscreen}" loading="lazy" src="{iconScreenBig}" alt="icon">
+            <img if="{state.fullscreen}" loading="lazy" src="{iconScreenSmall}" alt="icon">
+          </button>
 
           <!-- Start And Stop -->
-          <div
-            class="{(cardStore.running && !cardStore.stop && state.activeBox === i + item.title + iList) ? 'tamkin-chat-stop' : ''}">
-            <img loading="lazy" onclick="{(e)=>startCharacter(e, iList, i,item.title,!cardStore.loaddingTranslate)}"
-              src="{iconStart}" alt="icon"
-              class="tamkin-chat-styled-icon tamkin-controlls {cardStore.loaddingTranslate ? 'tamkin-chat-disabled' : ''}">
-          </div>
+          <button onclick="{(e)=>startCharacter(e, iList, i,item.title,!cardStore.loaddingTranslate)}" type="button"
+            class="tamkin-chat-styled-icon tamkin-controlls {cardStore.loaddingTranslate ? 'tamkin-chat-disabled' : ''}">
+            <img if="{cardStore.running && !cardStore.stop && state.activeBox === i + item.title + iList}"
+              loading="lazy" src="{iconStart}" alt="icon">
+            <img if="{!(cardStore.running && !cardStore.stop && state.activeBox === i + item.title + iList)}"
+              loading="lazy" src="{iconStop}" alt="icon">
+          </button>
 
           <!-- Open Menu -->
-          <img loading="lazy" onclick="{(e)=>ToggleActiveControlls(e)}" src="{menuIcon}" alt="icon"
-            class="tamkin-chat-styled-icon tamkin-arrow">
+          <button onclick="{(e)=>ToggleActiveControlls(e)}" type="button"
+            class="tamkin-chat-styled-icon tamkin-chat-arrow">
+            <img loading="lazy" src="{menuIcon}" alt="icon">
+          </button>
         </div>
 
         <!-- Img Character  -->
@@ -60,10 +70,14 @@
 
   <script>
     import imgChar from '../../assets/images/MAN02 1(1).svg';
-    import iconSpeed from '../../assets/images/Frame 1984078660.svg';
-    import iconScreen from '../../assets/images/Frame 1984078661.svg';
-    import iconStart from '../../assets/images/Frame 1984078662.svg';
-    import menuIcon from '../../assets/images/Menu Dots.svg';
+    import iconSpeedNormal from '../../assets/images/speed_normal.svg';
+    import iconSpeedFast from '../../assets/images/speed​_fast.svg';
+    import iconSpeedSlow from '../../assets/images/speed_slow.svg';
+    import iconScreenBig from '../../assets/images/big_screen.svg';
+    import iconScreenSmall from '../../assets/images/small_screen.svg';
+    import iconStart from '../../assets/images/play.svg';
+    import iconStop from '../../assets/images/stop.svg';
+    import menuIcon from '../../assets/images/arrow.svg';
     import timeIcon from '../../assets/images/Group(9).svg';
     import loader from '../../assets/json/loading.json';
     import cardStore from '../stores/card.js';
@@ -72,9 +86,13 @@
 
     export default {
       imgChar,
-      iconSpeed,
-      iconScreen,
+      iconSpeedNormal,
+      iconSpeedFast,
+      iconSpeedSlow,
+      iconScreenBig,
+      iconScreenSmall,
       iconStart,
+      iconStop,
       menuIcon,
       timeIcon,
       loader,
@@ -112,7 +130,7 @@
         document.addEventListener("fullscreenchange", () => {
           if (!document.fullscreenElement) {
             // Remove Char And Add Img
-            if(!$this.cardStore.running && !$this.cardStore.loaddingTranslate) {
+            if (!$this.cardStore.running && !$this.cardStore.loaddingTranslate) {
               const oldImg = document.querySelector('.tamkin-chat-card-content .tamkin-chat-img-char');
               const clonedImg = oldImg.cloneNode(true);
               const character = document.querySelector('.tamkin-chat-character');
@@ -121,6 +139,9 @@
                 parentCharacter.appendChild(clonedImg);
               }
               character.classList.add('tamkin-none');
+              $this.update({
+                fullscreen: false,
+              })
             }
 
             // Change Size Char
@@ -384,14 +405,14 @@
               .tamkin-chat-card-icon {
                 zoom: 1.5 !important;
 
-                .tamkin-chat-styled-icon,
-                .tamkin-chat-stop {
-                  opacity: 1 !important;
-                  z-index: unset !important;
-                  pointer-events: unset !important;
-                  
-                  &.tamkin-arrow {
-                    display: none;
+                .tamkin-chat-styled-icon:not(.tamkin-chat-arrow) {
+                  height: 0px !important;
+                }
+                
+                &.tamkin-active {
+                  .tamkin-chat-styled-icon {
+                    transition: height 300ms, 300ms opacity 300ms !important;
+                    height: 16px !important;
                   }
                 }
               }
@@ -425,11 +446,18 @@
             z-index: 2 !important;
 
             .tamkin-chat-styled-icon {
-              cursor: pointer;
-              box-shadow: 0px 0px 13.4px 0px #00000030 !important;
+              transition: 300ms height 300ms, opacity 300ms !important;
+              padding: 3px !important;
               width: 18px !important;
+              cursor: pointer;
               height: 16px !important;
-              transition: 300ms !important;
+              display: flex !important;
+              align-items: center !important;
+              justify-content: center !important;
+              background-color: white !important;
+              border: 0 !important;
+              outline: 0 !important;
+              border-radius: 3.49px !important;
 
               &.tamkin-controlls {
                 opacity: 0 !important;
@@ -437,49 +465,47 @@
                 pointer-events: none !important;
               }
 
-
-              &.tamkin-arrow {
-                transform: rotateX(180deg) !important;
+              &.tamkin-chat-arrow {
+                box-shadow: 0px 0px 13.4px 0px #00000030 !important;
+                border-radius: 1.75px !important;
               }
 
               &.tamkin-chat-disabled {
                 filter: opacity(0.5) !important;
                 cursor: not-allowed !important;
               }
-            }
 
-            .tamkin-chat-stop {
-              position: relative !important;
-              opacity: 0 !important;
+              img,
+              svg {
+                max-width: 100% !important;
+                width: auto !important;
+                height: auto !important;
+                transition: 300ms !important;
 
-              &::after {
-                content: "" !important;
-                width: 12px !important;
-                height: 12px !important;
-                background-color: white !important;
-                position: absolute !important;
-                pointer-events: none !important;
-                left: 50% !important;
-                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'><rect x='6' y='4' width='4' height='16'/><rect x='14' y='4' width='4' height='16'/></svg>") !important;
-                background-size: contain !important;
-                background-repeat: no-repeat !important;
-                transform: translate(-50%, -50%) !important;
-                top: 50% !important;
+                &.tamkin-chat-red {
+                  filter: brightness(0) saturate(100%) invert(69%) sepia(85%) saturate(6320%) hue-rotate(346deg) brightness(97%) contrast(108%) !important;
+                }
+
+                &.tamkin-chat-green {
+                  filter: brightness(0) saturate(100%) invert(61%) sepia(95%) saturate(4265%) hue-rotate(98deg) brightness(98%) contrast(101%) !important;
+                }
               }
             }
 
-
             &.tamkin-active {
 
-              .tamkin-controlls,
-              .tamkin-chat-stop {
+              .tamkin-controlls {
                 opacity: 1 !important;
                 z-index: unset !important;
                 pointer-events: unset !important;
               }
 
-              .tamkin-arrow {
-                transform: rotateX(0) !important;
+              .tamkin-chat-arrow {
+
+                svg,
+                img {
+                  transform: rotateX(180deg) !important;
+                }
               }
             }
           }
