@@ -85,7 +85,6 @@ const settingsStore = {
           (el) =>
             el.name == "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget"
         );
-        console.log($this.showSelectorTranslate);
 
       // Set Position Mobile
       $this.positionMobile = $this.widgetData.features
@@ -219,7 +218,7 @@ const settingsStore = {
               "deaf-customize-sign-language-player-contrast-sign-language-contrast-option"
           );
       }
-
+      
       // Set Active Contrast
       $this.activeContrast = $this.widgetData.features
         .find(
@@ -231,7 +230,7 @@ const settingsStore = {
             el.name ==
             "deaf-customize-sign-language-player-contrast-sign-language-contrast"
         );
-
+        
       // Set Background
       if (JSON.parse(window.localStorage.getItem("tamkin-sign-background"))) {
         $this.background = JSON.parse(
