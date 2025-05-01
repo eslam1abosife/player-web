@@ -17,8 +17,8 @@
       <div class="tamkin-chat-info">
         <img loading="lazy" src="{logoTamkin}" alt="Logo Tamkin">
         <div class="tamkin-chat-texts">
-          <h3 class="tamkin-chat-title">Sign language </h3>
-          <div class="tamkin-chat-text">We will be back online tomorrow</div>
+          <h3 class="tamkin-chat-title">{settingsStore.WidgetLangs.sign_language || 'Sign language'} </h3>
+          <div class="tamkin-chat-text">{settingsStore.WidgetLangs.we_will_be_back_online_tomorrow || 'We will be back online tomorrow'}</div>
         </div>
       </div>
     </div>
@@ -33,8 +33,7 @@
       <div class="tamkin-chat-welcome">
         <div class="tamkin-chat-welcome-container">
           <p>
-            tamkin-chat-welcome! We're here to help. Please choose from the options that
-            best describe your issue.
+            {settingsStore.WidgetLangs.tamkin_chat_welcome_Were_here_to_help_Please_choose_from_the_options_that_best_describe_your_issue || `tamkin-chat-welcome! We're here to help. Please choose from the options that best describe your issue`}.
           </p>
         </div>
         <div class="tamkin-chat-welcome-icon">
@@ -53,11 +52,11 @@
     <!-- Footer -->
     <div class="tamkin-chat-card-footer">
       <div class="tamkin-chat-by">
-        Powered by
+        {settingsStore.WidgetLangs.powered_by || 'Powered by'}
       </div>
       <img loading="lazy" src="{logoTamkin}" alt="Logo Tamkin">
       <div class="tamkin-chat-tamkin">
-        Tamkin
+        {settingsStore.WidgetLangs.tamkin || 'Tamkin'}
       </div>
     </div>
   </div>

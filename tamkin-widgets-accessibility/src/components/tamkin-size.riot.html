@@ -1,15 +1,19 @@
 <tamkin-size>
     <div class="tamkin-accessibility-card-widget-section">
         <div class="tamkin-accessibility-card-widget-content">
-            <span class="tamkin-accessibility-card-widget-text">XL oversized widget</span>
+            <span class="tamkin-accessibility-card-widget-text">
+                {settingsStore.WidgetLangs.xl_oversized_widget || 'XL oversized widget'}
+            </span>
             <ul class="tamkin-accessibility-card-nav-pills" id="xlTabs">
                 <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? '' : 'tamkin-active'}">
-                    <button onclick="{toggleOversized}" type="button"
-                        class="tamkin-accessibility-card-nav-link">No</button>
+                    <button onclick="{toggleOversized}" type="button" class="tamkin-accessibility-card-nav-link">
+                        {settingsStore.WidgetLangs.no || 'No'}
+                    </button>
                 </li>
                 <li class="tamkin-accessibility-card-nav-item {settingsStore.oversized ? 'tamkin-active' : ''}">
-                    <button onclick="{toggleOversized}" type="button"
-                        class="tamkin-accessibility-card-nav-link">Yes</button>
+                    <button onclick="{toggleOversized}" type="button" class="tamkin-accessibility-card-nav-link">
+                        {settingsStore.WidgetLangs.yes || 'Yes'}
+                    </button>
                 </li>
             </ul>
         </div>

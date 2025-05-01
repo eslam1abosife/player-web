@@ -13,11 +13,13 @@
         <!-- Nav -->
         <div class="tamkin-acc-tabs">
             <button type="button" onclick="{()=>changeTab('headings')}"
-                class="tamkin-acc-tab {state.tab === 'headings' ? 'tamkin-active' : ''}">Headings</button>
+                class="tamkin-acc-tab {state.tab === 'headings' ? 'tamkin-active' : ''}">
+                {settingsStore.WidgetLangs.headings || 'Headings'}
+            </button>
             <button type="button" onclick="{()=>changeTab('landmarks')}"
-                class="tamkin-acc-tab {state.tab === 'landmarks' ? 'tamkin-active' : ''}">Landmarks</button>
+                class="tamkin-acc-tab {state.tab === 'landmarks' ? 'tamkin-active' : ''}">{settingsStore.WidgetLangs.landmarks || 'Landmarks'}</button>
             <button type="button" onclick="{()=>changeTab('links')}"
-                class="tamkin-acc-tab {state.tab === 'links' ? 'tamkin-active' : ''}">Links</button>
+                class="tamkin-acc-tab {state.tab === 'links' ? 'tamkin-active' : ''}">{settingsStore.WidgetLangs.links || 'Links'}</button>
         </div>
 
         <!-- Body -->

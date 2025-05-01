@@ -12,7 +12,7 @@
         <!-- Search -->
         <div class="tamkin-acc-inp">
             <input type="text" value='{ state.inputText }' oninput="{(e)=> sendDataDictionary(e.target.value)}"
-                placeholder="Search" />
+                placeholder="{settingsStore.WidgetLangs.search || 'Search'}" />
             <img class="tamkin-acc-search-icon" alt="search" src="{search}" />
             <svg onclick="{emptyInput}" class="tamkin-acc-clear" width="14" height="13" viewBox="0 0 14 13" fill="currentColor"
                 xmlns="http://www.w3.org/2000/svg">
@@ -100,8 +100,10 @@
         <!-- Loading -->
         <div if="{state.loading === 'load'}" class="tamkin-acc-load-commands">
             <div class="tamkin-acc-spinner"></div>
-            <h3>Searching </h3>
-            <p>Please wait while we retrieve the definition for you...</p>
+            <h3>          
+                {settingsStore.WidgetLangs.searching || 'Searching'}
+            </h3>
+            <p>{settingsStore.WidgetLangs.please_wait_while_we_retrieve_the_definition_for_you || 'Please wait while we retrieve the definition for you'}...</p>
         </div>
     </div>
     <script>

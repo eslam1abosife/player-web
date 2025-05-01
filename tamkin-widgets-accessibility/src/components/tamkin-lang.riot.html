@@ -18,7 +18,7 @@
                             </svg>
                         </div>
                     <span class="tamkin-accessibility-card-lang-text">{(cardStore.nowLang?.language_name && cardStore.localLang)
-                        ? cardStore.nowLang?.language_name : `default language`}</span>
+                        ? cardStore.nowLang?.language_name : settingsStore.WidgetLangs.default_language || 'default language'}</span>
                 </div>
                 <div class="tamkin-accessibility-card-arrow-container">
                     <img src="{arrow}" alt="Arrow">
@@ -34,7 +34,7 @@
                         src="https://cdn.tamkin.app/images/icon-search.svg">
                 </label>
                 <input oninput="{(event)=>searchList(event.target.value)}" type="text" id="tamkin-acc-search"
-                    class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="Search by Keyword...">
+                    class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="{settingsStore.WidgetLangs.search_by_keyword || 'Search by Keyword'}...">
             </div>
             <hr>
             <div class="tamkin-acc-list-group notranslate">
@@ -50,7 +50,7 @@
                             </svg>
                         </span>
                     </div>
-                    <span class="tamkin-acc-text">default language</span>
+                    <span class="tamkin-acc-text">{settingsStore.WidgetLangs.default_language || 'default language'}</span>
                 </button>
                 <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
                     key="{index + lang.language_code}" type="button"
@@ -90,13 +90,9 @@
                 })
 
                 // Enable Translate
-                $this.state.sdk.LoadGoogleTranslate();
-                // if ($this.cardStore.enables.translate) {
-                // }
-                $this.setLang($this.settingsStore.lang);
-
-                // Set Now Lang
-                $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === $this.settingsStore.lang))
+                if ($this.cardStore.enables.translate) {
+                    $this.setLang($this.cardStore.enables.translate);
+                }
 
                 // Set Now List Languages
                 $this.update({
@@ -114,20 +110,20 @@
                 })
             },
             setLang(newLang) {
-                this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
-                this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
-                this.state.sdk.SetLanguage(newLang);
-                this.settingsStore.setLang(newLang);
+                let $this = this;
+                $this.state.sdk.LoadGoogleTranslate();
+                $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === newLang))
+                $this.cardStore.setLocalLang($this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
+                $this.state.sdk.SetLanguage(newLang);
             },
             removeLang() {
                 const $this = this;
                 const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc") || {})
-                if (tamkinAcc) {
+                if (tamkinAcc && $this.cardStore.localLang) {
                     delete tamkinAcc['tamkin-acc-translate'];
                     localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
                     $this.cardStore.setLocalLang(false)
                     this.state.sdk.ResetTranslation();
-                    settingsStore.setLang(settingsStore.langApi);
                 }
             }
         };

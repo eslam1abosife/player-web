@@ -304,21 +304,15 @@ const settingsStore = {
 
   // Get Content From Api
   async getPlayerSettings() {
-    const $this = this;
     try {
-      let res ;
-      const getData = setInterval(async() => {
-        res = await apiGetPlayerSettings();
-        if (res) {
-          $this.doneLoadingSettings = true;
-          $this.playerSettings = res.data;
-          clearInterval(getData);
-        }
-      }, 100);
+      const res = await apiGetPlayerSettings(this.lang);
+      this.doneLoadingSettings = true;
+      this.playerSettings = res.data;
     } catch (error) {
       console.log(error);
+    } finally {
+      this.eventSubscribe();
     }
-    $this.eventSubscribe();
   },
 
   // Get Languege From Api
@@ -475,7 +469,7 @@ const settingsStore = {
   // Method Set Lang
   setLang(val) {
     this.lang = val;
-    this.eventSubscribe();
+    this.getPlayerSettings(val);
   },
 
   // Method Set Speed

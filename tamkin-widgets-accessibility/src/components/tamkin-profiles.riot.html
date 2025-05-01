@@ -7,7 +7,9 @@
                     <div class="tamkin-accessibility-card-icon-circle">
                         <img src="{icon}" alt="Icon">
                     </div>
-                    <span class="tamkin-accessibility-card-lang-text">Accessibility Profiles</span>
+                    <span class="tamkin-accessibility-card-lang-text">
+                        {settingsStore.WidgetLangs.accessibility_profiles || 'Accessibility Profiles'}
+                    </span>
                 </div>
                 <div class="tamkin-accessibility-card-arrow-container">
                     <img src="{arrow}" alt="Arrow">
@@ -23,7 +25,9 @@
                 <div class="tamkin-acc-img">
                     <img src="{settingsStore.loadFile(profile?.icon)}" alt="{profile?.label}">
                 </div>
-                <span class="tankin-acc-name">{profile?.label}</span>
+                <span class="tankin-acc-name">
+                    {settingsStore.WidgetLangs[profile?.label] || profile?.label}
+                </span>
             </button>
         </div>
     </div>

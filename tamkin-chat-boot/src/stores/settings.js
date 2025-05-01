@@ -1,10 +1,14 @@
 import { apiPostQuestionBot } from "tamkin-sdk-api";
-
+import {
+  apiGetPlayerSettings,
+} from "tamkin-sdk-api";
 const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
   doneLoading: false,
   chatData: [],
+  WidgetLangs: [],
+  WidgetLangsLoading: false,
 
   /*================= Methods ================ */
   // Get Data From Api
@@ -53,6 +57,19 @@ const settingsStore = {
     }
   },
 
+    // Get Langs From Api
+    async getwidgetLangs() {
+      try {
+        const res = await apiGetPlayerSettings(this.lang);
+        this.WidgetLangsLoading = true;
+        this.WidgetLangs = res.data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        this.eventSubscribe();
+      }
+    },
+  
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

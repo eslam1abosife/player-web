@@ -8,7 +8,7 @@
         &&
         settingsStore.doneLoading
         &&
-        settingsStore.doneLoadingSettings
+        settingsStore.WidgetLangsLoading
         &&
         state.loadingSdk
     }' style="
@@ -55,10 +55,10 @@
                 await $this.settingsStore.getData();
                 // Get Content With Lang
                 if ($this.props.lang_widget) {
-                    // Set Lamg In Props
+                    // Set Lang In Props
                     $this.settingsStore.setLang($this.props.lang_widget);
                 } else {
-                    $this.settingsStore.getPlayerSettings();
+                    $this.settingsStore.getwidgetLangs();
                 }
 
                 // Set Loading SDK

@@ -65,12 +65,17 @@
                 $this.cardStore.subscribe(() => {
                     $this.update();
                 });
-
-                // Get Player Settings
-                $this.settingsStore.getPlayerSettings();
-                
                 // Get All Data
                 await $this.settingsStore.getData();
+
+                // Get Player Settings
+                if ($this.props.lang_widget) {
+                    $this.settingsStore.setLang($this.props.lang_widget);
+                } else {
+                    $this.settingsStore.getPlayerSettings();
+                }
+
+                
                 
                 // Set character In Props
                 if ($this.props.character) {
@@ -83,11 +88,6 @@
                 // Set Account In Props
                 if ($this.props.account) {
                     $this.settingsStore.setAccount($this.props.account);
-                }
-
-                // Get Content With Lang
-                if ($this.props.lang_widget) {
-                    $this.settingsStore.setLang($this.props.lang_widget);
                 }
 
                 // Set Speed In Props

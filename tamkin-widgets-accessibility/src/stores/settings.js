@@ -14,10 +14,9 @@ const settingsStore = {
   widgetData: [],
   profiles: [],
   languages: "",
-  langApi: "",
   lang: "",
-  doneLoadingSettings: false,
-  playerSettings: "",
+  WidgetLangsLoading: false,
+  WidgetLangs: "",
   positionMobile: "",
   positionDesktop: "",
   mode: "",
@@ -65,19 +64,8 @@ const settingsStore = {
       // Set languages
       $this.languages = $this.widgetData.languages;
 
-      // Set Lang Api
-      $this.langApi = $this.widgetData.features
-        .find((feature) => feature.name === "acc-customize-language")
-        ?.features.find(
-          (el) => el.name === "acc-customize-language-list-of-languages"
-        ).value;
-      if ($this.lang === "auto detect language") {
-        $this.lang = await $this.getLangWeb();
-      }
-
       // Set Lang
       $this.lang =
-        tamkinAcc["tamkin-acc-translate"] ||
         $this.widgetData.features
           .find((feature) => feature.name === "acc-customize-language")
           ?.features.find(
@@ -272,11 +260,11 @@ const settingsStore = {
   },
 
   // Get Content From Api
-  async getPlayerSettings() {
+  async getwidgetLangs() {
     try {
       const res = await apiGetPlayerSettings(this.lang);
-      this.doneLoadingSettings = true;
-      this.playerSettings = res.data;
+      this.WidgetLangsLoading = true;
+      this.WidgetLangs = res.data;
     } catch (error) {
       console.log(error);
     } finally {
@@ -354,7 +342,7 @@ const settingsStore = {
   // Method Set Lang
   setLang(val) {
     this.lang = val;
-    this.getPlayerSettings();
+    this.getwidgetLangs();
   },
 
   // toggle Oversized

@@ -9,11 +9,13 @@
                             <img src="{gear}" alt="Icon" style="width:20px; height:auto;">
                         </span>
                     </div>
-                    <span class=" tamkin-accessibility-card-lang-text">Move / Hide Accessibility</span>
-                    </div>
-                    <div class="tamkin-accessibility-card-arrow-container">
-                        <img src="{arrow}" alt="Arrow">
-                    </div>
+                    <span class=" tamkin-accessibility-card-lang-text">
+                        {settingsStore.WidgetLangs.move_hide_accessibility || 'Move / Hide Accessibility'}
+                    </span>
+                </div>
+                <div class="tamkin-accessibility-card-arrow-container">
+                    <img src="{arrow}" alt="Arrow">
+                </div>
             </button>
         </div>
 
@@ -23,7 +25,7 @@
                 <label each="{(item,index) in state.list}" key="{item.value + index}" for="{item.value + index}"
                     class="tamkin-acc-list-group-item">
                     <div class="tamkin-acc-list-group-item-text">
-                        {item.name}
+                        {settingsStore.WidgetLangs[item.key] || item.name}
                     </div>
                     <div class="tamkin-acc-form-check">
                         <input onclick="{checkInput}" name="acc-mode" type="radio" value="{item.value}"
@@ -37,11 +39,12 @@
         <div class="tamkin-accessibility-card-accordion {state.isOpenHide ? 'tamkin-active' : ''}">
             <div class="tamkin-accessibility-card-collapse">
                 <form class="tamkin-acc-list-group">
-                    <h3 class="tamkin-acc-list-group-title">Hide Period</h3>
+                    <h3 class="tamkin-acc-list-group-title"> {settingsStore.WidgetLangs.hide_period || 'Hide Period'}
+                    </h3>
                     <label each="{(item,index) in state.listHide}" key="{item.value + index}" for="{item.value + index}"
                         class="tamkin-acc-list-group-item">
                         <div class="tamkin-acc-list-group-item-text">
-                            {item.name}
+                            {settingsStore.WidgetLangs[item.key] || item.name}
                         </div>
                         <div class="tamkin-acc-form-check">
                             <input onclick="{checkInputHide}" name="acc-mode" type="radio" value="{item.value}"
@@ -70,36 +73,44 @@
                 list: [
                     {
                         name: 'Right Side',
+                        key: 'right_side',
                         value: 'right',
                     },
                     {
                         name: 'Left Side',
+                        key: 'left_side',
                         value: 'left',
                     },
                     {
                         name: 'Hide',
+                        key: 'hide',
                         value: 'hide',
                     },
                 ],
                 listHide: [
                     {
                         name: "Current Session",
+                        key: "current_session",
                         value: 'current',
                     },
                     {
                         name: "One Day",
+                        key: "one_day",
                         value: 'day',
                     },
                     {
                         name: 'One Week',
+                        key: 'one_week',
                         value: 'week',
                     },
                     {
                         name: 'One Month',
+                        key: 'one_month',
                         value: 'month',
                     },
                     {
                         name: 'Always',
+                        key: 'always',
                         value: 'always',
                     },
                 ],
@@ -182,7 +193,7 @@
                 if (expireTime && Date.now() > expireTime) {
                     localStorage.removeItem("actionExpireTime");
                     localStorage.removeItem("tamkin-acc-mode");
-                } 
+                }
             }
 
         };

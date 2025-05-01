@@ -28,7 +28,7 @@
           <img class="h-25px tp-pause-animation-1" alt="search" src="https://cdn.tamkin.app/images/icon-search.svg">
         </label>
         <input oninput="{(event)=>searchList(event.target.value)}" type="text" id="tamkin-acc-search"
-          class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="Search by Keyword...">
+          class="form-control rounded-4 ps-5 h-50px tp-pause-animation-1" placeholder="{settingsStore.WidgetLangs.search_by_keyword || 'Search by Keyword'}...">
       </div>
       <hr>
 
@@ -44,7 +44,9 @@
               </svg>
             </span>
           </div>
-          <span class="tamkin-acc-text">default language</span>
+          <span class="tamkin-acc-text">
+            {settingsStore.WidgetLangs.default_language || 'default language'}
+          </span>
         </button>
         <button onclick="{()=>setLang(lang.language_code)}" each="{(lang,index) in state?.listLanguages}"
           key="{index + lang.language_code}" type="button"
@@ -69,13 +71,19 @@
         if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true)}"
         class="tamkin-accessibility-card-lang-img-by">
         <img src="{tamkinLogo}" alt="tamkin Logo" class="icon" />
-        <p class="tamkin-accessibility-card-lang-footer-text">Accessibility by</p>
+        <p class="tamkin-accessibility-card-lang-footer-text">
+          {settingsStore.WidgetLangs.accessibility_by || 'Accessibility by'}
+        </p>
       </div>
       <div?
         if="{!(settingsStore?.showSupport?.value == 1 && settingsStore?.showSupport?.active == 1 && settingsStore?.showSupport?.is_available == true)}"
         class="tamkin-accessibility-card-lang-img-by-2">
-        <span class="tamkin-accessibility-card-lang-footer-brand">Report a problem</span>
-        <a class="tamkin-acc-btn" href="mailto:support@tamkin.app" target="_blank">Report</a>
+        <span class="tamkin-accessibility-card-lang-footer-brand">
+          {settingsStore.WidgetLangs.report_a_problem || 'Report a problem'}
+        </span>
+        <a class="tamkin-acc-btn" href="mailto:support@tamkin.app" target="_blank">
+          {settingsStore.WidgetLangs.report || 'Report'}
+        </a>
       </div?>
     </div>
   </div>
@@ -122,17 +130,15 @@
         this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
         this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
         this.state.sdk.SetLanguage(newLang);
-        this.settingsStore.setLang(newLang);
       },
       removeLang() {
         const $this = this;
         const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc") || {})
-        if (tamkinAcc) {
+        if (tamkinAcc && $this.cardStore.localLang) {
           delete tamkinAcc['tamkin-acc-translate'];
           localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
           $this.cardStore.setLocalLang(false)
           this.state.sdk.ResetTranslation();
-          settingsStore.setLang(settingsStore.langApi);
         }
       },
     };

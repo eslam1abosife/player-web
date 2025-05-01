@@ -16,9 +16,9 @@ const cardStore = {
   textDictionary: null,
   localLang: (() => {
     try {
-      const storedData = localStorage.getItem('tamkin-acc');
-      const parsed = storedData ? JSON.parse(storedData) : {};
-      return parsed['tamkin-acc-translate'] || {};
+      const storegData = localStorage.getItem('tamkin-acc');
+      const parsed = storegData ? JSON.parse(storegData) : {};
+      return parsed['tamkin-acc-translate'] || false;
     } catch (e) {
       console.error('Error parsing tamkin-acc from localStorage:', e);
       return {};
