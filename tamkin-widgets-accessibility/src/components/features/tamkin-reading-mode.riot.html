@@ -6,9 +6,9 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
         {
-            !cardStore.enables.readingMode ? 'Reading Mode' :
-            cardStore.enables.readingMode === 'light-mode' ? 'Light Mode' :
-            'Dark Mode'
+            !cardStore.enables.readingMode ? settingsStore.WidgetLangs.reading_mode || 'Reading Mode' :
+            cardStore.enables.readingMode === 'light-mode' ? settingsStore.WidgetLangs.light_mode || 'Light Mode' :
+            settingsStore.WidgetLangs.dark_mode || 'Dark Mode'
             }
     </div>
     <div if="{cardStore.enables.readingMode}" class="tamkin-accessibility-card-feature-levels">

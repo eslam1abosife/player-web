@@ -5,7 +5,7 @@
       <img alt="features" style="{cardStore.enables.biggerText ? settingsStore.filterMainColor : ''}" src="{img1}" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
-      Bigger Text
+      {settingsStore.WidgetLangs.bigger_text || 'Bigger Text'}
     </div>
     <div if="{cardStore.enables.biggerText}" class="tamkin-accessibility-card-feature-levels">
       <div class="{cardStore.enables.biggerText === 'bigger-text-1' ? 'tamkin-active' : ''}"></div>

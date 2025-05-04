@@ -12,11 +12,11 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.textAlign ? 'Text Align' :
-      cardStore.enables.textAlign === 'left' ? 'Left Align' :
-      cardStore.enables.textAlign === 'right' ? 'Right Align' :
-      cardStore.enables.textAlign === 'center' ? 'Center Align' :
-      'justify Align'
+      !cardStore.enables.textAlign ? settingsStore.WidgetLangs.text_align || 'Text Align' :
+      cardStore.enables.textAlign === 'left' ? settingsStore.WidgetLangs.left_align || 'Left Align' :
+      cardStore.enables.textAlign === 'right' ? settingsStore.WidgetLangs.right_align || 'Right Align' :
+      cardStore.enables.textAlign === 'center' ? settingsStore.WidgetLangs.center_align || 'Center Align' :
+      settingsStore.WidgetLangs.justify_align ||'justify Align'
       }
     </div>
     <div if="{cardStore.enables.textAlign}" class="tamkin-accessibility-card-feature-levels">

@@ -11,10 +11,10 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.saturation ? 'Saturation' :
-      cardStore.enables.saturation === 'low-saturation' ? 'Low Saturation' :
-      cardStore.enables.saturation === 'high-saturation' ? 'High Saturation' :
-      'Desaturate'
+      !cardStore.enables.saturation ? settingsStore.WidgetLangs.saturation || 'Saturation' :
+      cardStore.enables.saturation === 'low-saturation' ? settingsStore.WidgetLangs.low_saturation || 'Low Saturation' :
+      cardStore.enables.saturation === 'high-saturation' ? settingsStore.WidgetLangs.high_saturation || 'High Saturation' :
+      settingsStore.WidgetLangs.desaturate ||'Desaturate'
       }
     </div>
     <div if="{cardStore.enables.saturation}" class="tamkin-accessibility-card-feature-levels">

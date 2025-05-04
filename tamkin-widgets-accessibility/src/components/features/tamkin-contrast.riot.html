@@ -11,10 +11,10 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.contrast ? 'contrast' :
-      cardStore.enables.contrast === 'invert-colors' ? 'Invert Colors' :
-      cardStore.enables.contrast === 'dark-contrast' ? 'Dark Colors' :
-      'Light Colors'
+      !cardStore.enables.contrast ? settingsStore.WidgetLangs.contrast || 'contrast' :
+      cardStore.enables.contrast === 'invert-colors' ? settingsStore.WidgetLangs.invert_colors || 'Invert Colors' :
+      cardStore.enables.contrast === 'dark-contrast' ? settingsStore.WidgetLangs.dark_colors ||  'Dark Colors' :
+      settingsStore.WidgetLangs.light_colors || 'Light Colors'
       }
     </div>
     <div if="{cardStore.enables.contrast}" class="tamkin-accessibility-card-feature-levels">

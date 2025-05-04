@@ -10,9 +10,9 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
         {
-            !cardStore.enables.dyslexia ? 'Dyslexia' :
-            cardStore.enables.dyslexia === 'dyslexia-friendly' ? 'Dyslexia' :
-            'Legible Fonts'
+            !cardStore.enables.dyslexia ? settingsStore.WidgetLangs.dyslexia ||  'Dyslexia' :
+            cardStore.enables.dyslexia === 'dyslexia-friendly' ? settingsStore.WidgetLangs.dyslexia ||  'Dyslexia' :
+            settingsStore.WidgetLangs.legible_fonts || 'Legible Fonts'
             }
     </div>
     <div if="{cardStore.enables.dyslexia}" class="tamkin-accessibility-card-feature-levels">

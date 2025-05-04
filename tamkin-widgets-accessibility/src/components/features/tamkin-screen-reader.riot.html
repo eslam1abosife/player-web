@@ -11,10 +11,10 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.screenReader ? 'Screen Reader' :
-      cardStore.enables.screenReader === 'normal' ? 'Read Normal' :
-      cardStore.enables.screenReader === 'fast' ? 'Read Fast' :
-      'Read Slow'
+      !cardStore.enables.screenReader ? settingsStore.WidgetLangs.screen_reader || 'Screen Reader' :
+      cardStore.enables.screenReader === 'normal' ? settingsStore.WidgetLangs.read_normal || 'Read Normal' :
+      cardStore.enables.screenReader === 'fast' ? settingsStore.WidgetLangs.read_fast || 'Read Fast' :
+      settingsStore.WidgetLangs.read_slow ||'Read Slow'
       }
     </div>
     <div if="{cardStore.enables.screenReader}" class="tamkin-accessibility-card-feature-levels">

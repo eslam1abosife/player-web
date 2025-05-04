@@ -11,10 +11,10 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.cursor ? 'Cursor' :
-      cardStore.enables.cursor === 'white-big-cursor' ? 'White Big Cursor' :
-      cardStore.enables.cursor === 'black-big-cursor' ? 'Black Big Cursor' :
-      'Reading Guide'
+      !cardStore.enables.cursor ? settingsStore.WidgetLangs.cursor || 'Cursor' :
+      cardStore.enables.cursor === 'white-big-cursor' ? settingsStore.WidgetLangs.white_big_cursor || 'White Big Cursor' :
+      cardStore.enables.cursor === 'black-big-cursor' ? settingsStore.WidgetLangs.black_big_cursor || 'Black Big Cursor' :
+      settingsStore.WidgetLangs.reading_guide || 'Reading Guide'
       }
     </div>
     <div if="{cardStore.enables.cursor}" class="tamkin-accessibility-card-feature-levels">

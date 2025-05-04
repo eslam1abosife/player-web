@@ -5,7 +5,7 @@
       <img alt="features" style="{cardStore.enables.pauseAnimation ? settingsStore.filterMainColor : ''}" src="{cardStore.enables.pauseAnimation ? img2 : img1}" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
-        {cardStore.enables.pauseAnimation ? 'Play Animation' : 'Pause Animation'}
+        {cardStore.enables.pauseAnimation ? settingsStore.WidgetLangs.play_animation || 'Play Animation' : settingsStore.WidgetLangs.pause_animation || 'Pause Animation'}
     </div>
   </button>
   <script>

@@ -11,10 +11,10 @@
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {
-      !cardStore.enables.lineHeight ? 'Line Height' :
-      cardStore.enables.lineHeight === 'line-height-1' ? 'Line Height(1.5x)' :
-      cardStore.enables.lineHeight === 'line-height-2' ? 'Line Height(1.75x)' :
-      'Line Height(2x)'
+      !cardStore.enables.lineHeight ? settingsStore.WidgetLangs.line_height || 'Line Height' :
+      cardStore.enables.lineHeight === 'line-height-1' ? settingsStore.WidgetLangs.line_height_1_5_x || 'Line Height(1.5x)' :
+      cardStore.enables.lineHeight === 'line-height-2' ? settingsStore.WidgetLangs.line_height_1_75_x || 'Line Height(1.75x)' :
+      settingsStore.WidgetLangs.line_height_2_x || 'Line Height(2x)'
       }
     </div>
     <div if="{cardStore.enables.lineHeight}" class="tamkin-accessibility-card-feature-levels">
