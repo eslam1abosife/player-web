@@ -1,7 +1,7 @@
 import { Color, Solver } from "../image_color.js";
 import {
   apiGetLanguageDetector,
-  apiGetPlayerSettings,
+  apiGetWidgetInfoSettings,
   apiPostIncreaseAccessibility,
   apiGetAccessibility,
 } from "tamkin-sdk-api";
@@ -262,7 +262,7 @@ const settingsStore = {
   // Get Content From Api
   async getwidgetLangs() {
     try {
-      const res = await apiGetPlayerSettings(this.lang);
+      const res = await apiGetWidgetInfoSettings(this.lang);
       this.WidgetLangsLoading = true;
       this.WidgetLangs = res.data;
     } catch (error) {

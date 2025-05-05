@@ -46,6 +46,7 @@
   },
   "dependencies": {
     "tamkin-widgets-sign-language": "file:../tamkin-widgets-sign-language",
-    "tamkin-widgets-accessibility": "file:../tamkin-widgets-accessibility"
+    "tamkin-widgets-accessibility": "file:../tamkin-widgets-accessibility",
+    "tamkin-chat-bot": "file:../tamkin-chat-bot"
   }
 }

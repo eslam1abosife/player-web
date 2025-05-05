@@ -3,7 +3,8 @@
         <!-- Header -->
         <div class="tamkin-acc-popup-header">
             <div class="tamkin-acc-sidebar-header">
-                <p>Page Structure</p>
+                <p>      {settingsStore.WidgetLangs.page_structure || 'Page Structure'}
+                </p>
                 <button onclick="{toggleFeature}" type="button" class="tamkin-acc-sidebar-close">
                     <img class="tamkin-accessibility-card-feature-img" alt="Close" src="{close}" />
                 </button>
@@ -133,6 +134,7 @@
                 display: flex !important;
                 align-items: center !important;
                 border-bottom: 1px solid #e0e0e0 !important;
+                background-image: var(--gradient-color) !important;
                 background-color: var(--main-color) !important;
                 border-radius: 0 0 12px 12px !important;
                 
@@ -238,6 +240,7 @@
                                 display: flex !important;
                                 align-items: center !important;
                                 justify-content: center !important;
+                                background-image: var(--gradient-color) !important;
                                 background-color: var(--main-color) !important;
                                 color: white !important;
                                 font-size: 16px !important;

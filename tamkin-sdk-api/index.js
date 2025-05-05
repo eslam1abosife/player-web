@@ -9,6 +9,7 @@ import apiGetVoiceCommands from "./src/voice_commands.js";
 import apiGetTranslationRate from "./src/translation_rate.js";
 import apiGetPlayer from "./src/player.js";
 import apiPostQuestionBot from "./src/question_bot.js";
+import apiGetWidgetInfoSettings from "./src/widget_info_settings.js";
 
 // Exports
 export {
@@ -22,4 +23,5 @@ export {
     apiGetTranslationRate,
     apiGetPlayer,
     apiPostQuestionBot,
+    apiGetWidgetInfoSettings,
 }

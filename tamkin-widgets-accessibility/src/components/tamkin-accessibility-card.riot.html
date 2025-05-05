@@ -13,7 +13,7 @@
       <div class="tamkin-accessibility-card-container-header">
         <div class="tamkin-accessibility-card-sidebar-header">
           <p>
-            {settingsStore.WidgetLangs.accessibility_menu_CTRL_U || 'Accessibility Menu (CTRL+U)'}
+            {settingsStore.WidgetLangs.accessibility_menu_ctrl_u || 'Accessibility Menu (CTRL+U)'}
           </p>
           <button type="button" onclick="{cardToggler}" class="tamkin-accessibility-card-sidebar-close">
             <img class="tamkin-accessibility-card-feature-img" alt="Close" src="{close}" />
@@ -454,8 +454,8 @@
                     justify-content: center !important;
                     color: white !important;
                     font-size: 16px !important;
+                    background-image: var(--gradient-color) !important;
                     background-color: var(--main-color) !important;
-
                     span {
                       color: white !important;
                     }
@@ -574,6 +574,8 @@
                       &::before {
                         content: "✓" !important;
                         display: flex !important;
+                        background-image: var(--gradient-color) !important;
+                        background-color: var(--main-color) !important;
                         align-items: center !important;
                         justify-content: center !important;
                       }

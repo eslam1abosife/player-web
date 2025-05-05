@@ -26,7 +26,7 @@
                     <img src="{settingsStore.loadFile(profile?.icon)}" alt="{profile?.label}">
                 </div>
                 <span class="tankin-acc-name">
-                    {settingsStore.WidgetLangs[profile?.label] || profile?.label}
+                    {settingsStore.WidgetLangs[profile?.label.toLowerCase()] || profile?.label}
                 </span>
             </button>
         </div>
@@ -176,7 +176,9 @@
                     }
                     
                     &.tamkin-active {
-                        background-color: var(--main-color) !important;
+                        border:0 !important;
+                        background-image: var(--gradient-color) !important;
+                background-color: var(--main-color) !important;
                         
                         .tankin-acc-name {
                             color: white !important;

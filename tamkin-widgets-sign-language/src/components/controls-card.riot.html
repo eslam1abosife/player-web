@@ -48,8 +48,19 @@
         </a>
 
         <!-- Btn Settings -->
-        <button if="{!cardStore.loaddingTranslate && cardStore.running != true}" onclick={settingsToggler}
-            class="tamkin-btn" type="button">
+        <button
+        if="{
+            !cardStore.loaddingTranslate && cardStore.running != true &&
+            (
+            settingsStore.activeContrast?.active == 1 && settingsStore.activeContrast?.value == 1 ||
+            settingsStore.backgroundActive?.value == 1 && settingsStore.backgroundActive?.active == 1 ||
+            settingsStore.modeActive.value == 1 && settingsStore.modeActive?.active == 1 ||
+            settingsStore.keyboardActive?.value == 1 && settingsStore.keyboardActive?.active == 1
+            )
+        }"
+        onclick={settingsToggler}
+        class="tamkin-btn" type="button"
+        >
             <div style="{settingsStore.filterMainColor}">
                 <img if="{settingsStore.playerSettings?.settings_icon || settingsStore.playerSettings?.close_icon}"
                     src="{settingsStore.loadFile(cardStore.isOpenSettings ? settingsStore.playerSettings?.close_icon : settingsStore.playerSettings?.settings_icon)}"
