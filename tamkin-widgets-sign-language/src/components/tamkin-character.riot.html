@@ -163,6 +163,16 @@
             right: unset;
           }
         }
+
+        &.tamkin-desktop-postion4,
+        &.tamkin-desktop-postion5 {
+          left: -260px;
+
+          &.tamkin-active {
+            left: 0;
+            right: unset;
+          }
+        }
       }
 
       /* Positions mobile */
@@ -203,6 +213,17 @@
         &.tamkin-active {
           left: unset;
           right: 0;
+        }
+        @media screen and (min-width: 701px){
+          &.tamkin-desktop-postion4,
+          &.tamkin-desktop-postion5 {
+            left: -260px;
+  
+            &.tamkin-active {
+              left: 0;
+              right: unset;
+            }
+          }
         }
       }
 

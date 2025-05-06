@@ -228,6 +228,15 @@
             right: unset !important;
           }
         }
+        &.tamkin-desktop-postion4,
+        &.tamkin-desktop-postion5 {
+          right: var(--width_close) !important;
+          left: unset !important;
+          &.tamkin-active {
+            right: 0 !important;
+            left: unset !important;
+          }
+        }
       }
 
       /* Positions mobile */
@@ -277,6 +286,17 @@
         &.tamkin-active {
           left: 0 !important;
           right: unset !important;
+        }
+        @media screen and (min-width: 701px) {
+          &.tamkin-desktop-postion4,
+          &.tamkin-desktop-postion5 {
+            right: var(--width_close) !important;
+            left: unset !important;
+            &.tamkin-active {
+              right: 0 !important;
+              left: unset !important;
+            }
+          }
         }
       }
 

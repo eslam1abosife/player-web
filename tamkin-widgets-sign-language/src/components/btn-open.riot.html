@@ -1,12 +1,12 @@
 <btn-open>
-    <div
-        class="
+    <div class="
             tamkin-btn-open-container
             {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
             {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
             {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
         ">
-        <button style={cardStore.isOpen ? 'display:none;' : ''} onclick={cardToggler} type="button" class="tamkin-btn-open-icon">
+        <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
+            class="tamkin-btn-open-icon">
             <img if="{settingsStore.imgBtn}" src='{settingsStore.imgBtn}'>
         </button>
         <div class="tamkin-btn-open-text">
@@ -31,7 +31,7 @@
                             // Set Done Loader Character
                             $this.cardStore.doneLoader();
                             // Set Clothes
-                            if($this.settingsStore.character?.character_skins) {
+                            if ($this.settingsStore.character?.character_skins) {
                                 window.without_outfit()
                                 $this.settingsStore.character.character_skins.forEach(skin => {
                                     window.showClothesVisibility(skin.skin_item)
@@ -56,6 +56,7 @@
             right: 0;
             top: 30%;
             z-index: 9999995;
+
             .tamkin-btn-open-icon {
                 background-image: var(--gradient-color);
                 background-color: var(--main-color);
@@ -152,10 +153,10 @@
                 }
 
                 &.tamkin-desktop-postion4 {
-                    top: 30%;
+                    top: 10%;
                     right: unset !important;
-                    left: 50% !important;
-                    transform: translateX(-50%) !important;
+                    left: 46% !important;
+
 
                     .tamkin-btn-open-text {
                         display: none !important;
@@ -163,10 +164,10 @@
                 }
 
                 &.tamkin-desktop-postion5 {
-                    top: 90%;
+                    bottom: 10%;
+                    top: unset !important;
                     right: unset !important;
-                    left: 50% !important;
-                    transform: translateX(-50%) !important;
+                    left: 46% !important;
 
                     .tamkin-btn-open-text {
                         display: none !important;
