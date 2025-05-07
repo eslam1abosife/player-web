@@ -162,7 +162,9 @@
       will-change: right, left !important;
 
       /* Scroll Bar */
-      scrollbar-color: transparent transparent !important;
+      /* scrollbar-color: transparent transparent !important; */
+      scrollbar-color: var(--main-color) #e8e8e8 !important;
+
       scrollbar-width: thin !important;
 
       &::-webkit-scrollbar {
@@ -178,9 +180,9 @@
         background-clip: padding-box !important;
       }
 
-      &:hover {
+      /* &:hover {
         scrollbar-color: var(--main-color) #e8e8e8 !important;
-      }
+      } */
 
       &.oversized {
         zoom: 120% !important;
@@ -202,72 +204,64 @@
 
       /* Positions Desktop */
       @media screen and (min-width: 701px) {
-        &.tamkin-desktop-postion1 {
-          left: -350px !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
-        &.tamkin-desktop-postion2 {
-          left: -350px !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
+        &.tamkin-desktop-postion1,
+        &.tamkin-desktop-postion2,
         &.tamkin-desktop-postion3 {
-          left: -350px !important;
+          left: 350px !important;
 
           &.tamkin-active {
             left: 0 !important;
             right: unset !important;
           }
         }
+
         &.tamkin-desktop-postion4,
         &.tamkin-desktop-postion5 {
-          right: var(--width_close) !important;
+          right: 350px !important;
           left: unset !important;
           &.tamkin-active {
             right: 0 !important;
             left: unset !important;
           }
         }
+
+        &.tamkin-desktop-postion6,
+        &.tamkin-desktop-postion7,
+        &.tamkin-desktop-postion8 {
+          left: unset !important;
+        right: 350px !important;
+
+        &.tamkin-active {
+          left: unset !important;
+          right: 0 !important;
+        }
+        }
       }
 
       /* Positions mobile */
       @media screen and (max-width: 700px) {
-        &.tamkin-mobile-postion1 {
-          left: -350px !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
-        &.tamkin-mobile-postion2 {
-          left: -350px !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
+        &.tamkin-mobile-postion1,
+        &.tamkin-mobile-postion2,
         &.tamkin-mobile-postion3 {
-          left: -350px !important;
-
+          left: 350px !important;
           &.tamkin-active {
             left: 0 !important;
             right: unset !important;
           }
+        }
+
+        &.tamkin-mobile-postion4,
+        &.tamkin-mobile-postion5,
+        &.tamkin-mobile-postion6 {
+          left: unset !important;
+          right: 350px !important;
+        &.tamkin-active {
+          left: unset !important;
+          right: 0 !important;
+        }
         }
       }
+
 
       /* Modes */
       &.tamkin-right {
@@ -290,7 +284,7 @@
         @media screen and (min-width: 701px) {
           &.tamkin-desktop-postion4,
           &.tamkin-desktop-postion5 {
-            right: var(--width_close) !important;
+            right: 350px !important;
             left: unset !important;
             &.tamkin-active {
               right: 0 !important;

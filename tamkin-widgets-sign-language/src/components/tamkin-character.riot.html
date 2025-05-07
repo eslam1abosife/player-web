@@ -137,24 +137,8 @@
 
       /* Positions Desktop */
       @media screen and (min-width: 701px) {
-        &.tamkin-desktop-postion1 {
-          left: -260px;
-
-          &.tamkin-active {
-            left: 0;
-            right: unset;
-          }
-        }
-
-        &.tamkin-desktop-postion2 {
-          left: -260px;
-
-          &.tamkin-active {
-            left: 0;
-            right: unset;
-          }
-        }
-
+        &.tamkin-desktop-postion1,
+        &.tamkin-desktop-postion2,
         &.tamkin-desktop-postion3 {
           left: -260px;
 
@@ -173,34 +157,42 @@
             right: unset;
           }
         }
+
+        &.tamkin-desktop-postion6,
+        &.tamkin-desktop-postion7,
+        &.tamkin-desktop-postion8 {
+          left: unset;
+          right: -260px;
+          &.tamkin-active {
+            left: unset;
+            right: 0;
+          }
+        }
+
       }
 
       /* Positions mobile */
       @media screen and (max-width: 700px) {
-        &.tamkin-mobile-postion1 {
-          left: -260px;
-
-          &.tamkin-active {
-            left: 0;
-            right: unset;
-          }
-        }
-
-        &.tamkin-mobile-postion2 {
-          left: -260px;
-
-          &.tamkin-active {
-            left: 0;
-            right: unset;
-          }
-        }
-
+        &.tamkin-mobile-postion1,
+        &.tamkin-mobile-postion2,
         &.tamkin-mobile-postion3 {
           left: -260px;
 
           &.tamkin-active {
             left: 0;
             right: unset;
+          }
+        }
+
+        &.tamkin-mobile-postion4,
+        &.tamkin-mobile-postion5,
+        &.tamkin-mobile-postion6 {
+          left: unset;
+          right: -260px;
+
+          &.tamkin-active {
+            left: unset;
+            right: 0;
           }
         }
       }

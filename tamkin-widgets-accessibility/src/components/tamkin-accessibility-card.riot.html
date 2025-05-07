@@ -187,7 +187,9 @@
       max-width: 100% !important;
       will-change: right, left !important;
       /* Scroll Bar */
-      scrollbar-color: transparent transparent !important;
+      /* scrollbar-color: transparent transparent !important; */
+      scrollbar-color: var(--main-color) #e8e8e8 !important;
+
       scrollbar-width: thin !important;
 
       &::-webkit-scrollbar {
@@ -203,9 +205,9 @@
         background-clip: padding-box !important;
       }
 
-      &:hover {
+      /* &:hover {
         scrollbar-color: var(--main-color) #e8e8e8 !important;
-      }
+      } */
 
 
       &.oversized {
@@ -228,24 +230,8 @@
 
       /* Positions Desktop */
       @media screen and (min-width: 701px) {
-        &.tamkin-desktop-postion1 {
-          left: var(--width_close) !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
-        &.tamkin-desktop-postion2 {
-          left: var(--width_close) !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
+        &.tamkin-desktop-postion1,
+        &.tamkin-desktop-postion2,
         &.tamkin-desktop-postion3 {
           left: var(--width_close) !important;
 
@@ -254,6 +240,7 @@
             right: unset !important;
           }
         }
+
         &.tamkin-desktop-postion4,
         &.tamkin-desktop-postion5 {
           right: var(--width_close) !important;
@@ -263,35 +250,41 @@
             left: unset !important;
           }
         }
+
+        &.tamkin-desktop-postion6,
+        &.tamkin-desktop-postion7,
+        &.tamkin-desktop-postion8 {
+          left: unset !important;
+        right: var(--width_close) !important;
+
+        &.tamkin-active {
+          left: unset !important;
+          right: 0 !important;
+        }
+        }
       }
 
       /* Positions mobile */
       @media screen and (max-width: 700px) {
-        &.tamkin-mobile-postion1 {
-          left: var(--width_close) !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
-        &.tamkin-mobile-postion2 {
-          left: var(--width_close) !important;
-
-          &.tamkin-active {
-            left: 0 !important;
-            right: unset !important;
-          }
-        }
-
+        &.tamkin-mobile-postion1,
+        &.tamkin-mobile-postion2,
         &.tamkin-mobile-postion3 {
           left: var(--width_close) !important;
-
           &.tamkin-active {
             left: 0 !important;
             right: unset !important;
           }
+        }
+
+        &.tamkin-mobile-postion4,
+        &.tamkin-mobile-postion5,
+        &.tamkin-mobile-postion6 {
+          left: unset !important;
+          right: var(--width_close) !important;
+        &.tamkin-active {
+          left: unset !important;
+          right: 0 !important;
+        }
         }
       }
 
@@ -474,7 +467,6 @@
                     justify-content: center !important;
                     color: white !important;
                     font-size: 16px !important;
-                    background-image: var(--gradient-color) !important;
                     background-color: var(--main-color) !important;
                     span {
                       color: white !important;
@@ -594,7 +586,6 @@
                       &::before {
                         content: "✓" !important;
                         display: flex !important;
-                        background-image: var(--gradient-color) !important;
                         background-color: var(--main-color) !important;
                         align-items: center !important;
                         justify-content: center !important;
@@ -663,7 +654,7 @@
               .tamkin-accessibility-card-cards-container {
                 .tamkin-accessibility-card-controls-list {
                   &>* {
-                    width: calc(33.333% - 8px) !important;
+                    width: calc(33.333% - 5.4px) !important;
                   }
                 }
               }

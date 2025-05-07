@@ -33,7 +33,8 @@
     <!-- Btn Open -->
     <div if="{!cardStore.isOpen}" class="
             tamkin-acc-btn-open-container
-            {!Object.entries(cardStore.enables).filter(([key]) => key !== "translate").every(([key, value]) => value === null || value === false) ? 'tamkin-acc-btn-open-card' : ''}
+            {!Object.entries(cardStore.enables).filter(([key]) => key !== " translate").every(([key, value])=> value
+        === null || value === false) ? 'tamkin-acc-btn-open-card' : ''}
         ">
         <button style={cardStore.isOpen ? 'display:none;' : '' } onclick={cardToggler} type="button"
             class="tamkin-btn-open-icon">
@@ -63,6 +64,12 @@
             },
             onMounted() {
                 let $this = this;
+                document.addEventListener('keydown', function (e) {
+                    if (e.ctrlKey && e.key.toLowerCase() === 'u') {
+                        e.preventDefault();
+                      $this.cardToggler();
+                    }
+                });
             },
         };
     </script>
@@ -101,6 +108,7 @@
                     }
 
                 }
+
                 .tamkin-btn-open-icon {
                     background-image: var(--gradient-color) !important;
                     background-color: var(--main-color) !important;
@@ -226,6 +234,7 @@
                     right: unset !important;
                     left: 54% !important;
                     top: unset !important;
+
                     .tamkin-btn-open-text {
                         display: none !important;
                     }
@@ -233,14 +242,59 @@
 
                 &.tamkin-desktop-postion6 {
                     top: 20%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
 
                 &.tamkin-desktop-postion7 {
                     top: 50%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
 
                 &.tamkin-desktop-postion8 {
                     top: 80%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
             }
 
@@ -284,14 +338,59 @@
 
                 &.tamkin-mobile-postion4 {
                     top: 20%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
 
                 &.tamkin-mobile-postion5 {
                     top: 50%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
 
                 &.tamkin-mobile-postion6 {
                     top: 80%;
+                    right: 0 !important;
+                    left: unset !important;
+
+                    .tamkin-btn-open-text {
+                        right: calc(100% + 5px) !important;
+                        transform: translateX(calc(100% + 5px)) !important;
+                        left: unset !important;
+                    }
+
+                    .tamkin-acc-btn-open-card {
+                        &::after {
+                            inset-inline-start: -5px;
+                        }
+
+                    }
                 }
             }
 
@@ -306,12 +405,13 @@
                     transform: translateX(calc(100% + 5px)) !important;
                     left: unset !important;
                 }
+
                 .tamkin-acc-btn-open-card {
-                        &::after {
-                            inset-inline-start: -5px;
-                        }
-    
+                    &::after {
+                        inset-inline-start: -5px;
                     }
+
+                }
             }
 
             &.tamkin-left {
