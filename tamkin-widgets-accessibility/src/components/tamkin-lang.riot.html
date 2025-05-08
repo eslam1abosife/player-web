@@ -160,10 +160,14 @@
                         color: var(--main-text-2) !important;
                         background-color: #fff !important;
                         background-clip: padding-box !important;
+                        box-shadow: none !important;
                         border: 1px solid #ced4da !important;
                         height: 50px !important;
                         padding-left: 3rem !important;
                         border-radius: 1rem !important;
+                        &:focus {
+                            border: 1px solid var(--main-color) !important;
+                        }
                     }
                 }
 
@@ -183,7 +187,7 @@
                         display: flex !important;
                         transition: 300ms !important;
                         z-index: 1 !important;
-                        padding: 0.5rem 1.5rem !important;
+                        padding: 0.5rem 1rem !important;
                         border: 0 !important;
                         border-bottom: 1px solid rgba(0, 0, 0, 0.125) !important;
                         background-color: transparent !important;
@@ -253,7 +257,7 @@
                                 content: "✓" !important;
                                 position: absolute !important;
                                 font-weight: bold !important;
-                                inset-inline-end: 1.5rem !important;
+                                inset-inline-end: 1rem !important;
                                 top: 50% !important;
                                 transform: translateY(-50%);
                                 color: var(--main-color) !important;

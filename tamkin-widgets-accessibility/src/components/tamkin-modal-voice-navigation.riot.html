@@ -315,27 +315,26 @@
                     max-height: 300px !important;
                     overflow-y: auto !important;
 
-                    /* Scroll Bar */
-                    scrollbar-color: transparent transparent !important;
-                    scrollbar-width: thin !important;
-                    transition: scrollbar-color 0.3s ease !important;
+                   /* Scroll Bar */
+          /* scrollbar-color: transparent transparent !important; */
+          scrollbar-color: var(--main-color) #e8e8e8 !important;
+          scrollbar-width: thin !important;
 
-                    &::-webkit-scrollbar {
-                        background-color: transparent !important;
-                        transition: background-color 0.3s ease !important;
-                        width: 10px !important;
-                    }
+          &::-webkit-scrollbar {
+            width: 9px !important;
+            background-color: #e8e8e8 !important;
+          }
+          
+          &::-webkit-scrollbar-thumb {
+            background-color: var(--main-color) !important;
+            border-radius: 6px !important;
+            border: 2px solid transparent !important;
+            background-clip: padding-box !important;
+          }
 
-                    &::-webkit-scrollbar-thumb {
-                        background-color: transparent !important;
-                        border-radius: 6px !important;
-                        border: 2px solid transparent !important;
-                        background-clip: padding-box !important;
-                    }
-
-                    &:hover {
-                        scrollbar-color: var(--main-color) #e8e8e8 !important;
-                    }
+          /* &:hover {
+            scrollbar-color: var(--main-color) #e8e8e8 !important;
+          } */
 
                     .tamkin-acc-modal-voice-command-items {
                         .tamkin-acc-modal-voice-title {
@@ -352,7 +351,7 @@
 
                             .tamkin-acc-modal-voice-command-item {
                                 padding: 8px 12px !important;
-                                border: 2px solid var(--main-color) !important;
+                                border: 1px solid var(--main-color) !important;
                                 font-weight: 600 !important;
                                 font-size: 14px !important;
                                 color: var(--main-color) !important;

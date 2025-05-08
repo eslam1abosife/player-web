@@ -172,8 +172,8 @@
     .tamkin-accessibility-card {
       --height_header: 56px !important;
       --height_footer: 85px !important;
-      --width: 490px !important;
-      --width_close: -490px !important;
+      --width: 450px !important;
+      --width_close: -450px !important;
       position: fixed !important;
       top: 0 !important;
       right: 0 !important;
@@ -185,29 +185,7 @@
       box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1) !important;
       z-index: 9999999 !important;
       max-width: 100% !important;
-      will-change: right, left !important;
-      /* Scroll Bar */
-      /* scrollbar-color: transparent transparent !important; */
-      scrollbar-color: var(--main-color) #e8e8e8 !important;
-
-      scrollbar-width: thin !important;
-
-      &::-webkit-scrollbar {
-        background-color: transparent !important;
-        transition: background-color 0.3s ease !important;
-        width: 10px !important;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background-color: transparent !important;
-        border-radius: 6px !important;
-        border: 2px solid transparent !important;
-        background-clip: padding-box !important;
-      }
-
-      /* &:hover {
-        scrollbar-color: var(--main-color) #e8e8e8 !important;
-      } */
+     
 
 
       &.oversized {
@@ -394,7 +372,27 @@
           height: 100% !important;
           width: 100% !important;
           overflow-y: auto !important;
+          /* Scroll Bar */
+          /* scrollbar-color: transparent transparent !important; */
+          scrollbar-color: var(--main-color) #e8e8e8 !important;
+          scrollbar-width: thin !important;
 
+          &::-webkit-scrollbar {
+            width: 9px !important;
+            background-color: #e8e8e8 !important;
+          }
+          
+          &::-webkit-scrollbar-thumb {
+            background-color: var(--main-color) !important;
+            border-radius: 6px !important;
+            border: 2px solid transparent !important;
+            background-clip: padding-box !important;
+          }
+
+          /* &:hover {
+            scrollbar-color: var(--main-color) #e8e8e8 !important;
+          } */
+       
           .tamkin-acc-close {
             display: none !important;
             background-color: white !important;
@@ -453,7 +451,12 @@
                 @media (max-width: 668px) {
                   width: 98% !important;
                 }
-
+                .tamkin-accessibility-card-arrow-container {
+                  width: 8px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: end !important;
+                  }
                 .tamkin-accessibility-card-accordion-container {
                   display: flex !important;
                   align-items: center !important;
@@ -510,7 +513,9 @@
                 margin-bottom: 0.5rem !important;
 
                 .tamkin-accessibility-card-accordion-button {
+                  
                   .tamkin-accessibility-card-arrow-container {
+                    justify-content: start !important;
                     img {
                       transform: rotate(90deg) !important;
                     }
