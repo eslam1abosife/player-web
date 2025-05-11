@@ -40,34 +40,49 @@ class VoiceNavigation {
     this.localStorageHelper.remove();
   }
 
-  Enable(lang, local) {
+ Enable(lang, local) {
+  return new Promise((resolve, reject) => {
     if (lang) {
       this.state.lang = lang;
     }
+
     navigator.mediaDevices
       .getUserMedia({ audio: true })
       .then(() => {
         console.log("Microphone access granted");
+
+        this.state.recognition = window.SpeechRecognition
+          ? new SpeechRecognition()
+          : new webkitSpeechRecognition();
+
+        if (local) {
+          setTimeout(() => {
+            this.ShowNumbers();
+          }, 3000);
+        } else {
+          this.ShowNumbers();
+        }
+
+        this.InitRec(local);
+
+        const val = "true";
+        this.ChangeAttr(val);
+        this.localStorageHelper.add(val);
+
+        resolve("Microphone enabled and initialized");
       })
       .catch((error) => {
         console.error("Microphone access denied:", error);
+        if(this.state.lang.toLowerCase() === 'ar') {
+          alert('يجب السماح للموقع بالوصول للميكروفون')
+        } else {
+          alert('You must allow the site to access the microphone.')
+        }
+        reject(error);
       });
-    this.state.recognition = window.SpeechRecognition
-      ? new SpeechRecognition()
-      : new webkitSpeechRecognition();
-    if (local) {
-      setTimeout(() => {
-        this.ShowNumbers();
-      }, 3000);
-    } else {
-      this.ShowNumbers();
-    }
-    this.InitRec(local);
+  });
+}
 
-    const val = "true";
-    this.ChangeAttr(val);
-    this.localStorageHelper.add(val);
-  }
 
   CurrentValue() {
     return this.tag.getAttribute(this.tag_name);
@@ -146,7 +161,7 @@ class VoiceNavigation {
     this.state.text = "Tamkin is paused";
     document.dispatchEvent(
       new CustomEvent("tamkin-acc-stop-voice", {
-        detail: { val: true},
+        detail: { val: true },
       })
     );
   }
@@ -156,7 +171,7 @@ class VoiceNavigation {
     this.state.text = "Tamkin is listening";
     document.dispatchEvent(
       new CustomEvent("tamkin-acc-stop-voice", {
-        detail: { val: false},
+        detail: { val: false },
       })
     );
   }
@@ -197,9 +212,7 @@ class VoiceNavigation {
       command === "مساعده" ||
       command === "أظهر الاوامر"
     ) {
-      document.dispatchEvent(
-        new CustomEvent("tamkin-acc-help")
-      );
+      document.dispatchEvent(new CustomEvent("tamkin-acc-help"));
     } else if (
       command === "hide help" ||
       command === "hide commands" ||
@@ -209,9 +222,7 @@ class VoiceNavigation {
       command === "إخفاء الاوامر" ||
       command === "إخفاء المساعده"
     ) {
-      document.dispatchEvent(
-        new CustomEvent("tamkin-acc-hide-help")
-      );
+      document.dispatchEvent(new CustomEvent("tamkin-acc-hide-help"));
     } else if (
       command === "clear input" ||
       command === "erase" ||
@@ -345,9 +356,7 @@ class VoiceNavigation {
       command === "اخفاء الاداه" ||
       command === "إخفاء الاداه"
     ) {
-      document.dispatchEvent(
-        new CustomEvent("tamkin-acc-hide-widget")
-      );
+      document.dispatchEvent(new CustomEvent("tamkin-acc-hide-widget"));
     } else if (
       command === "move up" ||
       command === "up" ||
@@ -407,9 +416,7 @@ class VoiceNavigation {
         behavior: "smooth",
       });
     } else if (command === "exit" || command === "خروج") {
-      document.dispatchEvent(
-        new CustomEvent("tamkin-acc-exit-voice")
-      );
+      document.dispatchEvent(new CustomEvent("tamkin-acc-exit-voice"));
     } else if (
       command === "show numbers" ||
       command === "display numbers" ||

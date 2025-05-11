@@ -5,7 +5,7 @@
     {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
     {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
     {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
-    {settingsStore.oversized ? 'oversized' : ''}
+    {settingsStore.oversized ? 'tamkin-oversized' : ''}
   ">
     <!-- Header -->
     <div class="tamkin-accessibility-card-lang-header">
@@ -130,6 +130,7 @@
         this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
         this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
         this.state.sdk.SetLanguage(newLang);
+        this.cardStore.enables.translate = newLang;
       },
       removeLang() {
         const $this = this;
@@ -139,6 +140,7 @@
           localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
           $this.cardStore.setLocalLang(false)
           this.state.sdk.ResetTranslation();
+          this.cardStore.enables.translate = null;
         }
       },
     };
@@ -162,17 +164,13 @@
       will-change: right, left !important;
 
 
-      &.oversized {
-        zoom: 120% !important;
-      }
-
-      &.tamkin-active {
-        right: 0 !important;
+      &.tamkin-oversized {
+        zoom: 115% !important;
       }
 
       /* Dir With Lang */
       &:dir(ltr) {
-        left: -350px !important;
+        left: -350 !important;
 
         &.tamkin-active {
           left: 0 !important;
@@ -185,7 +183,7 @@
         &.tamkin-desktop-postion1,
         &.tamkin-desktop-postion2,
         &.tamkin-desktop-postion3 {
-          left: 350px !important;
+          left: -350 !important;
 
           &.tamkin-active {
             left: 0 !important;
@@ -195,7 +193,7 @@
 
         &.tamkin-desktop-postion4,
         &.tamkin-desktop-postion5 {
-          right: 350px !important;
+          right: -350 !important;
           left: unset !important;
           &.tamkin-active {
             right: 0 !important;
@@ -207,7 +205,7 @@
         &.tamkin-desktop-postion7,
         &.tamkin-desktop-postion8 {
           left: unset !important;
-        right: 350px !important;
+        right: -350 !important;
 
         &.tamkin-active {
           left: unset !important;
@@ -221,7 +219,7 @@
         &.tamkin-mobile-postion1,
         &.tamkin-mobile-postion2,
         &.tamkin-mobile-postion3 {
-          left: 350px !important;
+          left: -350 !important;
           &.tamkin-active {
             left: 0 !important;
             right: unset !important;
@@ -232,7 +230,7 @@
         &.tamkin-mobile-postion5,
         &.tamkin-mobile-postion6 {
           left: unset !important;
-          right: 350px !important;
+          right: -350 !important;
         &.tamkin-active {
           left: unset !important;
           right: 0 !important;
@@ -240,11 +238,10 @@
         }
       }
 
-
       /* Modes */
       &.tamkin-right {
         left: unset !important;
-        right: -350px !important;
+        right: -350 !important;
 
         &.tamkin-active {
           left: unset !important;
@@ -253,7 +250,7 @@
       }
 
       &.tamkin-left {
-        left: -350px !important;
+        left: -350 !important;
 
         &.tamkin-active {
           left: 0 !important;
@@ -262,7 +259,7 @@
         @media screen and (min-width: 701px) {
           &.tamkin-desktop-postion4,
           &.tamkin-desktop-postion5 {
-            right: 350px !important;
+            right: -350 !important;
             left: unset !important;
             &.tamkin-active {
               right: 0 !important;

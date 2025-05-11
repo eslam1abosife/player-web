@@ -37,7 +37,7 @@ const settingsStore = {
   showProfile: "",
   showLogo: "",
   modalLang: "",
-
+  langActive: "",
   /*================= Methods ================ */
   // Get Data From Api
   async getData() {
@@ -57,7 +57,7 @@ const settingsStore = {
 
       // Set Data To State
       $this.widgetData = res.data;
-
+console.log($this.widgetData)
       // Set Done Loading
       $this.doneLoading = true;
 
@@ -202,14 +202,14 @@ const settingsStore = {
         );
 
       // Set Oversized
-      const activeOversized = $this.widgetData.features
-        .find(
+      const activeOversized = $this.widgetData.features.find(
           (feature) => feature.name === "acc-customize-widget-customization-"
         )
         ?.features.find(
           (el) =>
             el.name === "acc-customize-widget-customization--oversized-widget"
-        );
+        )
+      this.oversized = JSON.parse(localStorage.getItem('tamkin-acc-oversized')) || (activeOversized.value == 1 && activeOversized.active == 1);
 
       // Set Support
       $this.showSupport = $this.widgetData.features
@@ -244,6 +244,13 @@ const settingsStore = {
         .find((feature) => feature.name === "acc-customize-translations-button")
         ?.features.find(
           (el) => el.name === "acc-customize-translations-button-position-translation-button-above"
+        );
+
+      // Set Lang Active
+      $this.langActive = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-translations-button")
+        ?.features.find(
+          (el) => el.name === "acc-customize-translations-button-enable-live-site-translations-button"
         );
 
       // Set Style

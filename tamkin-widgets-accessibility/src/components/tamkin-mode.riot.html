@@ -1,7 +1,7 @@
 <tamkin-mode>
     <div class="tamkin-accessibility-card-accordion {state.isOpen ? 'tamkin-active' : ''}">
         <!-- Button -->
-        <div class="tamkin-accessibility-card-accordion-item notranslate">
+        <div class="tamkin-accessibility-card-accordion-item">
             <button type="button" onclick="{toggleOpen}" class="tamkin-accessibility-card-accordion-button">
                 <div class="tamkin-accessibility-card-accordion-container">
                     <div class="tamkin-accessibility-card-icon-circle">
@@ -36,7 +36,7 @@
         </div>
 
         <!-- List Hide -->
-        <div class="tamkin-accessibility-card-accordion {state.isOpenHide ? 'tamkin-active' : ''}">
+        <div class="tamkin-accessibility-card-accordion {(state.isOpenHide && state.isOpen) ? 'tamkin-active' : ''}">
             <div class="tamkin-accessibility-card-collapse">
                 <form class="tamkin-acc-list-group">
                     <h3 class="tamkin-acc-list-group-title"> {settingsStore.WidgetLangs.hide_period || 'Hide Period'}
@@ -207,7 +207,7 @@
                     flex-direction: column !important;
 
                     .tamkin-acc-list-group-title {
-                        padding: 0 2rem .5rem !important;
+                        padding: 0 1rem .5rem !important;
                         margin-bottom: .5rem;
                         font-size: 16px !important;
                         font-weight: bold !important;
@@ -218,9 +218,8 @@
                         align-items: center !important;
                         justify-content: space-between !important;
                         padding: 0.5rem 1rem !important;
-
+                        cursor: pointer !important;
                         .tamkin-acc-list-group-item-text {
-                            padding-inline: 0.5rem !important;
                             font-size: 16px !important;
                             font-weight: 400 !important;
                         }

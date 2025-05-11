@@ -31,6 +31,13 @@ class ScreenReader {
     }
     this.localStorageHelper.remove();
     document.removeEventListener("click", this.ClickEvent);
+    // Stop Speak
+    speechSynthesis.cancel();
+    // Remove Highlighted
+    const highlightedElement = document.querySelectorAll(".tamkin-acc-lang-highlight");
+      if (highlightedElement) {
+        highlightedElement.forEach(el=>el.classList.remove("tamkin-acc-lang-highlight"));
+      }
   }
 
   Normal(lang = this.lang) {

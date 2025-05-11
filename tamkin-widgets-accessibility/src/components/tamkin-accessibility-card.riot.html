@@ -6,7 +6,7 @@
     {`tamkin-desktop-${settingsStore.positionDesktop?.value}`}
     {`tamkin-mobile-${settingsStore.positionMobile?.value}`}
     {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
-    {settingsStore.oversized ? 'oversized' : ''}
+    {settingsStore.oversized ? 'tamkin-oversized' : ''}
   ">
     <!-- Header -->
     <div class="tamkin-accessibility-card-header">
@@ -46,7 +46,7 @@
         </button>
         <!-- Lang -->
         <tamkin-lang style="{settingsStore.modalLang.is_selected == 1 ? 'display:none;' : ''}"
-          if="{window.TamkinSDKAccessibility.Translate}"></tamkin-lang>
+          if="{settingsStore.langActive.value == 1  && settingsStore.langActive.active == 1 }"></tamkin-lang>
 
         <!-- profiles -->
         <tamkin-profiles
@@ -110,7 +110,7 @@
         <tamkin-reset></tamkin-reset>
 
         <!-- Mode -->
-        <tamkin-mode if="{settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1}"></tamkin-mode>
+        <tamkin-mode ></tamkin-mode>
       </div>
     </div>
 
@@ -122,7 +122,7 @@
         if="{!(settingsStore?.showLogo?.value == 1 && settingsStore?.showLogo?.active == 1 && settingsStore?.showLogo?.is_available == true)}"
         class="tamkin-accessibility-card-img-by">
         <img src="{tamkinLogo}" alt="tamkin Logo" class="icon" />
-        <p class="tamkin-accessibility-card-footer-text">          
+        <p class="tamkin-accessibility-card-footer-text">      
           {settingsStore.WidgetLangs.accessibility_by || 'Accessibility by'}
         </p>
       </a>
@@ -188,8 +188,8 @@
      
 
 
-      &.oversized {
-        zoom: 120% !important;
+      &.tamkin-oversized {
+        zoom: 115% !important;
       }
 
       &.tamkin-active {

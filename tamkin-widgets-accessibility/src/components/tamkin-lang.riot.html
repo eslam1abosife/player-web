@@ -90,7 +90,7 @@
                 })
 
                 // Enable Translate
-                if ($this.cardStore.enables.translate) {
+                if ($this.cardStore.enables.translate && $this.settingsStore.langActive.value == 1  && $this.settingsStore.langActive.active == 1 ) {
                     $this.setLang($this.cardStore.enables.translate);
                 }
 
@@ -115,6 +115,7 @@
                 $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === newLang))
                 $this.cardStore.setLocalLang($this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
                 $this.state.sdk.SetLanguage(newLang);
+                this.cardStore.enables.translate = newLang;
             },
             removeLang() {
                 const $this = this;
@@ -124,6 +125,7 @@
                     localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
                     $this.cardStore.setLocalLang(false)
                     this.state.sdk.ResetTranslation();
+                    this.cardStore.enables.translate = null;
                 }
             }
         };

@@ -4,13 +4,13 @@
 {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
 {settingsStore.modalLang.is_selected == 1 ? 'tamkin-acc-show-lang' : ''}
 ">
-    <div if="{settingsStore.modalLang.is_selected == 1 && !cardStore.isOpenLang}" class="
+    <div if="{settingsStore.modalLang.is_selected == 1  && settingsStore.langActive.value == 1  && settingsStore.langActive.active == 1  && !cardStore.isOpenLang}" class="
             tamkin-acc-btn-open-container
         ">
         <!-- Btn Open Lang-->
-        <button onclick={langToggler} type="button" class="tamkin-btn-open-icon">
+        <button onclick={langToggler} type="button" class="tamkin-btn-open-icon tamkin-acc-btn-{settingsStore.modalLang.value}">
             <!-- Option 1-->
-            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option1'}"
+            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option1'}" class="tamkin-acc-btn-{settingsStore.modalLang.value}"
                 src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name}">
 
             <!-- Option 2-->
@@ -124,7 +124,12 @@
                     justify-items: center !important;
                     overflow: hidden !important;
                     z-index: 9999996 !important;
-
+                    position: relative !important;
+                    &.tamkin-acc-btn-option1 {
+                    padding: 0 !important;
+                    background-image: none !important;
+                    background-color: transparent !important;
+                    }
                     &>* {
                         vertical-align: middle !important;
                         width: var(--size-btn) !important;
@@ -135,6 +140,10 @@
                         align-items: center !important;
                         justify-content: center !important;
                         color: white !important;
+                        &.tamkin-acc-btn-option1 {
+                            width: calc(var(--size-btn) + 4px) !important;
+                            height: calc(var(--size-btn) + 4px) !important;
+                        }
                     }
                 }
 

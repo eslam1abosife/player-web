@@ -24,7 +24,7 @@
         <tamkin-accessibility-card></tamkin-accessibility-card>
         
         <!-- Card Lang-->
-        <tamkin-accessibility-card-lang  if="{settingsStore.modalLang.is_selected == 1}"></tamkin-accessibility-card-lang>
+        <tamkin-accessibility-card-lang  if="{settingsStore.modalLang.is_selected == 1 && settingsStore.langActive.value == 1  && settingsStore.langActive.active == 1 }"></tamkin-accessibility-card-lang>
     </div>
     <script>
         import 'tamkin-sdk-accessibility';

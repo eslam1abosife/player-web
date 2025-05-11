@@ -129,6 +129,7 @@ const cardStore = {
   },
 
   toggleScreenReader(val) {
+    const lang = this.enables.translate || this.settingsStore.lang; 
     if (window.TamkinSDKAccessibility.ScreenReader) {
       let $this = this;
       if (val) {
@@ -137,9 +138,15 @@ const cardStore = {
             $this.settingsStore.lang,
             false
           );
-          window.TamkinSDKAccessibility.ScreenReader.speakText(
-            "Tamkin screen reader normal speed"
-          );
+          if (lang.toLowerCase() === 'ar') {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "قارئ شاشة تمكين سرعة عادية"
+            );
+          } else {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "Tamkin screen reader normal speed"
+            );
+          }
           $this.enables.screenReader = "normal";
         } else {
           window.TamkinSDKAccessibility.ScreenReader.Disable();
@@ -150,27 +157,45 @@ const cardStore = {
           $this.settingsStore.lang,
           false
         );
-        window.TamkinSDKAccessibility.ScreenReader.speakText(
-          "Tamkin screen reader normal speed"
-        );
+        if (lang.toLowerCase() === 'ar') {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "قارئ شاشة تمكين سرعة عادية"
+            );
+          } else {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "Tamkin screen reader normal speed"
+            );
+          }
         $this.enables.screenReader = "normal";
       } else if ($this.enables.screenReader === "normal") {
         window.TamkinSDKAccessibility.ScreenReader.Fast(
           $this.settingsStore.lang,
           false
         );
-        window.TamkinSDKAccessibility.ScreenReader.speakText(
-          "Tamkin screen reader fast speed"
-        );
+       if (lang.toLowerCase() === 'ar') {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "قارئ شاشة تمكين سرعة عالية"
+            );
+          } else {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "Tamkin screen reader normal speed"
+            );
+          }
         $this.enables.screenReader = "fast";
       } else if ($this.enables.screenReader === "fast") {
         window.TamkinSDKAccessibility.ScreenReader.Slow(
           $this.settingsStore.lang,
           false
         );
-        window.TamkinSDKAccessibility.ScreenReader.speakText(
-          "Tamkin screen reader slow speed"
-        );
+        if (lang.toLowerCase() === 'ar') {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "قارئ شاشة تمكين سرعة بطيئة"
+            );
+          } else {
+            window.TamkinSDKAccessibility.ScreenReader.speakText(
+              "Tamkin screen reader normal speed"
+            );
+          }
         $this.enables.screenReader = "slow";
       } else {
         window.TamkinSDKAccessibility.ScreenReader.Disable();

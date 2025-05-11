@@ -2,13 +2,14 @@
   <button onclick="{toggleFeature}" type="button"
     class="tamkin-accessibility-card-accessibility-item {cardStore.enables.voiceNavigation ? 'tamkin-active' : ''}">
     <div class="tamkin-accessibility-card-icon-circle">
-      <img alt="features" style="{cardStore.enables.voiceNavigation ? settingsStore.filterMainColor : ''}" src="{img}" />
+      <img alt="features" style="{cardStore.enables.voiceNavigation ? settingsStore.filterMainColor : ''}"
+        src="{img}" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
       {settingsStore.WidgetLangs.voice_navigation || 'Voice Navigation'}
     </div>
   </button>
-  
+
   <script>
     import img from '../../../assets/images/voice-navigation.svg';
     import settingsStore from '../../stores/settings.js';
@@ -25,7 +26,7 @@
 
       onMounted() {
         let $this = this;
-        
+
 
         // Set Sdk
         $this.update({
@@ -40,9 +41,13 @@
           $this.state.sdk.Disable();
           $this.cardStore.toggleVoiceNavigation();
         } else {
-          $this.state.sdk.Enable();
+          $this.state.sdk.Enable().then((message) => {
           $this.cardStore.toggleVoiceNavigation();
-        } 
+          })
+            .catch((error) => {
+              console.error("Failed Enable Voice Navigation:", error);
+            });
+        }
       }
     };
   </script>
