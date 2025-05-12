@@ -110,7 +110,7 @@
         <tamkin-reset></tamkin-reset>
 
         <!-- Mode -->
-        <tamkin-mode ></tamkin-mode>
+        <tamkin-mode if="{settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1}"></tamkin-mode>
       </div>
     </div>
 
@@ -372,6 +372,8 @@
           height: 100% !important;
           width: 100% !important;
           overflow-y: auto !important;
+          display: flex !important;
+          flex-direction: column !important;
           /* Scroll Bar */
           /* scrollbar-color: transparent transparent !important; */
           scrollbar-color: var(--main-color) #e8e8e8 !important;
@@ -785,7 +787,9 @@
                   display: grid !important;
                   grid-template-columns: 1fr !important;
                   gap: 8px !important;
-
+                   & > * {
+                    width: 100% !important;
+                   }
                   .tamkin-accessibility-card-accessibility-item {
                     padding: 12px 0 !important;
                   }
@@ -925,7 +929,9 @@
                   display: grid !important;
                   grid-template-columns: 1fr !important;
                   gap: 8px !important;
-
+                  & > * {
+                    width: 100% !important;
+                  }
                   .tamkin-accessibility-card-accessibility-item {
                     padding: 12px 0 !important;
                   }
@@ -1013,11 +1019,15 @@
                 .tamkin-accessibility-card-controls-list {
                   width: 0px !important;
                   height: 0px !important;
-
-                  .tamkin-accessibility-card-accessibility-item {
-                    padding: 0 !important;
+                  & > * {
                     width: 50px !important;
                     height: 50px !important;
+                  }
+                  .tamkin-accessibility-card-accessibility-item {
+                    padding: 0 !important;
+                    width: 100% !important;
+                    height: 100% !important;
+                    min-height: unset !important;
                     border-radius: 50% !important;
                     display: none !important;
 

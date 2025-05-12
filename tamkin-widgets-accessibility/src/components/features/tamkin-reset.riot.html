@@ -48,46 +48,49 @@
   </script>
 
   <style lang="scss" scoped>
-    .tamkin-accessibility-card-reset-section {
-      margin-block: 0.5rem !important;
-
-      .tamkin-accessibility-card-reset-button {
-        padding: 0.5rem !important;
-        width: 100% !important;
-        border-radius: 1rem !important;
-        background-color: var(--main-color) !important;
-        color: white !important;
-        border: none !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        cursor: pointer;
-
-        .tamkin-accessibility-card-close-btn-content {
+    tamkin-reset {
+      margin-top: auto !important;
+      .tamkin-accessibility-card-reset-section {
+        margin-block: 0.5rem !important;
+  
+        .tamkin-accessibility-card-reset-button {
+          padding: 0.5rem !important;
+          width: 100% !important;
+          border-radius: 1rem !important;
+          background-color: var(--main-color) !important;
+          color: white !important;
+          border: none !important;
           display: flex !important;
           align-items: center !important;
-          gap: 0.5rem !important;
-
-          svg {
-            height: 20px !important;
+          justify-content: center !important;
+          cursor: pointer;
+  
+          .tamkin-accessibility-card-close-btn-content {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+  
+            svg {
+              height: 20px !important;
+            }
+          }
+  
+          .tamkin-accessibility-card-reset-spinner {
+            display: none !important;
           }
         }
-
-        .tamkin-accessibility-card-reset-spinner {
-          display: none !important;
-        }
-      }
-
-      /*Style Mini Widget */
-      &.tamkin-mini-widget {
-        .tamkin-accessibility-card-reset-button {
-          height: 40px !important;
-
-          .tamkin-accessibility-card-close-btn-content {
-            font-size: 13px !important;
-
-            svg {
-              height: 15px !important;
+  
+        /*Style Mini Widget */
+        &.tamkin-mini-widget {
+          .tamkin-accessibility-card-reset-button {
+            height: 40px !important;
+  
+            .tamkin-accessibility-card-close-btn-content {
+              font-size: 13px !important;
+  
+              svg {
+                height: 15px !important;
+              }
             }
           }
         }

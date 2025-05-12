@@ -17,6 +17,8 @@ const settingsStore = {
   activeHideImages: false,
   smartContrast: null,
   activeSmartContrast: false,
+  contrast: null,
+  activeContrast: false,
   dictionary: null,
   activeDictionary: false,
   highlightLinks: null,
@@ -109,6 +111,13 @@ const settingsStore = {
           feature.name === "acc-addons-main-menu-smart-contrast"
       );
       $this.activeSmartContrast = $this.smartContrast.value == 1 && $this.smartContrast.active == 1 ? true : false;
+
+      // Set Active Contrast
+      $this.contrast = $this.addons.features.find(
+        (feature) =>
+          feature.name === "acc-addons-main-menu-contrast"
+      );
+      $this.activeContrast = $this.contrast.value == 1 && $this.contrast.active == 1 ? true : false;
 
       // Set Active Dictionary
       $this.dictionary = $this.addons.features.find(
