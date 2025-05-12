@@ -1,5 +1,7 @@
+import settingsStore from "../../../stores/settings.js";
 import LocalStorageHelper from "../../helpers/LocalStorageHelper.js";
 import "./Translate.scss";
+
 class Translate {
   constructor() {
     this.tag_name = "tamkin-acc-translate";
@@ -35,7 +37,29 @@ class Translate {
     document.head.appendChild(script);
   }
 
+  setHighlight() {
+    if(settingsStore.highlightLang) {
+      // Set highlight
+    document
+      .querySelectorAll("body *:not(div.notranslate *)")
+      .forEach(function (el) {
+        if (el.children.length === 0 && el.textContent.trim() !== "") {
+          el.classList.add("tamkin-acc-highlight-translate");
+        }
+      });
+    // Remove highlight
+    setTimeout(() => {
+      document
+        .querySelectorAll(".tamkin-acc-highlight-translate")
+        .forEach(function (el) {
+          el.classList.remove("tamkin-acc-highlight-translate");
+        });
+    }, 1500);
+    }
+  }
+
   SetLanguage(lang) {
+    this.setHighlight();
     const setLang = setInterval(() => {
       let select = document.querySelector(".goog-te-combo");
       if (select) {
@@ -45,19 +69,20 @@ class Translate {
         clearInterval(setLang);
       }
     }, 100);
-    
   }
-  
+
   ResetTranslation() {
+    this.setHighlight();
     const checkSelect = setInterval(() => {
-      var select = document.getElementById(":1.container").contentDocument.getElementById(':1.restore'); 
+      var select = document
+        .getElementById(":1.container")
+        .contentDocument.getElementById(":1.restore");
       if (select) {
         select.click();
         clearInterval(checkSelect);
       }
     }, 100);
   }
-  
 
   CurrantValue() {
     return this.tag.getAttribute(this.tag_name);

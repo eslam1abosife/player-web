@@ -90,6 +90,7 @@
                 })
 
                 // Enable Translate
+                $this.state.sdk.LoadGoogleTranslate();
                 if ($this.cardStore.enables.translate && $this.settingsStore.langActive.value == 1  && $this.settingsStore.langActive.active == 1 ) {
                     $this.setLang($this.cardStore.enables.translate);
                 }
@@ -111,7 +112,6 @@
             },
             setLang(newLang) {
                 let $this = this;
-                $this.state.sdk.LoadGoogleTranslate();
                 $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === newLang))
                 $this.cardStore.setLocalLang($this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
                 $this.state.sdk.SetLanguage(newLang);

@@ -6,6 +6,7 @@ const settingsStore = {
   doneLoading: false,
   widgetData: [],
   lang: "",
+  highlightLang: null,
   addons: null,
   screenReader: null,
   activeScreenReader: false,
@@ -69,6 +70,15 @@ const settingsStore = {
       if ($this.lang === "auto detect language") {
         $this.lang = await $this.getLangWeb();
       }
+      
+      // selector Lang
+      const datalang = $this.widgetData.features
+        .find((feature) => feature.name === "acc-customize-language")
+        ?.features.find(
+          (el) => el.name === "acc-customize-language-show-language-selector-on-the-widget"
+        );
+        $this.highlightLang = datalang.value == 1 && datalang.active == 1;
+
 
       // Set Data Adons
       $this.addons = $this.widgetData.features
