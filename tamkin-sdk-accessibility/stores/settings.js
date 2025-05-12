@@ -42,8 +42,6 @@ const settingsStore = {
   activeTooltip: false,
   cursor: null,
   activeCursor: false,
-  readingMask: null,
-  activeReadingMask: false,
   textSpacing: null,
   activeTextSpacing: false,
   activeTranslate: false,
@@ -206,13 +204,6 @@ const settingsStore = {
       );
       $this.activeCursor = $this.cursor.value == 1 && $this.cursor.active == 1 ? true : false;
 
-      // Set Active ReadingMask
-      $this.readingMask = $this.addons.features.find(
-        (feature) =>
-          feature.name === "acc-addons-main-menu-cursor"
-      );
-      $this.activeReadingMask = $this.readingMask.value == 1 && $this.readingMask.active == 1 ? true : false;
-      
       // Set Active Text Spacing
       $this.textSpacing = $this.addons.features.find(
         (feature) =>

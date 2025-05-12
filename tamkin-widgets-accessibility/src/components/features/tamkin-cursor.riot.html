@@ -6,7 +6,8 @@
               !cardStore.enables.cursor ? img1 :
               cardStore.enables.cursor === 'white-big-cursor' ? img2 :
               cardStore.enables.cursor === 'black-big-cursor' ? img3 :
-              img4
+              cardStore.enables.cursor === 'reading-guide' ? img4 :
+              img5
             }" />
     </div>
     <div class="tamkin-accessibility-card-feature-title">
@@ -14,13 +15,15 @@
       !cardStore.enables.cursor ? settingsStore.WidgetLangs.cursor || 'Cursor' :
       cardStore.enables.cursor === 'white-big-cursor' ? settingsStore.WidgetLangs.white_big_cursor || 'White Big Cursor' :
       cardStore.enables.cursor === 'black-big-cursor' ? settingsStore.WidgetLangs.black_big_cursor || 'Black Big Cursor' :
-      settingsStore.WidgetLangs.reading_guide || 'Reading Guide'
+      cardStore.enables.cursor === 'reading-guide' ? settingsStore.WidgetLangs.reading_guide || 'Reading Guide' :
+      settingsStore.WidgetLangs.reading_mask || 'Reading Mask'
       }
     </div>
     <div if="{cardStore.enables.cursor}" class="tamkin-accessibility-card-feature-levels">
       <div class="{cardStore.enables.cursor === 'white-big-cursor' ? 'tamkin-active' : ''}"></div>
       <div class="{cardStore.enables.cursor === 'black-big-cursor' ? 'tamkin-active' : ''}"></div>
       <div class="{cardStore.enables.cursor === 'reading-guide' ? 'tamkin-active' : ''}"></div>
+      <div class="{cardStore.enables.cursor === 'reading-mask' ? 'tamkin-active' : ''}"></div>
     </div>
   </button>
   <script>
@@ -28,6 +31,7 @@
     import img2 from '../../../assets/images/cursor-1.svg';
     import img3 from '../../../assets/images/cursor-2.svg';
     import img4 from '../../../assets/images/cursor-3.svg';
+    import img5 from '../../../assets/images/cursor-5.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
 
@@ -36,6 +40,7 @@
       img2,
       img3,
       img4,
+      img5,
       settingsStore,
       cardStore,
 

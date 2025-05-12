@@ -41,7 +41,6 @@ const cardStore = {
     readingMode: tamkinAcc["tamkin-acc-reading-mode"] || null,
     tooltip: tamkinAcc["tamkin-acc-tooltip"] ? true : false,
     cursor: tamkinAcc["tamkin-acc-cursor"] || null,
-    readingMask: tamkinAcc["tamkin-acc-reading-mask"] ? true : false,
     textSpacing: tamkinAcc["tamkin-acc-text-spacing"] || null,
     contrast: tamkinAcc["tamkin-acc-contrast"] || null,
     translate: tamkinAcc["tamkin-acc-translate"] || null,
@@ -425,6 +424,9 @@ const cardStore = {
         } else if (val === "reading-guide") {
           window.TamkinSDKAccessibility.Cursor.ReadingGuide();
           $this.enables.cursor = "reading-guide";
+        } else if (val === "reading-mask") {
+          window.TamkinSDKAccessibility.Cursor.ReadingMask();
+          $this.enables.cursor = "reading-mask";
         } else {
           window.TamkinSDKAccessibility.Cursor.Disable();
           $this.enables.cursor = null;
@@ -438,23 +440,12 @@ const cardStore = {
       } else if ($this.enables.cursor === "black-big-cursor") {
         window.TamkinSDKAccessibility.Cursor.ReadingGuide();
         $this.enables.cursor = "reading-guide";
+      } else if ($this.enables.cursor === "reading-guide") {
+        window.TamkinSDKAccessibility.Cursor.ReadingMask();
+        $this.enables.cursor = "reading-mask";
       } else {
         window.TamkinSDKAccessibility.Cursor.Disable();
         $this.enables.cursor = null;
-      }
-      this.eventSubscribe();
-    }
-  },
-
-  toggleReadingMask() {
-    if (window.TamkinSDKAccessibility.ReadingMask) {
-      let $this = this;
-      if ($this.enables.readingMask) {
-        window.TamkinSDKAccessibility.ReadingMask.Disable();
-        $this.enables.readingMask = false;
-      } else {
-        window.TamkinSDKAccessibility.ReadingMask.Enable();
-        $this.enables.readingMask = true;
       }
       this.eventSubscribe();
     }

@@ -11,12 +11,18 @@ class Cursor {
     this.marker = null;
     this.readingGuideListener = this.#readingGuideListener.bind(this);
 
+    // Reading Mask  
+    this.topMask = null;
+    this.bottomMask = null;
+    this.readingMaskListener = this.#readingMaskListener.bind(this);
+
     // LocalStorageHelper
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
     this.localStorageHelper.get({
       "white-big-cursor": () => this.WhiteBigCursor(),
       "black-big-cursor": () => this.BlackBigCursor(),
       "reading-guide": () => this.ReadingGuide(),
+      "reading-mask": () => this.ReadingMask(),
     });
   }
 
@@ -34,6 +40,8 @@ class Cursor {
     }
     this.localStorageHelper.remove();
     this.RemoveReadingGuide();
+    this.RemoveReadingMask();
+
   }
 
   WhiteBigCursor() {
@@ -69,6 +77,27 @@ class Cursor {
     document.addEventListener("mousemove", this.readingGuideListener);
   }
 
+  ReadingMask() {
+    const val = "reading-mask";
+    this.ChangeAttr(val);
+    this.localStorageHelper.add(val);
+
+    this.RemoveReadingMask();
+
+    this.topMask = document.createElement("div");
+    this.topMask.id = "tamkin-top-mask";
+    this.topMask.className = "tamkin-reading-mask";
+
+    this.bottomMask = document.createElement("div");
+    this.bottomMask.id = "tamkin-bottom-mask";
+    this.bottomMask.className = "tamkin-reading-mask";
+
+    document.body.appendChild(this.topMask);
+    document.body.appendChild(this.bottomMask);
+
+    document.addEventListener("mousemove", this.readingMaskListener);
+  }
+
   #readingGuideListener(e) {
     if (!this.readingGuide || !this.marker) return;
     const guideWidth = this.readingGuide.offsetWidth;
@@ -96,6 +125,32 @@ class Cursor {
       this.marker = null;
     }
     document.removeEventListener("mousemove", this.readingGuideListener);
+  }
+
+    #readingMaskListener(e) {
+    if (!this.topMask || !this.bottomMask) return;
+
+    let maskHeight = 100;
+    let topMaskHeight = e.clientY - maskHeight / 2;
+    let bottomMaskHeight = window.innerHeight - e.clientY - maskHeight / 2;
+
+    this.topMask.style.height = `${Math.max(0, topMaskHeight)}px`;
+    this.topMask.style.bottom = `${e.clientY + maskHeight / 2}px`;
+
+    this.bottomMask.style.height = `${Math.max(0, bottomMaskHeight)}px`;
+    this.bottomMask.style.top = `${e.clientY + maskHeight / 2}px`;
+  }
+
+  RemoveReadingMask() {
+    if (this.topMask) {
+      this.topMask.remove();
+      this.topMask = null;
+    }
+    if (this.bottomMask) {
+      this.bottomMask.remove();
+      this.bottomMask = null;
+    }
+    document.removeEventListener("mousemove", this.readingMaskListener);
   }
 
   CurrantValue() {

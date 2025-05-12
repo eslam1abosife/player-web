@@ -62,4 +62,21 @@ body {
             }
         }
     }
+
+    // Tamkin Reading mask
+    .tamkin-reading-mask {
+        position: fixed;
+        left: 0;
+        right: 0;
+        background-color: rgba(0, 0, 0, 0.85);
+        z-index: 10000;
+
+        &#tamkin-top-mask {
+            top: 0;
+        }
+
+        &#tamkin-bottom-mask {
+            bottom: 0;
+        }
+    }
 }

@@ -15,7 +15,6 @@ import PauseAnimation from "./sdk/PauseAnimation/PauseAnimation.js";
 import TextAlign from "./sdk/TextAlign/TextAlign.js";
 import ReadingMode from "./sdk/ReadingMode/ReadingMode.js";
 import Cursor from "./sdk/Cursor/Cursor.js";
-import ReadingMask from "./sdk/ReadingMask/ReadingMask.js";
 import TextSpacing from "./sdk/TextSpacing/TextSpacing.js";
 import Tooltip from "./sdk/Tooltip/Tooltip.js";
 import Dictionary from "./sdk/Dictionary/Dictionary.js";
@@ -42,7 +41,6 @@ import VoiceNavigation from "./sdk/VoiceNavigation/VoiceNavigation.js";
     ReadingMode: settingsStore.activeReadingMode ? new ReadingMode() : null,
     Tooltip: settingsStore.activeTooltip ? new Tooltip() : null,
     Cursor: settingsStore.activeCursor ? new Cursor() : null,
-    ReadingMask: settingsStore.activeReadingMask ? new ReadingMask() : null,
     Dictionary: settingsStore.activeDictionary ? new Dictionary() : null,
     ScreenReader: settingsStore.activeScreenReader ? new ScreenReader() : null,
     TextSpacing: settingsStore.activeTextSpacing ? new TextSpacing() : null,
