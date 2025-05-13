@@ -102,14 +102,15 @@
     .tamkin-chat {
       --height_header: 56px !important;
       --height_footer: 85px !important;
-      --width: 26vw !important;
+      --width: max(26vw, 350px) !important;
+      --width_close:min(calc(-26vw - 10px), calc(-350px - 10px)) !important;
       position: fixed !important;
       bottom: 10px !important;
-      width: max(var(--width), 350px) !important;
+      width: var(--width) !important;
+      right: var(--width_close) !important;
       max-width: calc(100% - 30px) !important;
       transition: 0.3s ease-out !important;
       border-radius: 15px !important;
-      inset-inline-start: 15px !important;
       background-color: var(--main-bg) !important;
       height: 91vh !important;
       box-shadow: 0 0 5px rgba(0, 0, 0, 0.1) !important;
@@ -117,10 +118,19 @@
       overflow: hidden !important;
       display: flex !important;
       flex-direction: column !important;
-      transform: translateX(calc(-100% + -20px));
       /* Scroll Bar */
       scrollbar-color: transparent transparent !important;
       scrollbar-width: thin !important;
+
+       /* Dir With Lang */
+      &:dir(ltr) {
+        left: var(--width_close) !important;
+
+        &.tamkin-active {
+          left: 0 !important;
+          right: unset !important;
+        }
+      }
 
       &::-webkit-scrollbar {
         background-color: transparent !important;
@@ -140,7 +150,7 @@
       }
 
       &.tamkin-active {
-        transform: translateX(0);
+        right: 0 !important;
       }
 
       .tamkin-chat-card-header {
