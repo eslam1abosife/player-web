@@ -3,7 +3,7 @@ import api from "./api.js";
 let inMemoryCache = null;
 let inFlightRequest = null;
 
-export default async function apiGetAccessibility() {
+export default async function apiGetAccessibility(options = {}) {
   // Check if already fetched in-memory
   if (inMemoryCache) {
     return inMemoryCache;
@@ -15,7 +15,7 @@ export default async function apiGetAccessibility() {
   }
 
   // Make API request
-  inFlightRequest = api(`/Widget/GetAccessibility`).then((response) => {
+  inFlightRequest = api(`/Widget/GetAccessibility`,options).then((response) => {
     inMemoryCache = response;
     inFlightRequest = null;
     return response;

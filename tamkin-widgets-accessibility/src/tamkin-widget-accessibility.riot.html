@@ -35,6 +35,7 @@
             settingsStore,
             cardStore,
             props: {
+                user_id: '',
                 lang_widget: '',
             },
             state: {
@@ -52,7 +53,7 @@
                 });
 
                 // Get All DAta
-                await $this.settingsStore.getData();
+                await $this.settingsStore.getData($this.props.user_id);
                 // Get Content With Lang
                 if ($this.props.lang_widget) {
                     // Set Lang In Props

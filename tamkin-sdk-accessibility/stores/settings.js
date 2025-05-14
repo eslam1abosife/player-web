@@ -51,7 +51,8 @@ const settingsStore = {
   async getData() {
     const $this = this;
     try {
-        const res = await apiGetAccessibility();
+      const user_id = document.querySelector('tamkin-widget-accessibility').getAttribute('user_id')
+      const res = await apiGetAccessibility(user_id ? {headers:{user_id:user_id}} : {});
 
       // Set Data To State
       $this.widgetData = res.data;

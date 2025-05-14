@@ -37,6 +37,7 @@
             cardStore,
             props: {
                 account: '',
+                user_id: '',
                 character: '',
                 position: '',
                 charwidth: '',
@@ -66,7 +67,7 @@
                     $this.update();
                 });
                 // Get All Data
-                await $this.settingsStore.getData();
+                await $this.settingsStore.getData($this.props.user_id);
 
                 // Get Player Settings
                 if ($this.props.lang_widget) {

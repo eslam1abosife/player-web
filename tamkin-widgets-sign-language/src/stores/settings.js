@@ -40,20 +40,10 @@ const settingsStore = {
 
   /*================= Methods ================ */
   // Get Data From Api
-  async getData() {
+  async getData(user_id) {
     const $this = this;
     try {
-      // var res = "";
-      // if (sessionStorage.getItem("tamkin-all-data-widget")) {
-      //   res = await JSON.parse(
-      //     sessionStorage.getItem("tamkin-all-data-widget")
-      //   );
-      // } else {
-      //   res = await apiGetAccessibility();
-      //   sessionStorage.setItem("tamkin-all-data-widget", JSON.stringify(res));
-      // }
-
-      const res = await apiGetAccessibility();
+      const res = await apiGetAccessibility(user_id ? {headers:{user_id:user_id}} : {});
 
       // Set Data To State
       $this.widgetData = res.data;
