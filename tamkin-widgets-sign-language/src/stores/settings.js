@@ -43,7 +43,7 @@ const settingsStore = {
   async getData(user_id) {
     const $this = this;
     try {
-      const res = await apiGetAccessibility(user_id ? {headers:{user_id:user_id}} : {});
+      const res = await apiGetAccessibility(user_id ? {headers:{"user-id":user_id}} : {});
 
       // Set Data To State
       $this.widgetData = res.data;

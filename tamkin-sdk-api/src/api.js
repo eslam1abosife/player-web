@@ -5,7 +5,7 @@ export default async function api(url, options = {}) {
   // Default Headers
   const defaultHeaders = {
     "Content-Type": "application/json",
-    page_path: location.href,
+    "page-path": location.href,
   };
 
   const config = {
