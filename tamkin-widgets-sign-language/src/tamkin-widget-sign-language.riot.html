@@ -80,9 +80,9 @@
                 
                 // Set character In Props
                 if ($this.props.character) {
-                    $this.settingsStore.setCharacter($this.props.character);
+                    $this.settingsStore.setCharacter($this.props.character,$this.props.user_id);
                 } else {
-                    $this.settingsStore.getCharacter();
+                    $this.settingsStore.getCharacter($this.props.user_id);
                 }
                 
 

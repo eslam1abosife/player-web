@@ -282,9 +282,9 @@ const settingsStore = {
   },
 
   // Get Charactrer
-  async getCharacter() {
+  async getCharacter(user_id) {
     try {
-      const res = await apiGetPlayer();
+      const res = await apiGetPlayer("",user_id ? {headers:{"user-id":user_id}} : {});
       this.character = res.data;
     } catch (error) {
       console.log(error);
@@ -477,10 +477,10 @@ const settingsStore = {
   },
 
   // Method Set Character
-  async setCharacter(val) {
+  async setCharacter(val,user_id) {
     if (val) {
       try {
-        const res = await apiGetPlayer(val);
+        const res = await apiGetPlayer(val,user_id ? {headers:{"user-id":user_id}} : {});
         this.character = res.data;
       } catch (error) {
         console.log(error);
