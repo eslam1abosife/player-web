@@ -138,7 +138,8 @@
         if (tamkinAcc && $this.cardStore.localLang) {
           delete tamkinAcc['tamkin-acc-translate'];
           localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
-          $this.cardStore.setLocalLang(false)
+          $this.cardStore.setNowLang({});
+          $this.cardStore.setLocalLang(false);
           this.state.sdk.ResetTranslation();
           this.cardStore.enables.translate = null;
         }

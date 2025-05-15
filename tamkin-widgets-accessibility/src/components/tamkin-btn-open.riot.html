@@ -4,13 +4,14 @@
 {settingsStore.modeActive.value == 1 && settingsStore.modeActive.active == 1 ? `tamkin-${settingsStore?.mode?.value}` : ''}
 {settingsStore.modalLang.is_selected == 1 ? 'tamkin-acc-show-lang' : ''}
 ">
+
     <div if="{settingsStore.modalLang.is_selected == 1  && settingsStore.langActive.value == 1  && settingsStore.langActive.active == 1  && !cardStore.isOpenLang}" class="
             tamkin-acc-btn-open-container
         ">
         <!-- Btn Open Lang-->
-        <button onclick={langToggler} type="button" class="tamkin-btn-open-icon tamkin-acc-btn-{settingsStore.modalLang.value}">
+        <button onclick={langToggler} type="button" class="tamkin-btn-open-icon tamkin-acc-btn-{cardStore.nowLang.language_name ? settingsStore.modalLang.value : ''}">
             <!-- Option 1-->
-            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option1'}" class="tamkin-acc-btn-{settingsStore.modalLang.value}"
+            <img if="{cardStore.localLang && settingsStore.modalLang.value === 'option1'}" class="tamkin-acc-btn-{cardStore.nowLang.language_name ? settingsStore.modalLang.value : ''}"
                 src="{settingsStore.loadFile(cardStore.nowLang?.image)}" alt="{cardStore.nowLang?.language_name}">
 
             <!-- Option 2-->
