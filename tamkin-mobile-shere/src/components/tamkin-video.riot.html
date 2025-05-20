@@ -1,0 +1,58 @@
+<tamkin-video>
+    ytttt
+    <video id="my-video" class="video-js" controls preload="auto" width="640" height="264" data-setup="{}">
+        <source src="{state.project.media_src}" type="video/mp4" />
+    </video>
+    <script>
+        import playerStore from "../stores/player.js";
+        import videojs from 'video.js';
+        import 'video.js/dist/video-js.css';
+        export default {
+            playerStore,
+            state: {
+                player: null,
+                project: "",
+                animations: "",
+            },
+            onMounted() {
+                const $this = this;
+
+                $this.update({
+                    project: JSON.parse($this.props.content),
+                })
+                $this.update({
+                    player: videojs("my-video", {}),
+                })
+                
+                console.log(1)
+                let firstWord = "";
+                for (let i = 0; i < 5; i++) {
+                    const item = $this.state.project.subtitle[i];
+                    if (item && item.text) {
+                        firstWord += `${item.text} `;
+                    }
+                }
+                $this.playerStore.getAnimation(firstWord.trim(), $this.props.lang).then((res) => {
+                    $this.update({
+                        animations:res.data,
+                    })
+                    
+                    const event = new CustomEvent("tamkin-mobile-shere-get-animations");
+                    window.dispatchEvent(event);
+                })
+            },
+            props: {
+                content: "",
+                lang: "",
+            },
+        }
+    </script>
+    <style lang="scss" scoped>
+        tamkin-video {
+            width: 100%;
+            height: 100%;
+            border-radius: 3.45px;
+            display: block;
+        }
+    </style>
+</tamkin-video>

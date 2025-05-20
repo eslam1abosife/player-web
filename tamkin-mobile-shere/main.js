@@ -1,7 +1,10 @@
 import * as riot from "riot";
-import TamkinWord from "./src/tamkin-mobile-shere-word.riot.html";
+import tamkinIndex from "./src/tamkin-mobile-shere.riot.html";
+import TamkinWord from "./src/components/tamkin-word.riot.html";
+import TamkinVideo from "./src/components/tamkin-video.riot.html";
 
-riot.register("tamkin-mobile-shere-word", TamkinWord);
-riot.mount("tamkin-mobile-shere-word");
+riot.register("tamkin-mobile-shere", tamkinIndex);
+riot.register("tamkin-word", TamkinWord);
+riot.register("tamkin-video", TamkinVideo);
 
-export const component = TamkinWord;
+riot.mount("tamkin-mobile-shere");

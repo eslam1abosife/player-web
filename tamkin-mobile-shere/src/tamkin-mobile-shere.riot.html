@@ -1,0 +1,34 @@
+<tamkin-mobile-shere>
+    <!-- If Word Or Pdf -->
+    <tamkin-word if="{props.type === 'word'}" content="{props.content}"></tamkin-word>
+    
+    <!-- If Video -->
+    <tamkin-video if="{props.type === 'video'}" lang="{props.lang}" content="{props.content}"></tamkin-video>
+    
+    <script>
+        import playerStore from "./stores/player.js";
+        export default {
+            playerStore,
+            async onMounted() {
+                const $this = this;
+                 $this.playerStore.subscribe(() => {
+                    $this.update();
+                });
+            },
+            props: {
+                type: "",
+                lang: "",
+                content: "",
+            },
+        }
+    </script>
+    <style lang="scss" scoped>
+        tamkin-mobile-shere {
+            box-sizing: border-box;
+           * {
+                box-sizing: border-box;
+            }
+
+        }
+    </style>
+</tamkin-mobile-shere>
