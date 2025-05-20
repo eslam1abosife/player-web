@@ -34,7 +34,7 @@
                 }
                 $this.playerStore.getAnimation(firstWord.trim(), $this.props.lang).then((res) => {
                     $this.update({
-                        animations:res.data,
+                        animations:res,
                     })
                     
                     const event = new CustomEvent("tamkin-mobile-shere-get-animations");
