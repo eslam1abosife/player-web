@@ -23,7 +23,7 @@ export default {
     library: "MyLibrary",
     clean: true,
     libraryTarget: "umd",
-  },
+  }, 
   devtool: "source-map",
   optimization: {
     runtimeChunk: {
@@ -57,13 +57,13 @@ export default {
     historyApiFallback: {
       index: "test.html",
     },
-    static: [
-      path.join(__dirname, "public"),
-      {
-        directory: path.join(__dirname, "assets"),
-        publicPath: "/assets/",
-      },
-    ],
+    // static: [
+    //   path.join(__dirname, "public"),
+    //   {
+    //     directory: path.join(__dirname, "assets"),
+    //     publicPath: "/assets/",
+    //   },
+    // ],
   },
   module: {
     rules: [
@@ -137,7 +137,7 @@ export default {
     new FileManagerPlugin({
       events: {
         onEnd: {
-          copy: [{ source: "assets", destination: "dist/assets/" }],
+          // copy: [{ source: "assets", destination: "dist/assets/" }],
         },
       },
     }),

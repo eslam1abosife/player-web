@@ -1,6 +1,5 @@
 <tamkin-video>
-    ytttt
-    <video id="my-video" class="video-js" controls preload="auto" width="640" height="264" data-setup="{}">
+    <video id="my-video" class="video-js" controls preload="auto" width="100%" height="100%" data-setup="{}">
         <source src="{state.project.media_src}" type="video/mp4" />
     </video>
     <script>
@@ -13,38 +12,134 @@
                 player: null,
                 project: "",
                 animations: "",
+                speed: 1,
+                indexWord: 0,
             },
+
+            props: {
+                content: "",
+                lang: "",
+            },
+
             onMounted() {
                 const $this = this;
 
-                $this.update({
-                    project: JSON.parse($this.props.content),
-                })
+                // Convert To Object
+                if (typeof $this.props.content === "string") {
+                    $this.update({
+                        project: JSON.parse($this.props.content),
+                    })
+                } else {
+                    $this.update({
+                        project: $this.props.content,
+                    })
+                }
+
+                // Init Video Js
                 $this.update({
                     player: videojs("my-video", {}),
                 })
-                
-                console.log(1)
+
+                // Get Animation
+                $this.getAnimation();
+
+                // Play Video
+                $this.state.player.on('play', function () {
+                    $this.update({
+                        speed: 1,
+                    })
+                    if (window.state_animation == 'Running') {
+                        window.changeSpeed($this.state.speed);
+                    }
+                    $this.playAnimation();
+                });
+
+                // Stop Video
+                $this.state.player.on('pause', function () {
+                    $this.update({
+                        speed: 0,
+                    })
+                    if (window.state_animation == 'Running') {
+                        window.changeSpeed($this.state.speed);
+                    }
+                });
+
+                // End Video
+                $this.state.player.on('ended', function () {
+                    $this.update({
+                        speed: 1,
+                    })
+                    if (window.state_animation == 'Running') {
+                        window.changeSpeed($this.state.speed);
+                    }
+                });
+
+                // Repeat Video
+                $this.state.player.on('seeked', function () {
+                    $this.update({
+                        speed: 1,
+                    })
+                    if (window.state_animation === "Running") {
+                        window.fnAnimateText([""]);
+                        window.state_animation = "Finished";
+                    }
+                    $this.update({
+                        indexWord: 0,
+                    })
+
+                    $this.playAnimation();
+                });
+            },
+
+
+
+
+            // Get Animeteion
+            getAnimation() {
+                const $this = this;
                 let firstWord = "";
-                for (let i = 0; i < 5; i++) {
+                let currentIndex = $this.state.indexWord;
+
+                for (let i = currentIndex; i < currentIndex + 5; i++) {
                     const item = $this.state.project.subtitle[i];
                     if (item && item.text) {
                         firstWord += `${item.text} `;
                     }
                 }
+
+                $this.update({
+                    indexWord: currentIndex + 5,
+                });
+
                 $this.playerStore.getAnimation(firstWord.trim(), $this.props.lang).then((res) => {
                     $this.update({
-                        animations:res,
-                    })
-                    
+                        animations: res,
+                    });
                     const event = new CustomEvent("tamkin-mobile-shere-get-animations");
                     window.dispatchEvent(event);
-                })
+                });
             },
-            props: {
-                content: "",
-                lang: "",
+
+            playAnimation() {
+                const $this = this;
+
+                const loopAnimeteion = setInterval(() => {
+                    if ($this.state.indexWord >= $this.state.project.subtitle.length || $this.state.speed === 0) {
+                        clearInterval(loopAnimeteion);
+                        $this.update({
+                            indexWord: 0,
+                        })
+                        return;
+                    } else {
+                        if (window.state_animation == 'idle' || window.state_animation == 'Finished') {
+                            window.state_animation = 'Running';
+                            window.getAdAnimateFromFile($this.state.animations);
+                            $this.getAnimation();
+                        }
+                    }
+                }, 100);
             },
+
         }
     </script>
     <style lang="scss" scoped>
@@ -53,6 +148,12 @@
             height: 100%;
             border-radius: 3.45px;
             display: block;
+            overflow: hidden;
+
+            .video-js {
+                width: 100%;
+                height: 100%;
+            }
         }
     </style>
 </tamkin-video>
