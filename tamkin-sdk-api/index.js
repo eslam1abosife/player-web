@@ -10,6 +10,7 @@ import apiGetTranslationRate from "./src/translation_rate.js";
 import apiGetPlayer from "./src/player.js";
 import apiPostQuestionBot from "./src/question_bot.js";
 import apiGetWidgetInfoSettings from "./src/widget_info_settings.js";
+import apiGetAnimation from "./src/get_animation.js";
 
 // Exports
 export {
@@ -24,4 +25,5 @@ export {
     apiGetPlayer,
     apiPostQuestionBot,
     apiGetWidgetInfoSettings,
+    apiGetAnimation,
 }
