@@ -1,7 +1,16 @@
 <tamkin-video>
-    <video id="my-video" class="video-js" controls preload="auto" width="100%" height="100%" data-setup="{}">
-        <source src="{state.project.media_src}" type="video/mp4" />
+    <video id="my-video" class="video-js {state.project.type === 'audio' ? 'tamkin-mp3' : ''}" controls preload="auto" width="100%" height="100%" data-setup="{}">
     </video>
+    <div class="tamkin-animetion-mp3">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
     <script>
         import playerStore from "../stores/player.js";
         import videojs from 'video.js';
@@ -37,8 +46,29 @@
 
                 // Init Video Js
                 $this.update({
-                    player: videojs("my-video", {}),
+                    player: videojs("my-video", {
+                        controls: true,
+                        controlBar: {
+                            children: [
+                                'playToggle',
+                                'currentTimeDisplay',
+                                'timeDivider',
+                                'durationDisplay',
+                                'remainingTimeDisplay',
+                                'progressControl',
+                                'volumePanel',
+                                'fullscreenToggle'
+                            ]
+                        }
+                    }),
                 })
+
+                // Set Video Source
+                if ($this.state.project.type === "video") {
+                    $this.state.player.src({ type: "video/mp4", src: $this.state.project.media_src });
+                } else {
+                    $this.state.player.src({ type: "audio/mp3", src: $this.state.project.media_src });
+                }
 
                 // Get Animation
                 $this.getAnimation();
@@ -52,6 +82,10 @@
                         window.changeSpeed($this.state.speed);
                     }
                     $this.playAnimation();
+
+                    if ($this.state.project.type === "audio") {
+                        document.querySelector('.tamkin-animetion-mp3').classList.add('tamkin-active');
+                    }
                 });
 
                 // Stop Video
@@ -62,6 +96,9 @@
                     if (window.state_animation == 'Running') {
                         window.changeSpeed($this.state.speed);
                     }
+                    if ($this.state.project.type === "audio") {
+                        document.querySelector('.tamkin-animetion-mp3').classList.remove('tamkin-active');
+                    }
                 });
 
                 // End Video
@@ -71,6 +108,9 @@
                     })
                     if (window.state_animation == 'Running') {
                         window.changeSpeed($this.state.speed);
+                    }
+                    if ($this.state.project.type === "audio") {
+                        document.querySelector('.tamkin-animetion-mp3').classList.remove('tamkin-active');
                     }
                 });
 
@@ -88,11 +128,12 @@
                     })
 
                     $this.playAnimation();
+
+                    if ($this.state.project.type === "audio") {
+                        document.querySelector('.tamkin-animetion-mp3').classList.add('tamkin-active');
+                    }
                 });
             },
-
-
-
 
             // Get Animeteion
             getAnimation() {
@@ -149,10 +190,106 @@
             border-radius: 3.45px;
             display: block;
             overflow: hidden;
+            position: relative;
 
             .video-js {
                 width: 100%;
                 height: 100%;
+                position: relative;
+                z-index: 1;
+
+                &.tamkin-mp3::after {
+                    position: absolute;
+                    z-index: -1;
+                    background-color: #F4F4F4;
+                    left: 0;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    content: "";
+                }
+
+                .vjs-control-bar {
+                    direction: ltr !important;
+                    background-color: #4848488F !important;
+                    border-radius: 10.25px !important;
+                    width: calc(100% - (8.5px * 2));
+                    margin-inline: auto !important;
+                    margin-bottom: 5px !important;
+
+                    .vjs-progress-control {
+                        display: none !important;
+                    }
+
+                    .vjs-volume-panel {
+                        margin-inline-start: auto !important;
+                    }
+                }
+            }
+
+            .tamkin-animetion-mp3 {
+                pointer-events: none !important;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                z-index: 1;
+                transition: all 0.3s ease-in-out;
+                opacity: 0;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 50px;
+                gap: 2px;
+
+                &.tamkin-active {
+                    opacity: 1;
+                }
+
+                span {
+                    width: 5px;
+                    background: linear-gradient(180deg, #2DADA3 0%, #71DAD2 100%);
+                    animation: pulse 1.7s infinite ease-in-out;
+                    border-radius: 2.5px;
+
+                    &:nth-child(5n+1) {
+                        height: 30%;
+                        animation-delay: 0s;
+                    }
+
+                    &:nth-child(5n+2) {
+                        height: 60%;
+                        animation-delay: 0.05s;
+                    }
+
+                    &:nth-child(5n+3) {
+                        height: 100%;
+                        animation-delay: 0.1s;
+                    }
+
+                    &:nth-child(5n+4) {
+                        height: 60%;
+                        animation-delay: 0.15s;
+                    }
+
+                    &:nth-child(5n+5) {
+                        height: 30%;
+                        animation-delay: 0.2s;
+                    }
+                }
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            50% {
+                transform: scaleY(0.3);
             }
         }
     </style>
