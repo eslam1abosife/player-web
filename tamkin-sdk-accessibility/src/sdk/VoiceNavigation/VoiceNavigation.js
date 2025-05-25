@@ -38,9 +38,23 @@ class VoiceNavigation {
       this.tag.removeAttribute(this.tag_name);
     }
     this.localStorageHelper.remove();
+        // Is Spa
+    if (this._routeChangeHandler) {
+      window.removeEventListener(
+        "tamkin-dom-stable",
+        this._routeChangeHandler
+      );
+      this._routeChangeHandler = null;
+    }
   }
 
  Enable(lang, local) {
+    if (!this._routeChangeHandler) {
+    this._routeChangeHandler = () => {
+      this.Enable();
+    };
+    window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
+  }
   return new Promise((resolve, reject) => {
     if (lang) {
       this.state.lang = lang;
@@ -81,6 +95,7 @@ class VoiceNavigation {
         reject(error);
       });
   });
+  
 }
 
 
@@ -604,6 +619,7 @@ class VoiceNavigation {
     notSelectChildTamkin(
       document.querySelectorAll('a, button, input[type="submit"]')
     ).forEach((element, index) => {
+      
       if (
         element.style.position === "fixed" ||
         element.style.position === "static" ||

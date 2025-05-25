@@ -166,26 +166,9 @@ const cardStore = {
     }
 
     // Is Spa
-    if (!window.__tamkin_route_listening__) {
-      window.__tamkin_route_listening__ = true;
-
-      const rerun = () => setTimeout(() => eventHover(textSelector), 100);
-
-      const patchHistory = (method) => {
-        const original = history[method];
-        history[method] = function () {
-          const result = original.apply(this, arguments);
-          window.dispatchEvent(new Event("tamkin-route-change"));
-          return result;
-        };
-      };
-
-      patchHistory("pushState");
-      patchHistory("replaceState");
-
-      window.addEventListener("popstate", rerun);
-      window.addEventListener("tamkin-route-change", rerun);
-    }
+    window.addEventListener("tamkin-dom-stable", () => {
+      eventHover(textSelector);
+    });
 
     // Hover Selects
     eventHover(textSelector);

@@ -62,9 +62,26 @@ class SmartContrast {
     }
 
     this.localStorageHelper.remove();
+
+    // Is Spa
+    if (this._routeChangeHandler) {
+      window.removeEventListener(
+        "tamkin-dom-stable",
+        this._routeChangeHandler
+      );
+      this._routeChangeHandler = null;
+    }
   }
 
   Enable() {
+    // Is Spa
+  if (!this._routeChangeHandler) {
+    this._routeChangeHandler = () => {
+      this.Enable();
+    };
+    window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
+  }
+
     notSelectChildTamkin(
       document.querySelectorAll("body *:not(script):not(style)")
     ).forEach((element) => {

@@ -7,7 +7,6 @@ class Tooltip {
     this.tag_name = "tamkin-acc-tooltip";
     this.tag = document.querySelector(`body`);
 
-    // Vars Logic
     this.HoverEvent = this.HoverEvent.bind(this);
     this.attributesHover = `
       [alt],
@@ -20,14 +19,20 @@ class Tooltip {
       [data-describedby],
       [data-description]
     `;
-    this.elements = notSelectChildTamkin(document.querySelectorAll(this.attributesHover));
 
-    // Store handlers per element
     this.tooltipHandlers = new Map();
-
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
+
+    // ربط معالج تغيير الراوت مرة واحدة فقط
+    this._routeChangeHandler = () => {
+      this.cleanupTooltips();
+      this.updateElements();
+    };
+    window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
+
+    // عند الإنشاء، تحقق من حالة التفعيل
     this.localStorageHelper.get({
-      "true": () => this.Enable(),
+      true: () => this.Enable(),
     });
   }
 
@@ -35,32 +40,22 @@ class Tooltip {
     this.tag.setAttribute(this.tag_name, val);
   }
 
-  Disable() {
-    if (this.tag.hasAttribute(`${this.tag_name}`)) {
-      this.tag.removeAttribute(`${this.tag_name}`);
-    }
-
-    this.localStorageHelper.remove();
-
-    // Remove event listeners
-    this.elements.forEach((element) => {
-      const handler = this.tooltipHandlers.get(element);
-      if (handler) {
-        element.removeEventListener("mouseover", handler);
-        this.tooltipHandlers.delete(element); // Clean up
-      }
+  cleanupTooltips() {
+    this.tooltipHandlers.forEach((handler, element) => {
+      element.removeEventListener("mouseover", handler);
     });
+    this.tooltipHandlers.clear();
   }
 
-  Enable() {
-    const val = "true";
-    this.ChangeAttr(val);
-    this.localStorageHelper.add(val);
+  updateElements() {
+    this.elements = notSelectChildTamkin(
+      document.querySelectorAll(this.attributesHover)
+    );
 
     this.elements.forEach((element) => {
       let desc = "";
-      this.attributesHover.split(',').some(attr => {
-        let cleanAttr = attr.trim().replace(/[\[\] ]/g, '');
+      this.attributesHover.split(",").some((attr) => {
+        let cleanAttr = attr.trim().replace(/[\[\] ]/g, "");
         let value = element.getAttribute(cleanAttr);
         if (value) {
           desc = value;
@@ -72,11 +67,27 @@ class Tooltip {
       if (desc) {
         const handler = (event) => this.HoverEvent(event, desc);
         element.addEventListener("mouseover", handler);
-
-        // Save handler reference
         this.tooltipHandlers.set(element, handler);
       }
     });
+  }
+
+  Disable() {
+    if (this.tag.hasAttribute(`${this.tag_name}`)) {
+      this.tag.removeAttribute(`${this.tag_name}`);
+    }
+
+    this.localStorageHelper.remove();
+    this.cleanupTooltips();
+    window.removeEventListener("tamkin-dom-stable", this._routeChangeHandler);
+  }
+
+  Enable() {
+    this.ChangeAttr("true");
+    this.localStorageHelper.add("true");
+
+    this.cleanupTooltips();
+    this.updateElements();
   }
 
   HoverEvent(e, desc) {
@@ -108,10 +119,13 @@ class Tooltip {
     tooltip.style.left = `${x}px`;
     tooltip.style.top = `${y}px`;
 
-    // Remove Tooltip when mouse leaves
-    e.target.addEventListener("mouseleave", () => {
-      tooltip.remove();
-    }, { once: true }); // Add {once: true} to remove listener after one execution
+    e.target.addEventListener(
+      "mouseleave",
+      () => {
+        tooltip.remove();
+      },
+      { once: true }
+    );
   }
 
   CurrantValue() {
