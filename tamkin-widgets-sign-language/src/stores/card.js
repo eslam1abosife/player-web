@@ -17,7 +17,7 @@ const cardStore = {
   stop: false,
   running: false,
   doneFirstTranslate: false,
-  lastTranslatetText: '',
+  lastTranslatetText: "",
 
   // Methods
   cardToggler() {
@@ -26,10 +26,10 @@ const cardStore = {
       this.activeCharacter = true;
       this.eventSubscribe();
     }, 290);
-    if(this.isOpen === false) {
-      window.getAdAnimate("",this.settingsStore.speed)
+    if (this.isOpen === false) {
+      window.getAdAnimate("", this.settingsStore.speed);
       window.state_animation = "idle";
-      window.stopAllAnimations()
+      window.stopAllAnimations();
       this.loaddingTranslate = false;
       this.running = false;
     }
@@ -54,6 +54,7 @@ const cardStore = {
     this.loaderCharacter = false;
     this.eventSubscribe();
   },
+
   toggleStopPlayer() {
     if (this.stop) {
       window.changeSpeed(this.settingsStore.speed);
@@ -63,6 +64,7 @@ const cardStore = {
     this.stop = !this.stop;
     this.eventSubscribe();
   },
+
   handleTextClick(text) {
     window.getAdAnimate(text, this.settingsStore.speed);
     this.loaddingTranslate = true;
@@ -77,7 +79,7 @@ const cardStore = {
       } else {
         this.loaddingTranslate = false;
         this.running = false;
-        if(window.state_animation === "Finished") {
+        if (window.state_animation === "Finished") {
           this.doneFirstTranslate = true;
           this.lastTranslatetText = text;
         }
@@ -87,8 +89,10 @@ const cardStore = {
     }, 100);
     this.eventSubscribe();
   },
+
   attachPlayerListeners() {
     var $this = this;
+
     // Selects
     var textElemSelector =
       "a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,label,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
@@ -96,65 +100,95 @@ const cardStore = {
     var textClassSelector = ".transWrap";
     var textSelector = textElemSelector + "," + textClassSelector;
 
-    // Hover Selects
-    document.querySelectorAll(textSelector).forEach((element) => {
-      element.addEventListener("mouseenter", function (e) {
-        var el = e.target;
+    // Method Add Classes Hover
+    function eventHover(textsSelector) {
+      document.querySelectorAll(textsSelector).forEach((element) => {
+        element.addEventListener("mouseenter", function (e) {
+          var el = e.target;
 
-        if (!$this.loaderCharacter && $this.isOpen) {
-          // Remove Classes Hover
-          document
-            .querySelectorAll(
-              ".translatable-tamkin, .non-translatable-tamkin, .selector_highlight-tamkin"
-            )
-            .forEach((element) => {
-              element.classList.remove(
-                "translatable-tamkin",
-                "non-translatable-tamkin",
-                "selector_highlight-tamkin"
-              );
-            });
+          if (!$this.loaderCharacter && $this.isOpen) {
+            // Remove Classes Hover
+            document
+              .querySelectorAll(
+                ".translatable-tamkin, .non-translatable-tamkin, .selector_highlight-tamkin"
+              )
+              .forEach((element) => {
+                element.classList.remove(
+                  "translatable-tamkin",
+                  "non-translatable-tamkin",
+                  "selector_highlight-tamkin"
+                );
+              });
 
-          // Set Classes Hover
-          if (
-            el.textContent.trim() !== "" &&
-            el.tagName !== "INPUT" &&
-            !el.closest("input") &&
-            !el.closest(".tamkin-widget")
-          ) {
-            if($this.settingsStore.showSelectorTranslate.value == 1 && $this.settingsStore.showSelectorTranslate.active == 1) {
-              el.classList.add("selector_highlight-tamkin");
-            }
-            el.classList.add("translatable-tamkin");
-
-            // Is Element Button
+            // Set Classes Hover
             if (
-              el.tagName === "A" ||
-              el.tagName === "BUTTON" ||
-              el.closest("a, button")
+              el.textContent.trim() !== "" &&
+              el.tagName !== "INPUT" &&
+              !el.closest("input") &&
+              !el.closest(".tamkin-widget")
             ) {
-              // Element or parent is inactive
-              if (el.hasAttribute("href")) {
-                el.dataset.hreftamkin = el.getAttribute("href");
-                el.setAttribute("href", "javascript:void(0);");
+              if (
+                $this.settingsStore.showSelectorTranslate.value == 1 &&
+                $this.settingsStore.showSelectorTranslate.active == 1
+              ) {
+                el.classList.add("selector_highlight-tamkin");
               }
-              if (el.hasAttribute("onclick")) {
-                el.dataset.onclicktamkin = el.getAttribute("onclick");
-                el.removeAttribute("onclick");
+              el.classList.add("translatable-tamkin");
+
+              // Is Element Button
+              if (
+                el.tagName === "A" ||
+                el.tagName === "BUTTON" ||
+                el.closest("a, button")
+              ) {
+                // Element or parent is inactive
+                if (el.hasAttribute("href")) {
+                  el.dataset.hreftamkin = el.getAttribute("href");
+                  el.setAttribute("href", "javascript:void(0);");
+                }
+                if (el.hasAttribute("onclick")) {
+                  el.dataset.onclicktamkin = el.getAttribute("onclick");
+                  el.removeAttribute("onclick");
+                }
+                if (el.hasAttribute("data-bs-toggle")) {
+                  el.dataset.data_bs_toggletamkin =
+                    el.getAttribute("data-bs-toggle");
+                  el.removeAttribute("data-bs-toggle");
+                }
               }
-              if (el.hasAttribute("data-bs-toggle")) {
-                el.dataset.data_bs_toggletamkin =
-                  el.getAttribute("data-bs-toggle");
-                el.removeAttribute("data-bs-toggle");
-              }
+            } else {
+              // Is Danger Hover
+              el.classList.add("non-translatable-tamkin");
             }
-          } else {
-            // Is Danger Hover
-            el.classList.add("non-translatable-tamkin");
           }
-        }
+        });
       });
-    });
+    }
+
+    // Is Spa
+    if (!window.__tamkin_route_listening__) {
+      window.__tamkin_route_listening__ = true;
+
+      const rerun = () => setTimeout(() => eventHover(textSelector), 100);
+
+      const patchHistory = (method) => {
+        const original = history[method];
+        history[method] = function () {
+          const result = original.apply(this, arguments);
+          window.dispatchEvent(new Event("tamkin-route-change"));
+          return result;
+        };
+      };
+
+      patchHistory("pushState");
+      patchHistory("replaceState");
+
+      window.addEventListener("popstate", rerun);
+      window.addEventListener("tamkin-route-change", rerun);
+    }
+
+    // Hover Selects
+    eventHover(textSelector);
 
     // Click Selects
     document.body.addEventListener("click", function (e) {
@@ -216,18 +250,19 @@ const cardStore = {
       }
     });
   },
+
   async rateText(rate) {
-        try {
-          const res = await apiPostTranslationData({
-            method: "POST",
-            body: {
-              rate: rate,
-              text: this.lastTranslatetText,
-            },
-          });
-        } catch (error) {
-          console.log(error);
-        }
+    try {
+      const res = await apiPostTranslationData({
+        method: "POST",
+        body: {
+          rate: rate,
+          text: this.lastTranslatetText,
+        },
+      });
+    } catch (error) {
+      console.log(error);
+    }
   },
 
   /*================= Update State ================ */
