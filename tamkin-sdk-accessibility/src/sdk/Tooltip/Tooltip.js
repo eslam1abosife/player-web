@@ -23,14 +23,12 @@ class Tooltip {
     this.tooltipHandlers = new Map();
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
 
-    // ربط معالج تغيير الراوت مرة واحدة فقط
     this._routeChangeHandler = () => {
       this.cleanupTooltips();
       this.updateElements();
     };
     window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
 
-    // عند الإنشاء، تحقق من حالة التفعيل
     this.localStorageHelper.get({
       true: () => this.Enable(),
     });
