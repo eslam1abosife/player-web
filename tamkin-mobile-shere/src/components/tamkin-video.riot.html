@@ -1,5 +1,6 @@
 <tamkin-video>
-    <video id="my-video" class="video-js {state.project.type === 'audio' ? 'tamkin-mp3' : ''}" controls preload="auto" width="100%" height="100%" data-setup="{}">
+    <video id="my-video" class="video-js {state.project.type === 'audio' ? 'tamkin-mp3' : ''}" controls preload="auto"
+        width="100%" height="100%" data-setup="{}">
     </video>
     <div class="tamkin-animetion-mp3">
         <span></span><span></span><span></span><span></span><span></span>
@@ -23,6 +24,8 @@
                 animations: "",
                 speed: 1,
                 indexWord: 0,
+                timeStop: [],
+                stopWithChar: false,
             },
 
             props: {
@@ -75,26 +78,48 @@
 
                 // Play Video
                 $this.state.player.on('play', function () {
-                    $this.update({
-                        speed: 1,
-                    })
-                    if (window.state_animation == 'Running') {
-                        window.changeSpeed($this.state.speed);
-                    }
-                    $this.playAnimation();
+                    if ($this.state.stopWithChar) {
+                        $this.state.player.pause();
+                    } else {
+                        $this.update({
+                            speed: 1,
+                        })
+                        if (window.state_animation == 'Running') {
+                            window.changeSpeed($this.state.speed);
+                        }
+                        $this.playAnimation();
 
-                    if ($this.state.project.type === "audio") {
-                        document.querySelector('.tamkin-animetion-mp3').classList.add('tamkin-active');
+                        if ($this.state.project.type === "audio") {
+                            document.querySelector('.tamkin-animetion-mp3').classList.add('tamkin-active');
+                        }
+                    }
+                });
+
+                // Check Time Update For Stop
+                $this.state.player.on('timeupdate', function () {
+                    var currentTime = $this.state.player.currentTime();
+                    console.log(Math.floor(currentTime))
+                    if ($this.state.timeStop.includes(Math.floor(currentTime))) {
+                        $this.update({
+                            stopWithChar: true,
+                        })
+                        console.log('Done Stop');
+                        $this.state.player.pause();
+                        const index = $this.state.timeStop.indexOf(Math.floor(currentTime));
+                        $this.state.timeStop.shift();
+                        console.log($this.state.timeStop);
                     }
                 });
 
                 // Stop Video
                 $this.state.player.on('pause', function () {
-                    $this.update({
-                        speed: 0,
-                    })
-                    if (window.state_animation == 'Running') {
-                        window.changeSpeed($this.state.speed);
+                    if (!$this.state.stopWithChar) {
+                        $this.update({
+                            speed: 0,
+                        })
+                        if (window.state_animation == 'Running') {
+                            window.changeSpeed($this.state.speed);
+                        }
                     }
                     if ($this.state.project.type === "audio") {
                         document.querySelector('.tamkin-animetion-mp3').classList.remove('tamkin-active');
@@ -144,7 +169,23 @@
                 for (let i = currentIndex; i < currentIndex + 5; i++) {
                     const item = $this.state.project.subtitle[i];
                     if (item && item.text) {
+                        // Save Words
                         firstWord += `${item.text} `;
+
+                        // Save End Time
+                        if (i === currentIndex + 4) {
+                            // Convert End Time to Seconds
+                            const normalized = item.end_time?.replace(',', '.');
+                            const [hours, minutes, seconds] = normalized.split(':');
+                            const totalSeconds =
+                                parseInt(hours) * 3600 +
+                                parseInt(minutes) * 60 +
+                                Math.floor(parseFloat(seconds));
+                            $this.update({
+                                timeStop: $this.state.timeStop.concat(totalSeconds),
+                            });
+                            console.log("Time Stop:", $this.state.timeStop);
+                        }
                     }
                 }
 
@@ -174,8 +215,13 @@
                     } else {
                         if (window.state_animation == 'idle' || window.state_animation == 'Finished') {
                             window.state_animation = 'Running';
+                            console.log("Start Animation");
                             window.getAdAnimateFromFile($this.state.animations);
                             $this.getAnimation();
+                            $this.state.player.play();
+                            $this.update({
+                                stopWithChar: false,
+                            })
                         }
                     }
                 }, 100);
