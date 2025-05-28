@@ -95,7 +95,7 @@ const cardStore = {
 
     // Selects
     var textElemSelector =
-      "a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,label,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
+      "img,a,button,p,h1,h2,h3,h4,h5,h6,span,mark,li,td,th,label,legend,strong,em,b,pre,code,abbr,figcaption,address,cite,blockquote,q,dl,dt,dd";
     textElemSelector += ",div,header,aside,main,footer,nav,section,article";
     var textClassSelector = ".transWrap";
     var textSelector = textElemSelector + "," + textClassSelector;
@@ -122,10 +122,12 @@ const cardStore = {
 
             // Set Classes Hover
             if (
-              el.textContent.trim() !== "" &&
+              (el.textContent.trim() !== "" &&
               el.tagName !== "INPUT" &&
               !el.closest("input") &&
-              !el.closest(".tamkin-widget")
+              !el.closest(".tamkin-widget"))
+              ||
+              (el.tagName === "IMG" && el.alt.trim() !== "")
             ) {
               if (
                 $this.settingsStore.showSelectorTranslate.value == 1 &&
@@ -180,7 +182,11 @@ const cardStore = {
         $el.matches(textSelector) &&
         $el.classList.contains("translatable-tamkin")
       ) {
-        $this.handleTextClick($el.textContent);
+        if ($el.tagName === "IMG") {
+          $this.handleTextClick($el.alt);
+        } else {
+          $this.handleTextClick($el.textContent);
+        }
       }
     });
 

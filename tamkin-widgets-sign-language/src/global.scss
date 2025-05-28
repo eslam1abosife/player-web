@@ -3,27 +3,33 @@
 :root {
     --cursor-text: url("https://tamkin.app/assets/tamkin_website/img/player/Hand translation.svg");
     --cursor-non-text: url("https://tamkin.app/assets/tamkin_website/img/player/icon-warning.svg");
-  }
+}
 
 
 /* Translate */
 body {
-    // Success Hover Text
-        .translatable-tamkin {
-            &:not(.tamkin-widget *) {
-                cursor: var(--cursor-text), auto !important;
-                text-decoration: underline !important;
-            }
-        }
-        // Danger Hover Text
-        .non-translatable-tamkin{
-            &:not(.tamkin-widget *) {
-                cursor: var(--cursor-non-text), auto !important;
-              }
-        }
 
-        // Color Hover Text
-        .selector_highlight-tamkin {
-            background-color: #d0f0fd !important;
+    // Success Hover Text
+    .translatable-tamkin {
+        &:not(.tamkin-widget *) {
+            cursor: var(--cursor-text), auto !important;
+            text-decoration: underline !important;
         }
+    }
+
+    // Danger Hover Text
+    .non-translatable-tamkin {
+        &:not(.tamkin-widget *) {
+            cursor: var(--cursor-non-text), auto !important;
+        }
+    }
+
+    // Color Hover Text
+    .selector_highlight-tamkin {
+        background-color: #d0f0fd !important;
+    }
+
+    img.selector_highlight-tamkin {
+        box-shadow: 0 0 0px 12px #d0f0fd !important;
+    }
 }
