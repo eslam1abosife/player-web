@@ -32,4 +32,25 @@ body {
     img.selector_highlight-tamkin {
         box-shadow: 0 0 0px 12px #d0f0fd !important;
     }
+
+    .parent-tamkin-toltip-link {
+        position: relative !important;
+
+        .tamkin-toltip-link {
+            position: absolute !important;
+            z-index: 999999999 !important;
+            background-color: #333333 !important;
+            color: white !important;
+            border: 1px solid white !important;
+            border-radius: 4px !important;
+            padding: 3.75px 7.5px !important;
+            font-size: 14px !important;
+            width: fit-content !important;
+            bottom: calc(100% + 1px) !important;
+            left: 50% !important;
+            text-decoration: underline !important;
+            white-space: nowrap !important;
+            transform: translateX(-50%) !important;
+        }
+    }
 }

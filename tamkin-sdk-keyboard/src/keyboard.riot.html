@@ -128,12 +128,17 @@
 
 
                 /* ====================== Darg Keyboard ======================*/
+                // Get position from localStorage
+                const savedPosition = window.localStorage.getItem('tamkin-keyboard-position');
+                if (savedPosition) {
+                    document.querySelector(".simple-keyboard").style.transform = savedPosition;
+                }
+                
                 let isDragging = false;
                 let offsetX, offsetY;
                 let startX, startY;
                 let keyboardElement = document.querySelector(".simple-keyboard");
 
-                // تخزين الإزاحة الحالية
                 let currentX = 0, currentY = 0;
 
                 keyboardElement.addEventListener("mousedown", startDragging);
@@ -148,7 +153,6 @@
                     startX = clientX;
                     startY = clientY;
 
-                    // حفظ الموضع الحالي للوحة المفاتيح
                     let transform = window.getComputedStyle(keyboardElement).transform;
                     if (transform !== "none") {
                         let matrix = new DOMMatrix(transform);
@@ -172,9 +176,11 @@
 
                     let deltaX = clientX - startX;
                     let deltaY = clientY - startY;
-
-                    // استخدام transform بدلاً من left/top
-                    keyboardElement.style.transform = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
+                    const positionkeyboard = `translate(${currentX + deltaX}px, ${currentY + deltaY}px)`;
+                    // Set position to localStorage
+                    keyboardElement.style.transform = positionkeyboard;
+                    // Save position to localStorage
+                    window.localStorage.setItem('tamkin-keyboard-position', positionkeyboard);
                 }
 
                 function stopDragging() {

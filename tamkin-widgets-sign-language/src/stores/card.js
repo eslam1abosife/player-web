@@ -123,11 +123,12 @@ const cardStore = {
             // Set Classes Hover
             if (
               (el.textContent.trim() !== "" &&
-              el.tagName !== "INPUT" &&
-              !el.closest("input") &&
-              !el.closest(".tamkin-widget"))
-              ||
-              (el.tagName === "IMG" && el.alt.trim() !== "")
+                el.tagName !== "INPUT" &&
+                !el.closest("input") &&
+                !el.closest(".tamkin-widget")) ||
+              (el.tagName === "IMG" &&
+                el.alt.trim() !== "" &&
+                !el.closest(".tamkin-widget"))
             ) {
               if (
                 $this.settingsStore.showSelectorTranslate.value == 1 &&
@@ -144,18 +145,46 @@ const cardStore = {
                 el.closest("a, button")
               ) {
                 // Element or parent is inactive
+                const newElement =
+                  el.tagName === "A"
+                    ? document.createElement("a")
+                    : document.createElement("button");
+                newElement.classList.add("tamkin-toltip-link");
+
                 if (el.hasAttribute("href")) {
-                  el.dataset.hreftamkin = el.getAttribute("href");
+                  newElement.setAttribute("href", el.getAttribute("href"));
+                  // el.dataset.hreftamkin = el.getAttribute("href");
                   el.setAttribute("href", "javascript:void(0);");
                 }
                 if (el.hasAttribute("onclick")) {
-                  el.dataset.onclicktamkin = el.getAttribute("onclick");
+                  newElement.setAttribute(
+                    "onclick",
+                    el.getAttribute("onclick")
+                  );
+                  // el.dataset.onclicktamkin = el.getAttribute("onclick");
                   el.removeAttribute("onclick");
                 }
                 if (el.hasAttribute("data-bs-toggle")) {
-                  el.dataset.data_bs_toggletamkin =
-                    el.getAttribute("data-bs-toggle");
+                  newElement.setAttribute(
+                    "data-bs-toggle",
+                    el.getAttribute("data-bs-toggle")
+                  );
+                  // el.dataset.data_bs_toggletamkin = el.getAttribute("data-bs-toggle");
                   el.removeAttribute("data-bs-toggle");
+                }
+
+                // Set Text Content
+                newElement.textContent =
+                  $this.settingsStore.playerSettings?.click_here_text;
+
+                // Append
+                if (
+                  newElement.hasAttribute("href") ||
+                  newElement.hasAttribute("onclick") ||
+                  newElement.hasAttribute("data-bs-toggle")
+                ) {
+                  el.classList.add("parent-tamkin-toltip-link");
+                  el.appendChild(newElement);
                 }
               }
             } else {
@@ -193,50 +222,49 @@ const cardStore = {
     // Leve Hover Selects
     document.body.addEventListener("mouseleave", function (e) {
       var el = e.target;
-      if (
-        el.classList.contains("translatable-tamkin") &&
-        !$this.loaderCharacter &&
-        $this.isOpen
-      ) {
-        el.classList.remove("translatable-tamkin");
+      if (!$this.loaderCharacter && $this.isOpen) {
+        // Remove Classes Hover
         if (el.classList.contains("selector_highlight")) {
           el.classList.remove("selector_highlight");
         }
+      }
+    });
 
-        if (e.relatedTarget && e.relatedTarget.closest(el.parentElement)) {
-          el.parentElement.dispatchEvent(new Event("mouseenter"));
-        }
-        // Restore Href
-        if (el.dataset.hreftamkin) {
-          el.setAttribute("href", el.dataset.hreftamkin);
-        } else {
-          const closestEl = el.closest("a, button");
-          if (closestEl && closestEl.dataset.hreftamkin) {
-            closestEl.setAttribute("href", closestEl.dataset.hreftamkin);
+    // Leve Hover Links
+    const links = document.querySelectorAll("a, button");
+    links.forEach((el) => {
+      el.addEventListener("mouseleave", function () {
+        const tooltipLink = el.querySelector(".tamkin-toltip-link");
+        if (tooltipLink) {
+          if (tooltipLink.hasAttribute("href")) {
+            el.setAttribute("href", tooltipLink.getAttribute("href"));
           }
-        }
 
-        if (el.dataset.onclicktamkin) {
-          el.setAttribute("onclick", el.dataset.onclicktamkin);
-        } else {
-          const closestEl = el.closest("a, button");
-          if (closestEl && closestEl.dataset.onclicktamkin) {
-            closestEl.setAttribute("onclick", closestEl.dataset.onclicktamkin);
+          if (tooltipLink.hasAttribute("onclick")) {
+            el.setAttribute("onclick", tooltipLink.getAttribute("onclick"));
           }
-        }
 
-        if (el.dataset.data_bs_toggletamkin) {
-          el.setAttribute("data-bs-toggle", el.dataset.data_bs_toggletamkin);
-        } else {
-          const closestEl = el.closest("a, button");
-          if (closestEl && closestEl.dataset.data_bs_toggletamkin) {
-            closestEl.setAttribute(
+          if (tooltipLink.hasAttribute("data-bs-toggle")) {
+            el.setAttribute(
               "data-bs-toggle",
-              closestEl.dataset.data_bs_toggletamkin
+              tooltipLink.getAttribute("data-bs-toggle")
             );
           }
+
+          // Remove Class PArent
+          el.classList.remove("parent-tamkin-toltip-link");
+
+          // Remove Tooltip Link
+          tooltipLink.remove();
         }
-      }
+      });
+      el.addEventListener("contextmenu", function (e) {
+        const tooltipLink = el.querySelector(".tamkin-toltip-link");
+        if (tooltipLink) {
+          e.preventDefault();
+          tooltipLink.click();
+        }
+      });
     });
   },
 
