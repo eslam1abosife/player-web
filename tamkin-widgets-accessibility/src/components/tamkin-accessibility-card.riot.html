@@ -60,45 +60,45 @@
           class="tamkin-accessibility-card-controls-section { (settingsStore.threeColumnLayout.value == 1 && settingsStore.threeColumnLayout.active == 1 && settingsStore.threeColumnLayout.is_available == true) ? 'tamkin-acc-three-column' : '' }">
           <div class="tamkin-accessibility-card-cards-container">
             <div class="tamkin-accessibility-card-controls-list">
-              <tamkin-screen-reader if="{window.TamkinSDKAccessibility.ScreenReader}"
+              <tamkin-screen-reader if="{cardStore.sdk.ScreenReader}"
                 style="--i:2;"></tamkin-screen-reader>
 
-              <tamkin-voice-navigation if="{window.TamkinSDKAccessibility.VoiceNavigation}"
+              <tamkin-voice-navigation if="{cardStore.sdk.VoiceNavigation}"
                 style="--i:3;"></tamkin-voice-navigation>
 
-              <tamkin-page-structure if="{window.TamkinSDKAccessibility.PageStructure}"
+              <tamkin-page-structure if="{cardStore.sdk.PageStructure}"
                 style="--i:4;"></tamkin-page-structure>
 
-              <tamkin-hide-images if="{window.TamkinSDKAccessibility.HideImages}" style="--i:0;"></tamkin-hide-images>
+              <tamkin-hide-images if="{cardStore.sdk.HideImages}" style="--i:0;"></tamkin-hide-images>
 
-              <tamkin-smart-contrast if="{window.TamkinSDKAccessibility.SmartContrast}"
+              <tamkin-smart-contrast if="{cardStore.sdk.SmartContrast}"
                 style="--i:1;"></tamkin-smart-contrast>
 
-              <tamkin-dictionary if="{window.TamkinSDKAccessibility.Dictionary}"></tamkin-dictionary>
+              <tamkin-dictionary if="{cardStore.sdk.Dictionary}"></tamkin-dictionary>
 
-              <tamkin-highlight-links if="{window.TamkinSDKAccessibility.HighlightLinks}"></tamkin-highlight-links>
+              <tamkin-highlight-links if="{cardStore.sdk.HighlightLinks}"></tamkin-highlight-links>
 
-              <tamkin-line-height if="{window.TamkinSDKAccessibility.LineHeight}"></tamkin-line-height>
+              <tamkin-line-height if="{cardStore.sdk.LineHeight}"></tamkin-line-height>
 
-              <tamkin-saturation if="{window.TamkinSDKAccessibility.Saturation}"></tamkin-saturation>
+              <tamkin-saturation if="{cardStore.sdk.Saturation}"></tamkin-saturation>
 
-              <tamkin-bigger-text if="{window.TamkinSDKAccessibility.BiggerText}"></tamkin-bigger-text>
+              <tamkin-bigger-text if="{cardStore.sdk.BiggerText}"></tamkin-bigger-text>
 
-              <tamkin-dyslexia if="{window.TamkinSDKAccessibility.Dyslexia}"></tamkin-dyslexia>
+              <tamkin-dyslexia if="{cardStore.sdk.Dyslexia}"></tamkin-dyslexia>
 
-              <tamkin-pause-animation if="{window.TamkinSDKAccessibility.PauseAnimation}"></tamkin-pause-animation>
+              <tamkin-pause-animation if="{cardStore.sdk.PauseAnimation}"></tamkin-pause-animation>
 
-              <tamkin-text-align if="{window.TamkinSDKAccessibility.TextAlign}"></tamkin-text-align>
+              <tamkin-text-align if="{cardStore.sdk.TextAlign}"></tamkin-text-align>
 
-              <tamkin-reading-mode if="{window.TamkinSDKAccessibility.ReadingMode}"></tamkin-reading-mode>
+              <tamkin-reading-mode if="{cardStore.sdk.ReadingMode}"></tamkin-reading-mode>
 
-              <tamkin-tooltip if="{window.TamkinSDKAccessibility.Tooltip}"></tamkin-tooltip>
+              <tamkin-tooltip if="{cardStore.sdk.Tooltip}"></tamkin-tooltip>
 
-              <tamkin-cursor if="{window.TamkinSDKAccessibility.Cursor}"></tamkin-cursor>
+              <tamkin-cursor if="{cardStore.sdk.Cursor}"></tamkin-cursor>
 
-              <tamkin-text-spacing if="{window.TamkinSDKAccessibility.TextSpacing}"></tamkin-text-spacing>
+              <tamkin-text-spacing if="{cardStore.sdk.TextSpacing}"></tamkin-text-spacing>
 
-              <tamkin-contrast if="{window.TamkinSDKAccessibility.Contrast}"></tamkin-contrast>
+              <tamkin-contrast if="{cardStore.sdk.Contrast}"></tamkin-contrast>
 
             </div>
           </div>
@@ -149,7 +149,7 @@
     import footer from '../../assets/images/footer.svg';
     import cardStore from '../stores/card.js';
     import settingsStore from '../stores/settings.js';
-
+     
     export default {
       close,
       tamkinLogo,

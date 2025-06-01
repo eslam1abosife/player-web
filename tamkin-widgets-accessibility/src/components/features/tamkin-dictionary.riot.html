@@ -12,33 +12,27 @@
     import img from '../../../assets/images/dictionary.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img,
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
 
       onMounted() {
         let $this = this;
 
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Dictionary
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if ($this.cardStore.enables.dictionary) {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.Dictionary.Disable();
           $this.cardStore.toggleDictionary();
         } else {
-          $this.state.sdk.Enable();
+          $this.cardStore.sdk.Dictionary.Enable();
           $this.cardStore.toggleDictionary();
           $this.cardStore.cardToggler();
         } 

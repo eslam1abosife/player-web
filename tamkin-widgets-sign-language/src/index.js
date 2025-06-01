@@ -27,4 +27,4 @@ import SignLanguageSDK from "./sdk.js";
 
 
 // window.TamkinSDKSignLanguage = TamkinSDKSignLanguage;
-window.a = new SignLanguageSDK();
+window.tamkinSdk = new SignLanguageSDK();

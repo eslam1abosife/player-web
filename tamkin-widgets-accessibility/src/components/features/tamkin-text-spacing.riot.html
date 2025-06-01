@@ -30,7 +30,7 @@
     import img4 from '../../../assets/images/text-spacing-3.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
-
+     
     export default {
       img1,
       img2,
@@ -39,34 +39,24 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-        
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.TextSpacing
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if (!$this.cardStore.enables.textSpacing) {
-          $this.state.sdk.LightSpacing();
+          $this.cardStore.sdk.TextSpacing.LightSpacing();
           $this.cardStore.toggleTextSpacing('light-spacing')
         } else if ($this.cardStore.enables.textSpacing === 'light-spacing') {
-          $this.state.sdk.ModerateSpacing()
+          $this.cardStore.sdk.TextSpacing.ModerateSpacing()
           $this.cardStore.toggleTextSpacing('moderate-spacing')
         } else if ($this.cardStore.enables.textSpacing === 'moderate-spacing') {
-          $this.state.sdk.HeavySpacing()
+          $this.cardStore.sdk.TextSpacing.HeavySpacing()
           $this.cardStore.toggleTextSpacing('heavy-spacing')
         } else {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.TextSpacing.Disable();
           $this.cardStore.toggleTextSpacing(null)
         }
       }

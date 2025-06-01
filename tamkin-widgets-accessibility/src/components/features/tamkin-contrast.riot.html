@@ -30,6 +30,7 @@
     import img4 from '../../../assets/images/contrast-3.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img1,
@@ -39,33 +40,24 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Contrast
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if (!$this.cardStore.enables.contrast) {
-          $this.state.sdk.InvertColors();
+          $this.cardStore.sdk.Contrast.InvertColors();
           $this.cardStore.toggleContrast('invert-colors')
         } else if ($this.cardStore.enables.contrast === 'invert-colors') {
-          $this.state.sdk.DarkContrast()
+          $this.cardStore.sdk.Contrast.DarkContrast()
           $this.cardStore.toggleContrast('dark-contrast')
         } else if ($this.cardStore.enables.contrast === 'dark-contrast') {
-          $this.state.sdk.LightContrast()
+          $this.cardStore.sdk.Contrast.LightContrast()
           $this.cardStore.toggleContrast('light-contrast')
         } else {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk();
           $this.cardStore.toggleContrast(null)
         }
       }

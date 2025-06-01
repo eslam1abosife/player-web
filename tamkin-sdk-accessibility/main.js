@@ -1,2 +1,9 @@
-import "./src/index.js";
-export default "./src/index.js";
+// Import Store
+import settingsStore from "./stores/settings.js";
+
+const tamkinSDKAccessibility = (async () => {
+  await settingsStore.getData(); // Get All Data From API
+  return settingsStore.TamkinSDKAccessibility;
+})();
+
+export default tamkinSDKAccessibility;

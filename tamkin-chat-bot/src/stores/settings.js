@@ -26,7 +26,6 @@ const settingsStore = {
 
       // Set Data To State
       $this.chatData = res.data;
-      console.log($this.chatData);
       // Set Done Loading
       $this.doneLoading = true;
       $this.eventSubscribe();

@@ -12,34 +12,26 @@
     import img from '../../../assets/images/hide-images.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img,
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.HideImages
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if ($this.cardStore.enables.hideImages) {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.HideImages.Disable();
           $this.cardStore.toggleHideImages();
         } else {
-          $this.state.sdk.Enable();
+          $this.cardStore.sdk.HideImages.Enable();
           $this.cardStore.toggleHideImages();
         } 
       }

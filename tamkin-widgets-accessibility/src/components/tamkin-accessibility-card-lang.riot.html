@@ -93,7 +93,7 @@
     import footer from '../../assets/images/footer.svg';
     import cardStore from '../stores/card.js';
     import settingsStore from '../stores/settings.js';
-
+     
     export default {
       tamkinLogo,
       footer,
@@ -101,16 +101,10 @@
       settingsStore,
       state: {
         isOpen: false,
-        sdk: null,
         listLanguages: null,
       },
       onMounted() {
         let $this = this;
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.Translate
-        })
 
         // Set Now List Languages
         $this.update({
@@ -129,7 +123,7 @@
       setLang(newLang) {
         this.cardStore.setNowLang(this.settingsStore.languages.find(lang => lang.language_code === newLang))
         this.cardStore.setLocalLang(this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
-        this.state.sdk.SetLanguage(newLang);
+        this.cardStore.sdk.Translate.SetLanguage(newLang);
         this.cardStore.enables.translate = newLang;
       },
       removeLang() {
@@ -140,7 +134,7 @@
           localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
           $this.cardStore.setNowLang({});
           $this.cardStore.setLocalLang(false);
-          this.state.sdk.ResetTranslation();
+          $this.cardStore.sdk.Translate.ResetTranslation();
           this.cardStore.enables.translate = null;
         }
       },

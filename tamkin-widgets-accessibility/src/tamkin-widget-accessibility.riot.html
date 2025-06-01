@@ -27,8 +27,8 @@
         <tamkin-accessibility-card-lang  if="{settingsStore.modalLang.is_selected == 1 && settingsStore.langActive.value == 1  && settingsStore.langActive.active == 1 }"></tamkin-accessibility-card-lang>
     </div>
     <script>
-        import 'tamkin-sdk-accessibility';
         import './global.scss';
+
         import settingsStore from './stores/settings.js';
         import cardStore from './stores/card.js';
         export default {
@@ -64,7 +64,8 @@
 
                 // Set Loading SDK
                 const checkLoadingSdk = setInterval(() => {
-                    if (window.TamkinSDKAccessibility) {
+                    if ($this.cardStore.sdk) {
+                        console.log($this.cardStore.sdk)
                         $this.update({
                             loadingSdk: true,
                         })

@@ -30,6 +30,7 @@
     import img4 from '../../../assets/images/line-height-3.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img1,
@@ -39,34 +40,25 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.LineHeight
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if (!$this.cardStore.enables.lineHeight) {
-          $this.state.sdk.LineHeight1();
+          $this.cardStore.sdk.LineHeight.LineHeight1();
           $this.cardStore.toggleLineHeight('line-height-1')
         } else if ($this.cardStore.enables.lineHeight === 'line-height-1') {
-          $this.state.sdk.LineHeight2();
+          $this.cardStore.sdk.LineHeight.LineHeight2();
           $this.cardStore.toggleLineHeight('line-height-2')
         } else if ($this.cardStore.enables.lineHeight === 'line-height-2') {
-          $this.state.sdk.LineHeight3();
+          $this.cardStore.sdk.LineHeight.LineHeight3();
           $this.cardStore.toggleLineHeight('line-height-3')
         } else {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.LineHeight.Disable();
           $this.cardStore.toggleLineHeight(null)
         }
       }

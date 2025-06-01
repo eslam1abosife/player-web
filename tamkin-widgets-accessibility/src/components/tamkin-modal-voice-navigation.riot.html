@@ -72,6 +72,7 @@
         import cardStore from '../stores/card.js';
         import settingsStore from '../stores/settings.js';
         import { apiGetVoiceCommands } from "tamkin-sdk-api";
+        
         export default {
             imgMic,
             close,
@@ -80,18 +81,12 @@
 
 
             state: {
-                sdk: null,
                 loadDataCommands: null,
                 dataCommands: null,
             },
 
             onMounted() {
                 let $this = this;
-
-                // Set Sdk
-                $this.update({
-                    sdk: window.TamkinSDKAccessibility.VoiceNavigation
-                })
 
                 // Listener Stop Voice
                 document.addEventListener('tamkin-acc-stop-voice', function (e) {
@@ -122,7 +117,7 @@
                 // Listener Exit Voice
                 document.addEventListener('tamkin-acc-exit-voice', function () {
                     if ($this.cardStore.enables.voiceNavigation) {
-                        window.TamkinSDKAccessibility.VoiceNavigation.Disable();
+                        $this.cardStore.sdk.VoiceNavigation.Disable();
                         $this.cardStore.toggleVoiceNavigation();
                     }
                 });
@@ -131,10 +126,10 @@
             toggleFeature() {
                 let $this = this;
                 if ($this.cardStore.enables.voiceNavigation) {
-                    $this.state.sdk.Disable();
+                    $this.cardStore.sdk.VoiceNavigation.Disable();
                     $this.cardStore.toggleVoiceNavigation();
                 } else {
-                    $this.state.sdk.Enable();
+                    $this.cardStore.sdk.VoiceNavigation.Enable();
                     $this.cardStore.toggleVoiceNavigation();
                 }
             },
@@ -142,9 +137,9 @@
             toggleStop() {
                 let $this = this;
                 if ($this.cardStore.stopVoiceNavigation) {
-                    $this.state.sdk.StartVoiceNavigation();
+                    $this.cardStore.sdk.VoiceNavigation.StartVoiceNavigation();
                 } else {
-                    $this.state.sdk.StopVoiceNavigation();
+                    $this.cardStore.sdk.VoiceNavigation.StopVoiceNavigation();
                 }
             },
             toggleCommands() {

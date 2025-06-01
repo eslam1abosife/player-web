@@ -12,6 +12,7 @@
     import img from '../../../assets/images/highlight-links.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img,
@@ -24,22 +25,16 @@
 
       onMounted() {
         let $this = this;
-        
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.HighlightLinks
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if ($this.cardStore.enables.highlightLinks) {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.HighlightLinks.Disable();
           $this.cardStore.toggleHighlightLinks();
         } else {
-          $this.state.sdk.Enable();
+          $this.cardStore.sdk.HighlightLinks.Enable();
           $this.cardStore.toggleHighlightLinks();
         } 
       }

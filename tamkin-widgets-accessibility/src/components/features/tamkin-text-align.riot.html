@@ -34,6 +34,7 @@
     import img5 from '../../../assets/images/text-align-4.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img1,
@@ -44,37 +45,27 @@
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-        
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.TextAlign
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if (!$this.cardStore.enables.textAlign) {
-          $this.state.sdk.Left();
+          $this.cardStore.sdk.TextAlign.Left();
           $this.cardStore.toggleTextAlign('left')
         } else if ($this.cardStore.enables.textAlign === 'left') {
-          $this.state.sdk.Right();
+          $this.cardStore.sdk.TextAlign.Right();
           $this.cardStore.toggleTextAlign('right')
         } else if ($this.cardStore.enables.textAlign === 'right') {
-          $this.state.sdk.Center();
+          $this.cardStore.sdk.TextAlign.Center();
           $this.cardStore.toggleTextAlign('center')
         } else if ($this.cardStore.enables.textAlign === 'center') {
-          $this.state.sdk.Justify();
+          $this.cardStore.sdk.TextAlign.Justify();
           $this.cardStore.toggleTextAlign('justify')
         } else {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.TextAlign.Disable();
           $this.cardStore.toggleTextAlign(null)
         }
       }

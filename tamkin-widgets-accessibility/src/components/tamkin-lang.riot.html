@@ -70,7 +70,7 @@
         import settingsStore from '../stores/settings.js';
         import arrow from '../../assets/images/arrow-right.svg';
         import erth from '../../assets/images/erth.svg';
-
+         
         export default {
             cardStore,
             settingsStore,
@@ -78,19 +78,13 @@
             erth,
             state: {
                 isOpen: false,
-                sdk: null,
                 listLanguages: null,
             },
             onMounted() {
                 let $this = this;
 
-                // Set Sdk
-                $this.update({
-                    sdk: window.TamkinSDKAccessibility.Translate
-                })
-
                 // Enable Translate
-                $this.state.sdk.LoadGoogleTranslate();
+                $this.cardStore.sdk.Translate.LoadGoogleTranslate();
                 if ($this.cardStore.enables.translate && $this.settingsStore.langActive.value == 1  && $this.settingsStore.langActive.active == 1 ) {
                     $this.setLang($this.cardStore.enables.translate);
                 }
@@ -114,7 +108,7 @@
                 let $this = this;
                 $this.cardStore.setNowLang($this.settingsStore.languages.find(lang => lang.language_code === newLang))
                 $this.cardStore.setLocalLang($this.settingsStore.languages.find(lang => lang.language_code === newLang).language_code)
-                $this.state.sdk.SetLanguage(newLang);
+                $this.cardStore.sdk.Translate.SetLanguage(newLang);
                 this.cardStore.enables.translate = newLang;
             },
             removeLang() {
@@ -125,7 +119,7 @@
                     localStorage.setItem("tamkin-acc", JSON.stringify(tamkinAcc));
                     $this.cardStore.setNowLang({});
                     $this.cardStore.setLocalLang(false);
-                    this.state.sdk.ResetTranslation();
+                    $this.cardStore.sdk.Translate.ResetTranslation();
                     this.cardStore.enables.translate = null;
                 }
             }

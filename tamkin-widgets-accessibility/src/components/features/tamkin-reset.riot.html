@@ -20,28 +20,19 @@
   <script>
     import cardStore from '../../stores/card.js';
     import settingsStore from '../../stores/settings.js';
-
+     
     export default {
       cardStore,
       settingsStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
-        $this.state.sdk.Reset();
+        $this.cardStore.sdk.Reset();
         $this.cardStore.resetEnables()
       }
     };

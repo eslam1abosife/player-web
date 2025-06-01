@@ -20,37 +20,28 @@
     import img1 from '../../../assets/images/reading-mode.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
-
+     
     export default {
       img1,
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.ReadingMode
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if (!$this.cardStore.enables.readingMode) {
-          $this.state.sdk.LightMode();
+          $this.cardStore.sdk.ReadingMode.LightMode();
           $this.cardStore.toggleReadingMode('light-mode')
         } else if ($this.cardStore.enables.readingMode === 'light-mode') {
-          $this.state.sdk.DarkMode();
+          $this.cardStore.sdk.ReadingMode.DarkMode();
           $this.cardStore.toggleReadingMode('dark-mode')
         }  else {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.ReadingMode.Disable();
           $this.cardStore.toggleReadingMode(null)
         }
       }

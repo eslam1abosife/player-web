@@ -13,28 +13,20 @@
     import img1 from '../../../assets/images/page-structure-0.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
+     
 
     export default {
       img1,
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
         
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.PageStructure
-        })
       },
       toggleFeature() {
         let $this = this;
-        $this.cardStore.togglePageStructure($this.state.sdk.GetData);
+        $this.cardStore.togglePageStructure($this.cardStore.sdk.PageStructure.GetData);
       }
     };
   </script>

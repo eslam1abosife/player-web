@@ -14,34 +14,25 @@
     import img from '../../../assets/images/voice-navigation.svg';
     import settingsStore from '../../stores/settings.js';
     import cardStore from '../../stores/card.js';
-
+     
     export default {
       img,
       settingsStore,
       cardStore,
 
-      state: {
-        sdk: null,
-      },
-
       onMounted() {
         let $this = this;
 
-
-        // Set Sdk
-        $this.update({
-          sdk: window.TamkinSDKAccessibility.VoiceNavigation
-        })
       },
 
 
       toggleFeature() {
         let $this = this;
         if ($this.cardStore.enables.voiceNavigation) {
-          $this.state.sdk.Disable();
+          $this.cardStore.sdk.VoiceNavigation.Disable();
           $this.cardStore.toggleVoiceNavigation();
         } else {
-          $this.state.sdk.Enable().then((message) => {
+          $this.cardStore.sdk.VoiceNavigation.Enable().then((message) => {
           $this.cardStore.toggleVoiceNavigation();
           })
             .catch((error) => {

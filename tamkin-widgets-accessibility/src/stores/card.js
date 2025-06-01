@@ -1,5 +1,8 @@
 import fileAudio from "../../assets/audio/open_audio.mp3";
 import settingsStore from "../stores/settings.js";
+import tamkinSDKAccessibility from 'tamkin-sdk-accessibility'; 
+
+
 const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc")) || {};
 
 const storeName = "cardStore";
@@ -8,6 +11,7 @@ const cardStore = {
   settingsStore,
 
   // States
+  sdk: null,
   isOpen: false,
   isOpenLang: false,
   tamkinAcc: tamkinAcc,
@@ -129,75 +133,75 @@ const cardStore = {
 
   toggleScreenReader(val) {
     const lang = this.enables.translate || this.settingsStore.lang; 
-    if (window.TamkinSDKAccessibility.ScreenReader) {
+    if (this.sdk.ScreenReader) {
       let $this = this;
       if (val) {
         if (val === "normal") {
-          window.TamkinSDKAccessibility.ScreenReader.Normal(
+          $this.sdk.ScreenReader.Normal(
             $this.settingsStore.lang,
             false
           );
           if (lang.toLowerCase() === 'ar') {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "قارئ شاشة تمكين سرعة عادية"
             );
           } else {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "Tamkin screen reader normal speed"
             );
           }
           $this.enables.screenReader = "normal";
         } else {
-          window.TamkinSDKAccessibility.ScreenReader.Disable();
+          $this.sdk.ScreenReader.Disable();
           $this.enables.screenReader = null;
         }
       } else if (!$this.enables.screenReader) {
-        window.TamkinSDKAccessibility.ScreenReader.Normal(
+        $this.sdk.ScreenReader.Normal(
           $this.settingsStore.lang,
           false
         );
         if (lang.toLowerCase() === 'ar') {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "قارئ شاشة تمكين سرعة عادية"
             );
           } else {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "Tamkin screen reader normal speed"
             );
           }
         $this.enables.screenReader = "normal";
       } else if ($this.enables.screenReader === "normal") {
-        window.TamkinSDKAccessibility.ScreenReader.Fast(
+        $this.sdk.ScreenReader.Fast(
           $this.settingsStore.lang,
           false
         );
        if (lang.toLowerCase() === 'ar') {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "قارئ شاشة تمكين سرعة عالية"
             );
           } else {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "Tamkin screen reader normal speed"
             );
           }
         $this.enables.screenReader = "fast";
       } else if ($this.enables.screenReader === "fast") {
-        window.TamkinSDKAccessibility.ScreenReader.Slow(
+        $this.sdk.ScreenReader.Slow(
           $this.settingsStore.lang,
           false
         );
         if (lang.toLowerCase() === 'ar') {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "قارئ شاشة تمكين سرعة بطيئة"
             );
           } else {
-            window.TamkinSDKAccessibility.ScreenReader.speakText(
+            $this.sdk.ScreenReader.speakText(
               "Tamkin screen reader normal speed"
             );
           }
         $this.enables.screenReader = "slow";
       } else {
-        window.TamkinSDKAccessibility.ScreenReader.Disable();
+        $this.sdk.ScreenReader.Disable();
         $this.enables.screenReader = null;
       }
       this.eventSubscribe();
@@ -220,13 +224,13 @@ const cardStore = {
   },
 
   toggleSmartContrast() {
-    if (window.TamkinSDKAccessibility.SmartContrast) {
+    if (this.sdk.SmartContrast) {
       let $this = this;
       if ($this.enables.smartContrast) {
-        window.TamkinSDKAccessibility.SmartContrast.Disable();
+        $this.sdk.SmartContrast.Disable();
         $this.enables.smartContrast = false;
       } else {
-        window.TamkinSDKAccessibility.SmartContrast.Enable();
+        $this.sdk.SmartContrast.Enable();
         $this.enables.smartContrast = true;
       }
       this.eventSubscribe();
@@ -286,30 +290,30 @@ const cardStore = {
   },
 
   toggleSaturation(val) {
-    if (window.TamkinSDKAccessibility.Saturation) {
+    if (this.sdk.Saturation) {
       let $this = this;
       if (val) {
         if (val === "low-saturation") {
-          window.TamkinSDKAccessibility.Saturation.LowSaturation();
+          $this.sdk.Saturation.LowSaturation();
           $this.enables.saturation = "low-saturation";
         } else if (val === "high-saturation") {
-          window.TamkinSDKAccessibility.Saturation.HighSaturation();
+          $this.sdk.Saturation.HighSaturation();
           $this.enables.saturation = "high-saturation";
         } else {
-          window.TamkinSDKAccessibility.Saturation.Disable();
+          $this.sdk.Saturation.Disable();
           $this.enables.saturation = null;
         }
       } else if (!$this.enables.saturation) {
-        window.TamkinSDKAccessibility.Saturation.LowSaturation();
+        $this.sdk.Saturation.LowSaturation();
         $this.enables.saturation = "low-saturation";
       } else if ($this.enables.saturation === "low-saturation") {
-        window.TamkinSDKAccessibility.Saturation.HighSaturation();
+        $this.sdk.Saturation.HighSaturation();
         $this.enables.saturation = "high-saturation";
       } else if ($this.enables.saturation === "high-saturation") {
-        window.TamkinSDKAccessibility.Saturation.Desaturate();
+        $this.sdk.Saturation.Desaturate();
         $this.enables.saturation = "desaturate";
       } else {
-        window.TamkinSDKAccessibility.Saturation.Disable();
+        $this.sdk.Saturation.Disable();
         $this.enables.saturation = null;
       }
       $this.eventSubscribe();
@@ -317,30 +321,30 @@ const cardStore = {
   },
 
   toggleBiggerText(val) {
-    if (window.TamkinSDKAccessibility.BiggerText) {
+    if (this.sdk.BiggerText) {
       let $this = this;
       if (val) {
         if (val === "bigger-text-1") {
-          window.TamkinSDKAccessibility.BiggerText.BiggerText1();
+          $this.sdk.BiggerText.BiggerText1();
           $this.enables.biggerText = "bigger-text-1";
         } else {
-          window.TamkinSDKAccessibility.BiggerText.Disable();
+          $this.sdk.BiggerText.Disable();
           $this.enables.biggerText = null;
         }
       } else if (!$this.enables.biggerText) {
-        window.TamkinSDKAccessibility.BiggerText.BiggerText1();
+        $this.sdk.BiggerText.BiggerText1();
         $this.enables.biggerText = "bigger-text-1";
       } else if ($this.enables.biggerText === "bigger-text-1") {
-        window.TamkinSDKAccessibility.BiggerText.BiggerText2();
+        $this.sdk.BiggerText.BiggerText2();
         $this.enables.biggerText = "bigger-text-2";
       } else if ($this.enables.biggerText === "bigger-text-2") {
-        window.TamkinSDKAccessibility.BiggerText.BiggerText3();
+        $this.sdk.BiggerText.BiggerText3();
         $this.enables.biggerText = "bigger-text-3";
       } else if ($this.enables.biggerText === "bigger-text-3") {
-        window.TamkinSDKAccessibility.BiggerText.BiggerText4();
+        $this.sdk.BiggerText.BiggerText4();
         $this.enables.biggerText = "bigger-text-4";
       } else {
-        window.TamkinSDKAccessibility.BiggerText.Disable();
+        $this.sdk.BiggerText.Disable();
         $this.enables.biggerText = null;
       }
       this.eventSubscribe();
@@ -348,28 +352,28 @@ const cardStore = {
   },
 
   toggleDyslexia(val) {
-    if (window.TamkinSDKAccessibility.Dyslexia) {
+    if (this.sdk.Dyslexia) {
       let $this = this;
       if (val) {
         console.log(val);
         if (val === "dyslexia-friendly") {
-          window.TamkinSDKAccessibility.Dyslexia.DyslexiaFriendly();
+          $this.sdk.Dyslexia.DyslexiaFriendly();
           $this.enables.dyslexia = "dyslexia-friendly";
         } else if (val === "legible-fonts") {
-          window.TamkinSDKAccessibility.Dyslexia.LegibleFonts();
+          $this.sdk.Dyslexia.LegibleFonts();
           $this.enables.dyslexia = "legible-fonts";
         } else {
-          window.TamkinSDKAccessibility.Dyslexia.Disable();
+          $this.sdk.Dyslexia.Disable();
           $this.enables.dyslexia = null;
         }
       } else if (!$this.enables.dyslexia) {
-        window.TamkinSDKAccessibility.Dyslexia.DyslexiaFriendly();
+        $this.sdk.Dyslexia.DyslexiaFriendly();
         $this.enables.dyslexia = "dyslexia-friendly";
       } else if ($this.enables.dyslexia === "dyslexia-friendly") {
-        window.TamkinSDKAccessibility.Dyslexia.LegibleFonts();
+        $this.sdk.Dyslexia.LegibleFonts();
         $this.enables.dyslexia = "legible-fonts";
       } else {
-        window.TamkinSDKAccessibility.Dyslexia.Disable();
+        $this.sdk.Dyslexia.Disable();
         $this.enables.dyslexia = null;
       }
       this.eventSubscribe();
@@ -377,13 +381,13 @@ const cardStore = {
   },
 
   togglePauseAnimation() {
-    if (window.TamkinSDKAccessibility.PauseAnimation) {
+    if (this.sdk.PauseAnimation) {
       let $this = this;
       if ($this.enables.pauseAnimation) {
-        window.TamkinSDKAccessibility.PauseAnimation.Disable();
+        $this.sdk.PauseAnimation.Disable();
         $this.enables.pauseAnimation = false;
       } else {
-        window.TamkinSDKAccessibility.PauseAnimation.Enable();
+        $this.sdk.PauseAnimation.Enable();
         $this.enables.pauseAnimation = true;
       }
       this.eventSubscribe();
@@ -401,13 +405,13 @@ const cardStore = {
   },
 
   toggleTooltip() {
-    if (window.TamkinSDKAccessibility.Tooltip) {
+    if (this.sdk.Tooltip) {
       let $this = this;
       if ($this.enables.tooltip) {
-        window.TamkinSDKAccessibility.Tooltip.Disable();
+        $this.sdk.Tooltip.Disable();
         $this.enables.tooltip = false;
       } else {
-        window.TamkinSDKAccessibility.Tooltip.Enable();
+        $this.sdk.Tooltip.Enable();
         $this.enables.tooltip = true;
       }
       this.eventSubscribe();
@@ -415,36 +419,36 @@ const cardStore = {
   },
 
   toggleCursor(val) {
-    if (window.TamkinSDKAccessibility.Cursor) {
+    if (this.sdk.Cursor) {
       let $this = this;
       if (val) {
         if (val === "white-big-cursor") {
-          window.TamkinSDKAccessibility.Cursor.WhiteBigCursor();
+          $this.sdk.Cursor.WhiteBigCursor();
           $this.enables.cursor = "white-big-cursor";
         } else if (val === "reading-guide") {
-          window.TamkinSDKAccessibility.Cursor.ReadingGuide();
+          $this.sdk.Cursor.ReadingGuide();
           $this.enables.cursor = "reading-guide";
         } else if (val === "reading-mask") {
-          window.TamkinSDKAccessibility.Cursor.ReadingMask();
+          $this.sdk.Cursor.ReadingMask();
           $this.enables.cursor = "reading-mask";
         } else {
-          window.TamkinSDKAccessibility.Cursor.Disable();
+          $this.sdk.Cursor.Disable();
           $this.enables.cursor = null;
         }
       } else if (!$this.enables.cursor) {
-        window.TamkinSDKAccessibility.Cursor.WhiteBigCursor();
+        $this.sdk.Cursor.WhiteBigCursor();
         $this.enables.cursor = "white-big-cursor";
       } else if ($this.enables.cursor === "white-big-cursor") {
-        window.TamkinSDKAccessibility.Cursor.BlackBigCursor();
+        $this.sdk.Cursor.BlackBigCursor();
         $this.enables.cursor = "black-big-cursor";
       } else if ($this.enables.cursor === "black-big-cursor") {
-        window.TamkinSDKAccessibility.Cursor.ReadingGuide();
+        $this.sdk.Cursor.ReadingGuide();
         $this.enables.cursor = "reading-guide";
       } else if ($this.enables.cursor === "reading-guide") {
-        window.TamkinSDKAccessibility.Cursor.ReadingMask();
+        $this.sdk.Cursor.ReadingMask();
         $this.enables.cursor = "reading-mask";
       } else {
-        window.TamkinSDKAccessibility.Cursor.Disable();
+        $this.sdk.Cursor.Disable();
         $this.enables.cursor = null;
       }
       this.eventSubscribe();
@@ -480,5 +484,10 @@ const cardStore = {
     });
   },
 };
+
+tamkinSDKAccessibility.then((sdk) => {
+  cardStore.sdk = sdk;
+  cardStore.eventSubscribe();
+})
 
 export default cardStore;
