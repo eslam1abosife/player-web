@@ -21,6 +21,7 @@ import Dictionary from "../src/sdk/Dictionary/Dictionary.js";
 import ScreenReader from "../src/sdk/ScreenReader/ScreenReader.js";
 import Translate from "../src/sdk/Translate/Translate.js";
 import VoiceNavigation from "../src/sdk/VoiceNavigation/VoiceNavigation.js";
+import ZoomLens from "../src/sdk/ZoomLens/ZoomLens.js";
 
 const settingsStore = {
   /*================= States ================ */
@@ -303,6 +304,7 @@ const settingsStore = {
           ? new VoiceNavigation()
           : null,
         Translate: $this.activeTranslate ? new Translate() : null,
+        ZoomLens:  new ZoomLens(),
 
         // Reset All
         Reset() {
@@ -313,7 +315,7 @@ const settingsStore = {
           });
         },
       };
-      
+
     } catch (error) {
       console.log(error);
     }

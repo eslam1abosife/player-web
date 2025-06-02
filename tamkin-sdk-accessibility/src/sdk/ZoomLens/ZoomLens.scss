@@ -1,0 +1,15 @@
+body {
+    .tamkin-zoomLens {
+        position: fixed !important;
+        z-index: 999999999 !important;
+        background-color: #333333 !important;
+        color: white !important;
+        border: 1px solid white !important;
+        border-radius: 4px !important;
+        padding: 7.5px 16px !important;
+        font-size: 2rem !important;
+        word-break: break-word !important;
+        width: fit-content !important;
+        max-width: min(calc(100% - 24px), 85%) !important;
+    }
+}

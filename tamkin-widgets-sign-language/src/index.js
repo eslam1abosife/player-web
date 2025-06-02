@@ -26,5 +26,4 @@ riot.mount("tamkin-widgets-sign-language");
 import SignLanguageSDK from "./sdk.js";
 
 
-// window.TamkinSDKSignLanguage = TamkinSDKSignLanguage;
-window.tamkinSdk = new SignLanguageSDK();
+window.TamkinSDKSignLanguage = new SignLanguageSDK();

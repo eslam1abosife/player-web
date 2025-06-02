@@ -63,3 +63,16 @@ riot.register("tamkin-size", tamkinSize);
 riot.register("tamkin-accessibility-card-lang", tamkinAccessibilityCardLang);
 
 riot.mount("tamkin-widget-accessibility");
+
+import cardStore from "./stores/card.js";
+const checkLoadingSdkAccessibility = setInterval(() => {
+  if (cardStore.sdk) {
+    class TamkinSDKAccessibility {
+        constructor() {
+            Object.assign(this, cardStore.sdk);
+        }
+    }
+    window.TamkinSDKAccessibility = new TamkinSDKAccessibility();
+    clearInterval(checkLoadingSdkAccessibility);
+  }
+}, 100);
