@@ -48,6 +48,7 @@ const cardStore = {
     textSpacing: tamkinAcc["tamkin-acc-text-spacing"] || null,
     contrast: tamkinAcc["tamkin-acc-contrast"] || null,
     translate: tamkinAcc["tamkin-acc-translate"] || null,
+    zoomLens: tamkinAcc["tamkin-acc-zoomLens"] || null,
   },
   // Methods
   cardToggler() {
@@ -463,6 +464,20 @@ const cardStore = {
   toggleContrast(val) {
     this.enables.contrast = val;
     this.eventSubscribe();
+  },
+
+    toggleZoomLens() {
+    if (this.sdk.ZoomLens) {
+      let $this = this;
+      if ($this.enables.zoomLens) {
+        $this.sdk.ZoomLens.Disable();
+        $this.enables.zoomLens = false;
+      } else {
+        $this.sdk.ZoomLens.Enable();
+        $this.enables.zoomLens = true;
+      }
+      this.eventSubscribe();
+    }
   },
 
   /*================= Update State ================ */

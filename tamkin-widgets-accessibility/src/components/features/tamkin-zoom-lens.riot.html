@@ -1,0 +1,32 @@
+<tamkin-zoom-lens>
+  <button onclick="{toggleFeature}" type="button"
+    class="tamkin-accessibility-card-accessibility-item {cardStore.enables.zoomLens ? 'tamkin-active' : ''}">
+    <div class="tamkin-accessibility-card-icon-circle">
+      <img alt="features" style="{cardStore.enables.zoomLens ? settingsStore.filterMainColor : ''}" src="{img1}" />
+    </div>
+    <div class="tamkin-accessibility-card-feature-title">
+        {settingsStore.WidgetLangs.zoomLens || 'ZoomLens'}
+    </div>
+  </button>
+  <script>
+    import img1 from '../../../assets/images/zoomLens.svg';
+    import settingsStore from '../../stores/settings.js';
+    import cardStore from '../../stores/card.js';
+
+    export default {
+      img1,
+      settingsStore,
+      cardStore,
+
+      onMounted() {
+        let $this = this;
+      },
+
+
+      toggleFeature() {
+        let $this = this;
+        $this.cardStore.toggleZoomLens();
+      }
+    };
+  </script>
+</tamkin-zoom-lens>
