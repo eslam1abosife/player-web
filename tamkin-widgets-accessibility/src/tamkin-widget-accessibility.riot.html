@@ -12,10 +12,10 @@
         &&
         state.loadingSdk
     }' style="
-        --main-color:{settingsStore.mainColor.value.split(',')[0]};
-        --gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
-        --size-btn:{settingsStore.sizeBtn.value}px;
-        --filter-main-color:{settingsStore.valueFilterMainColor};
+        --tamkin-main-color:{settingsStore.mainColor.value.split(',')[0]};
+        --tamkin-gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
+        --tamkin-size-btn:{settingsStore.sizeBtn.value}px;
+        --tamkin-filter-main-color:{settingsStore.valueFilterMainColor};
     ">
         <!-- Btn Open -->
         <tamkin-btn-open></tamkin-btn-open>
@@ -84,18 +84,18 @@
 
             /* ================== Start Variabels ================== */
             /* colors */
-            --main-color: #2dada3;
-            --gradient-color: none;
-            --main-bg: #f2f2f2;
-            --main-bg-2: #e7e7e7;
-            --main-bg-3: #fff;
-            --main-text: black;
-            --main-text-2: #212529;
-            --filter-main-color: none;
-            --background-op: 100%;
+            --tamkin-main-color: #2dada3;
+            --tamkin-gradient-color: none;
+            --tamkin-main-bg: #f2f2f2;
+            --tamkin-main-bg-2: #e7e7e7;
+            --tamkin-main-bg-3: #fff;
+            --tamkin-main-text: black;
+            --tamkin-main-text-2: #212529;
+            --tamkin-filter-main-color: none;
+            --tamkin-background-op: 100%;
 
             /* Fonts */
-            --main-font: system-ui,
+            --tamkin-main-font: system-ui,
             -apple-system,
             "Segoe UI",
             Roboto,
@@ -110,20 +110,20 @@
             "Noto Color Emoji";
 
             /* Sizes */
-            --size-btn: 43px;
+            --tamkin-size-btn: 43px;
 
             /* colors Dark */
             &[data-mode="dark"] {
-                --main-bg: #777777;
-                --main-bg-2: #333333;
-                --main-bg-3: #4e4e4e;
-                --main-text: white;
+                --tamkin-main-bg: #777777;
+                --tamkin-main-bg-2: #333333;
+                --tamkin-main-bg-3: #4e4e4e;
+                --tamkin-main-text: white;
             }
 
             /* ================== End Variabels ================== */
 
             /* ================== Start Global Style ================== */
-            font-family: var(--main-font);
+            font-family: var(--tamkin-main-font);
 
             * {
                 margin: 0 !important;
