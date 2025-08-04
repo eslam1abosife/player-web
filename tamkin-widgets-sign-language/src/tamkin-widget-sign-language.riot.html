@@ -13,6 +13,8 @@
         settingsStore.doneLoading
         &&
         settingsStore.doneLoadingSettings
+        &&
+        !settingsStore.isChatOpen
     }"
     style="
         --tamkin-main-color:{settingsStore.mainColor.value.split(',')[0]};
