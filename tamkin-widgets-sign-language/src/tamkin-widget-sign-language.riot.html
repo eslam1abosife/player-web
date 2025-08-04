@@ -1,6 +1,9 @@
-<tamkin-widgets-sign-language class="tamkin-widget"
-    data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }">
-    <div if='{
+<tamkin-widgets-sign-language
+  class="tamkin-widget"
+  data-mode="{settingsStore.activeContrast.active == 1 && settingsStore.activeContrast.value == 1 ? settingsStore.contrast.value : '' }"
+>
+  <div
+    if="{
         (
             (window.innerWidth > 700 && settingsStore.widgetDesktopActive.active == 1 && settingsStore.widgetDesktopActive.value == 1)
             ||
@@ -10,203 +13,215 @@
         settingsStore.doneLoading
         &&
         settingsStore.doneLoadingSettings
-    }' style="
+    }"
+    style="
         --tamkin-main-color:{settingsStore.mainColor.value.split(',')[0]};
         --tamkin-gradient-color:{settingsStore.mainColor.value.split(',')[1] ? `linear-gradient(180deg,${settingsStore.mainColor.value.split(',')[0]} 0%,${settingsStore.mainColor.value.split(',')[1]} 100%)` : 'none'};
         --tamkin-size-btn:{settingsStore.sizeBtn.value}px;
         --tamkin-filter-main-color:{settingsStore.valueFilterMainColor};
         --tamkin-background-op:{settingsStore.backgroundActive.value == 1 && settingsStore.backgroundActive.active == 1 ? settingsStore.background.tamkin_option_item_values?.find((item) => item.value == settingsStore.background.value)?.title : '100%'};
-    ">
-        <!-- Btn Open  -->
-        <btn-open></btn-open>
-        <!-- Character -->
-        <tamkin-character character="{props.character}" position="{props.position}" charwidth="{props.charwidth}"
-            charheight="{props.charheight}">
-        </tamkin-character>
+    "
+  >
+    <!-- Btn Open  -->
+    <btn-open></btn-open>
+    <!-- Character -->
+    <tamkin-character
+      character="{props.character}"
+      position="{props.position}"
+      charwidth="{props.charwidth}"
+      charheight="{props.charheight}"
+    >
+    </tamkin-character>
 
-        <!-- Keyboard -->
-        <tamkin-sdk-keyboard lang="{settingsStore.lang}" if="{settingsStore.openKeyboard}"></tamkin-sdk-keyboard>
-    </div>
+    <!-- Keyboard -->
+    <tamkin-sdk-keyboard
+      lang="{settingsStore.lang}"
+      if="{settingsStore.openKeyboard}"
+    ></tamkin-sdk-keyboard>
+  </div>
 
-    <script>
-        import settingsStore from './stores/settings.js'
-        import cardStore from './stores/card.js'
-        import './global.scss';
-        export default {
-            settingsStore,
-            cardStore,
-            props: {
-                account: '',
-                user_id: '',
-                character: '',
-                position: '',
-                charwidth: '',
-                charheight: '',
-                lang_widget: '',
-                speed: '',
-                sound_active: '',
-                desktop_active: '',
-                mobile_active: '',
-                position_desktop: '',
-                position_mobile: '',
-                position_mode: '',
-                keyboard_active: '',
-                color: '',
-                btn_size: '',
-                theme: '',
-                opacity: '',
-            },
-            async onMounted() {
-                // Component Scope
-                let $this = this;
-                // Update Stores
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-                // Get All Data
-                await $this.settingsStore.getData($this.props.user_id);
+  <script>
+    import settingsStore from "./stores/settings.js";
+    import cardStore from "./stores/card.js";
+    import "./global.scss";
+    export default {
+      settingsStore,
+      cardStore,
+      props: {
+        account: "",
+        user_id: "",
+        character: "",
+        position: "",
+        charwidth: "",
+        charheight: "",
+        lang_widget: "",
+        speed: "",
+        sound_active: "",
+        desktop_active: "",
+        mobile_active: "",
+        position_desktop: "",
+        position_mobile: "",
+        position_mode: "",
+        keyboard_active: "",
+        color: "",
+        btn_size: "",
+        theme: "",
+        opacity: "",
+      },
+      async onMounted() {
+        // Component Scope
+        let $this = this;
+        // Update Stores
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+        // Get All Data
+        await $this.settingsStore.getData($this.props.user_id);
 
-                // Get Player Settings
-                if ($this.props.lang_widget) {
-                    $this.settingsStore.setLang($this.props.lang_widget);
-                } else {
-                    $this.settingsStore.getPlayerSettings();
-                }
-
-                
-                
-                // Set character In Props
-                if ($this.props.character) {
-                    $this.settingsStore.setCharacter($this.props.character,$this.props.user_id);
-                } else {
-                    $this.settingsStore.getCharacter($this.props.user_id);
-                }
-                
-
-                // Set Account In Props
-                if ($this.props.account) {
-                    $this.settingsStore.setAccount($this.props.account);
-                }
-
-                // Set Speed In Props
-                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-speed")) && $this.props.speed) {
-                    $this.settingsStore.setSpeed($this.props.speed);
-                }
-
-                // Set position Mode In Props
-                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-mode")) && $this.props.position_mode) {
-                    $this.settingsStore.setPositionMode($this.props.position_mode);
-                }
-                
-                // Set position Desktop In Props
-                if ($this.props.position_desktop) {
-                    $this.settingsStore.setPositionDesktop($this.props.position_desktop);
-                }
-
-                // Set position Mobile In Props
-                if ($this.props.position_mobile) {
-                    $this.settingsStore.setPositionMobile($this.props.position_mobile);
-                }
-
-                // Set Widget Desktop Active In Props
-                if ($this.props.desktop_active) {
-                    $this.settingsStore.setWidgetDesktopActive($this.props.desktop_active);
-                }
-
-
-                // Set Widget Mobile Active In Props
-                if ($this.props.mobile_active) {
-                    $this.settingsStore.setwidgetMobileActive($this.props.mobile_active);
-                }
-                
-                // Set Sound Active In Props
-                if ($this.props.sound_active) {
-                    $this.settingsStore.setSoundActive($this.props.sound_active);
-                }
-                
-                // Set Keyboard Active In Props
-                if ($this.props.keyboard_active) {
-                    $this.settingsStore.setKeyboardActive($this.props.keyboard_active);
-                }
-                
-                // Set color In Props
-                if ($this.props.color) {
-                    $this.settingsStore.setColor($this.props.color);
-                }
-                
-                // Set Btn Size In Props
-                if ($this.props.btn_size) {
-                    $this.settingsStore.setBtnSize($this.props.btn_size);
-                }
-                
-                // Set Contrast In Props
-                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-contrast")) && $this.props.theme) {
-                    $this.settingsStore.setContrast($this.props.theme);
-                }
-                
-                // Set background In Props
-                if (!JSON.parse(window.localStorage.getItem("tamkin-sign-background")) && $this.props.opacity) {
-                    $this.settingsStore.setBackground($this.props.opacity);
-                }
-
-        },
+        // Get Player Settings
+        if ($this.props.lang_widget) {
+          $this.settingsStore.setLang($this.props.lang_widget);
+        } else {
+          $this.settingsStore.getPlayerSettings();
         }
-    </script>
-    <style lang="scss" scoped>
-        tamkin-widgets-sign-language {
-            /* ================== Start Variabels ================== */
-            /* colors */
-            --tamkin-main-color: #2dada3;
-            --tamkin-gradient-color: none;
-            --tamkin-main-bg: #f6f6f6;
-            --tamkin-main-bg-2: #e7e7e7;
-            --tamkin-main-bg-3: #fff;
-            --tamkin-main-text: black;
-            --tamkin-filter-main-color: none;
-            --tamkin-background-op: 100%;
 
-            /* Fonts */
-            --tamkin-main-font: system-ui,
-                -apple-system,
-                "Segoe UI",
-                Roboto,
-                "Helvetica Neue",
-                "Noto Sans",
-                "Liberation Sans",
-                Arial,
-                sans-serif,
-                "Apple Color Emoji",
-                "Segoe UI Emoji",
-                "Segoe UI Symbol",
-                "Noto Color Emoji";
-
-            /* Sizes */
-            --tamkin-size-btn: 43px;
-
-            /* colors Dark */
-            &[data-mode="dark"] {
-                --tamkin-main-bg: #777777;
-                --tamkin-main-bg-2: #333333;
-                --tamkin-main-bg-3: #4e4e4e;
-                --tamkin-main-text: white;
-            }
-
-            /* ================== End Variabels ================== */
-
-            /* ================== Start Global Style ================== */
-            font-family: var(--tamkin-main-font);
-            
-            * {
-                font-family: var(--tamkin-main-font) ;
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-
-            /* ================== End Global Style ================== */
+        // Set character In Props
+        if ($this.props.character) {
+          $this.settingsStore.setCharacter(
+            $this.props.character,
+            $this.props.user_id
+          );
+        } else {
+          $this.settingsStore.getCharacter($this.props.user_id);
         }
-    </style>
+
+        // Set Account In Props
+        if ($this.props.account) {
+          $this.settingsStore.setAccount($this.props.account);
+        }
+
+        // Set Speed In Props
+        if (
+          !JSON.parse(window.localStorage.getItem("tamkin-sign-speed")) &&
+          $this.props.speed
+        ) {
+          $this.settingsStore.setSpeed($this.props.speed);
+        }
+
+        // Set position Mode In Props
+        if (
+          !JSON.parse(window.localStorage.getItem("tamkin-sign-mode")) &&
+          $this.props.position_mode
+        ) {
+          $this.settingsStore.setPositionMode($this.props.position_mode);
+        }
+
+        // Set position Desktop In Props
+        if ($this.props.position_desktop) {
+          $this.settingsStore.setPositionDesktop($this.props.position_desktop);
+        }
+
+        // Set position Mobile In Props
+        if ($this.props.position_mobile) {
+          $this.settingsStore.setPositionMobile($this.props.position_mobile);
+        }
+
+        // Set Widget Desktop Active In Props
+        if ($this.props.desktop_active) {
+          $this.settingsStore.setWidgetDesktopActive(
+            $this.props.desktop_active
+          );
+        }
+
+        // Set Widget Mobile Active In Props
+        if ($this.props.mobile_active) {
+          $this.settingsStore.setwidgetMobileActive($this.props.mobile_active);
+        }
+
+        // Set Sound Active In Props
+        if ($this.props.sound_active) {
+          $this.settingsStore.setSoundActive($this.props.sound_active);
+        }
+
+        // Set Keyboard Active In Props
+        if ($this.props.keyboard_active) {
+          $this.settingsStore.setKeyboardActive($this.props.keyboard_active);
+        }
+
+        // Set color In Props
+        if ($this.props.color) {
+          $this.settingsStore.setColor($this.props.color);
+        }
+
+        // Set Btn Size In Props
+        if ($this.props.btn_size) {
+          $this.settingsStore.setBtnSize($this.props.btn_size);
+        }
+
+        // Set Contrast In Props
+        if (
+          !JSON.parse(window.localStorage.getItem("tamkin-sign-contrast")) &&
+          $this.props.theme
+        ) {
+          $this.settingsStore.setContrast($this.props.theme);
+        }
+
+        // Set background In Props
+        if (
+          !JSON.parse(window.localStorage.getItem("tamkin-sign-background")) &&
+          $this.props.opacity
+        ) {
+          $this.settingsStore.setBackground($this.props.opacity);
+        }
+      },
+    };
+  </script>
+  <style lang="scss" scoped>
+    tamkin-widgets-sign-language {
+      /* ================== Start Variabels ================== */
+      /* colors */
+      --tamkin-main-color: #2dada3;
+      --tamkin-gradient-color: none;
+      --tamkin-main-bg: #f6f6f6;
+      --tamkin-main-bg-2: #e7e7e7;
+      --tamkin-main-bg-3: #fff;
+      --tamkin-main-text: black;
+      --tamkin-filter-main-color: none;
+      --tamkin-background-op: 100%;
+
+      /* Fonts */
+      --tamkin-main-font: system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+      /* Sizes */
+      --tamkin-size-btn: 43px;
+
+      /* colors Dark */
+      &[data-mode="dark"] {
+        --tamkin-main-bg: #777777;
+        --tamkin-main-bg-2: #333333;
+        --tamkin-main-bg-3: #4e4e4e;
+        --tamkin-main-text: white;
+      }
+
+      /* ================== End Variabels ================== */
+
+      /* ================== Start Global Style ================== */
+      font-family: var(--tamkin-main-font);
+
+      * {
+        font-family: var(--tamkin-main-font);
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ================== End Global Style ================== */
+    }
+  </style>
 </tamkin-widgets-sign-language>

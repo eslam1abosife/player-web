@@ -1,56 +1,142 @@
 <tamkin-boxes>
   <!-- Boxes -->
-  <div each="{(itemList,iList) in state.listData}" key="{iList}" class="tamkin-chat-card-all">
-    <!-- Boxe -->
-    <div each="{(item,i) in itemList}" key="{i}"
-      class="tamkin-chat-card {item.sendQuestion ? 'tamkin-chat-card-2' : ''}">
+  <div
+    each="{(itemList, iList) in state.listData}"
+    key="{iList}"
+    class="tamkin-chat-card-all"
+  >
+    <!-- Box -->
+    <div
+      each="{(item, i) in itemList}"
+      key="{i}"
+      class="tamkin-chat-card {item.sendQuestion ? 'tamkin-chat-card-2' : ''}"
+    >
       <!-- Btn Overlay -->
-      <button class="tamkin-chat-card-btn {item.have_child ? '' : 'tamkin-chat-disabled'}" type="button"
-        onclick="{()=>{updateData(item.have_child, item.name, item.title)}}"></button>
+      <button
+        class="tamkin-chat-card-btn {item.have_child ? '' : 'tamkin-chat-disabled'}"
+        type="button"
+        onclick="{()=>{updateData(item.have_child, item.name, item.title)}}"
+      ></button>
 
-      <!-- content Box -->
+      <!-- Content Box -->
       <div class="tamkin-chat-card-content">
         <!-- Btns Controll -->
         <div class="tamkin-chat-card-icon">
           <!-- Speed -->
-          <button onclick="{toggleSpeed}" type="button" class="tamkin-chat-styled-icon tamkin-controlls">
-            <img if="{cardStore.speed === 1}" loading="lazy" src="{iconSpeedNormal}" alt="icon">
-            <img if="{cardStore.speed === 1.5}" loading="lazy" src="{iconSpeedFast}" alt="icon"
-              class="tamkin-chat-green">
-            <img if="{cardStore.speed === 0.5}" loading="lazy" src="{iconSpeedSlow}" alt="icon" class="tamkin-chat-red">
+          <button
+            onclick="{toggleSpeed}"
+            type="button"
+            class="tamkin-chat-styled-icon tamkin-controlls"
+          >
+            <img
+              if="{cardStore.speed === 1}"
+              loading="lazy"
+              src="{iconSpeedNormal}"
+              alt="icon"
+            />
+            <img
+              if="{cardStore.speed === 1.5}"
+              loading="lazy"
+              src="{iconSpeedFast}"
+              alt="icon"
+              class="tamkin-chat-green"
+            />
+            <img
+              if="{cardStore.speed === 0.5}"
+              loading="lazy"
+              src="{iconSpeedSlow}"
+              alt="icon"
+              class="tamkin-chat-red"
+            />
           </button>
 
           <!-- Full Screen -->
-          <button onclick="{(e)=> {toggleFullScreen(e)}}" type="button"
-            class="tamkin-chat-styled-icon tamkin-controlls">
-            <img if="{!state.fullscreen}" loading="lazy" src="{iconScreenBig}" alt="icon">
-            <img if="{state.fullscreen}" loading="lazy" src="{iconScreenSmall}" alt="icon">
+          <button
+            onclick="{(e)=> {toggleFullScreen(e)}}"
+            type="button"
+            class="tamkin-chat-styled-icon tamkin-controlls"
+          >
+            <img
+              if="{!state.fullscreen}"
+              loading="lazy"
+              src="{iconScreenBig}"
+              alt="icon"
+            />
+            <img
+              if="{state.fullscreen}"
+              loading="lazy"
+              src="{iconScreenSmall}"
+              alt="icon"
+            />
           </button>
 
           <!-- Start And Stop -->
-          <button onclick="{(e)=>startCharacter(e, iList, i,item.title,!cardStore.loaddingTranslate)}" type="button"
-            class="tamkin-chat-styled-icon tamkin-controlls {cardStore.loaddingTranslate ? 'tamkin-chat-disabled' : ''}">
-            <img if="{cardStore.running && !cardStore.stop && state.activeBox === i + item.title + iList}"
-              loading="lazy" src="{iconStart}" alt="icon">
-            <img if="{!(cardStore.running && !cardStore.stop && state.activeBox === i + item.title + iList)}"
-              loading="lazy" src="{iconStop}" alt="icon">
+          <button
+            onclick="{(e)=>startCharacter(e, iList, i, item.title, !cardStore.loaddingTranslate)}"
+            type="button"
+            class="tamkin-chat-styled-icon tamkin-controlls {cardStore.loaddingTranslate ? 'tamkin-chat-disabled' : ''}"
+          >
+            <img
+              if="{cardStore.running && !cardStore.stop && state.activeBox === getValidId(iList + '-' + i)}"
+              loading="lazy"
+              src="{iconStart}"
+              alt="icon"
+            />
+            <img
+              if="{!(cardStore.running && !cardStore.stop && state.activeBox === getValidId(iList + '-' + i))}"
+              loading="lazy"
+              src="{iconStop}"
+              alt="icon"
+            />
           </button>
 
           <!-- Open Menu -->
-          <button onclick="{(e)=>ToggleActiveControlls(e)}" type="button"
-            class="tamkin-chat-styled-icon tamkin-chat-arrow">
-            <img loading="lazy" src="{menuIcon}" alt="icon">
+          <button
+            onclick="{(e)=>ToggleActiveControlls(e)}"
+            type="button"
+            class="tamkin-chat-styled-icon tamkin-chat-arrow"
+          >
+            <img loading="lazy" src="{menuIcon}" alt="icon" />
           </button>
         </div>
 
-        <!-- Img Character  -->
-        <img loading="lazy" src="{imgChar}" alt="icon" class="tamkin-chat-img-char tamkin-chat-styled-icon">
+        <!-- Character Component or Static Image -->
+        <div class="tamkin-character-container">
+          <tamkin-sdk-character
+            if="{state.activeBox === getValidId(iList + '-' + i)}"
+            id="{getValidId(iList + '-' + i)}"
+            text="{item.title}"
+            lang="{state.lang || 'ar'}"
+            speed="{cardStore.speed}"
+            charwidth="{state.charWidth || 300}"
+            charheight="{state.charHeight || 300}"
+            character="{state.character || 'Fares'}"
+            position="{state.fullscreen ? 2 : 1}"
+            style="display: flex; justify-content: center"
+            class="tamkin-chat-img-char tamkin-chat-styled-icon"
+          ></tamkin-sdk-character>
+          <img
+            if="{state.activeBox !== getValidId(iList + '-' + i)}"
+            src="{imgChar}"
+            alt="{item.title}"
+            class="tamkin-chat-img-char tamkin-chat-styled-icon tamkin-static-image"
+          />
+        </div>
 
         <!-- Loader Get Translation -->
-        <div if="{cardStore.loaddingTranslate && state.activeBox === i + item.title + iList}"
-          class="tamkin-chat-loader-get-translation">
-          <lottie-player src="{loader}" background="transparent" speed="1" direction="1" mode="normal" loop
-            autoplay></lottie-player>
+        <div
+          if="{state.showLoaderForOneSecond && state.activeBox === getValidId(iList + '-' + i)}"
+          class="tamkin-chat-loader-get-translation"
+        >
+          <lottie-player
+            src="{loader}"
+            background="transparent"
+            speed="1"
+            direction="1"
+            mode="normal"
+            loop
+            autoplay
+          ></lottie-player>
         </div>
       </div>
 
@@ -59,7 +145,7 @@
 
       <!-- Time -->
       <div if="{item.time}" class="tamkin-chat-time">
-        <img loading="lazy" src="{timeIcon}" alt="Time Icon">
+        <img loading="lazy" src="{timeIcon}" alt="Time Icon" />
         <p class="tamkin-chat-time-all">{item.time}</p>
       </div>
     </div>
@@ -69,20 +155,19 @@
   <div if="{state.loaderFetchData}" class="tamkin-chat-loader"></div>
 
   <script>
-    import imgChar from '../../assets/images/MAN02 1(1).svg';
-    import iconSpeedNormal from '../../assets/images/speed_normal.svg';
-    import iconSpeedFast from '../../assets/images/speed​_fast.svg';
-    import iconSpeedSlow from '../../assets/images/speed_slow.svg';
-    import iconScreenBig from '../../assets/images/big_screen.svg';
-    import iconScreenSmall from '../../assets/images/small_screen.svg';
-    import iconStart from '../../assets/images/play.svg';
-    import iconStop from '../../assets/images/stop.svg';
-    import menuIcon from '../../assets/images/arrow.svg';
-    import timeIcon from '../../assets/images/Group(9).svg';
-    import loader from '../../assets/json/loading.json';
-    import cardStore from '../stores/card.js';
-    import settingsStore from '../stores/settings.js';
-    // import "@lottiefiles/lottie-player";
+    import imgChar from "../../assets/images/MAN02 1(1).svg";
+    import iconSpeedNormal from "../../assets/images/speed_normal.svg";
+    import iconSpeedFast from "../../assets/images/speed​_fast.svg";
+    import iconSpeedSlow from "../../assets/images/speed_slow.svg";
+    import iconScreenBig from "../../assets/images/big_screen.svg";
+    import iconScreenSmall from "../../assets/images/small_screen.svg";
+    import iconStart from "../../assets/images/play.svg";
+    import iconStop from "../../assets/images/stop.svg";
+    import menuIcon from "../../assets/images/arrow.svg";
+    import timeIcon from "../../assets/images/Group(9).svg";
+    import loader from "../../assets/json/loading.json";
+    import cardStore from "../stores/card.js";
+    import settingsStore from "../stores/settings.js";
 
     export default {
       imgChar,
@@ -104,102 +189,135 @@
         loaderFetchData: false,
         activeBox: "",
         fullscreen: false,
+        lang: "ar",
+        character: "Fares",
+        charWidth: 100,
+        charHeight: 100,
+        showLoaderForOneSecond: false,
       },
+
+      getValidId(id) {
+        return id.replace(/[^a-zA-Z0-9-]/g, "-").toLowerCase();
+      },
+
       onMounted() {
         let $this = this;
         $this.update({
           listData: [$this.settingsStore.chatData],
         });
 
-        // Reset Defult Img After Translate
-        document.addEventListener('tamkin-chat-done-translate', () => {
-          const oldImg = document.querySelector('.tamkin-chat-card-content .tamkin-chat-img-char');
-          const clonedImg = oldImg.cloneNode(true);
-          const character = document.querySelector('.tamkin-chat-character');
-          const parentCharacter = character.closest('.tamkin-chat-card-content');
-
-          if (!document.fullscreenElement) {
-            if (!parentCharacter.querySelector('.tamkin-chat-img-char')) {
-              parentCharacter.appendChild(clonedImg);
-            }
-            character.classList.add('tamkin-none');
+        // Sync cardStore with tamkin-sdk-character animation state
+        document.addEventListener("tamkin-animation-state-changed", (e) => {
+          const id = e.detail?.id;
+          if (id === $this.state.activeBox) {
+            $this.cardStore.running = window.state_animation === "Running";
+            $this.cardStore.stop =
+              window.state_animation === "Finished" ||
+              window.state_animation === null;
+            $this.cardStore.loaddingTranslate =
+              window.state_animation === "Loading";
+            $this.update({});
           }
-        })
+        });
 
         // Event Close Full Screen
         document.addEventListener("fullscreenchange", () => {
           if (!document.fullscreenElement) {
-            // Remove Char And Add Img
-            if (!$this.cardStore.running && !$this.cardStore.loaddingTranslate) {
-              const oldImg = document.querySelector('.tamkin-chat-card-content .tamkin-chat-img-char');
-              const clonedImg = oldImg.cloneNode(true);
-              const character = document.querySelector('.tamkin-chat-character');
-              const parentCharacter = character.closest('.tamkin-chat-card-content');
-              if (!parentCharacter.querySelector('.tamkin-chat-img-char')) {
-                parentCharacter.appendChild(clonedImg);
-              }
-              character.classList.add('tamkin-none');
-              $this.update({
-                fullscreen: false,
-              })
+            $this.update({
+              fullscreen: false,
+            });
+            const activeBox = document.getElementById($this.state.activeBox);
+            if (activeBox) {
+              window.adjustCameraBasedOnCharacter(
+                1,
+                $this.state.charWidth,
+                $this.state.charHeight
+              );
             }
-
-            // Change Size Char
-            window.adjustCameraBasedOnCharacter(1, 100, 113)
           }
+        });
+
+        // Handle btn-close event to reset all characters to static images
+        document.addEventListener("tamkin-btn-close-clicked", () => {
+          $this.update({
+            activeBox: "",
+          });
+          window.stopAllAnimations();
+          $this.cardStore.resetPlayer();
+          $this.cardStore.running = false;
+          $this.cardStore.stop = false;
+          $this.cardStore.loaddingTranslate = false;
+          $this.update();
         });
       },
 
       ToggleActiveControlls(ele) {
-        const icons = ele.target.closest('.tamkin-chat-card-icon');
-        if (icons.classList.contains('tamkin-active')) {
-          icons.classList.remove('tamkin-active')
+        const icons = ele.target.closest(".tamkin-chat-card-icon");
+        if (icons.classList.contains("tamkin-active")) {
+          icons.classList.remove("tamkin-active");
         } else {
-          icons.classList.add('tamkin-active')
+          icons.classList.add("tamkin-active");
         }
       },
 
       async startCharacter(ele, indexList, indexBox, text, active) {
         var $this = this;
         if (active) {
-          const box = ele.target.closest('.tamkin-chat-card-content');
-          const content = box.querySelector('.tamkin-chat-img-char');
-          const oldImg = box.querySelector('.tamkin-chat-img-char');
-          const character = document.querySelector('.tamkin-chat-character');
-          const parentCharacter = character.closest('.tamkin-chat-card-content');
+          const box = ele.target.closest(".tamkin-chat-card-content");
+          const characterId = $this.getValidId(indexList + "-" + indexBox);
+          const characterComponent = document.getElementById(characterId);
 
           // Set Active Box
           $this.update({
-            activeBox: indexBox + text + indexList,
+            activeBox: characterId,
           });
 
-          // Add character
-          if (content && character) {
-            content.parentNode.removeChild(content);
-            box.appendChild(character)
-            character.classList.remove('tamkin-none')
+          // Handle Class Active
+          const eleActive = document.querySelector(
+            ".tamkin-chat-card-content.tamkin-active"
+          );
+          if (eleActive) {
+            eleActive.classList.remove("tamkin-active");
+          }
+          box.classList.add("tamkin-active");
 
-            // Handel Class Active
-            const eleActive = document.querySelector('.tamkin-chat-card-content.tamkin-active');
-            if (eleActive) {
-              eleActive.classList.remove('tamkin-active')
+          // Stop all characters and reset state
+          document.querySelectorAll("tamkin-sdk-character").forEach((char) => {
+            if (char.id !== characterId) {
+              char.setAttribute("data-running", "false");
             }
-            box.classList.add('tamkin-active')
-          }
+          });
+          window.stopAllAnimations();
+          $this.cardStore.resetPlayer();
+          $this.cardStore.running = false;
+          $this.cardStore.stop = false;
+          $this.cardStore.loaddingTranslate = true;
+          $this.update();
 
-          // Add Img In Old Box
-          if (parentCharacter && parentCharacter !== box && !parentCharacter.querySelector('.tamkin-chat-img-char')) {
-            parentCharacter.appendChild(oldImg)
-          }
+          // Show loader for 1 second at the start
+          $this.state.showLoaderForOneSecond = true;
+          $this.update();
+          setTimeout(() => {
+            $this.state.showLoaderForOneSecond = false;
+            $this.update();
+          }, 1000);
 
-          // Translate Text
-          if (parentCharacter && parentCharacter !== box) { //Swetch Box
-            $this.cardStore.resetPlayer();
-            $this.cardStore.handleTextClick(text);
-          } else if ($this.cardStore.running) { //Stop Box
-            $this.cardStore.toggleStopPlayer();
-          } else {//Select First Box
-            $this.cardStore.handleTextClick(text);
+          try {
+            await window.fnAnimateText(
+              text,
+              $this.state.lang || "ar",
+              $this.cardStore.speed,
+              characterId
+            );
+            $this.cardStore.running = true;
+            characterComponent?.setAttribute("data-running", "true");
+            $this.cardStore.loaddingTranslate = false;
+            $this.update();
+          } catch (error) {
+            console.error("Error animating text:", error);
+            $this.cardStore.loaddingTranslate = false;
+            $this.cardStore.running = false;
+            $this.update();
           }
         }
       },
@@ -227,17 +345,19 @@
           $this.update({
             listData: [
               ...$this.state.listData,
-              [{
-                title: title,
-                sendQuestion: true,
-                time: new Date().toLocaleTimeString('en-US', {
-                  hour: 'numeric',
-                  minute: 'numeric',
-                  hour12: true
-                })
-              }],
-              res.data
-            ]
+              [
+                {
+                  title: title,
+                  sendQuestion: true,
+                  time: new Date().toLocaleTimeString("en-US", {
+                    hour: "numeric",
+                    minute: "numeric",
+                    hour12: true,
+                  }),
+                },
+              ],
+              res.data,
+            ],
           });
 
           // Scroll Down
@@ -246,25 +366,20 @@
       },
 
       scrollBoxChat() {
-        const boxChat = document.querySelector('.tamkin-chat-card-body');
+        const boxChat = document.querySelector(".tamkin-chat-card-body");
         if (boxChat) {
           requestAnimationFrame(() => {
             boxChat.scrollTop = boxChat.scrollHeight;
           });
-
         }
       },
 
       toggleFullScreen(elem) {
         const $this = this;
-        elem = elem.target.closest('.tamkin-chat-card-content');
-        const character = document.querySelector('.tamkin-chat-character');
-        const content = elem.querySelector('.tamkin-chat-img-char');
-        const oldImg = document.querySelector('.tamkin-chat-card-content .tamkin-chat-img-char');
-        const clonedImg = oldImg.cloneNode(true);
+        elem = elem.target.closest(".tamkin-chat-card-content");
 
-        if ($this.state.fullscreen) { //if full screen
-          //Exit Full Screen
+        if ($this.state.fullscreen) {
+          // Exit Full Screen
           const isFullscreen =
             document.fullscreenElement ||
             document.webkitFullscreenElement ||
@@ -272,9 +387,9 @@
           if (isFullscreen) {
             if (document.exitFullscreen) {
               document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) { // Safari
+            } else if (document.webkitExitFullscreen) {
               document.webkitExitFullscreen();
-            } else if (document.msExitFullscreen) { // IE11
+            } else if (document.msExitFullscreen) {
               document.msExitFullscreen();
             }
           }
@@ -282,37 +397,43 @@
           // Update State
           $this.update({
             fullscreen: false,
-          })
-        } else {  //if not full screen
-          // Full Screen
+          });
+
+          // Adjust character size for normal view
+          const activeBox = document.getElementById($this.state.activeBox);
+          if (activeBox) {
+            window.adjustCameraBasedOnCharacter(
+              1,
+              $this.state.charWidth,
+              $this.state.charHeight
+            );
+          }
+        } else {
+          // Enter Full Screen
           if (elem.requestFullscreen) {
             elem.requestFullscreen();
-          } else if (elem.webkitRequestFullscreen) { // Safari
+          } else if (elem.webkitRequestFullscreen) {
             elem.webkitRequestFullscreen();
-          } else if (elem.msRequestFullscreen) { // IE11
+          } else if (elem.msRequestFullscreen) {
             elem.msRequestFullscreen();
           }
 
-          // Change Size Char
-          window.adjustCameraBasedOnCharacter(2, 500, 670)
-
-          // Add Char
-          if (character && content) {
-            content.parentNode.removeChild(content);
-            elem.appendChild(character)
-            character.classList.remove('tamkin-none')
+          // Adjust character size for full screen
+          const activeBox = document.getElementById($this.state.activeBox);
+          if (activeBox) {
+            window.adjustCameraBasedOnCharacter(2, 500, 670);
           }
 
           // Update State
           $this.update({
             fullscreen: true,
-          })
+          });
         }
       },
 
       toggleSpeed() {
         this.cardStore.toggleSpeed();
-      }
+      },
     };
   </script>
 
@@ -351,20 +472,31 @@
 
           .tamkin-chat-card-content {
             position: relative !important;
-            background-color: #EEEEEE !important;
+            background-color: #eeeeee !important;
             width: 100% !important;
             height: 90px !important;
             overflow: hidden !important;
             border-radius: 8.95px !important;
             display: flex !important;
             justify-content: center !important;
-            align-items: flex-end !important;
+            align-items: center !important;
             margin-bottom: 8px !important;
 
-            .tamkin-chat-character {
-              z-index: unset !important;
-              opacity: 1 !important;
-              position: unset !important;
+            .tamkin-character-container {
+              width: 100%;
+              height: 100%;
+              position: relative;
+            }
+
+            .tamkin-chat-img-char {
+              width: 100% !important;
+              height: 100% !important;
+              object-fit: contain !important;
+            }
+
+            .tamkin-static-image {
+              opacity: 0.7;
+              filter: grayscale(50%);
             }
 
             .tamkin-chat-loader-get-translation {
@@ -408,10 +540,10 @@
                 .tamkin-chat-styled-icon:not(.tamkin-chat-arrow) {
                   height: 0px !important;
                 }
-                
+
                 &.tamkin-active {
                   .tamkin-chat-styled-icon {
-                    transition: height 300ms, 300ms opacity 300ms !important;
+                    transition: height 300ms, opacity 300ms !important;
                     height: 16px !important;
                   }
                 }
@@ -422,7 +554,7 @@
           .tamkin-chat-card-btn {
             position: absolute !important;
             left: 0 !important;
-            top 0 !important;
+            top: 0 !important;
             width: 100% !important;
             height: 100% !important;
             background-color: transparent !important;
@@ -446,7 +578,7 @@
             z-index: 2 !important;
 
             .tamkin-chat-styled-icon {
-              transition: 300ms height 300ms, opacity 300ms !important;
+              transition: height 300ms, opacity 300ms !important;
               padding: 3px !important;
               width: 18px !important;
               cursor: pointer;
@@ -483,17 +615,20 @@
                 transition: 300ms !important;
 
                 &.tamkin-chat-red {
-                  filter: brightness(0) saturate(100%) invert(69%) sepia(85%) saturate(6320%) hue-rotate(346deg) brightness(97%) contrast(108%) !important;
+                  filter: brightness(0) saturate(100%) invert(69%) sepia(85%)
+                    saturate(6320%) hue-rotate(346deg) brightness(97%)
+                    contrast(108%) !important;
                 }
 
                 &.tamkin-chat-green {
-                  filter: brightness(0) saturate(100%) invert(61%) sepia(95%) saturate(4265%) hue-rotate(98deg) brightness(98%) contrast(101%) !important;
+                  filter: brightness(0) saturate(100%) invert(61%) sepia(95%)
+                    saturate(4265%) hue-rotate(98deg) brightness(98%)
+                    contrast(101%) !important;
                 }
               }
             }
 
             &.tamkin-active {
-
               .tamkin-controlls {
                 opacity: 1 !important;
                 z-index: unset !important;
@@ -501,7 +636,6 @@
               }
 
               .tamkin-chat-arrow {
-
                 svg,
                 img {
                   transform: rotateX(180deg) !important;
@@ -515,7 +649,7 @@
             text-align: center !important;
             font-size: 11px !important;
             font-weight: 500 !important;
-            color: #1A1A1A !important;
+            color: #1a1a1a !important;
 
             span {
               color: black !important;
@@ -537,7 +671,7 @@
             min-width: 54px !important;
             width: fit-content !important;
             border-radius: 8px !important;
-            border: 0.5px solid #E7E7E7 !important;
+            border: 0.5px solid #e7e7e7 !important;
 
             .tamkin-chat-time-all {
               font-weight: 500 !important;
@@ -551,7 +685,11 @@
 
           &.tamkin-chat-card-2 {
             margin-top: 0px !important;
-            background: linear-gradient(90deg, #E4DDFF 0%, #FFEEE9 100%) !important;
+            background: linear-gradient(
+              90deg,
+              #e4ddff 0%,
+              #ffeee9 100%
+            ) !important;
             margin-left: auto !important;
 
             .tamkin-chat-card-content {
@@ -574,7 +712,7 @@
       border-radius: 11px !important;
 
       &:before {
-        content: '' !important;
+        content: "" !important;
         position: absolute !important;
         box-sizing: border-box !important;
         border: 15px solid transparent !important;
@@ -585,7 +723,7 @@
       }
 
       &:after {
-        content: '' !important;
+        content: "" !important;
         width: 9px !important;
         height: 9px !important;
         position: absolute !important;
@@ -594,29 +732,31 @@
         transform: translate(-50%, -50%) !important;
         border-radius: 50% !important;
         background-color: var(--tamkin-main-color);
-        box-shadow: 20px 0 var(--tamkin-main-color), -20px 0 var(--tamkin-main-color);
+        box-shadow: 20px 0 var(--tamkin-main-color),
+          -20px 0 var(--tamkin-main-color);
         animation: flash 0.5s ease-out infinite alternate !important;
       }
     }
 
-
     @keyframes flash {
       0% {
         background-color: var(--tamkin-main-color-op);
-        box-shadow: 20px 0 var(--tamkin-main-color-op), -20px 0 var(--tamkin-main-color);
+        box-shadow: 20px 0 var(--tamkin-main-color-op),
+          -20px 0 var(--tamkin-main-color);
       }
 
       50% {
         background-color: var(--tamkin-main-color);
-        box-shadow: 20px 0 var(--tamkin-main-color-op), -20px 0 var(--tamkin-main-color-op);
+        box-shadow: 20px 0 var(--tamkin-main-color-op),
+          -20px 0 var(--tamkin-main-color-op);
       }
 
       100% {
         background-color: var(--tamkin-main-color-op);
-        box-shadow: 20px 0 var(--tamkin-main-color), -20px 0 var(--tamkin-main-color-op);
+        box-shadow: 20px 0 var(--tamkin-main-color),
+          -20px 0 var(--tamkin-main-color-op);
       }
     }
-
 
     @keyframes box-chat {
       from {

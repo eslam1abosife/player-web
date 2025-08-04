@@ -37,13 +37,16 @@ const settingsStore = {
   openKeyboard: false,
   checkplayerHighlight: "",
   speed: JSON.parse(window.localStorage.getItem("tamkin-sign-speed")) || 1,
+  isChatOpen: false,
 
   /*================= Methods ================ */
   // Get Data From Api
   async getData(user_id) {
     const $this = this;
     try {
-      const res = await apiGetAccessibility(user_id ? {headers:{"user-id":user_id}} : {});
+      const res = await apiGetAccessibility(
+        user_id ? { headers: { "user-id": user_id } } : {}
+      );
 
       // Set Data To State
       $this.widgetData = res.data;
@@ -73,7 +76,8 @@ const settingsStore = {
         )
         ?.features.find(
           (el) =>
-            el.name == "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget"
+            el.name ==
+            "deaf-customize-sign-language-player-language-sign-language-show-language-selector-on-the-widget"
         );
 
       // Set Position Mobile
@@ -195,7 +199,9 @@ const settingsStore = {
 
       // Set Contrast
       if (JSON.parse(window.localStorage.getItem("tamkin-sign-contrast"))) {
-        $this.contrast = JSON.parse(window.localStorage.getItem("tamkin-sign-contrast"));
+        $this.contrast = JSON.parse(
+          window.localStorage.getItem("tamkin-sign-contrast")
+        );
       } else {
         $this.contrast = $this.widgetData.features
           .find(
@@ -208,7 +214,7 @@ const settingsStore = {
               "deaf-customize-sign-language-player-contrast-sign-language-contrast-option"
           );
       }
-      
+
       // Set Active Contrast
       $this.activeContrast = $this.widgetData.features
         .find(
@@ -220,7 +226,7 @@ const settingsStore = {
             el.name ==
             "deaf-customize-sign-language-player-contrast-sign-language-contrast"
         );
-        
+
       // Set Background
       if (JSON.parse(window.localStorage.getItem("tamkin-sign-background"))) {
         $this.background = JSON.parse(
@@ -279,18 +285,30 @@ const settingsStore = {
     }
 
     this.eventSubscribe();
+    this.updateChatStatus();
+    window.addEventListener("tamkin-chat-bot-toggle", () =>
+      this.updateChatStatus()
+    );
+  },
+
+  updateChatStatus() {
+    this.isChatOpen = localStorage.getItem("tamkin-chat-bot-open") === "true";
+    this.eventSubscribe();
   },
 
   // Get Charactrer
   async getCharacter(user_id) {
     try {
-      const res = await apiGetPlayer("",user_id ? {headers:{"user-id":user_id}} : {});
+      const res = await apiGetPlayer(
+        "",
+        user_id ? { headers: { "user-id": user_id } } : {}
+      );
       this.character = res.data;
     } catch (error) {
       console.log(error);
     }
     this.eventSubscribe();
-},
+  },
 
   // Get Content From Api
   async getPlayerSettings() {
@@ -356,17 +374,23 @@ const settingsStore = {
     }
     return fin;
   },
-  
 
   // Toggle Speed
   toggleSpeed() {
     const $this = this;
-    $this.speed === 0.5 ? ($this.speed = 1) : $this.speed === 1 ? ($this.speed = 1.5) : ($this.speed = 0.5);
-    if(window.state_animation === "Running") {
+    $this.speed === 0.5
+      ? ($this.speed = 1)
+      : $this.speed === 1
+      ? ($this.speed = 1.5)
+      : ($this.speed = 0.5);
+    if (window.state_animation === "Running") {
       window.changeSpeed($this.speed);
     }
     $this.eventSubscribe();
-    window.localStorage.setItem("tamkin-sign-speed", JSON.stringify($this.speed));
+    window.localStorage.setItem(
+      "tamkin-sign-speed",
+      JSON.stringify($this.speed)
+    );
   },
 
   // Toggle Contrast
@@ -374,7 +398,10 @@ const settingsStore = {
     this.contrast.value === "dark"
       ? (this.contrast.value = "light")
       : (this.contrast.value = "dark");
-    window.localStorage.setItem("tamkin-sign-contrast", JSON.stringify(this.contrast));
+    window.localStorage.setItem(
+      "tamkin-sign-contrast",
+      JSON.stringify(this.contrast)
+    );
     this.reqStatistic(
       "deaf-customize-sign-language-player-contrast-sign-language-contrast",
       1
@@ -391,7 +418,10 @@ const settingsStore = {
     } else {
       this.background.value = "option1";
     }
-    window.localStorage.setItem("tamkin-sign-background", JSON.stringify(this.background));
+    window.localStorage.setItem(
+      "tamkin-sign-background",
+      JSON.stringify(this.background)
+    );
     this.reqStatistic(
       "deaf-customize-sign-language-background-sign-language-background",
       1
@@ -477,10 +507,13 @@ const settingsStore = {
   },
 
   // Method Set Character
-  async setCharacter(val,user_id) {
+  async setCharacter(val, user_id) {
     if (val) {
       try {
-        const res = await apiGetPlayer(val,user_id ? {headers:{"user-id":user_id}} : {});
+        const res = await apiGetPlayer(
+          val,
+          user_id ? { headers: { "user-id": user_id } } : {}
+        );
         this.character = res.data;
       } catch (error) {
         console.log(error);

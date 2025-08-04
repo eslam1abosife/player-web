@@ -1,7 +1,6 @@
 import fileAudio from "../../assets/audio/open_audio.mp3";
 import settingsStore from "../stores/settings.js";
-import tamkinSDKAccessibility from 'tamkin-sdk-accessibility'; 
-
+import tamkinSDKAccessibility from "tamkin-sdk-accessibility";
 
 const tamkinAcc = JSON.parse(localStorage.getItem("tamkin-acc")) || {};
 
@@ -20,11 +19,11 @@ const cardStore = {
   textDictionary: null,
   localLang: (() => {
     try {
-      const storegData = localStorage.getItem('tamkin-acc');
+      const storegData = localStorage.getItem("tamkin-acc");
       const parsed = storegData ? JSON.parse(storegData) : {};
-      return parsed['tamkin-acc-translate'] || false;
+      return parsed["tamkin-acc-translate"] || false;
     } catch (e) {
-      console.error('Error parsing tamkin-acc from localStorage:', e);
+      console.error("Error parsing tamkin-acc from localStorage:", e);
       return {};
     }
   })(),
@@ -133,19 +132,14 @@ const cardStore = {
   },
 
   toggleScreenReader(val) {
-    const lang = this.enables.translate || this.settingsStore.lang; 
+    const lang = this.enables.translate || this.settingsStore.lang;
     if (this.sdk.ScreenReader) {
       let $this = this;
       if (val) {
         if (val === "normal") {
-          $this.sdk.ScreenReader.Normal(
-            $this.settingsStore.lang,
-            false
-          );
-          if (lang.toLowerCase() === 'ar') {
-            $this.sdk.ScreenReader.speakText(
-              "قارئ شاشة تمكين سرعة عادية"
-            );
+          $this.sdk.ScreenReader.Normal($this.settingsStore.lang, false);
+          if (lang.toLowerCase() === "ar") {
+            $this.sdk.ScreenReader.speakText("قارئ شاشة تمكين سرعة عادية");
           } else {
             $this.sdk.ScreenReader.speakText(
               "Tamkin screen reader normal speed"
@@ -157,49 +151,28 @@ const cardStore = {
           $this.enables.screenReader = null;
         }
       } else if (!$this.enables.screenReader) {
-        $this.sdk.ScreenReader.Normal(
-          $this.settingsStore.lang,
-          false
-        );
-        if (lang.toLowerCase() === 'ar') {
-            $this.sdk.ScreenReader.speakText(
-              "قارئ شاشة تمكين سرعة عادية"
-            );
-          } else {
-            $this.sdk.ScreenReader.speakText(
-              "Tamkin screen reader normal speed"
-            );
-          }
+        $this.sdk.ScreenReader.Normal($this.settingsStore.lang, false);
+        if (lang.toLowerCase() === "ar") {
+          $this.sdk.ScreenReader.speakText("قارئ شاشة تمكين سرعة عادية");
+        } else {
+          $this.sdk.ScreenReader.speakText("Tamkin screen reader normal speed");
+        }
         $this.enables.screenReader = "normal";
       } else if ($this.enables.screenReader === "normal") {
-        $this.sdk.ScreenReader.Fast(
-          $this.settingsStore.lang,
-          false
-        );
-       if (lang.toLowerCase() === 'ar') {
-            $this.sdk.ScreenReader.speakText(
-              "قارئ شاشة تمكين سرعة عالية"
-            );
-          } else {
-            $this.sdk.ScreenReader.speakText(
-              "Tamkin screen reader normal speed"
-            );
-          }
+        $this.sdk.ScreenReader.Fast($this.settingsStore.lang, false);
+        if (lang.toLowerCase() === "ar") {
+          $this.sdk.ScreenReader.speakText("قارئ شاشة تمكين سرعة عالية");
+        } else {
+          $this.sdk.ScreenReader.speakText("Tamkin screen reader normal speed");
+        }
         $this.enables.screenReader = "fast";
       } else if ($this.enables.screenReader === "fast") {
-        $this.sdk.ScreenReader.Slow(
-          $this.settingsStore.lang,
-          false
-        );
-        if (lang.toLowerCase() === 'ar') {
-            $this.sdk.ScreenReader.speakText(
-              "قارئ شاشة تمكين سرعة بطيئة"
-            );
-          } else {
-            $this.sdk.ScreenReader.speakText(
-              "Tamkin screen reader normal speed"
-            );
-          }
+        $this.sdk.ScreenReader.Slow($this.settingsStore.lang, false);
+        if (lang.toLowerCase() === "ar") {
+          $this.sdk.ScreenReader.speakText("قارئ شاشة تمكين سرعة بطيئة");
+        } else {
+          $this.sdk.ScreenReader.speakText("Tamkin screen reader normal speed");
+        }
         $this.enables.screenReader = "slow";
       } else {
         $this.sdk.ScreenReader.Disable();
@@ -466,7 +439,7 @@ const cardStore = {
     this.eventSubscribe();
   },
 
-    toggleZoomLens() {
+  toggleZoomLens() {
     if (this.sdk.ZoomLens) {
       let $this = this;
       if ($this.enables.zoomLens) {
@@ -503,6 +476,6 @@ const cardStore = {
 tamkinSDKAccessibility.then((sdk) => {
   cardStore.sdk = sdk;
   cardStore.eventSubscribe();
-})
+});
 
 export default cardStore;

@@ -16,7 +16,10 @@ const cardStore = {
     // Toggle
     $this.isOpen = !$this.isOpen;
 
-    if (!$this.isOpen) {
+    if ($this.isOpen) {
+      localStorage.setItem("tamkin-chat-bot-open", "true");
+    } else {
+      localStorage.removeItem("tamkin-chat-bot-open");
       // Reset Char
       const oldImg = document.querySelector(
         ".tamkin-chat-card-content .tamkin-chat-img-char"
@@ -33,14 +36,17 @@ const cardStore = {
       $this.resetPlayer();
 
       // Reset Btns Controll
-      const btns = document.querySelectorAll('.tamkin-chat-card-icon.tamkin-active');
+      const btns = document.querySelectorAll(
+        ".tamkin-chat-card-icon.tamkin-active"
+      );
       if (btns) {
-        btns.forEach((ele)=>{
-          ele.classList.remove('tamkin-active')
-        })
+        btns.forEach((ele) => {
+          ele.classList.remove("tamkin-active");
+        });
       }
     }
     this.eventSubscribe();
+    window.dispatchEvent(new Event("tamkin-chat-bot-toggle"));
   },
 
   doneLoader() {

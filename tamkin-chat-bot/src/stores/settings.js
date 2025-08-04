@@ -1,7 +1,5 @@
 import { apiPostQuestionBot } from "tamkin-sdk-api";
-import {
-  apiGetWidgetInfoSettings,
-} from "tamkin-sdk-api";
+import { apiGetWidgetInfoSettings } from "tamkin-sdk-api";
 const storeName = "settingsStore";
 const settingsStore = {
   /*================= States ================ */
@@ -9,7 +7,7 @@ const settingsStore = {
   chatData: [],
   WidgetLangs: [],
   WidgetLangsLoading: false,
-  lang: 'ar',
+  lang: "ar",
   /*================= Methods ================ */
   // Get Data From Api
   async getData() {
@@ -56,19 +54,19 @@ const settingsStore = {
     }
   },
 
-    // Get Langs From Api
-    async getwidgetLangs() {
-      try {
-        const res = await apiGetWidgetInfoSettings(this.lang);
-        this.WidgetLangsLoading = true;
-        this.WidgetLangs = res.data;
-      } catch (error) {
-        console.log(error);
-      } finally {
-        this.eventSubscribe();
-      }
-    },
-  
+  // Get Langs From Api
+  async getwidgetLangs() {
+    try {
+      const res = await apiGetWidgetInfoSettings(this.lang);
+      this.WidgetLangsLoading = true;
+      this.WidgetLangs = res.data;
+    } catch (error) {
+      console.log(error);
+    } finally {
+      this.eventSubscribe();
+    }
+  },
+
   /*================= Update State ================ */
   eventSubscribe() {
     document.dispatchEvent(

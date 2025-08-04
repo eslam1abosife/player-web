@@ -1,91 +1,81 @@
 <tamkin-chat-bot class="tamkin-widget">
-    <div if="{settingsStore.doneLoading && settingsStore.WidgetLangsLoading}">
-        <!-- Btn Open -->
-        <tamkin-chat-btn-open></tamkin-chat-btn-open>
-        
-        <!-- Card -->
-        <tamkin-card></tamkin-card>
-    </div>
-    <script>
-        import cardStore from './stores/card.js';
-        import settingsStore from './stores/settings.js';
-        export default {
-            cardStore,
-            settingsStore,
-            async onMounted() {
-                const $this = this;
+  <div if="{settingsStore.doneLoading && settingsStore.WidgetLangsLoading}">
+    <!-- Btn Open -->
+    <tamkin-chat-btn-open></tamkin-chat-btn-open>
 
-                //Init Stores
-                $this.cardStore.subscribe(() => {
-                    $this.update();
-                });
-                $this.settingsStore.subscribe(() => {
-                    $this.update();
-                });
+    <!-- Card -->
+    <tamkin-card></tamkin-card>
+  </div>
+  <script>
+    import cardStore from "./stores/card.js";
+    import settingsStore from "./stores/settings.js";
+    export default {
+      cardStore,
+      settingsStore,
+      async onMounted() {
+        const $this = this;
 
-                // Get Langs
-                $this.settingsStore.getwidgetLangs();
+        //Init Stores
+        $this.cardStore.subscribe(() => {
+          $this.update();
+        });
+        $this.settingsStore.subscribe(() => {
+          $this.update();
+        });
 
-                // Fetch Data
-                $this.settingsStore.getData();
-            }
-        }
-    </script>
-    <style lang="scss" scoped>
-        tamkin-chat-bot {
+        // Get Langs
+        $this.settingsStore.getwidgetLangs();
 
-            /* Direction */
-            &:lang(ar) {
-                direction: rtl !important;
-            }
+        // Fetch Data
+        $this.settingsStore.getData();
+      },
+    };
+  </script>
+  <style lang="scss" scoped>
+    tamkin-chat-bot {
+      /* Direction */
+      &:lang(ar) {
+        direction: rtl !important;
+      }
 
-            /* ================== Start Variabels ================== */
-            /* colors */
-            --tamkin-main-color: #2dada3;
-            --tamkin-main-color-op: rgba(39, 62, 60, 0.25);
-            --tamkin-gradient-color: none;
-            --tamkin-main-bg: #F5F5F5;
-            --tamkin-main-bg-2: #e7e7e7;
-            --tamkin-main-bg-3: #fff;
-            --tamkin-main-text: #222323;
-            --tamkin-main-text-2: #504F4F;
-            --tamkin-filter-main-color: none;
-            --tamkin-background-op: 100%;
+      /* ================== Start Variabels ================== */
+      /* colors */
+      --tamkin-main-color: #2dada3;
+      --tamkin-main-color-op: rgba(39, 62, 60, 0.25);
+      --tamkin-gradient-color: none;
+      --tamkin-main-bg: #f5f5f5;
+      --tamkin-main-bg-2: #e7e7e7;
+      --tamkin-main-bg-3: #fff;
+      --tamkin-main-text: #222323;
+      --tamkin-main-text-2: #504f4f;
+      --tamkin-filter-main-color: none;
+      --tamkin-background-op: 100%;
 
-            /* Fonts */
-            --main-font: system-ui,
-            -apple-system,
-            "Segoe UI",
-            Roboto,
-            "Helvetica Neue",
-            "Noto Sans",
-            "Liberation Sans",
-            Arial,
-            sans-serif,
-            "Apple Color Emoji",
-            "Segoe UI Emoji",
-            "Segoe UI Symbol",
-            "Noto Color Emoji";
+      /* Fonts */
+      --main-font: system-ui, -apple-system, "Segoe UI", Roboto,
+        "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
 
-            /* Sizes */
-            --tamkin-size-btn: 58px;
+      /* Sizes */
+      --tamkin-size-btn: 58px;
 
-            /* ================== End Variabels ================== */
+      /* ================== End Variabels ================== */
 
-            /* ================== Start Global Style ================== */
-            font-family: var(--main-font) !important;
+      /* ================== Start Global Style ================== */
+      font-family: var(--main-font) !important;
 
-            * {
-                margin: 0 !important;
-                padding: 0 !important;
-                box-sizing: border-box !important;
-            }
+      * {
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+      }
 
-            a {
-                text-decoration: none !important;
-            }
+      a {
+        text-decoration: none !important;
+      }
 
-            /* ================== End Global Style ================== */
-        }
-    </style>
+      /* ================== End Global Style ================== */
+    }
+  </style>
 </tamkin-chat-bot>

@@ -94,6 +94,8 @@
       cardToggler() {
         var $this = this;
         $this.cardStore.cardToggler();
+        const event = new CustomEvent('tamkin-btn-close-clicked');
+        document.dispatchEvent(event);
       },
     };
   </script>
