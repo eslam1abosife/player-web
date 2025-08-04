@@ -12,12 +12,12 @@ class ZoomLens {
     this.tooltipHandlers = new Map();
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
 
-    this._routeChangeHandler = () => {
-      this.cleanupTooltips();
-      this.updateElements();
-    };
+    // this._routeChangeHandler = () => {
+    //   this.cleanupTooltips();
+    //   this.updateElements();
+    // };
 
-    window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
+    // window.addEventListener("tamkin-dom-stable", this._routeChangeHandler);
 
     this.localStorageHelper.get({
       true: () => this.Enable(),

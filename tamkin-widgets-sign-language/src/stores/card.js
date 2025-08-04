@@ -205,19 +205,32 @@ const cardStore = {
     eventHover(textSelector);
 
     // Click Selects
-    document.body.addEventListener("click", function (e) {
-      var $el = e.target;
+   
+document.body.addEventListener("click", function (e) {
+    const $el = e.target;
+
+
+    if ($el.closest("[tamkin-sl-ignore], [tamkin-ignore]")) return;
+
+
+    if (
+      $el.matches(textSelector) &&
+      $el.classList.contains("translatable-tamkin")
+    ) {
+
       if (
-        $el.matches(textSelector) &&
-        $el.classList.contains("translatable-tamkin")
-      ) {
-        if ($el.tagName === "IMG") {
-          $this.handleTextClick($el.alt);
-        } else {
-          $this.handleTextClick($el.textContent);
-        }
+        $el.hasAttribute("tamkin-sl-ignore") ||
+        $el.hasAttribute("tamkin-ignore")
+      ) return;
+
+
+      if ($el.tagName === "IMG") {
+        $this.handleTextClick($el.alt);
+      } else {
+        $this.handleTextClick($el.textContent);
       }
-    });
+    }
+  });
 
     // Leve Hover Selects
     document.body.addEventListener("mouseleave", function (e) {

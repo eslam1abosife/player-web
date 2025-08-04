@@ -8,7 +8,13 @@ class Translate {
     this.localStorageHelper = new LocalStorageHelper(this.tag_name);
   }
 
-  LoadGoogleTranslate() {
+LoadGoogleTranslate() {
+     document.querySelectorAll("[tamkin-access-ignore],[tamkin-ignore]").forEach(el => {
+      el.classList.add("notranslate");
+      el.setAttribute("translate", "no");
+    });
+
+
     if (document.getElementById("tamkin_google_translate_script")) {
       return;
     }
@@ -36,6 +42,7 @@ class Translate {
 
     document.head.appendChild(script);
   }
+
 
   setHighlight() {
     if(settingsStore.highlightLang) {
